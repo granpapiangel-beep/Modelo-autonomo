@@ -56,7 +56,6 @@ def _norm(texto: Any) -> str:
 
 
 def _numero(valor: Any, defecto: float = float("nan")) -> float:
-    """Convierte valores del CSV sin dejar que NaN/None rompan el análisis."""
     try:
         if valor is None or pd.isna(valor):
             return defecto
@@ -67,7 +66,6 @@ def _numero(valor: Any, defecto: float = float("nan")) -> float:
 
 
 def _cargar_historial(historico: pd.DataFrame | None) -> pd.DataFrame:
-    """Usa el historial entregado o el CSV habitual de la aplicación, si existe."""
     if isinstance(historico, pd.DataFrame):
         return historico
     try:
@@ -89,14 +87,15 @@ def _variantes_equipo(equipo: str) -> tuple[str, ...]:
 def _equipo_en_texto(equipo: str, texto_norm: str, texto_raw: str = "") -> bool:
     if not texto_norm:
         return False
-    # 1. Nombres completos o ciudades (>= 4 letras), incluso pegados como "IndianaPacers"
     for variante in _variantes_equipo(equipo):
         if len(variante) >= 4 and variante in texto_norm:
             return True
-    # 2. Siglas de 3 letras estrictamente en MAYÚSCULAS (ej. OKCvsIND, BKNvsMIN)
     if texto_raw:
-        # Limpiamos palabras de interfaz que puedan confundirse
-        raw_limpio = re.sub(r"\b(BALANCE|DISPONIBLE|MONTO|MOMIO|GANANCIA|RECOMPENSA|ASCENSO|SELECCIONES|VER|TODOS|ACEPTAR|SIEMPRE|CAMBIO|TICKET|DESLIZA|JUGAR)\b", "", texto_raw)
+        raw_limpio = re.sub(
+            r"\b(BALANCE|DISPONIBLE|MONTO|MOMIO|GANANCIA|RECOMPENSA|ASCENSO|SELECCIONES|VER|TODOS|ACEPTAR|SIEMPRE|CAMBIO|TICKET|DESLIZA|JUGAR|SPREAD|PUNTOS|TOTALES|MAS|MENOS|OVER|UNDER|HOY)\b",
+            "",
+            texto_raw,
+        )
         for variante in _variantes_equipo(equipo):
             if len(variante) == 3:
                 sigla = variante.upper()
@@ -105,160 +104,50 @@ def _equipo_en_texto(equipo: str, texto_norm: str, texto_raw: str = "") -> bool:
     return False
 
 
-def _forma_reciente(
-    equipo: str,
-    fecha_partido: Any,
-    historico: pd.DataFrame,
-    max_partidos: int = 3,
-) -> str:
-    """Resume resultados anteriores disponibles; no inventa forma si faltan datos."""
-    if historico.empty or not equipo:
-        return ""
-
-    requeridas = {"Fecha", "Local", "Visitante", "Puntaje_Local_Real", "Puntaje_Visita_Real"}
-    if not requeridas.issubset(historico.columns):
-        return ""
-
-    fecha_actual = pd.to_datetime(fecha_partido, errors="coerce", utc=True)
-    if pd.isna(fecha_actual):
-        return ""
-
-    equipo_norm = _norm(equipo)
-    datos = historico.copy()
-    datos["_fecha"] = pd.to_datetime(datos["Fecha"], errors="coerce", utc=True)
-    datos = datos[datos["_fecha"].notna() & (datos["_fecha"] < fecha_actual)].copy()
-    local_norm = datos["Local"].map(_norm)
-    visita_norm = datos["Visitante"].map(_norm)
-    datos = datos[(local_norm == equipo_norm) | (visita_norm == equipo_norm)].copy()
-    if datos.empty:
-        return ""
-
-    datos["_pts_local"] = pd.to_numeric(datos["Puntaje_Local_Real"], errors="coerce")
-    datos["_pts_visita"] = pd.to_numeric(datos["Puntaje_Visita_Real"], errors="coerce")
-    datos = datos[datos["_pts_local"].notna() & datos["_pts_visita"].notna()].sort_values("_fecha", ascending=False)
-    datos = datos.head(max_partidos)
-    if datos.empty:
-        return ""
-
-    resumen: list[str] = []
-    margenes: list[float] = []
-    victorias = 0
-    for _, juego in datos.iterrows():
-        es_local = _norm(juego.get("Local")) == equipo_norm
-        rival = str(juego.get("Visitante" if es_local else "Local", "rival"))
-        a_favor = _numero(juego.get("_pts_local" if es_local else "_pts_visita"))
-        en_contra = _numero(juego.get("_pts_visita" if es_local else "_pts_local"))
-        if not np.isfinite(a_favor) or not np.isfinite(en_contra):
-            continue
-        margen = a_favor - en_contra
-        victorias += int(margen > 0)
-        margenes.append(margen)
-        fecha = juego["_fecha"].strftime("%d/%m")
-        resumen.append(f"{fecha} vs {rival}: {'ganó' if margen > 0 else 'perdió' if margen < 0 else 'empató'} por {abs(margen):.0f}")
-
-    if not margenes:
-        return ""
-    media_margen = float(np.mean(margenes))
-    etiqueta = "racha reciente positiva" if media_margen >= 5 else "resultados recientes parejos" if media_margen > -5 else "racha reciente negativa"
-    return (
-        f"Forma previa de {equipo}: {victorias}-{len(margenes) - victorias} en los últimos "
-        f"{len(margenes)} juegos (margen medio {media_margen:+.1f}); {etiqueta}. "
-        f"Últimos: {'; '.join(resumen[:2])}."
-    )
-
-
-def _contexto_partido(row: pd.Series, historico: pd.DataFrame) -> str:
-    fecha = row.get("Fecha", row.get("Fecha_Clean", None))
-    local = str(row.get("Local", ""))
-    visitante = str(row.get("Visitante", ""))
-    notas = [nota for nota in (
-        _forma_reciente(local, fecha, historico),
-        _forma_reciente(visitante, fecha, historico),
-    ) if nota]
-    return " ".join(notas)
-
-
 def construir_parley_seguro(
     matchups: pd.DataFrame,
     max_picks: int = 3,
     historico: pd.DataFrame | None = None,
 ) -> list[dict[str, Any]]:
-    """Prioriza selecciones con señal de modelo y añade contexto histórico verificable."""
+    del historico
     if max_picks <= 0 or matchups.empty:
         return []
 
-    datos_historicos = _cargar_historial(historico)
     candidatos: list[dict[str, Any]] = []
-
     for _, row in matchups.iterrows():
         local = str(row.get("Local", "")).strip()
         visitante = str(row.get("Visitante", "")).strip()
-        ganador = str(row.get("Pred_Ganador", "")).strip()
-        prob = _numero(row.get("Prob_Ganador_Pct"), 0.0)
-        linea = _numero(row.get("Line_Apuesta"))
-        sim = _numero(row.get("Promedio_Simulado"))
-        rec = re.sub(r"<[^>]+>", "", str(row.get("Recomendacion_Autonoma", "")))
-        contexto = _contexto_partido(row, datos_historicos)
-        sufijo_contexto = f" Contexto: {contexto}" if contexto else ""
-        partido = f"{local} vs {visitante}"
+        semaforo = str(row.get("Semaforo_Ganador", "")).upper()
+        if "ROJO" in semaforo:
+            continue
 
-        if np.isfinite(linea) and np.isfinite(sim) and 170 <= linea <= 270 and 170 <= sim <= 270:
-            diferencia = sim - linea
-            distancia = abs(diferencia)
-            if distancia >= 6.5:
-                tipo = "Altas (Over)" if diferencia > 0 else "Bajas (Under)"
-                ajuste = min(3.0, max(1.0, round(distancia * 0.25, 1)))
-                linea_objetivo = round(linea - ajuste if diferencia > 0 else linea + ajuste, 1)
-                indice = min(75.0, 50.0 + distancia * 1.5)
-                candidatos.append({
-                    "partido": partido,
-                    "seleccion": f"{tipo} — línea alternativa {linea_objetivo:.1f}",
-                    "confianza": round(indice, 1),
-                    "tipo": "Total alternativo",
-                    "razon": (
-                        f"Proyección {sim:.1f} frente a línea {linea:.1f} "
-                        f"(diferencia de {distancia:.1f} pts). El ajuste reduce el margen requerido; "
-                        f"normalmente implica menor cuota.{sufijo_contexto}"
-                    ),
-                })
+        pick = str(row.get("Parley_Pick", "")).strip()
+        prob = _numero(row.get("Parley_Prob"), 0.0)
+        ev = _numero(row.get("Parley_EV"), 0.0)
+        tipo = str(row.get("Parley_Tipo", "")).strip()
+        detalle = str(row.get("Parley_Detalle", "")).strip()
 
-        if 60 <= prob <= 100 and ganador in {local, visitante}:
-            m_pick = re.search(
-                r"Apuesta Recomendada[^:]*:\s*([^\n<]+)", rec,
-                flags=re.IGNORECASE,
-            )
-            seleccion = re.sub(r"\s+", " ", m_pick.group(1)).strip(" .") if m_pick else ""
-            if seleccion and any(_norm(equipo) in _norm(seleccion) for equipo in (local, visitante) if equipo):
-                candidatos.append({
-                    "partido": partido,
-                    "seleccion": seleccion,
-                    "confianza": round(min(prob, 75.0), 1),
-                    "tipo": "Línea sugerida por el modelo",
-                    "razon": (
-                        f"El modelo favorece a {ganador} ({prob:.1f}%). Es un indicador, "
-                        f"no una garantía; confirma hándicap, cuota y alineaciones.{sufijo_contexto}"
-                    ),
-                })
-            elif prob >= 64:
-                candidatos.append({
-                    "partido": partido,
-                    "seleccion": f"{ganador} Moneyline (ML)",
-                    "confianza": round(min(prob, 75.0), 1),
-                    "tipo": "Moneyline",
-                    "razon": (
-                        f"El modelo favorece a {ganador} ({prob:.1f}%). Compara la cuota con el "
-                        f"riesgo; no se considera un pick seguro.{sufijo_contexto}"
-                    ),
-                })
+        if pick and prob >= 58.0 and ev >= 2.0:
+            es_total = "total" in tipo.lower() or "over" in pick.lower() or "under" in pick.lower()
+            candidatos.append({
+                "partido": f"{local} vs {visitante}",
+                "seleccion": f"{pick} ({tipo})" if tipo else pick,
+                "confianza": round(prob, 1),
+                "tipo": tipo or "Pick EV+",
+                "es_total": es_total,
+                "razon": detalle,
+                "score": prob + (ev * 0.8) + (0.0 if es_total else 12.0),
+            })
 
-    candidatos.sort(key=lambda item: item["confianza"], reverse=True)
+    candidatos.sort(key=lambda item: item["score"], reverse=True)
     parley: list[dict[str, Any]] = []
-    partidos_usados: set[str] = set()
+    totales = 0
     for item in candidatos:
-        if item["partido"] in partidos_usados:
+        if item["es_total"] and totales >= 1:
             continue
         parley.append(item)
-        partidos_usados.add(item["partido"])
+        if item["es_total"]:
+            totales += 1
         if len(parley) >= max_picks:
             break
     return parley
@@ -271,7 +160,6 @@ def _cargar_lector_ocr():
 
 
 def extraer_texto_captura(imagen_file) -> str:
-    """Extrae el texto de una captura de boleto usando RapidOCR ligero en CPU."""
     img = Image.open(imagen_file).convert("RGB")
     if max(img.size) > 1100:
         img.thumbnail((1100, 1100), Image.Resampling.LANCZOS)
@@ -284,17 +172,117 @@ def extraer_texto_captura(imagen_file) -> str:
     return "\n".join(lineas)
 
 
+def _analizar_bloque_apuesta(
+    bloque_lineas: list[str],
+    local: str,
+    visitante: str,
+    ganador: str,
+    prob: float,
+    linea_total: float,
+    sim_total: float,
+    proy_local: float,
+    proy_visita: float,
+    bajas: list[str],
+) -> tuple[str, str]:
+    texto_bloque = " | ".join(bloque_lineas)
+    bn = _norm(texto_bloque)
+
+    # Identificar si se menciona explícitamente a uno de los dos equipos como sujeto de la apuesta
+    tiene_loc = any(v in bn for v in _variantes_equipo(local) if len(v) >= 4)
+    tiene_vis = any(v in bn for v in _variantes_equipo(visitante) if len(v) >= 4)
+    equipo_objetivo = local if (tiene_loc and not tiene_vis) else (visitante if (tiene_vis and not tiene_loc) else "")
+
+    es_mas = bool(re.search(r"\b(mas|over)\b|\+", bn)) and not bool(re.search(r"\bspread\b", bn))
+    es_menos = bool(re.search(r"\b(menos|under)\b", bn))
+    es_spread = "spread" in bn or "handicap" in bn or bool(re.search(r"[+-]\d+(?:[.,]\d+)?", texto_bloque))
+
+    # Extraer valor numérico de la línea (ignorando horas y momios con 'x')
+    valor_linea = float("nan")
+    for l_txt in bloque_lineas:
+        if re.search(r"\d+\s*h\s*[:]\s*\d+|\d+\.\d+\s*x|\$|hoy\s*\(", l_txt.lower()):
+            continue
+        m_num = re.search(r"([+-]?\d+(?:[.,]\d+)?)", l_txt)
+        if m_num:
+            cand = _numero(m_num.group(1))
+            if np.isfinite(cand) and cand != 0:
+                valor_linea = cand
+                break
+
+    alerta_baja = f" · ⚠️ Bajas: {', '.join(bajas)}" if bajas else ""
+
+    # CASO 1: PUNTOS TOTALES DE UN SOLO EQUIPO (Team Total, ej. "Brooklyn Nets Más 103.5", rango 75 a 155)
+    if np.isfinite(valor_linea) and 75.0 <= abs(valor_linea) <= 155.0 and (es_mas or es_menos or "puntos totales" in bn):
+        linea_eq = abs(valor_linea)
+        eq_eval = equipo_objetivo or local
+        proy_eq = proy_local if eq_eval == local else proy_visita
+        if not np.isfinite(proy_eq):
+            proy_eq = sim_total / 2.0 if np.isfinite(sim_total) else linea_eq
+
+        direccion = "Menos" if es_menos else "Más"
+        margen = (proy_eq - linea_eq) if direccion == "Más" else (linea_eq - proy_eq)
+
+        if margen >= 3.5:
+            return "CONSERVAR", f"{eq_eval} {direccion} {linea_eq:.1f} · Proyección: {proy_eq:.1f} pts (+{margen:.1f} de colchón){alerta_baja}"
+        elif margen >= -1.5:
+            rec_segura = round(proy_eq - 2.5, 1) if direccion == "Más" else round(proy_eq + 2.5, 1)
+            return "AJUSTAR LÍNEA", f"{eq_eval} {direccion} {linea_eq:.1f} está muy justo (Proy: {proy_eq:.1f} pts). Bajar a {direccion} {rec_segura:.1f}{alerta_baja}"
+        else:
+            return "QUITAR", f"{eq_eval} {direccion} {linea_eq:.1f} en contra del modelo (Proy: {proy_eq:.1f} pts, {margen:+.1f} pts){alerta_baja}"
+
+    # CASO 2: TOTAL DE PUNTOS DEL PARTIDO (Over / Under, rango 170 a 275)
+    if np.isfinite(valor_linea) and 170.0 <= abs(valor_linea) <= 275.0:
+        linea_p = abs(valor_linea)
+        direccion = "Menos" if es_menos else "Más"
+        proy_p = sim_total if np.isfinite(sim_total) else linea_total
+        if not np.isfinite(proy_p):
+            return "AJUSTAR LÍNEA", f"Total {direccion} {linea_p:.1f} · Sin proyección disponible{alerta_baja}"
+
+        margen = (proy_p - linea_p) if direccion == "Más" else (linea_p - proy_p)
+        if margen >= 4.5:
+            return "CONSERVAR", f"Total {direccion} {linea_p:.1f} · Proyección: {proy_p:.1f} pts (+{margen:.1f} de ventaja){alerta_baja}"
+        elif margen >= -1.5:
+            rec_p = round(proy_p - 3.0, 1) if direccion == "Más" else round(proy_p + 3.0, 1)
+            return "AJUSTAR LÍNEA", f"Total {direccion} {linea_p:.1f} muy cerrado (Proy: {proy_p:.1f} pts). Mejor {direccion} {rec_p:.1f}{alerta_baja}"
+        else:
+            return "QUITAR", f"Total {direccion} {linea_p:.1f} va contra proyección ({proy_p:.1f} pts){alerta_baja}"
+
+    # CASO 3: HÁNDICAP / SPREAD (rango -35 a +35)
+    if np.isfinite(valor_linea) and 0.5 <= abs(valor_linea) <= 35.0 and es_spread:
+        eq_eval = equipo_objetivo or ganador
+        proy_eq = proy_local if eq_eval == local else proy_visita
+        proy_riv = proy_visita if eq_eval == local else proy_local
+        margen_eq = (proy_eq - proy_riv) if (np.isfinite(proy_eq) and np.isfinite(proy_riv)) else (4.0 if eq_eval == ganador else -4.0)
+        colchon = margen_eq + valor_linea  # si gana por +2 y tiene +5.5 => colchón +7.5
+
+        if colchon >= 3.5:
+            return "CONSERVAR", f"{eq_eval} ({valor_linea:+.1f}) · Margen proyectado {margen_eq:+.1f} (+{colchon:.1f} pts de colchón){alerta_baja}"
+        elif colchon >= -1.0:
+            return "AJUSTAR LÍNEA", f"{eq_eval} ({valor_linea:+.1f}) cerrado · Margen proyectado {margen_eq:+.1f} (subir +2.5 pts al hándicap){alerta_baja}"
+        else:
+            return "QUITAR", f"{eq_eval} ({valor_linea:+.1f}) sin margen (Modelo ve {margen_eq:+.1f} pts){alerta_baja}"
+
+    # CASO 4: MONEYLINE (A GANAR DIRECTO)
+    eq_eval = equipo_objetivo or ganador
+    es_fav_modelo = eq_eval == ganador
+    if es_fav_modelo and np.isfinite(prob) and prob >= 64.0:
+        return "CONSERVAR", f"{eq_eval} ML · Favorito sólido del modelo ({prob:.1f}%){alerta_baja}"
+    elif es_fav_modelo and np.isfinite(prob) and prob >= 56.0:
+        return "AJUSTAR LÍNEA", f"{eq_eval} ML cerrado ({prob:.1f}%) · Mejor tomar hándicap positivo (+3.5/+4.5){alerta_baja}"
+    else:
+        return "QUITAR", f"{eq_eval} ML · Modelo favorece a {ganador} ({prob:.1f}%){alerta_baja}"
+
+
 def auditar_parley_desde_texto(
     texto_ocr: str,
     matchups: pd.DataFrame,
     alertas_lesiones: list[dict[str, Any]],
     historico: pd.DataFrame | None = None,
 ) -> list[dict[str, str]]:
-    """Cruza equipos, líneas reconocibles, forma reciente y alertas médicas."""
+    """Audita cada selección del boleto con respuesta directa en 1 sola línea."""
+    del historico
     texto_norm = _norm(texto_ocr)
     lineas_raw = [linea.strip() for linea in texto_ocr.splitlines() if linea.strip()]
     diagnosticos: list[dict[str, str]] = []
-    datos_historicos = _cargar_historial(historico)
 
     equipos_lesionados: dict[str, list[str]] = {}
     for alerta in alertas_lesiones:
@@ -303,7 +291,7 @@ def auditar_parley_desde_texto(
         equipo = _norm(alerta.get("equipo", ""))
         if equipo:
             equipos_lesionados.setdefault(equipo, []).append(
-                f"{alerta.get('jugador', 'Jugador')} ({alerta.get('estatus', 'estatus desconocido')})"
+                f"{alerta.get('jugador', 'Jugador')} ({alerta.get('estatus', 'OUT')})"
             )
 
     for _, row in matchups.iterrows():
@@ -313,71 +301,46 @@ def auditar_parley_desde_texto(
         if not (_equipo_en_texto(local, texto_norm, texto_ocr) or _equipo_en_texto(visitante, texto_norm, texto_ocr)):
             continue
 
-        ganador = str(row.get("Pred_Ganador", "No disponible"))
+        ganador = str(row.get("Pred_Ganador", "N/A"))
         prob = _numero(row.get("Prob_Ganador_Pct"), float("nan"))
-        linea = _numero(row.get("Line_Apuesta"))
-        sim = _numero(row.get("Promedio_Simulado"))
+        linea_total = _numero(row.get("Line_Apuesta"))
+        sim_total = _numero(row.get("Promedio_Simulado"))
+        proy_local = _numero(row.get("Proy_Local"))
+        proy_visita = _numero(row.get("Proy_Visita"))
 
-        numeros_boleto: list[str] = []
-        for idx, linea_texto in enumerate(lineas_raw):
-            ln = _norm(linea_texto)
-            # Ignorar horas (ej. 3h:40m, 2:50), momios (1.95x) y montos ($)
-            if re.search(r"\d+\s*h\s*[:]\s*\d+|\d+\.\d+\s*x|\$", linea_texto.lower()):
-                continue
-            asociado = _equipo_en_texto(local, ln, linea_texto) or _equipo_en_texto(visitante, ln, linea_texto)
-            # También revisa si la línea siguiente menciona el partido (ej. "Mas 224.5" encima de "3h:40m · BKN vs MIN")
-            siguiente_asociado = False
-            if idx + 1 < len(lineas_raw):
-                sig_txt = lineas_raw[idx + 1]
-                siguiente_asociado = _equipo_en_texto(local, _norm(sig_txt), sig_txt) or _equipo_en_texto(visitante, _norm(sig_txt), sig_txt)
-            if asociado or siguiente_asociado:
-                for num in re.findall(r"[+-]?\d+(?:[.,]\d+)?", linea_texto):
-                    if num not in numeros_boleto:
-                        numeros_boleto.append(num)
+        # Capturar ventana de líneas alrededor del partido detectado en el boleto
+        bloque_lineas: list[str] = []
+        for idx, l_txt in enumerate(lineas_raw):
+            ln = _norm(l_txt)
+            if _equipo_en_texto(local, ln, l_txt) or _equipo_en_texto(visitante, ln, l_txt):
+                inicio = max(0, idx - 1)
+                fin = min(len(lineas_raw), idx + 2)
+                for sub in lineas_raw[inicio:fin]:
+                    if sub not in bloque_lineas:
+                        bloque_lineas.append(sub)
 
-        notas_lesiones: list[str] = []
-        for equipo_norm in (loc_n, vis_n):
-            if equipo_norm in equipos_lesionados:
-                notas_lesiones.extend(equipos_lesionados[equipo_norm])
+        bajas: list[str] = []
+        for eq_n in (loc_n, vis_n):
+            if eq_n in equipos_lesionados:
+                bajas.extend(equipos_lesionados[eq_n])
 
-        estado = "CONSERVAR"
-        consejo = (
-            f"El modelo favorece a {ganador}"
-            + (f" ({prob:.1f}%). " if np.isfinite(prob) else ". Datos de probabilidad no disponibles. ")
+        accion, detalle = _analizar_bloque_apuesta(
+            bloque_lineas,
+            local,
+            visitante,
+            ganador,
+            prob,
+            linea_total,
+            sim_total,
+            proy_local,
+            proy_visita,
+            bajas,
         )
-
-        if np.isfinite(prob) and prob <= 60:
-            estado = "AJUSTAR LÍNEA"
-            consejo += (
-                "Proyección de partido parejo: cualquiera puede ganar. No tomar el Moneyline como certeza; "
-                "si consideras al no favorito, compara el hándicap positivo disponible y su cuota. "
-                "El modelo no calcula aquí la probabilidad de cubrir ese hándicap. "
-            )
-        elif np.isfinite(prob) and prob < 64:
-            estado = "AJUSTAR LÍNEA"
-            consejo += "Ventaja moderada, no concluyente; revisa hándicap y cuota antes de decidir. "
-
-        if numeros_boleto:
-            consejo += f"Línea detectada en boleto: {', '.join(numeros_boleto)}. "
-
-        if np.isfinite(linea) and np.isfinite(sim) and 170 <= linea <= 270 and 170 <= sim <= 270:
-            diferencia = sim - linea
-            consejo += (
-                f"Total de referencia {linea:.1f}, proyección {sim:.1f} "
-                f"({abs(diferencia):.1f} pts hacia {'Over' if diferencia > 0 else 'Under' if diferencia < 0 else 'neutral'}). "
-            )
-
-        contexto = _contexto_partido(row, datos_historicos)
-        if contexto:
-            consejo += contexto + " El resultado previo es contexto, no garantía para este enfrentamiento. "
-
-        if notas_lesiones:
-            consejo += f"⚠️ Bajas reportadas: {'; '.join(notas_lesiones)}."
 
         diagnosticos.append({
             "partido": f"{local} vs {visitante}",
-            "accion": estado,
-            "detalle": consejo.strip(),
+            "accion": accion,
+            "detalle": detalle,
         })
 
     return diagnosticos
