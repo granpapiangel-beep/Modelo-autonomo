@@ -50,7 +50,6 @@ st.markdown(
         to { transform: scale(1.45); opacity: 0; } }
       @media (prefers-reduced-motion: reduce) { .radar:before, .radar:after { animation: none; } }
 
-      /* Tarjetas de Nota del Modelo */
       .note-card {
         background-color: #161B26;
         border: 1px solid #263042;
@@ -79,7 +78,6 @@ st.markdown(
       .note-avoid { border-left-color: #EF4444; background-color: rgba(239, 68, 68, 0.12); }
       .note-avoid b { color: #FCA5A5; }
 
-      /* Badges de jugadores */
       .player-row {
         display: flex;
         align-items: center;
@@ -102,7 +100,6 @@ st.markdown(
       .sig-AMARILLO { background-color: rgba(245, 158, 11, 0.18); color: #FBBF24; border: 1px solid rgba(245, 158, 11, 0.4); }
       .sig-ROJO { background-color: rgba(239, 68, 68, 0.18); color: #F87171; border: 1px solid rgba(239, 68, 68, 0.4); }
 
-      /* Tarjetas del Asesor de Parleys */
       .parley-box {
         background-color: #131822;
         border: 1px solid #2A3548;
@@ -170,7 +167,7 @@ def render_model_note(recommendation: str) -> None:
         clean_part = re.sub(r"^•\s*", "", part)
         lower_part = normalize_name(re.sub(r"<[^>]+>", "", clean_part))
 
-        if "veredicto" in lower_part or "no meterle" in lower_part or "volatil" in lower_part:
+        if "veredicto" in lower_part or "no meterle" in lower_part or "evitar lado" in lower_part:
             css_class = "note-avoid"
         elif "apuesta recomendada" in lower_part:
             css_class = "note-pick"
@@ -186,6 +183,65 @@ def render_model_note(recommendation: str) -> None:
 
     blocks_html.append("</div>")
     st.markdown("".join(blocks_html), unsafe_allow_html=True)
+
+
+def armar_parley_rentable(matchups_df: pd.DataFrame, max_picks: int = 3) -> list[dict[str, Any]]:
+    """
+    Construye el parley priorizando picks con Valor Esperado positivo y momios filtrados
+    (1.20-2.00 ML / 1.40-2.00 Hándicap/Underdog/Totales), bloqueando partidos en ROJO
+    y limitando a máximo 1 total por boleto.
+    """
+    if "Parley_Pick" not in matchups_df.columns:
+        return construir_parley_seguro(matchups_df, max_picks=max_picks)
+
+    candidatos: list[dict[str, Any]] = []
+    for _, row in matchups_df.iterrows():
+        pick = safe_text(row.get("Parley_Pick"), "")
+        semaforo = safe_text(row.get("Semaforo_Ganador"), "")
+        if not pick or "ROJO" in semaforo.upper():
+            continue
+
+        prob = safe_float(row.get("Parley_Prob"), 0.0)
+        ev = safe_float(row.get("Parley_EV"), 0.0)
+        tipo = safe_text(row.get("Parley_Tipo"), "")
+        detalle = safe_text(row.get("Parley_Detalle"), "")
+        local = safe_text(row.get("Local"), "Local")
+        visitante = safe_text(row.get("Visitante"), "Visitante")
+
+        if prob < 58.0 or ev < 2.0:
+            continue
+
+        es_total = "total" in tipo.lower() or "over" in pick.lower() or "under" in pick.lower()
+        # Dar prioridad a Hándicaps de valor y Moneylines seguros sobre Totales
+        bonus_mercado = 0.0 if es_total else 12.0
+        score = prob + (ev * 0.8) + bonus_mercado
+
+        candidatos.append({
+            "partido": f"{local} vs {visitante}",
+            "seleccion": f"{pick} ({tipo})",
+            "confianza": round(prob, 1),
+            "razon": detalle,
+            "es_total": es_total,
+            "score": score,
+        })
+
+    if not candidatos:
+        return construir_parley_seguro(matchups_df, max_picks=max_picks)
+
+    candidatos.sort(key=lambda x: x["score"], reverse=True)
+
+    seleccionados: list[dict[str, Any]] = []
+    totales_incluidos = 0
+    for c in candidatos:
+        if c["es_total"] and totales_incluidos >= 1:
+            continue
+        seleccionados.append(c)
+        if c["es_total"]:
+            totales_incluidos += 1
+        if len(seleccionados) >= max_picks:
+            break
+
+    return seleccionados
 
 
 @st.cache_data(ttl=600, show_spinner=False)
@@ -333,7 +389,7 @@ with st.sidebar:
     st.markdown("### 📡 Monitor IA Stephy")
     st.markdown('<div class="radar" aria-hidden="true"></div>', unsafe_allow_html=True)
     st.info("Monitoreo de datos activo")
-    st.caption("v 4.2 | Panel de análisis & Asesor")
+    st.caption("v 4.3 | Panel de análisis & EV Advisor")
     if st.button("↻ Actualizar datos", use_container_width=True):
         st.cache_data.clear()
         st.rerun()
@@ -410,9 +466,9 @@ with st.expander("🎯 Asesor Táctico: Armar Parley Seguro o Revisar Captura de
 
     with tab_builder:
         num_picks = st.slider("Cantidad de selecciones en el parley", min_value=2, max_value=4, value=3)
-        parley_sugerido = construir_parley_seguro(matchups, max_picks=num_picks)
+        parley_sugerido = armar_parley_rentable(matchups, max_picks=num_picks)
         if not parley_sugerido:
-            st.info("No hay suficientes selecciones de alta confianza en esta jornada para armar un parley seguro.")
+            st.info("No hay suficientes selecciones con valor positivo y momios rentables en esta jornada.")
         else:
             for idx, leg in enumerate(parley_sugerido, start=1):
                 st.markdown(
