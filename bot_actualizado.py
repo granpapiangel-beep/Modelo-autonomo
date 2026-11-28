@@ -681,10 +681,33 @@ def obtener_cartelera_y_boxscore_avanzado():
 
                 home_odds = o0.get("homeTeamOdds", {})
                 away_odds = o0.get("awayTeamOdds", {})
-                momio_ml_local = americano_a_decimal(home_odds.get("moneyLine", home_odds.get("price", -115)), 1.85)
-                momio_ml_visita = americano_a_decimal(away_odds.get("moneyLine", away_odds.get("price", -105)), 1.95)
-                momio_spread_local = americano_a_decimal(home_odds.get("spreadOdds", -110), 1.90)
-                momio_spread_visita = americano_a_decimal(away_odds.get("spreadOdds", -110), 1.90)
+
+                ml_loc_raw = home_odds.get("moneyLine")
+                ml_vis_raw = away_odds.get("moneyLine")
+
+                if ml_loc_raw is not None:
+                    momio_ml_local = americano_a_decimal(ml_loc_raw, 1.85)
+                else:
+                    if spread_local <= -10.0:
+                        momio_ml_local = round(max(1.08, 1.90 - abs(spread_local) * 0.055), 2)
+                    elif spread_local < 0:
+                        momio_ml_local = round(max(1.22, 1.90 - abs(spread_local) * 0.065), 2)
+                    else:
+                        momio_ml_local = round(min(6.50, 1.90 + spread_local * 0.25), 2)
+
+                if ml_vis_raw is not None:
+                    momio_ml_visita = americano_a_decimal(ml_vis_raw, 1.95)
+                else:
+                    spread_vis = -spread_local
+                    if spread_vis <= -10.0:
+                        momio_ml_visita = round(max(1.08, 1.90 - abs(spread_vis) * 0.055), 2)
+                    elif spread_vis < 0:
+                        momio_ml_visita = round(max(1.22, 1.90 - abs(spread_vis) * 0.065), 2)
+                    else:
+                        momio_ml_visita = round(min(6.50, 1.90 + spread_vis * 0.25), 2)
+
+                momio_spread_local = americano_a_decimal(home_odds.get("spreadOdds", home_odds.get("price", -110)), 1.90)
+                momio_spread_visita = americano_a_decimal(away_odds.get("spreadOdds", away_odds.get("price", -110)), 1.90)
 
             if linea_apuesta is None:
                 linea_apuesta = round(max(212.0, min(245.0, (off_loc_ajustada + off_vis_ajustada + r_loc["def_R"] + r_vis["def_R"]) / 2.0)), 1)
@@ -771,7 +794,7 @@ def evaluar_oportunidades_financieras(
         })
 
     # 2. HÁNDICAP FAVORITO (1.40 <= momio <= 2.00)
-    for ajuste in [0.0, 2.5, 4.0]:
+    for ajuste in [0.0, 2.5, 4.0, 5.5]:
         linea_eval = spread_fav + ajuste
         if linea_eval >= -1.0:
             continue
@@ -993,6 +1016,8 @@ def simular_monte_carlo_con_rotacion(partido, pesos_optimos):
         "Line_Apuesta": linea_apuesta,
         "Pred_OU": "OVER" if prob_over > 50 else "DEBAJO",
         "Promedio_Simulado": round(promedio_simulado, 1),
+        "Proy_Local": round(proyeccion_loc_final, 1),
+        "Proy_Visita": round(proyeccion_vis_final, 1),
         "Semaforo_Puntos": semaforo_puntos,
         "Modo_Playoffs": PLAYOFFS_MODE,
         "Recomendacion_Autonoma": recomendacion_texto,
