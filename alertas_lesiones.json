@@ -1,6 +1,6 @@
 {
     "fecha": "2026-11-29",
-    "ultima_actualizacion": "15:14 UTC-6",
+    "ultima_actualizacion": "15:26 UTC-6",
     "mensaje_general": "🏥 Reporte médico y contexto NLP procesados (Hoy + Mañana).",
     "alertas_criticas": [
         {
@@ -132,20 +132,12 @@
             "impacto_simulador": "-6.1 pts"
         },
         {
-            "jugador": "Jordan Clarkson",
+            "jugador": "Josh Hart",
             "equipo": "Knicks",
             "estatus": "OUT",
-            "motivo": "Plantar Fasciitis",
-            "fecha_regreso": "2026-11-29",
+            "motivo": "Molestia en pantorrilla",
+            "fecha_regreso": "2026-12-01",
             "impacto_simulador": "-1.5 pts"
-        },
-        {
-            "jugador": "Miles McBride",
-            "equipo": "Knicks",
-            "estatus": "OUT",
-            "motivo": "No especificado",
-            "fecha_regreso": "Por definir",
-            "impacto_simulador": "-1.6 pts"
         },
         {
             "jugador": "Andre Drummond",
@@ -154,14 +146,6 @@
             "motivo": "No especificado",
             "fecha_regreso": "2026-12-01",
             "impacto_simulador": "-0.8 pts"
-        },
-        {
-            "jugador": "Josh Hart",
-            "equipo": "Knicks",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Molestia en pantorrilla",
-            "fecha_regreso": "2026-11-29",
-            "impacto_simulador": "-0.3 pts"
         },
         {
             "jugador": "Jock Landale",
@@ -191,16 +175,16 @@
             "jugador": "Immanuel Quickley",
             "equipo": "Raptors",
             "estatus": "DAY-TO-DAY",
-            "motivo": "Molestia muscular",
-            "fecha_regreso": "2026-11-29",
+            "motivo": "No especificado",
+            "fecha_regreso": "Por definir",
             "impacto_simulador": "-0.9 pts"
         },
         {
             "jugador": "Collin Murray-Boyles",
             "equipo": "Raptors",
             "estatus": "DAY-TO-DAY",
-            "motivo": "Contusión / Golpe",
-            "fecha_regreso": "2026-11-29",
+            "motivo": "No especificado",
+            "fecha_regreso": "Por definir",
             "impacto_simulador": "-0.5 pts"
         },
         {
@@ -234,14 +218,6 @@
             "motivo": "Contusión / Golpe",
             "fecha_regreso": "2026-12-05",
             "impacto_simulador": "-1.5 pts"
-        },
-        {
-            "jugador": "Ja Morant",
-            "equipo": "Trail Blazers",
-            "estatus": "OUT",
-            "motivo": "No especificado",
-            "fecha_regreso": "2026-11-29",
-            "impacto_simulador": "-3.9 pts"
         },
         {
             "jugador": "Yang Hansen",
