@@ -2,6 +2,7 @@ from datetime import datetime, timezone, timedelta
 import json
 import logging
 import os
+import re
 import time
 import unicodedata
 import numpy as np
@@ -22,6 +23,8 @@ ARCHIVO_HISTORIAL = "historial_evaluaciones_nba.csv"
 ARCHIVO_TITULARES = "Titulares_NBA_Oficiales_30_Equipos(Puntajes Diarios).csv"
 ARCHIVO_LESIONES = "alertas_lesiones.json"
 PLAYOFFS_MODE = False
+
+ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
 
 TIERS_BASE_EQUIPOS = {
     "Celtics": 118.0, "Thunder": 114.5, "Cavaliers": 113.5, "Nuggets": 113.0, "Mavericks": 115.5,
@@ -105,15 +108,24 @@ def estimar_momio_ajustado(momio_base, puntos_comprados):
     return round(max(1.05, momio_est), 2)
 
 
+def _limpiar_url(url):
+    u = str(url).strip()
+    m = re.search(r"\((https?://[^)]+)\)", u)
+    if m:
+        return m.group(1)
+    return u.replace("[", "").replace("]", "")
+
+
 def pedido_espn(url, timeout=10, max_retries=3, backoff=1.0):
+    url_limpia = _limpiar_url(url)
     last_error = None
     for intento in range(max_retries):
         try:
-            resp = requests.get(url, timeout=timeout)
+            resp = requests.get(url_limpia, timeout=timeout)
             if resp.status_code == 200:
                 return resp
             if resp.status_code in (429, 500, 502, 503, 504):
-                last_error = RuntimeError(f"HTTP {resp.status_code} for {url}")
+                last_error = RuntimeError(f"HTTP {resp.status_code} for {url_limpia}")
                 if intento < max_retries - 1:
                     time.sleep(backoff * (2 ** intento))
                     continue
@@ -124,7 +136,7 @@ def pedido_espn(url, timeout=10, max_retries=3, backoff=1.0):
             if intento < max_retries - 1:
                 time.sleep(backoff * (2 ** intento))
                 continue
-            logging.warning(f"Fallo en solicitud a ESPN ({url}): {e}")
+            logging.warning(f"Fallo en solicitud a ESPN ({url_limpia}): {e}")
             break
     if last_error:
         logging.warning(f"Último error de ESPN: {last_error}")
@@ -189,7 +201,7 @@ def obtener_ventanas_richardson_espn(fuerzas_base, dias_atras=22):
     for d in range(1, dias_atras + 1):
         fecha_dt = hoy - timedelta(days=d)
         fecha_api = fecha_dt.strftime("%Y%m%d")
-        url = f"[https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=](https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=){fecha_api}"
+        url = f"{ESPN_BASE}/scoreboard?dates={fecha_api}"
         resp = pedido_espn(url, timeout=8, max_retries=2)
         if resp is None or resp.status_code != 200:
             continue
@@ -336,7 +348,7 @@ def sincronizar_titulares_y_puntajes():
 
     for fecha_dt, col_nombre in fechas_a_procesar:
         fecha_str_api = fecha_dt.strftime("%Y%m%d")
-        url_scoreboard = f"[https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=](https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=){fecha_str_api}"
+        url_scoreboard = f"{ESPN_BASE}/scoreboard?dates={fecha_str_api}"
         try:
             resp = pedido_espn(url_scoreboard, timeout=10, max_retries=3)
             if resp is None or resp.status_code != 200:
@@ -353,7 +365,7 @@ def sincronizar_titulares_y_puntajes():
                     continue
 
                 event_id = event.get("id")
-                url_summary = f"[https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=](https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=){event_id}"
+                url_summary = f"{ESPN_BASE}/summary?event={event_id}"
                 sum_resp = pedido_espn(url_summary, timeout=5, max_retries=3)
                 if sum_resp is None or sum_resp.status_code != 200:
                     continue
@@ -432,7 +444,7 @@ def actualizar_resultados_historicos_desde_espn():
                 continue
 
             fecha_api = fecha_str.replace("-", "")
-            url = f"[https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=](https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=){fecha_api}"
+            url = f"{ESPN_BASE}/scoreboard?dates={fecha_api}"
             resp = pedido_espn(url, timeout=5, max_retries=3)
             if resp is None or resp.status_code != 200:
                 continue
@@ -471,7 +483,7 @@ def detectar_lesiones_y_calcular_impacto(event_id, nombre_equipo):
     penizacion_total = 0.0
     alertas_equipo = []
     jugadores_vistos = set()
-    url_summary = f"[https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=](https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=){event_id}"
+    url_summary = f"{ESPN_BASE}/summary?event={event_id}"
     try:
         resp = pedido_espn(url_summary, timeout=8, max_retries=3)
         if resp is None or resp.status_code != 200:
@@ -673,7 +685,7 @@ def optimizar_pesos_modelo():
 
 def obtener_equipos_jugaron_fecha(fecha_dt):
     jugaron = set()
-    url = f"[https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=](https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=){fecha_dt.strftime('%Y%m%d')}"
+    url = f"{ESPN_BASE}/scoreboard?dates={fecha_dt.strftime('%Y%m%d')}"
     resp = pedido_espn(url, timeout=8, max_retries=2)
     if resp and resp.status_code == 200:
         for ev in resp.json().get("events", []):
@@ -699,7 +711,7 @@ def obtener_cartelera_y_boxscore_avanzado(memoria_aprendizaje, dias_adelante=2):
         fecha_api = fecha_obj.strftime("%Y%m%d")
 
         equipos_b2b = obtener_equipos_jugaron_fecha(fecha_obj - timedelta(days=1))
-        url = f"[https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=](https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=){fecha_api}"
+        url = f"{ESPN_BASE}/scoreboard?dates={fecha_api}"
 
         try:
             response = pedido_espn(url, timeout=10, max_retries=3)
@@ -840,7 +852,6 @@ def obtener_cartelera_y_boxscore_avanzado(memoria_aprendizaje, dias_adelante=2):
         except Exception as e:
             logging.error(f"Error procesando cartelera ({fecha_str_iso}): {e}")
 
-    # Capa NLP: noticias RSS + ESPN + Gemini JSON
     contexto_nlp = analizar_contexto_nlp_jornada(partidos, todas_las_alertas)
     for p in partidos:
         llave = f"{p['local']} vs {p['visitante']}"
@@ -903,7 +914,6 @@ def evaluar_oportunidades_financieras(
 
     candidatos_lado = []
 
-    # 1. MONEYLINE FAVORITO (1.20 <= momio <= 2.00)
     margen_fav_casa = margen_proyectado if fav_casa == local else -margen_proyectado
     prob_ml_fav = float(norm.cdf(margen_fav_casa / std_margen))
     ev_ml_fav = (prob_ml_fav * momio_fav_ml) - 1.0
@@ -918,7 +928,6 @@ def evaluar_oportunidades_financieras(
             "score": prob_ml_fav * (1.0 + ev_ml_fav),
         })
 
-    # 2. HÁNDICAP FAVORITO (1.40 <= momio <= 2.00)
     for ajuste in [0.0, 2.5, 4.0, 5.5]:
         linea_eval = spread_fav + ajuste
         if linea_eval >= -1.0:
@@ -940,7 +949,6 @@ def evaluar_oportunidades_financieras(
                 "score": prob_cov * (1.0 + ev_cov),
             })
 
-    # 3. UNDERDOG POSITIVO (1.40 <= momio <= 2.00)
     margen_dog_casa = -margen_fav_casa
     for extra in [0.0, 3.5]:
         linea_dog_eval = spread_dog + extra
@@ -961,7 +969,6 @@ def evaluar_oportunidades_financieras(
                 "score": prob_cov * (1.0 + ev_cov),
             })
 
-    # 4. MONEYLINE UNDERDOG SI EL MODELO LO VE GANANDO (1.40 <= momio <= 2.00)
     prob_ml_dog = 1.0 - prob_ml_fav
     ev_ml_dog = (prob_ml_dog * momio_dog_ml) - 1.0
     if 1.40 <= momio_dog_ml <= 2.00 and prob_ml_dog >= 0.57 and ev_ml_dog >= (ev_minimo + 0.01):
@@ -977,7 +984,6 @@ def evaluar_oportunidades_financieras(
 
     candidatos_lado.sort(key=lambda x: x["score"], reverse=True)
 
-    # 5. TOTALES (OVER / UNDER) BLOQUEANDO PARTIDOS DE PALIZA (|spread| >= 11.5)
     mejor_total = None
     diferencia_ou = promedio_simulado - linea_apuesta
     if tiene_odds_reales and abs(spread_local) < 11.5 and 7.0 <= abs(diferencia_ou) <= 18.0:
