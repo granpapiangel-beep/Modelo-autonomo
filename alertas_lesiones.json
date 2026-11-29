@@ -1,6 +1,6 @@
 {
     "fecha": "2026-11-29",
-    "ultima_actualizacion": "15:26 UTC-6",
+    "ultima_actualizacion": "16:48 UTC-6",
     "mensaje_general": "🏥 Reporte médico y contexto NLP procesados (Hoy + Mañana).",
     "alertas_criticas": [
         {
@@ -172,30 +172,6 @@
             "impacto_simulador": "-3.6 pts"
         },
         {
-            "jugador": "Immanuel Quickley",
-            "equipo": "Raptors",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "No especificado",
-            "fecha_regreso": "Por definir",
-            "impacto_simulador": "-0.9 pts"
-        },
-        {
-            "jugador": "Collin Murray-Boyles",
-            "equipo": "Raptors",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "No especificado",
-            "fecha_regreso": "Por definir",
-            "impacto_simulador": "-0.5 pts"
-        },
-        {
-            "jugador": "Ja'Kobe Walter",
-            "equipo": "Raptors",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Contusión / Golpe",
-            "fecha_regreso": "2026-11-29",
-            "impacto_simulador": "-0.6 pts"
-        },
-        {
             "jugador": "Kawhi Leonard",
             "equipo": "Raptors",
             "estatus": "OUT",
@@ -210,6 +186,14 @@
             "motivo": "Distensión muscular",
             "fecha_regreso": "2026-12-13",
             "impacto_simulador": "-5.2 pts"
+        },
+        {
+            "jugador": "Robert Williams III",
+            "equipo": "Trail Blazers",
+            "estatus": "OUT",
+            "motivo": "Enfermedad / Indispuesto",
+            "fecha_regreso": "2026-12-01",
+            "impacto_simulador": "-1.8 pts"
         },
         {
             "jugador": "Chris Youngblood",
@@ -246,10 +230,10 @@
         {
             "jugador": "Zion Williamson",
             "equipo": "Pelicans",
-            "estatus": "DAY-TO-DAY",
+            "estatus": "OUT",
             "motivo": "Thigh",
-            "fecha_regreso": "2026-11-29",
-            "impacto_simulador": "-1.1 pts"
+            "fecha_regreso": "2026-11-30",
+            "impacto_simulador": "-5.5 pts"
         },
         {
             "jugador": "Bennedict Mathurin",
@@ -340,14 +324,6 @@
             "impacto_simulador": "-4.7 pts"
         },
         {
-            "jugador": "Moussa Diabate",
-            "equipo": "Hornets",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Enfermedad / Indispuesto",
-            "fecha_regreso": "2026-11-30",
-            "impacto_simulador": "-0.4 pts"
-        },
-        {
             "jugador": "Dennis Schroder",
             "equipo": "Hornets",
             "estatus": "OUT",
@@ -362,14 +338,6 @@
             "motivo": "Distensión muscular",
             "fecha_regreso": "2026-12-12",
             "impacto_simulador": "-0.8 pts"
-        },
-        {
-            "jugador": "Anthony Davis",
-            "equipo": "Wizards",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Enfermedad / Indispuesto",
-            "fecha_regreso": "2026-11-30",
-            "impacto_simulador": "-1.2 pts"
         },
         {
             "jugador": "Reece Beekman",
@@ -430,10 +398,10 @@
         {
             "jugador": "Moritz Wagner",
             "equipo": "Nets",
-            "estatus": "DAY-TO-DAY",
+            "estatus": "OUT",
             "motivo": "Molestia muscular",
-            "fecha_regreso": "2026-11-30",
-            "impacto_simulador": "-0.5 pts"
+            "fecha_regreso": "2026-12-02",
+            "impacto_simulador": "-2.7 pts"
         },
         {
             "jugador": "Nolan Traore",
@@ -448,8 +416,16 @@
             "equipo": "Thunder",
             "estatus": "OUT",
             "motivo": "Espasmos musculares",
-            "fecha_regreso": "2026-11-30",
+            "fecha_regreso": "2026-12-02",
             "impacto_simulador": "-0.7 pts"
+        },
+        {
+            "jugador": "Aday Mara",
+            "equipo": "Thunder",
+            "estatus": "OUT",
+            "motivo": "Contusión / Golpe",
+            "fecha_regreso": "2026-12-02",
+            "impacto_simulador": "-2.3 pts"
         },
         {
             "jugador": "Nikola Topic",
@@ -458,14 +434,6 @@
             "motivo": "Distensión muscular",
             "fecha_regreso": "2026-12-13",
             "impacto_simulador": "-1.0 pts"
-        },
-        {
-            "jugador": "Aday Mara",
-            "equipo": "Thunder",
-            "estatus": "OUT",
-            "motivo": "Contusión / Golpe",
-            "fecha_regreso": "2026-11-30",
-            "impacto_simulador": "-2.3 pts"
         },
         {
             "jugador": "Jalen Williams",
@@ -478,10 +446,10 @@
         {
             "jugador": "Steven Adams",
             "equipo": "Rockets",
-            "estatus": "DAY-TO-DAY",
+            "estatus": "OUT",
             "motivo": "Lesión de rodilla",
-            "fecha_regreso": "2026-11-30",
-            "impacto_simulador": "-0.2 pts"
+            "fecha_regreso": "2026-12-01",
+            "impacto_simulador": "-1.2 pts"
         },
         {
             "jugador": "Caleb Martin",
@@ -524,6 +492,14 @@
             "impacto_simulador": "-1.3 pts"
         },
         {
+            "jugador": "Myles Turner",
+            "equipo": "Bucks",
+            "estatus": "OUT",
+            "motivo": "Esguince",
+            "fecha_regreso": "2026-12-02",
+            "impacto_simulador": "-2.0 pts"
+        },
+        {
             "jugador": "Kyle Kuzma",
             "equipo": "Bucks",
             "estatus": "DAY-TO-DAY",
@@ -543,25 +519,17 @@
             "jugador": "Kasparas Jakucionis",
             "equipo": "Bucks",
             "estatus": "DAY-TO-DAY",
-            "motivo": "Lesión de tobillo",
-            "fecha_regreso": "2026-11-30",
+            "motivo": "No especificado",
+            "fecha_regreso": "Por definir",
             "impacto_simulador": "-0.4 pts"
         },
         {
             "jugador": "Tyler Herro",
             "equipo": "Bucks",
             "estatus": "DAY-TO-DAY",
-            "motivo": "Molestia muscular",
-            "fecha_regreso": "2026-11-30",
+            "motivo": "No especificado",
+            "fecha_regreso": "Por definir",
             "impacto_simulador": "-1.1 pts"
-        },
-        {
-            "jugador": "Myles Turner",
-            "equipo": "Bucks",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Leg",
-            "fecha_regreso": "2026-11-30",
-            "impacto_simulador": "-0.4 pts"
         },
         {
             "jugador": "Zach LaVine",
@@ -574,10 +542,10 @@
         {
             "jugador": "Zion Williamson",
             "equipo": "Pelicans",
-            "estatus": "DAY-TO-DAY",
+            "estatus": "OUT",
             "motivo": "Thigh",
-            "fecha_regreso": "2026-11-29",
-            "impacto_simulador": "-1.1 pts"
+            "fecha_regreso": "2026-11-30",
+            "impacto_simulador": "-5.5 pts"
         },
         {
             "jugador": "Bennedict Mathurin",
