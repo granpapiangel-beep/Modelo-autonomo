@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import base64
+import io
+import os
 import re
 import unicodedata
 from pathlib import Path
@@ -7,6 +10,7 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
+import requests
 import streamlit as st
 from PIL import Image
 
@@ -47,6 +51,16 @@ _SINONIMOS_BOLETO: dict[str, tuple[str, ...]] = {
 }
 
 
+def _obtener_api_key() -> str:
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if key:
+        return key
+    try:
+        return str(st.secrets.get("GEMINI_API_KEY", "")).strip()
+    except Exception:
+        return ""
+
+
 def _norm(texto: Any) -> str:
     if texto is None:
         return ""
@@ -63,15 +77,6 @@ def _numero(valor: Any, defecto: float = float("nan")) -> float:
         return numero if np.isfinite(numero) else defecto
     except (TypeError, ValueError, OverflowError):
         return defecto
-
-
-def _cargar_historial(historico: pd.DataFrame | None) -> pd.DataFrame:
-    if isinstance(historico, pd.DataFrame):
-        return historico
-    try:
-        return pd.read_csv(_HISTORIAL_FILE, encoding="utf-8-sig")
-    except (OSError, UnicodeDecodeError, pd.errors.ParserError, ValueError):
-        return pd.DataFrame()
 
 
 def _variantes_equipo(equipo: str) -> tuple[str, ...]:
@@ -159,10 +164,55 @@ def _cargar_lector_ocr():
     return RapidOCR()
 
 
+def _extraer_con_gemini_vision(img: Image.Image, api_key: str) -> str:
+    """Lee la captura del boleto usando Gemini Vision y devuelve líneas normalizadas."""
+    buf = io.BytesIO()
+    img.save(buf, format="JPEG", quality=85)
+    img_b64 = base64.b64encode(buf.getvalue()).decode("utf-8")
+
+    prompt = (
+        "Extrae ÚNICAMENTE las selecciones de apuestas de esta captura de parley NBA. "
+        "Por cada selección escribe una sola línea con este formato exacto:\n"
+        "EQUIPO_O_PARTIDO | TIPO (SPREAD / TEAM_TOTAL / TOTAL_PARTIDO / MONEYLINE) | SELECCION_Y_LINEA\n"
+        "Ejemplo:\n"
+        "BKN vs CHA | TEAM_TOTAL | Brooklyn Nets Mas 103.5\n"
+        "ORL vs WAS | SPREAD | Washington Wizards +5.5\n"
+        "IND vs CHI | TOTAL_PARTIDO | Mas 231.5\n"
+        "No agregues encabezados, explicaciones ni texto extra."
+    )
+
+    url = f"[https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=](https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=){api_key}"
+    payload = {
+        "contents": [{
+            "parts": [
+                {"text": prompt},
+                {"inline_data": {"mime_type": "image/jpeg", "data": img_b64}},
+            ]
+        }],
+        "generationConfig": {"temperature": 0.0},
+    }
+
+    resp = requests.post(url, json=payload, timeout=20)
+    if resp.status_code == 200:
+        data = resp.json()
+        return data["candidates"][0]["content"]["parts"][0]["text"].strip()
+    return ""
+
+
 def extraer_texto_captura(imagen_file) -> str:
     img = Image.open(imagen_file).convert("RGB")
     if max(img.size) > 1100:
         img.thumbnail((1100, 1100), Image.Resampling.LANCZOS)
+
+    api_key = _obtener_api_key()
+    if api_key:
+        try:
+            texto_vision = _extraer_con_gemini_vision(img, api_key)
+            if texto_vision:
+                return texto_vision
+        except Exception:
+            pass
+
     img_np = np.array(img)
     engine = _cargar_lector_ocr()
     resultados, _ = engine(img_np)
@@ -187,7 +237,6 @@ def _analizar_bloque_apuesta(
     texto_bloque = " | ".join(bloque_lineas)
     bn = _norm(texto_bloque)
 
-    # Identificar si se menciona explícitamente a uno de los dos equipos como sujeto de la apuesta
     tiene_loc = any(v in bn for v in _variantes_equipo(local) if len(v) >= 4)
     tiene_vis = any(v in bn for v in _variantes_equipo(visitante) if len(v) >= 4)
     equipo_objetivo = local if (tiene_loc and not tiene_vis) else (visitante if (tiene_vis and not tiene_loc) else "")
@@ -196,7 +245,6 @@ def _analizar_bloque_apuesta(
     es_menos = bool(re.search(r"\b(menos|under)\b", bn))
     es_spread = "spread" in bn or "handicap" in bn or bool(re.search(r"[+-]\d+(?:[.,]\d+)?", texto_bloque))
 
-    # Extraer valor numérico de la línea (ignorando horas y momios con 'x')
     valor_linea = float("nan")
     for l_txt in bloque_lineas:
         if re.search(r"\d+\s*h\s*[:]\s*\d+|\d+\.\d+\s*x|\$|hoy\s*\(", l_txt.lower()):
@@ -210,8 +258,8 @@ def _analizar_bloque_apuesta(
 
     alerta_baja = f" · ⚠️ Bajas: {', '.join(bajas)}" if bajas else ""
 
-    # CASO 1: PUNTOS TOTALES DE UN SOLO EQUIPO (Team Total, ej. "Brooklyn Nets Más 103.5", rango 75 a 155)
-    if np.isfinite(valor_linea) and 75.0 <= abs(valor_linea) <= 155.0 and (es_mas or es_menos or "puntos totales" in bn):
+    # 1. PUNTOS TOTALES DE UN SOLO EQUIPO (Team Total: 75 a 155)
+    if np.isfinite(valor_linea) and 75.0 <= abs(valor_linea) <= 155.0 and (es_mas or es_menos or "team total" in bn or "puntos totales" in bn):
         linea_eq = abs(valor_linea)
         eq_eval = equipo_objetivo or local
         proy_eq = proy_local if eq_eval == local else proy_visita
@@ -225,11 +273,11 @@ def _analizar_bloque_apuesta(
             return "CONSERVAR", f"{eq_eval} {direccion} {linea_eq:.1f} · Proyección: {proy_eq:.1f} pts (+{margen:.1f} de colchón){alerta_baja}"
         elif margen >= -1.5:
             rec_segura = round(proy_eq - 2.5, 1) if direccion == "Más" else round(proy_eq + 2.5, 1)
-            return "AJUSTAR LÍNEA", f"{eq_eval} {direccion} {linea_eq:.1f} está muy justo (Proy: {proy_eq:.1f} pts). Bajar a {direccion} {rec_segura:.1f}{alerta_baja}"
+            return "AJUSTAR LÍNEA", f"{eq_eval} {direccion} {linea_eq:.1f} muy justo (Proy: {proy_eq:.1f} pts). Bajar a {direccion} {rec_segura:.1f}{alerta_baja}"
         else:
             return "QUITAR", f"{eq_eval} {direccion} {linea_eq:.1f} en contra del modelo (Proy: {proy_eq:.1f} pts, {margen:+.1f} pts){alerta_baja}"
 
-    # CASO 2: TOTAL DE PUNTOS DEL PARTIDO (Over / Under, rango 170 a 275)
+    # 2. TOTAL DE PUNTOS DEL PARTIDO (170 a 275)
     if np.isfinite(valor_linea) and 170.0 <= abs(valor_linea) <= 275.0:
         linea_p = abs(valor_linea)
         direccion = "Menos" if es_menos else "Más"
@@ -246,13 +294,13 @@ def _analizar_bloque_apuesta(
         else:
             return "QUITAR", f"Total {direccion} {linea_p:.1f} va contra proyección ({proy_p:.1f} pts){alerta_baja}"
 
-    # CASO 3: HÁNDICAP / SPREAD (rango -35 a +35)
+    # 3. HÁNDICAP / SPREAD (-35 a +35)
     if np.isfinite(valor_linea) and 0.5 <= abs(valor_linea) <= 35.0 and es_spread:
         eq_eval = equipo_objetivo or ganador
         proy_eq = proy_local if eq_eval == local else proy_visita
         proy_riv = proy_visita if eq_eval == local else proy_local
         margen_eq = (proy_eq - proy_riv) if (np.isfinite(proy_eq) and np.isfinite(proy_riv)) else (4.0 if eq_eval == ganador else -4.0)
-        colchon = margen_eq + valor_linea  # si gana por +2 y tiene +5.5 => colchón +7.5
+        colchon = margen_eq + valor_linea
 
         if colchon >= 3.5:
             return "CONSERVAR", f"{eq_eval} ({valor_linea:+.1f}) · Margen proyectado {margen_eq:+.1f} (+{colchon:.1f} pts de colchón){alerta_baja}"
@@ -261,7 +309,7 @@ def _analizar_bloque_apuesta(
         else:
             return "QUITAR", f"{eq_eval} ({valor_linea:+.1f}) sin margen (Modelo ve {margen_eq:+.1f} pts){alerta_baja}"
 
-    # CASO 4: MONEYLINE (A GANAR DIRECTO)
+    # 4. MONEYLINE
     eq_eval = equipo_objetivo or ganador
     es_fav_modelo = eq_eval == ganador
     if es_fav_modelo and np.isfinite(prob) and prob >= 64.0:
@@ -290,9 +338,9 @@ def auditar_parley_desde_texto(
             continue
         equipo = _norm(alerta.get("equipo", ""))
         if equipo:
-            equipos_lesionados.setdefault(equipo, []).append(
-                f"{alerta.get('jugador', 'Jugador')} ({alerta.get('estatus', 'OUT')})"
-            )
+            tag = f"{alerta.get('jugador', 'Jugador')} ({alerta.get('estatus', 'OUT')})"
+            if tag not in equipos_lesionados.setdefault(equipo, []):
+                equipos_lesionados[equipo].append(tag)
 
     for _, row in matchups.iterrows():
         local = str(row.get("Local", "")).strip()
@@ -308,21 +356,25 @@ def auditar_parley_desde_texto(
         proy_local = _numero(row.get("Proy_Local"))
         proy_visita = _numero(row.get("Proy_Visita"))
 
-        # Capturar ventana de líneas alrededor del partido detectado en el boleto
         bloque_lineas: list[str] = []
         for idx, l_txt in enumerate(lineas_raw):
             ln = _norm(l_txt)
             if _equipo_en_texto(local, ln, l_txt) or _equipo_en_texto(visitante, ln, l_txt):
-                inicio = max(0, idx - 1)
-                fin = min(len(lineas_raw), idx + 2)
-                for sub in lineas_raw[inicio:fin]:
-                    if sub not in bloque_lineas:
-                        bloque_lineas.append(sub)
+                if "|" in l_txt:
+                    bloque_lineas.append(l_txt)
+                else:
+                    inicio = max(0, idx - 1)
+                    fin = min(len(lineas_raw), idx + 2)
+                    for sub in lineas_raw[inicio:fin]:
+                        if sub not in bloque_lineas:
+                            bloque_lineas.append(sub)
 
         bajas: list[str] = []
         for eq_n in (loc_n, vis_n):
             if eq_n in equipos_lesionados:
-                bajas.extend(equipos_lesionados[eq_n])
+                for b in equipos_lesionados[eq_n]:
+                    if b not in bajas:
+                        bajas.append(b)
 
         accion, detalle = _analizar_bloque_apuesta(
             bloque_lineas,
