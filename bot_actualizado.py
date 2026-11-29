@@ -10,6 +10,8 @@ import requests
 from scipy.optimize import minimize
 from scipy.stats import norm
 
+from nlp_context import analizar_contexto_nlp_jornada
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
@@ -187,7 +189,7 @@ def obtener_ventanas_richardson_espn(fuerzas_base, dias_atras=22):
     for d in range(1, dias_atras + 1):
         fecha_dt = hoy - timedelta(days=d)
         fecha_api = fecha_dt.strftime("%Y%m%d")
-        url = f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={fecha_api}"
+        url = f"[https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=](https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=){fecha_api}"
         resp = pedido_espn(url, timeout=8, max_retries=2)
         if resp is None or resp.status_code != 200:
             continue
@@ -334,7 +336,7 @@ def sincronizar_titulares_y_puntajes():
 
     for fecha_dt, col_nombre in fechas_a_procesar:
         fecha_str_api = fecha_dt.strftime("%Y%m%d")
-        url_scoreboard = f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={fecha_str_api}"
+        url_scoreboard = f"[https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=](https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=){fecha_str_api}"
         try:
             resp = pedido_espn(url_scoreboard, timeout=10, max_retries=3)
             if resp is None or resp.status_code != 200:
@@ -351,7 +353,7 @@ def sincronizar_titulares_y_puntajes():
                     continue
 
                 event_id = event.get("id")
-                url_summary = f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event={event_id}"
+                url_summary = f"[https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=](https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=){event_id}"
                 sum_resp = pedido_espn(url_summary, timeout=5, max_retries=3)
                 if sum_resp is None or sum_resp.status_code != 200:
                     continue
@@ -420,7 +422,6 @@ def actualizar_resultados_historicos_desde_espn():
             df_hist["Evaluado"] = False
 
         for idx, row in df_hist.iterrows():
-            # Corregido: bool() maneja correctamente numpy.bool_ y strings
             if bool(row.get("Evaluado", False)) and pd.notna(row.get("Puntaje_Local_Real")):
                 continue
 
@@ -431,7 +432,7 @@ def actualizar_resultados_historicos_desde_espn():
                 continue
 
             fecha_api = fecha_str.replace("-", "")
-            url = f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={fecha_api}"
+            url = f"[https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=](https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=){fecha_api}"
             resp = pedido_espn(url, timeout=5, max_retries=3)
             if resp is None or resp.status_code != 200:
                 continue
@@ -470,7 +471,7 @@ def detectar_lesiones_y_calcular_impacto(event_id, nombre_equipo):
     penizacion_total = 0.0
     alertas_equipo = []
     jugadores_vistos = set()
-    url_summary = f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event={event_id}"
+    url_summary = f"[https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=](https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=){event_id}"
     try:
         resp = pedido_espn(url_summary, timeout=8, max_retries=3)
         if resp is None or resp.status_code != 200:
@@ -533,7 +534,6 @@ def detectar_lesiones_y_calcular_impacto(event_id, nombre_equipo):
                                     "impacto_simulador": f"-{round(impacto_neto, 1)} pts"
                                 })
 
-        # Penalización no lineal: si faltan 3+ jugadores clave, se rompe la rotación
         if len(alertas_equipo) >= 3:
             penizacion_total *= 1.35
 
@@ -547,14 +547,8 @@ def detectar_lesiones_y_calcular_impacto(event_id, nombre_equipo):
 # ==============================================================================
 
 def aprender_de_errores_historicos():
-    """
-    Analiza los partidos ya evaluados en historial_evaluaciones_nba.csv para:
-    1. Ajustar sesgos individuales por equipo (error exponencial reciente en puntos).
-    2. Recalibrar la ventaja de localía real (ej. si localía es +1.8 o +3.4 en vez de +2.5).
-    3. Medir la volatilidad real (std_margen y std_total) para ajustar la exigencia de EV.
-    """
     memoria = {
-        "sesgo_equipos": {},       # eq -> ajuste en puntos (+ o -)
+        "sesgo_equipos": {},
         "ventaja_local": 2.5,
         "std_margen": 11.5,
         "std_total": 13.5,
@@ -572,7 +566,6 @@ def aprender_de_errores_historicos():
         if len(eval_df) < 5:
             return memoria
 
-        # Usar últimos 60 partidos evaluados (ventana móvil adaptativa)
         eval_df = eval_df.tail(60)
 
         errores_total = []
@@ -590,7 +583,6 @@ def aprender_de_errores_historicos():
             sim_total = float(row.get("Promedio_Simulado", real_total))
             errores_total.append(real_total - sim_total)
 
-            # Si guardamos Proy_Local y Proy_Visita, medimos el error exacto por equipo
             if "Proy_Local" in row and pd.notna(row["Proy_Local"]) and pd.notna(row.get("Proy_Visita")):
                 proy_l = float(row["Proy_Local"])
                 proy_v = float(row["Proy_Visita"])
@@ -600,26 +592,22 @@ def aprender_de_errores_historicos():
                 errores_por_equipo.setdefault(loc, []).append(real_l - proy_l)
                 errores_por_equipo.setdefault(vis, []).append(real_v - proy_v)
 
-        # 1. Recalibrar desviación estándar real de totales
         if len(errores_total) >= 8:
             std_t = float(np.std(errores_total))
             memoria["std_total"] = float(np.clip(std_t, 11.5, 18.5))
 
-        # 2. Recalibrar ventaja de localía y volatilidad de margen
         if len(errores_margen) >= 8:
             sesgo_loc = float(np.mean(errores_margen))
             memoria["ventaja_local"] = float(np.clip(sesgo_loc, 0.5, 5.0))
             std_m = float(np.std(errores_margen))
             memoria["std_margen"] = float(np.clip(std_m, 10.5, 16.5))
 
-        # 3. Aprendizaje por equipo (amortiguado al 35% para no sobre-reaccionar a un solo juego)
         for eq, errs in errores_por_equipo.items():
             ultimos = errs[-6:]
             if len(ultimos) >= 2:
                 media_err = float(np.mean(ultimos))
                 memoria["sesgo_equipos"][eq] = float(np.clip(media_err * 0.35, -5.5, 5.5))
 
-        # 4. Auto-exigencia de EV si la precisión reciente en ganador cayó debajo de 58%
         if "Pred_Ganador" in eval_df.columns:
             aciertos_ml = 0
             for _, r in eval_df.tail(25).iterrows():
@@ -628,7 +616,7 @@ def aprender_de_errores_historicos():
                     aciertos_ml += 1
             tasa_acierto = aciertos_ml / max(len(eval_df.tail(25)), 1)
             if tasa_acierto < 0.58:
-                memoria["ev_minimo"] = 0.08  # Se vuelve más estricto automáticamente
+                memoria["ev_minimo"] = 0.08
 
         logging.info(
             f"🧠 Aprendizaje aplicado ({len(eval_df)} juegos): Localía={memoria['ventaja_local']:+.2f} pts | "
@@ -669,7 +657,6 @@ def optimizar_pesos_modelo():
         eval_df = df_hist[df_hist["Puntaje_Local_Real"].notna()].tail(50) if "Puntaje_Local_Real" in df_hist.columns else pd.DataFrame()
         if len(eval_df) < 8:
             return [1.0, 1.0, 1.0]
-        # Bounds ampliados (antes estaban en 0.98-1.02 y no permitían corregir sesgos reales)
         resultado = minimize(
             funcion_costo_historico,
             [1.0, 1.0, 1.0],
@@ -686,7 +673,7 @@ def optimizar_pesos_modelo():
 
 def obtener_equipos_jugaron_fecha(fecha_dt):
     jugaron = set()
-    url = f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={fecha_dt.strftime('%Y%m%d')}"
+    url = f"[https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=](https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=){fecha_dt.strftime('%Y%m%d')}"
     resp = pedido_espn(url, timeout=8, max_retries=2)
     if resp and resp.status_code == 200:
         for ev in resp.json().get("events", []):
@@ -706,13 +693,13 @@ def obtener_cartelera_y_boxscore_avanzado(memoria_aprendizaje, dias_adelante=2):
     sesgos_eq = memoria_aprendizaje.get("sesgo_equipos", {})
 
     todas_las_alertas = []
-    for offset in range(dias_adelante):  # 0 = Hoy, 1 = Mañana
+    for offset in range(dias_adelante):
         fecha_obj = hoy_dt + timedelta(days=offset)
         fecha_str_iso = fecha_obj.strftime("%Y-%m-%d")
         fecha_api = fecha_obj.strftime("%Y%m%d")
 
         equipos_b2b = obtener_equipos_jugaron_fecha(fecha_obj - timedelta(days=1))
-        url = f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={fecha_api}"
+        url = f"[https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=](https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=){fecha_api}"
 
         try:
             response = pedido_espn(url, timeout=10, max_retries=3)
@@ -744,7 +731,6 @@ def obtener_cartelera_y_boxscore_avanzado(memoria_aprendizaje, dias_adelante=2):
                 pen_vis, alert_vis = detectar_lesiones_y_calcular_impacto(event_id, visitante_team)
                 todas_las_alertas.extend(alert_loc + alert_vis)
 
-                # Fatiga Back-to-Back + Sesgo aprendido del historial
                 fatiga_loc = 2.5 if local_team in equipos_b2b else 0.0
                 fatiga_vis = 3.5 if visitante_team in equipos_b2b else 0.0
                 ajuste_aprendido_loc = sesgos_eq.get(local_team, 0.0)
@@ -854,12 +840,24 @@ def obtener_cartelera_y_boxscore_avanzado(memoria_aprendizaje, dias_adelante=2):
         except Exception as e:
             logging.error(f"Error procesando cartelera ({fecha_str_iso}): {e}")
 
+    # Capa NLP: noticias RSS + ESPN + Gemini JSON
+    contexto_nlp = analizar_contexto_nlp_jornada(partidos, todas_las_alertas)
+    for p in partidos:
+        llave = f"{p['local']} vs {p['visitante']}"
+        info_nlp = contexto_nlp.get(llave, {})
+        adj_l = float(info_nlp.get("ajuste_local", 0.0))
+        adj_v = float(info_nlp.get("ajuste_visita", 0.0))
+        p["stats_loc"]["PTS_OFENSIVA"] = max(90.0, p["stats_loc"]["PTS_OFENSIVA"] + adj_l)
+        p["stats_vis"]["PTS_OFENSIVA"] = max(90.0, p["stats_vis"]["PTS_OFENSIVA"] + adj_v)
+        p["nlp_resumen"] = info_nlp.get("resumen_tactico", "")
+
     ahora = datetime.now(tz_mexico)
     datos_json = {
         "fecha": ahora.strftime("%Y-%m-%d"),
         "ultima_actualizacion": ahora.strftime("%H:%M UTC-6"),
-        "mensaje_general": "🏥 Reporte médico procesado (Hoy + Mañana).",
+        "mensaje_general": "🏥 Reporte médico y contexto NLP procesados (Hoy + Mañana).",
         "alertas_criticas": todas_las_alertas,
+        "contexto_nlp": contexto_nlp,
     }
     with open(ARCHIVO_LESIONES, "w", encoding="utf-8") as f:
         json.dump(datos_json, f, ensure_ascii=False, indent=4)
@@ -1020,6 +1018,7 @@ def generar_recomendacion_corta(
     momio_spread_visita,
     memoria_aprendizaje,
     estilo_dominante="Equilibrado",
+    nlp_resumen="",
 ):
     candidatos_lado, mejor_total, fav_casa, spread_fav = evaluar_oportunidades_financieras(
         local, visitante, margen_proyectado, promedio_simulado, linea_apuesta,
@@ -1053,6 +1052,9 @@ def generar_recomendacion_corta(
             f"🎯 <b>Alternativa Totales (Alta Confianza):</b> <b>{mejor_total['texto']}</b> [{mejor_total['detalle']}]"
         )
 
+    if nlp_resumen:
+        lineas.append(f"📰 <b>Contexto NLP:</b> <i>{nlp_resumen}</i>")
+
     return "<br>".join(lineas), mejor_pick_parley
 
 
@@ -1068,6 +1070,7 @@ def simular_monte_carlo_con_rotacion(partido, pesos_optimos, memoria_aprendizaje
     momio_ml_visita = partido.get("momio_ml_visita", 1.95)
     momio_spread_local = partido.get("momio_spread_local", 1.90)
     momio_spread_visita = partido.get("momio_spread_visita", 1.90)
+    nlp_resumen = partido.get("nlp_resumen", "")
 
     off_loc = stats_loc["PTS_OFENSIVA"] * stats_loc["FACTOR_FORMA"]
     off_vis = stats_vis["PTS_OFENSIVA"] * stats_vis["FACTOR_FORMA"]
@@ -1119,6 +1122,7 @@ def simular_monte_carlo_con_rotacion(partido, pesos_optimos, memoria_aprendizaje
         momio_spread_visita,
         memoria_aprendizaje,
         estilo_dominante=estilo_dominante,
+        nlp_resumen=nlp_resumen,
     )
 
     if mejor_pick_parley and mejor_pick_parley["prob"] >= 0.65:
@@ -1161,7 +1165,7 @@ def simular_monte_carlo_con_rotacion(partido, pesos_optimos, memoria_aprendizaje
 
 
 if __name__ == "__main__":
-    logging.info("🤖 Iniciando ejecución autónoma con aprendizaje real...")
+    logging.info("🤖 Iniciando ejecución autónoma con aprendizaje real + NLP...")
     sincronizar_titulares_y_puntajes()
     actualizar_resultados_historicos_desde_espn()
     memoria_aprendida = aprender_de_errores_historicos()
