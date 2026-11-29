@@ -1,15 +1,15 @@
 {
     "fecha": "2026-11-28",
-    "ultima_actualizacion": "16:32 UTC-6",
+    "ultima_actualizacion": "20:57 UTC-6",
     "mensaje_general": "🏥 Reporte médico procesado.",
     "alertas_criticas": [
         {
             "jugador": "Anthony Davis",
             "equipo": "Wizards",
-            "estatus": "OUT",
+            "estatus": "DAY-TO-DAY",
             "motivo": "Enfermedad / Indispuesto",
             "fecha_regreso": "2026-11-30",
-            "impacto_simulador": "-6.2 pts"
+            "impacto_simulador": "-1.2 pts"
         },
         {
             "jugador": "Reece Beekman",
@@ -30,10 +30,18 @@
         {
             "jugador": "Anthony Black",
             "equipo": "Magic",
-            "estatus": "OUT",
+            "estatus": "DAY-TO-DAY",
             "motivo": "Dolor de espalda",
             "fecha_regreso": "2026-11-29",
-            "impacto_simulador": "-3.8 pts"
+            "impacto_simulador": "-0.8 pts"
+        },
+        {
+            "jugador": "Moussa Diabate",
+            "equipo": "Hornets",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Enfermedad / Indispuesto",
+            "fecha_regreso": "2026-11-28",
+            "impacto_simulador": "-0.4 pts"
         },
         {
             "jugador": "Dennis Schroder",
@@ -66,6 +74,14 @@
             "motivo": "Distensión muscular",
             "fecha_regreso": "2027-01-27",
             "impacto_simulador": "-3.2 pts"
+        },
+        {
+            "jugador": "Moussa Diabate",
+            "equipo": "Nets",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Enfermedad / Indispuesto",
+            "fecha_regreso": "2026-11-28",
+            "impacto_simulador": "-0.4 pts"
         },
         {
             "jugador": "Dennis Schroder",
@@ -102,10 +118,10 @@
         {
             "jugador": "Josh Giddey",
             "equipo": "Bulls",
-            "estatus": "DAY-TO-DAY",
+            "estatus": "OUT",
             "motivo": "Molestia muscular",
-            "fecha_regreso": "2026-11-28",
-            "impacto_simulador": "-0.6 pts"
+            "fecha_regreso": "2026-12-01",
+            "impacto_simulador": "-2.9 pts"
         },
         {
             "jugador": "Norman Powell",
@@ -114,22 +130,6 @@
             "motivo": "Distensión muscular",
             "fecha_regreso": "2026-12-01",
             "impacto_simulador": "-5.4 pts"
-        },
-        {
-            "jugador": "Noa Essengue",
-            "equipo": "Bulls",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Thumb",
-            "fecha_regreso": "2026-11-28",
-            "impacto_simulador": "-0.3 pts"
-        },
-        {
-            "jugador": "Jalen Smith",
-            "equipo": "Bulls",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Enfermedad / Indispuesto",
-            "fecha_regreso": "2026-11-28",
-            "impacto_simulador": "-0.7 pts"
         },
         {
             "jugador": "Caleb Wilson",
@@ -148,14 +148,6 @@
             "impacto_simulador": "-2.4 pts"
         },
         {
-            "jugador": "T.J. McConnell",
-            "equipo": "Pacers",
-            "estatus": "OUT",
-            "motivo": "Molestia en isquiotibiales",
-            "fecha_regreso": "2026-11-28",
-            "impacto_simulador": "-1.6 pts"
-        },
-        {
             "jugador": "Tyrese Haliburton",
             "equipo": "Pacers",
             "estatus": "OUT",
@@ -170,6 +162,14 @@
             "motivo": "Lesión de rodilla",
             "fecha_regreso": "2027-01-02",
             "impacto_simulador": "-0.8 pts"
+        },
+        {
+            "jugador": "Myles Turner",
+            "equipo": "Bucks",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Leg",
+            "fecha_regreso": "2026-11-28",
+            "impacto_simulador": "-0.4 pts"
         },
         {
             "jugador": "Kasparas Jakucionis",
@@ -252,14 +252,6 @@
             "impacto_simulador": "-1.1 pts"
         },
         {
-            "jugador": "Kentavious Caldwell-Pope",
-            "equipo": "76ers",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Esguince",
-            "fecha_regreso": "2026-11-28",
-            "impacto_simulador": "-0.3 pts"
-        },
-        {
             "jugador": "Dominick Barlow",
             "equipo": "76ers",
             "estatus": "OUT",
@@ -282,6 +274,14 @@
             "motivo": "Dolor de espalda",
             "fecha_regreso": "2026-12-01",
             "impacto_simulador": "-4.4 pts"
+        },
+        {
+            "jugador": "Jaylen Brown",
+            "equipo": "76ers",
+            "estatus": "OUT",
+            "motivo": "Molestia en isquiotibiales",
+            "fecha_regreso": "2026-12-01",
+            "impacto_simulador": "-5.4 pts"
         }
     ]
 }
