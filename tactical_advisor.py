@@ -181,7 +181,7 @@ def _extraer_con_gemini_vision(img: Image.Image, api_key: str) -> str:
         "No agregues encabezados, explicaciones ni texto extra."
     )
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key={api_key}"
     payload = {
         "contents": [{
             "parts": [
