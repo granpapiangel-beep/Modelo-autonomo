@@ -1,6 +1,6 @@
 {
     "fecha": "2026-11-29",
-    "ultima_actualizacion": "16:48 UTC-6",
+    "ultima_actualizacion": "21:18 UTC-6",
     "mensaje_general": "🏥 Reporte médico y contexto NLP procesados (Hoy + Mañana).",
     "alertas_criticas": [
         {
@@ -188,6 +188,22 @@
             "impacto_simulador": "-5.2 pts"
         },
         {
+            "jugador": "Spencer Jones",
+            "equipo": "Nuggets",
+            "estatus": "OUT",
+            "motivo": "Esguince",
+            "fecha_regreso": "2026-11-30",
+            "impacto_simulador": "-1.2 pts"
+        },
+        {
+            "jugador": "Deni Avdija",
+            "equipo": "Trail Blazers",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Leg",
+            "fecha_regreso": "2026-12-01",
+            "impacto_simulador": "-1.2 pts"
+        },
+        {
             "jugador": "Robert Williams III",
             "equipo": "Trail Blazers",
             "estatus": "OUT",
@@ -220,14 +236,6 @@
             "impacto_simulador": "-5.1 pts"
         },
         {
-            "jugador": "Vit Krejci",
-            "equipo": "Trail Blazers",
-            "estatus": "OUT",
-            "motivo": "Lesión de tobillo",
-            "fecha_regreso": "2027-01-12",
-            "impacto_simulador": "-0.7 pts"
-        },
-        {
             "jugador": "Zion Williamson",
             "equipo": "Pelicans",
             "estatus": "OUT",
@@ -258,14 +266,6 @@
             "motivo": "Lesión de tobillo",
             "fecha_regreso": "2026-12-07",
             "impacto_simulador": "-3.4 pts"
-        },
-        {
-            "jugador": "Gui Santos",
-            "equipo": "Warriors",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Molestia muscular",
-            "fecha_regreso": "2026-11-29",
-            "impacto_simulador": "-0.3 pts"
         },
         {
             "jugador": "Stephen Curry",
@@ -308,20 +308,20 @@
             "impacto_simulador": "-0.0 pts"
         },
         {
-            "jugador": "Rudy Gobert",
-            "equipo": "Timberwolves",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Molestia muscular",
-            "fecha_regreso": "2026-11-29",
-            "impacto_simulador": "-0.4 pts"
-        },
-        {
             "jugador": "LaMelo Ball",
             "equipo": "Timberwolves",
             "estatus": "OUT",
             "motivo": "Lesión de tobillo",
             "fecha_regreso": "2026-12-01",
             "impacto_simulador": "-4.7 pts"
+        },
+        {
+            "jugador": "Anthony Edwards",
+            "equipo": "Timberwolves",
+            "estatus": "OUT",
+            "motivo": "Cirugía / Recuperación",
+            "fecha_regreso": "2026-12-21",
+            "impacto_simulador": "-8.3 pts"
         },
         {
             "jugador": "Dennis Schroder",
@@ -396,6 +396,14 @@
             "impacto_simulador": "-0.5 pts"
         },
         {
+            "jugador": "Spencer Jones",
+            "equipo": "Nuggets",
+            "estatus": "OUT",
+            "motivo": "Esguince",
+            "fecha_regreso": "2026-11-30",
+            "impacto_simulador": "-1.2 pts"
+        },
+        {
             "jugador": "Moritz Wagner",
             "equipo": "Nets",
             "estatus": "OUT",
@@ -452,6 +460,14 @@
             "impacto_simulador": "-1.2 pts"
         },
         {
+            "jugador": "Daniel Gafford",
+            "equipo": "Mavericks",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Stinger",
+            "fecha_regreso": "2026-11-30",
+            "impacto_simulador": "-0.4 pts"
+        },
+        {
             "jugador": "Caleb Martin",
             "equipo": "Mavericks",
             "estatus": "DAY-TO-DAY",
@@ -460,19 +476,11 @@
             "impacto_simulador": "-0.3 pts"
         },
         {
-            "jugador": "Kyrie Irving",
-            "equipo": "Mavericks",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "No especificado",
-            "fecha_regreso": "2026-11-30",
-            "impacto_simulador": "-1.1 pts"
-        },
-        {
             "jugador": "Tobi Lawal",
             "equipo": "Mavericks",
             "estatus": "OUT",
             "motivo": "Distensión muscular",
-            "fecha_regreso": "2026-11-30",
+            "fecha_regreso": "2026-12-02",
             "impacto_simulador": "-0.3 pts"
         },
         {
@@ -498,38 +506,6 @@
             "motivo": "Esguince",
             "fecha_regreso": "2026-12-02",
             "impacto_simulador": "-2.0 pts"
-        },
-        {
-            "jugador": "Kyle Kuzma",
-            "equipo": "Bucks",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Molestia muscular",
-            "fecha_regreso": "2026-11-30",
-            "impacto_simulador": "-0.6 pts"
-        },
-        {
-            "jugador": "Jaime Jaquez Jr.",
-            "equipo": "Bucks",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Lesión de tobillo",
-            "fecha_regreso": "2026-11-30",
-            "impacto_simulador": "-0.7 pts"
-        },
-        {
-            "jugador": "Kasparas Jakucionis",
-            "equipo": "Bucks",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "No especificado",
-            "fecha_regreso": "Por definir",
-            "impacto_simulador": "-0.4 pts"
-        },
-        {
-            "jugador": "Tyler Herro",
-            "equipo": "Bucks",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "No especificado",
-            "fecha_regreso": "Por definir",
-            "impacto_simulador": "-1.1 pts"
         },
         {
             "jugador": "Zach LaVine",
