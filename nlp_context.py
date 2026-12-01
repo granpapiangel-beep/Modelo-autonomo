@@ -4,6 +4,7 @@ import json
 import logging
 import os
 import re
+import time
 import xml.etree.ElementTree as ET
 from typing import Any
 
@@ -15,6 +16,60 @@ _RSS_URLS = [
     "https://basketball.realgm.com/rss/wiretap/0/0.xml",
 ]
 _ESPN_NEWS_API = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/news?limit=25"
+
+_GEMINI_MODELOS_RESPALDO = (
+    "gemini-2.5-flash",
+    "gemini-2.5-flash-lite",
+    "gemini-2.0-flash",
+)
+
+
+def _llamar_gemini_con_respaldo(
+    api_key: str,
+    payload: dict[str, Any],
+    timeout: int = 25,
+    max_reintentos: int = 3,
+) -> dict[str, Any] | None:
+    """Llama a Gemini con backoff exponencial y cambio automático de modelo ante HTTP 503/429."""
+    ultimo_status = None
+    ultimo_detalle = ""
+
+    for modelo in _GEMINI_MODELOS_RESPALDO:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={api_key}"
+        for intento in range(max_reintentos):
+            try:
+                resp = requests.post(url, json=payload, timeout=timeout)
+                if resp.status_code == 200:
+                    if modelo != _GEMINI_MODELOS_RESPALDO[0] or intento > 0:
+                        logging.info(f"✅ Gemini NLP respondió con éxito usando {modelo} (intento {intento + 1}).")
+                    return resp.json()
+
+                ultimo_status = resp.status_code
+                ultimo_detalle = resp.text[:200]
+
+                if resp.status_code in (429, 500, 502, 503, 504):
+                    if intento < max_reintentos - 1:
+                        espera = 2 ** (intento + 1)
+                        logging.info(f"⏳ Gemini ({modelo}) HTTP {resp.status_code}; reintentando en {espera}s...")
+                        time.sleep(espera)
+                        continue
+                    logging.info(f"↪️ {modelo} saturado; probando siguiente modelo de respaldo...")
+                    break
+                else:
+                    # Errores 400/401/404: pasar directo al siguiente modelo si es 404, o abortar si es auth
+                    if resp.status_code == 404:
+                        break
+                    logging.warning(f"Gemini API respondió HTTP {resp.status_code}: {ultimo_detalle}")
+                    return None
+            except requests.RequestException as e:
+                ultimo_detalle = str(e)
+                if intento < max_reintentos - 1:
+                    time.sleep(2 ** (intento + 1))
+                    continue
+                break
+
+    logging.warning(f"Gemini API no disponible tras agotar respaldos (último HTTP {ultimo_status}): {ultimo_detalle}")
+    return None
 
 
 def _obtener_titulares_nba(max_items: int = 35) -> list[str]:
@@ -87,12 +142,11 @@ INSTRUCCIONES ESTRICTAS:
 1. Para cada partido en cartelera, evalúa si hay contexto relevante en las noticias o lesiones (restricción de minutos, descanso de titulares, regreso de estrella, viajes pesados o tanking).
 2. Devuelve ÚNICAMENTE un objeto JSON válido donde cada llave sea exactamente "Local vs Visitante" tal como aparece en la lista.
 3. Cada valor debe tener:
-   - "ajuste_local": número entre -6.0 y 4.0 (0.0 si no hay impacto extra).
-   - "ajuste_visita": número entre -6.0 y 4.0 (0.0 si no hay impacto extra).
-   - "resumen_tactico": máximo 18 palabras en español resumiendo el factor clave del partido.
+  - "ajuste_local": número entre -6.0 y 4.0 (0.0 si no hay impacto extra).
+  - "ajuste_visita": número entre -6.0 y 4.0 (0.0 si no hay impacto extra).
+  - "resumen_tactico": máximo 18 palabras en español resumiendo el factor clave del partido.
 4. No incluyas markdown, bloques ```json ni texto fuera del JSON."""
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key={api_key}"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
@@ -102,13 +156,12 @@ INSTRUCCIONES ESTRICTAS:
     }
 
     try:
-        resp = requests.post(url, json=payload, timeout=25)
-        if resp.status_code != 200:
-            logging.warning(f"Gemini API respondió HTTP {resp.status_code}: {resp.text[:200]}")
+        data = _llamar_gemini_con_respaldo(api_key, payload, timeout=25, max_reintentos=3)
+        if not data:
             return {}
 
-        data = resp.json()
         texto_json = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+        texto_json = re.sub(r"^```(?:json)?\s*|\s*```$", "", texto_json).strip()
         resultado_raw = json.loads(texto_json)
 
         salida_limpia: dict[str, dict[str, Any]] = {}
