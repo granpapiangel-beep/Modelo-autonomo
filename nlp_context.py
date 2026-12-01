@@ -19,14 +19,14 @@ _ESPN_NEWS_API = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/n
 
 
 def _descubrir_modelos_disponibles(api_key: str) -> list[str]:
-    """Consulta la API de Google para obtener solo los modelos vigentes en tu cuenta."""
+    """Filtra únicamente los modelos 3.x / Gemma 3 vigentes en tu cuenta."""
     prioridad = [
         "gemini-3.8-flash",
-        "gemini-3.8-flash-lite",
-        "gemini-3.8-pro",
+        "gemini-3.5-flash-lite",
         "gemini-3.5-flash",
-        "gemini-3.0-flash",
+        "gemini-3.8-pro",
         "gemma-3-27b-it",
+        "gemma-3-12b-it",
     ]
     disponibles: set[str] = set()
     try:
@@ -36,32 +36,33 @@ def _descubrir_modelos_disponibles(api_key: str) -> list[str]:
         )
         if resp.status_code == 200:
             for m in resp.json().get("models", []):
-                if "generateContent" in m.get("supportedGenerationMethods", []):
-                    nombre = str(m.get("name", "")).replace("models/", "").strip()
-                    if nombre and "embedding" not in nombre and "imagen" not in nombre:
-                        disponibles.add(nombre)
+                if "generateContent" not in m.get("supportedGenerationMethods", []):
+                    continue
+                nombre = str(m.get("name", "")).replace("models/", "").strip()
+                # Excluir explícitamente modelos 1.x, 2.x, image, tts, robotics o audio
+                if any(bad in nombre for bad in ("1.0", "1.5", "2.0", "2.5", "image", "tts", "audio", "robotics", "embedding")):
+                    continue
+                if nombre:
+                    disponibles.add(nombre)
     except Exception:
         pass
 
     if not disponibles:
-        return ["gemini-3.8-flash", "gemma-3-27b-it"]
+        return ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemma-3-27b-it"]
 
     ordenados = [m for m in prioridad if m in disponibles]
-    extras = [
-        m for m in sorted(disponibles)
-        if m not in ordenados and ("flash" in m or "gemma-3" in m)
-    ]
+    extras = [m for m in sorted(disponibles) if m not in ordenados]
     return (ordenados + extras)[:5]
 
 
 def _llamar_gemini_con_respaldo(
     api_key: str,
     payload: dict[str, Any],
-    timeout: int = 30,
+    timeout: int = 25,
 ) -> dict[str, Any] | None:
-    """Llama a los modelos disponibles en tu cuenta con backoff exponencial."""
+    """Llama a los modelos 3.x / Gemma 3 con backoff exponencial."""
     modelos = _descubrir_modelos_disponibles(api_key)
-    esperas_segundos = (3, 6, 12, 20)
+    esperas_segundos = (3, 6, 12)
     ultimo_status = None
     ultimo_detalle = ""
 
@@ -69,7 +70,6 @@ def _llamar_gemini_con_respaldo(
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={api_key}"
         max_intentos = len(esperas_segundos) + 1 if idx_m == 0 else 2
 
-        # Gemma no soporta responseMimeType="application/json" en algunos endpoints
         payload_actual = json.loads(json.dumps(payload))
         if modelo.startswith("gemma"):
             payload_actual.get("generationConfig", {}).pop("responseMimeType", None)
@@ -83,7 +83,7 @@ def _llamar_gemini_con_respaldo(
                     return resp.json()
 
                 ultimo_status = resp.status_code
-                ultimo_detalle = resp.text[:220]
+                ultimo_detalle = resp.text[:200]
 
                 if resp.status_code in (429, 500, 502, 503, 504):
                     if intento < max_intentos - 1:
@@ -105,7 +105,7 @@ def _llamar_gemini_con_respaldo(
                     continue
                 break
 
-    logging.warning(f"API de IA no disponible tras probar {modelos} (último HTTP {ultimo_status}): {ultimo_detalle}")
+    logging.warning(f"API de IA saturada tras probar {modelos} (último HTTP {ultimo_status}). Activando análisis NLP local.")
     return None
 
 
@@ -143,21 +143,82 @@ def _obtener_titulares_nba(max_items: int = 35) -> list[str]:
     return titulares[:max_items]
 
 
+def _analisis_nlp_local_respaldo(
+    partidos: list[dict[str, Any]],
+    alertas_lesiones: list[dict[str, Any]],
+    titulares: list[str],
+) -> dict[str, dict[str, Any]]:
+    """Respaldo determinista usando titulares RSS + alertas médicas si Gemini está saturado."""
+    salida: dict[str, dict[str, Any]] = {}
+    palabras_baja = ("out", "ruled out", "will not play", "miss", "injury", "injured", "rest", "sidelined", "surgery")
+    palabras_regreso = ("return", "available", "cleared", "will play", "upgrade", "probable")
+
+    for p in partidos:
+        loc = p["local"]
+        vis = p["visitante"]
+        llave = f"{loc} vs {vis}"
+
+        bajas_loc = [a for a in alertas_lesiones if loc.lower() in str(a.get("equipo", "")).lower() and "OUT" in str(a.get("estatus", "")).upper()]
+        bajas_vis = [a for a in alertas_lesiones if vis.lower() in str(a.get("equipo", "")).lower() and "OUT" in str(a.get("estatus", "")).upper()]
+
+        adj_l = -min(3.0, len(bajas_loc) * 0.75)
+        adj_v = -min(3.0, len(bajas_vis) * 0.75)
+        notas: list[str] = []
+
+        for t in titulares:
+            tl = t.lower()
+            if loc.lower() in tl:
+                if any(w in tl for w in palabras_baja):
+                    adj_l -= 1.0
+                    notas.append(f"Alerta noticia en {loc}")
+                elif any(w in tl for w in palabras_regreso):
+                    adj_l += 1.0
+                    notas.append(f"Posible regreso en {loc}")
+            if vis.lower() in tl:
+                if any(w in tl for w in palabras_baja):
+                    adj_v -= 1.0
+                    notas.append(f"Alerta noticia en {vis}")
+                elif any(w in tl for w in palabras_regreso):
+                    adj_v += 1.0
+                    notas.append(f"Posible regreso en {vis}")
+
+        adj_l = round(max(-6.0, min(4.0, adj_l)), 2)
+        adj_v = round(max(-6.0, min(4.0, adj_v)), 2)
+
+        if notas:
+            resumen = f"Modo respaldo RSS: {', '.join(dict.fromkeys(notas))[:95]}."
+        elif bajas_loc or bajas_vis:
+            resumen = f"Bajas confirmadas: {len(bajas_loc)} en {loc}, {len(bajas_vis)} en {vis}."
+        else:
+            resumen = "Sin novedades críticas en titulares ni reporte médico."
+
+        salida[llave] = {
+            "ajuste_local": adj_l,
+            "ajuste_visita": adj_v,
+            "resumen_tactico": resumen,
+        }
+
+    logging.info(f"🛡️ Capa NLP de respaldo local aplicada a {len(salida)} partidos.")
+    return salida
+
+
 def analizar_contexto_nlp_jornada(
     partidos: list[dict[str, Any]],
     alertas_lesiones: list[dict[str, Any]],
 ) -> dict[str, dict[str, Any]]:
     """
-    Analiza titulares RSS + reportes médicos con IA y devuelve
-    ajustes acotados (-6.0 a +4.0 pts) y un resumen táctico de 1 línea por partido.
+    Analiza titulares RSS + reportes médicos con IA (o respaldo local si hay HTTP 503)
+    y devuelve ajustes acotados (-6.0 a +4.0 pts) y un resumen táctico por partido.
     """
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key or not partidos:
-        if not api_key:
-            logging.info("ℹ️ GEMINI_API_KEY no configurada; omitiendo capa NLP externa.")
+    if not partidos:
         return {}
 
     titulares = _obtener_titulares_nba()
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        logging.info("ℹ️ GEMINI_API_KEY no configurada; usando análisis NLP local.")
+        return _analisis_nlp_local_respaldo(partidos, alertas_lesiones, titulares)
+
     lista_juegos = [f"{p['local']} vs {p['visitante']} ({p.get('fecha', '')})" for p in partidos]
     resumen_lesiones = [
         f"{a.get('equipo')}: {a.get('jugador')} ({a.get('estatus')} - {a.get('motivo')})"
@@ -193,9 +254,9 @@ INSTRUCCIONES ESTRICTAS:
     }
 
     try:
-        data = _llamar_gemini_con_respaldo(api_key, payload, timeout=30)
+        data = _llamar_gemini_con_respaldo(api_key, payload, timeout=25)
         if not data:
-            return {}
+            return _analisis_nlp_local_respaldo(partidos, alertas_lesiones, titulares)
 
         texto_json = data["candidates"][0]["content"]["parts"][0]["text"].strip()
         texto_json = re.sub(r"^```(?:json)?\s*|\s*```$", "", texto_json).strip()
@@ -220,5 +281,5 @@ INSTRUCCIONES ESTRICTAS:
         logging.info(f"🧠 Capa NLP completada: {len(salida_limpia)} partidos enriquecidos con noticias en vivo.")
         return salida_limpia
     except Exception as e:
-        logging.warning(f"Error procesando respuesta NLP de Gemini: {e}")
-        return {}
+        logging.warning(f"Error procesando respuesta NLP de Gemini: {e}; usando respaldo local.")
+        return _analisis_nlp_local_respaldo(partidos, alertas_lesiones, titulares)
