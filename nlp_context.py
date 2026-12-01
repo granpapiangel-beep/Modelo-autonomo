@@ -18,53 +18,53 @@ _RSS_URLS = [
 _ESPN_NEWS_API = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/news?limit=25"
 
 _GEMINI_MODELOS_RESPALDO = (
+    "gemini-3.8-flash",
+    "gemini-3.8-flash-lite",
     "gemini-2.5-flash",
-    "gemini-2.5-flash-lite",
-    "gemini-2.0-flash",
 )
 
 
 def _llamar_gemini_con_respaldo(
     api_key: str,
     payload: dict[str, Any],
-    timeout: int = 25,
-    max_reintentos: int = 3,
+    timeout: int = 30,
 ) -> dict[str, Any] | None:
-    """Llama a Gemini con backoff exponencial y cambio automático de modelo ante HTTP 503/429."""
+    """Llama a Gemini 3.8 con reintentos espaciados para absorber picos HTTP 503."""
+    esperas_segundos = (3, 6, 12, 20)
     ultimo_status = None
     ultimo_detalle = ""
 
     for modelo in _GEMINI_MODELOS_RESPALDO:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={api_key}"
-        for intento in range(max_reintentos):
+        max_intentos = len(esperas_segundos) + 1 if modelo == "gemini-3.8-flash" else 2
+
+        for intento in range(max_intentos):
             try:
                 resp = requests.post(url, json=payload, timeout=timeout)
                 if resp.status_code == 200:
                     if modelo != _GEMINI_MODELOS_RESPALDO[0] or intento > 0:
-                        logging.info(f"✅ Gemini NLP respondió con éxito usando {modelo} (intento {intento + 1}).")
+                        logging.info(f"✅ Gemini NLP completado usando {modelo} (intento {intento + 1}).")
                     return resp.json()
 
                 ultimo_status = resp.status_code
-                ultimo_detalle = resp.text[:200]
+                ultimo_detalle = resp.text[:220]
 
                 if resp.status_code in (429, 500, 502, 503, 504):
-                    if intento < max_reintentos - 1:
-                        espera = 2 ** (intento + 1)
-                        logging.info(f"⏳ Gemini ({modelo}) HTTP {resp.status_code}; reintentando en {espera}s...")
+                    if intento < max_intentos - 1:
+                        espera = esperas_segundos[min(intento, len(esperas_segundos) - 1)]
+                        logging.warning(f"⏳ {modelo} ocupado (HTTP {resp.status_code}). Reintentando en {espera}s...")
                         time.sleep(espera)
                         continue
-                    logging.info(f"↪️ {modelo} saturado; probando siguiente modelo de respaldo...")
+                    break
+                elif resp.status_code == 404:
                     break
                 else:
-                    # Errores 400/401/404: pasar directo al siguiente modelo si es 404, o abortar si es auth
-                    if resp.status_code == 404:
-                        break
                     logging.warning(f"Gemini API respondió HTTP {resp.status_code}: {ultimo_detalle}")
                     return None
             except requests.RequestException as e:
                 ultimo_detalle = str(e)
-                if intento < max_reintentos - 1:
-                    time.sleep(2 ** (intento + 1))
+                if intento < max_intentos - 1:
+                    time.sleep(3)
                     continue
                 break
 
@@ -111,7 +111,7 @@ def analizar_contexto_nlp_jornada(
     alertas_lesiones: list[dict[str, Any]],
 ) -> dict[str, dict[str, Any]]:
     """
-    Analiza titulares RSS + reportes médicos con Gemini (nivel gratuito) y devuelve
+    Analiza titulares RSS + reportes médicos con Gemini y devuelve
     ajustes acotados (-6.0 a +4.0 pts) y un resumen táctico de 1 línea por partido.
     """
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -156,7 +156,7 @@ INSTRUCCIONES ESTRICTAS:
     }
 
     try:
-        data = _llamar_gemini_con_respaldo(api_key, payload, timeout=25, max_reintentos=3)
+        data = _llamar_gemini_con_respaldo(api_key, payload, timeout=30)
         if not data:
             return {}
 
