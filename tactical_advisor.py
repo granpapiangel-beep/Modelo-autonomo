@@ -19,9 +19,8 @@ from PIL import Image
 _HISTORIAL_FILE = Path(__file__).resolve().with_name("historial_evaluaciones_nba.csv")
 
 _GEMINI_VISION_MODELOS = (
+    "gemini-3.5-flash-lite",
     "gemini-3.8-flash",
-    "gemini-3.8-flash-lite",
-    "gemini-2.5-flash",
 )
 
 _SINONIMOS_BOLETO: dict[str, tuple[str, ...]] = {
