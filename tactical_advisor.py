@@ -19,9 +19,9 @@ from PIL import Image
 _HISTORIAL_FILE = Path(__file__).resolve().with_name("historial_evaluaciones_nba.csv")
 
 _GEMINI_VISION_MODELOS = (
+    "gemini-3.8-flash",
+    "gemini-3.8-flash-lite",
     "gemini-2.5-flash",
-    "gemini-2.5-flash-lite",
-    "gemini-2.0-flash",
 )
 
 _SINONIMOS_BOLETO: dict[str, tuple[str, ...]] = {
@@ -199,7 +199,7 @@ def _extraer_con_gemini_vision(img: Image.Image, api_key: str) -> str:
     }
 
     for modelo in _GEMINI_VISION_MODELOS:
-        url = f"[https://generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/){modelo}:generateContent?key={api_key}"
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={api_key}"
         for intento in range(2):
             try:
                 resp = requests.post(url, json=payload, timeout=20)
@@ -208,7 +208,7 @@ def _extraer_con_gemini_vision(img: Image.Image, api_key: str) -> str:
                     return data["candidates"][0]["content"]["parts"][0]["text"].strip()
                 if resp.status_code in (429, 500, 502, 503, 504):
                     if intento == 0:
-                        time.sleep(1.5)
+                        time.sleep(2.0)
                         continue
                     break
                 if resp.status_code == 404:
@@ -216,7 +216,7 @@ def _extraer_con_gemini_vision(img: Image.Image, api_key: str) -> str:
                 return ""
             except requests.RequestException:
                 if intento == 0:
-                    time.sleep(1.5)
+                    time.sleep(2.0)
                     continue
                 break
     return ""
