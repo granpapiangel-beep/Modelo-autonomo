@@ -1,6 +1,6 @@
 {
     "fecha": "2026-12-01",
-    "ultima_actualizacion": "17:33 UTC-6",
+    "ultima_actualizacion": "17:41 UTC-6",
     "mensaje_general": "🏥 Reporte médico y contexto NLP procesados (Hoy + Mañana).",
     "alertas_criticas": [
         {
@@ -60,14 +60,6 @@
             "impacto_simulador": "-2.3 pts"
         },
         {
-            "jugador": "Isaiah Stewart",
-            "equipo": "Grizzlies",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "No especificado",
-            "fecha_regreso": "Por definir",
-            "impacto_simulador": "-0.6 pts"
-        },
-        {
             "jugador": "Scotty Pippen Jr.",
             "equipo": "Grizzlies",
             "estatus": "OUT",
@@ -90,6 +82,14 @@
             "motivo": "No especificado",
             "fecha_regreso": "2026-12-12",
             "impacto_simulador": "-2.7 pts"
+        },
+        {
+            "jugador": "GG Jackson",
+            "equipo": "Grizzlies",
+            "estatus": "OUT",
+            "motivo": "Cirugía / Recuperación",
+            "fecha_regreso": "2027-01-18",
+            "impacto_simulador": "-1.9 pts"
         },
         {
             "jugador": "Jock Landale",
@@ -380,14 +380,6 @@
             "impacto_simulador": "-2.3 pts"
         },
         {
-            "jugador": "Isaiah Stewart",
-            "equipo": "Grizzlies",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "No especificado",
-            "fecha_regreso": "Por definir",
-            "impacto_simulador": "-0.6 pts"
-        },
-        {
             "jugador": "Scotty Pippen Jr.",
             "equipo": "Grizzlies",
             "estatus": "OUT",
@@ -410,6 +402,14 @@
             "motivo": "No especificado",
             "fecha_regreso": "2026-12-12",
             "impacto_simulador": "-2.7 pts"
+        },
+        {
+            "jugador": "GG Jackson",
+            "equipo": "Grizzlies",
+            "estatus": "OUT",
+            "motivo": "Cirugía / Recuperación",
+            "fecha_regreso": "2027-01-18",
+            "impacto_simulador": "-1.9 pts"
         },
         {
             "jugador": "Dean Wade",
@@ -472,7 +472,7 @@
             "equipo": "Mavericks",
             "estatus": "OUT",
             "motivo": "Distensión muscular",
-            "fecha_regreso": "2026-12-02",
+            "fecha_regreso": "2026-12-14",
             "impacto_simulador": "-0.3 pts"
         },
         {
@@ -588,14 +588,6 @@
             "impacto_simulador": "-0.7 pts"
         },
         {
-            "jugador": "Aday Mara",
-            "equipo": "Thunder",
-            "estatus": "OUT",
-            "motivo": "No especificado",
-            "fecha_regreso": "Por definir",
-            "impacto_simulador": "-2.3 pts"
-        },
-        {
             "jugador": "Nikola Topic",
             "equipo": "Thunder",
             "estatus": "OUT",
@@ -610,6 +602,14 @@
             "motivo": "Fracture",
             "fecha_regreso": "2027-03-02",
             "impacto_simulador": "-3.4 pts"
+        },
+        {
+            "jugador": "Cason Wallace",
+            "equipo": "Thunder",
+            "estatus": "OUT",
+            "motivo": "Cirugía / Recuperación",
+            "fecha_regreso": "2027-03-02",
+            "impacto_simulador": "-1.6 pts"
         },
         {
             "jugador": "Moritz Wagner",
@@ -740,5 +740,101 @@
             "impacto_simulador": "-8.3 pts"
         }
     ],
-    "contexto_nlp": {}
+    "contexto_nlp": {
+        "Cavaliers vs Pacers": {
+            "ajuste_local": 2.5,
+            "ajuste_visita": -3.5,
+            "resumen_tactico": "Regreso de Tyrese Haliburton en Pacers compensa ausencias clave de Cavaliers."
+        },
+        "76ers vs Grizzlies": {
+            "ajuste_local": -2.0,
+            "ajuste_visita": -4.0,
+            "resumen_tactico": "Grizzlies diezmados por múltiples bajas; 76ers sin Jaylen Brown."
+        },
+        "Heat vs Hawks": {
+            "ajuste_local": 0.0,
+            "ajuste_visita": -2.0,
+            "resumen_tactico": "Hawks sin CJ McCollum y Jock Landale en duro duelo como visitantes."
+        },
+        "Bulls vs Knicks": {
+            "ajuste_local": -2.0,
+            "ajuste_visita": -2.5,
+            "resumen_tactico": "Bulls sin Norman Powell y Knicks sin Josh Hart y Jordan Clarkson."
+        },
+        "Rockets vs Raptors": {
+            "ajuste_local": 1.5,
+            "ajuste_visita": -4.0,
+            "resumen_tactico": "Rockets con gran ofensiva reciben a unos Raptors sin Kawhi Leonard ni RJ Barrett."
+        },
+        "Suns vs Clippers": {
+            "ajuste_local": 0.0,
+            "ajuste_visita": 0.0,
+            "resumen_tactico": "Sin reportes críticos recientes para este enfrentamiento."
+        },
+        "Warriors vs Jazz": {
+            "ajuste_local": -4.0,
+            "ajuste_visita": -5.0,
+            "resumen_tactico": "Warriors sin Stephen Curry; Jazz sin Lauri Markkanen y Jaren Jackson Jr."
+        },
+        "Trail Blazers vs Timberwolves": {
+            "ajuste_local": -3.0,
+            "ajuste_visita": -4.5,
+            "resumen_tactico": "Blazers sin Damian Lillard y Timberwolves sin LaMelo Ball y Anthony Edwards."
+        },
+        "Pistons vs Grizzlies": {
+            "ajuste_local": -3.5,
+            "ajuste_visita": -4.0,
+            "resumen_tactico": "Pistons sin Cade Cunningham y Jalen Duren ante unos mermados Grizzlies."
+        },
+        "76ers vs Nuggets": {
+            "ajuste_local": -2.0,
+            "ajuste_visita": 0.0,
+            "resumen_tactico": "Embiid y Jokic listos para el duelo; 76ers sin Jaylen Brown."
+        },
+        "Celtics vs Hornets": {
+            "ajuste_local": 0.0,
+            "ajuste_visita": -2.5,
+            "resumen_tactico": "Celtics sólidos en casa ante Hornets en racha negativa y sin Dennis Schroder."
+        },
+        "Mavericks vs Magic": {
+            "ajuste_local": 0.0,
+            "ajuste_visita": -2.5,
+            "resumen_tactico": "Magic visita Dallas sin Paolo Banchero."
+        },
+        "Bucks vs Knicks": {
+            "ajuste_local": 0.0,
+            "ajuste_visita": -3.0,
+            "resumen_tactico": "Knicks muy afectados por ausencias en la rotación frente a los Bucks."
+        },
+        "Pelicans vs Lakers": {
+            "ajuste_local": -1.0,
+            "ajuste_visita": 2.0,
+            "resumen_tactico": "Luka Doncic en momento estelar lidera a Lakers frente a unos Pelicans irregulares."
+        },
+        "Thunder vs Nets": {
+            "ajuste_local": -3.0,
+            "ajuste_visita": -2.0,
+            "resumen_tactico": "Thunder sin Jalen Williams y Cason Wallace reciben a unos limitados Nets."
+        },
+        "Hawks vs Pacers": {
+            "ajuste_local": -2.0,
+            "ajuste_visita": 1.5,
+            "resumen_tactico": "Pacers potenciados por Haliburton ante unos Hawks sin CJ McCollum."
+        },
+        "Spurs vs Raptors": {
+            "ajuste_local": 0.0,
+            "ajuste_visita": -4.0,
+            "resumen_tactico": "Raptors sin Kawhi Leonard y RJ Barrett visitan a unos Spurs competitivos."
+        },
+        "Suns vs Kings": {
+            "ajuste_local": 0.0,
+            "ajuste_visita": -3.0,
+            "resumen_tactico": "Kings en crisis institucional y sin Zach LaVine visitan a los Suns."
+        },
+        "Clippers vs Timberwolves": {
+            "ajuste_local": 0.0,
+            "ajuste_visita": -4.5,
+            "resumen_tactico": "Timberwolves totalmente diezmados sin Anthony Edwards y LaMelo Ball."
+        }
+    }
 }
