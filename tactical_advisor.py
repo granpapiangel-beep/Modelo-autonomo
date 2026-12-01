@@ -4,6 +4,7 @@ import base64
 import io
 import os
 import re
+import time
 import unicodedata
 from pathlib import Path
 from typing import Any
@@ -16,6 +17,12 @@ from PIL import Image
 
 
 _HISTORIAL_FILE = Path(__file__).resolve().with_name("historial_evaluaciones_nba.csv")
+
+_GEMINI_VISION_MODELOS = (
+    "gemini-2.5-flash",
+    "gemini-2.5-flash-lite",
+    "gemini-2.0-flash",
+)
 
 _SINONIMOS_BOLETO: dict[str, tuple[str, ...]] = {
     "bulls": ("bulls", "chicago", "toros", "chi"),
@@ -165,7 +172,7 @@ def _cargar_lector_ocr():
 
 
 def _extraer_con_gemini_vision(img: Image.Image, api_key: str) -> str:
-    """Lee la captura del boleto usando Gemini Vision y devuelve líneas normalizadas."""
+    """Lee la captura del boleto usando Gemini Vision con reintentos y modelos de respaldo."""
     buf = io.BytesIO()
     img.save(buf, format="JPEG", quality=85)
     img_b64 = base64.b64encode(buf.getvalue()).decode("utf-8")
@@ -181,7 +188,6 @@ def _extraer_con_gemini_vision(img: Image.Image, api_key: str) -> str:
         "No agregues encabezados, explicaciones ni texto extra."
     )
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key={api_key}"
     payload = {
         "contents": [{
             "parts": [
@@ -192,10 +198,27 @@ def _extraer_con_gemini_vision(img: Image.Image, api_key: str) -> str:
         "generationConfig": {"temperature": 0.0},
     }
 
-    resp = requests.post(url, json=payload, timeout=20)
-    if resp.status_code == 200:
-        data = resp.json()
-        return data["candidates"][0]["content"]["parts"][0]["text"].strip()
+    for modelo in _GEMINI_VISION_MODELOS:
+        url = f"[https://generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/){modelo}:generateContent?key={api_key}"
+        for intento in range(2):
+            try:
+                resp = requests.post(url, json=payload, timeout=20)
+                if resp.status_code == 200:
+                    data = resp.json()
+                    return data["candidates"][0]["content"]["parts"][0]["text"].strip()
+                if resp.status_code in (429, 500, 502, 503, 504):
+                    if intento == 0:
+                        time.sleep(1.5)
+                        continue
+                    break
+                if resp.status_code == 404:
+                    break
+                return ""
+            except requests.RequestException:
+                if intento == 0:
+                    time.sleep(1.5)
+                    continue
+                break
     return ""
 
 
