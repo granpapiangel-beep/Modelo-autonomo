@@ -1,6 +1,6 @@
 {
     "fecha": "2026-12-01",
-    "ultima_actualizacion": "17:16 UTC-6",
+    "ultima_actualizacion": "17:25 UTC-6",
     "mensaje_general": "🏥 Reporte médico y contexto NLP procesados (Hoy + Mañana).",
     "alertas_criticas": [
         {
@@ -118,10 +118,10 @@
         {
             "jugador": "Leonard Miller",
             "equipo": "Bulls",
-            "estatus": "DAY-TO-DAY",
+            "estatus": "OUT",
             "motivo": "Molestia muscular",
-            "fecha_regreso": "2026-12-01",
-            "impacto_simulador": "-0.2 pts"
+            "fecha_regreso": "2026-12-03",
+            "impacto_simulador": "-0.8 pts"
         },
         {
             "jugador": "Norman Powell",
