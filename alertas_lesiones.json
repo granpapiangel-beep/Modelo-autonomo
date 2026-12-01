@@ -1,6 +1,6 @@
 {
     "fecha": "2026-12-01",
-    "ultima_actualizacion": "17:25 UTC-6",
+    "ultima_actualizacion": "17:33 UTC-6",
     "mensaje_general": "🏥 Reporte médico y contexto NLP procesados (Hoy + Mañana).",
     "alertas_criticas": [
         {
@@ -63,8 +63,8 @@
             "jugador": "Isaiah Stewart",
             "equipo": "Grizzlies",
             "estatus": "DAY-TO-DAY",
-            "motivo": "Molestia en cadera",
-            "fecha_regreso": "2026-12-01",
+            "motivo": "No especificado",
+            "fecha_regreso": "Por definir",
             "impacto_simulador": "-0.6 pts"
         },
         {
@@ -383,8 +383,8 @@
             "jugador": "Isaiah Stewart",
             "equipo": "Grizzlies",
             "estatus": "DAY-TO-DAY",
-            "motivo": "Molestia en cadera",
-            "fecha_regreso": "2026-12-01",
+            "motivo": "No especificado",
+            "fecha_regreso": "Por definir",
             "impacto_simulador": "-0.6 pts"
         },
         {
@@ -572,19 +572,27 @@
             "impacto_simulador": "-0.1 pts"
         },
         {
+            "jugador": "Matisse Thybulle",
+            "equipo": "Lakers",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Espasmos musculares",
+            "fecha_regreso": "2026-12-02",
+            "impacto_simulador": "-0.4 pts"
+        },
+        {
             "jugador": "Jaylin Williams",
             "equipo": "Thunder",
             "estatus": "OUT",
             "motivo": "Espasmos musculares",
-            "fecha_regreso": "2026-12-02",
+            "fecha_regreso": "2026-12-09",
             "impacto_simulador": "-0.7 pts"
         },
         {
             "jugador": "Aday Mara",
             "equipo": "Thunder",
             "estatus": "OUT",
-            "motivo": "Contusión / Golpe",
-            "fecha_regreso": "2026-12-02",
+            "motivo": "No especificado",
+            "fecha_regreso": "Por definir",
             "impacto_simulador": "-2.3 pts"
         },
         {
@@ -652,12 +660,20 @@
             "impacto_simulador": "-0.8 pts"
         },
         {
-            "jugador": "Dylan Harper",
+            "jugador": "Stephon Castle",
+            "equipo": "Spurs",
+            "estatus": "OUT",
+            "motivo": "Molestia en cadera",
+            "fecha_regreso": "2026-12-04",
+            "impacto_simulador": "-3.9 pts"
+        },
+        {
+            "jugador": "Julian Champagnie",
             "equipo": "Spurs",
             "estatus": "DAY-TO-DAY",
-            "motivo": "Molestia en cadera",
+            "motivo": "Molestia en isquiotibiales",
             "fecha_regreso": "2026-12-02",
-            "impacto_simulador": "-0.9 pts"
+            "impacto_simulador": "-0.5 pts"
         },
         {
             "jugador": "Allen Graves",
