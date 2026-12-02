@@ -1,6 +1,6 @@
 {
     "fecha": "2026-12-02",
-    "ultima_actualizacion": "08:01 UTC-6",
+    "ultima_actualizacion": "11:23 UTC-6",
     "mensaje_general": "🏥 Reporte médico y contexto NLP procesados (Hoy + Mañana).",
     "alertas_criticas": [
         {
@@ -46,10 +46,10 @@
         {
             "jugador": "Zach Edey",
             "equipo": "Grizzlies",
-            "estatus": "OUT",
+            "estatus": "DAY-TO-DAY",
             "motivo": "Molestia muscular",
             "fecha_regreso": "2026-12-02",
-            "impacto_simulador": "-2.3 pts"
+            "impacto_simulador": "-0.5 pts"
         },
         {
             "jugador": "Scotty Pippen Jr.",
@@ -164,14 +164,6 @@
             "impacto_simulador": "-6.1 pts"
         },
         {
-            "jugador": "Kasparas Jakucionis",
-            "equipo": "Bucks",
-            "estatus": "OUT",
-            "motivo": "Lesión de tobillo",
-            "fecha_regreso": "2026-12-06",
-            "impacto_simulador": "-1.9 pts"
-        },
-        {
             "jugador": "Jaime Jaquez Jr.",
             "equipo": "Bucks",
             "estatus": "DAY-TO-DAY",
@@ -190,18 +182,18 @@
         {
             "jugador": "Josh Hart",
             "equipo": "Knicks",
-            "estatus": "OUT",
+            "estatus": "DAY-TO-DAY",
             "motivo": "Molestia en pantorrilla",
             "fecha_regreso": "2026-12-02",
-            "impacto_simulador": "-1.5 pts"
+            "impacto_simulador": "-0.3 pts"
         },
         {
             "jugador": "Jordan Clarkson",
             "equipo": "Knicks",
-            "estatus": "OUT",
+            "estatus": "DAY-TO-DAY",
             "motivo": "Lesión de pie",
             "fecha_regreso": "2026-12-02",
-            "impacto_simulador": "-1.5 pts"
+            "impacto_simulador": "-0.3 pts"
         },
         {
             "jugador": "Andre Drummond",
@@ -210,6 +202,14 @@
             "motivo": "No especificado",
             "fecha_regreso": "2026-12-02",
             "impacto_simulador": "-0.8 pts"
+        },
+        {
+            "jugador": "Malik Dia",
+            "equipo": "Pelicans",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Molestia en cadera",
+            "fecha_regreso": "2026-12-02",
+            "impacto_simulador": "-0.1 pts"
         },
         {
             "jugador": "Yves Missi",
@@ -242,14 +242,6 @@
             "motivo": "Tendinitis",
             "fecha_regreso": "2026-12-02",
             "impacto_simulador": "-0.3 pts"
-        },
-        {
-            "jugador": "Julian Reese",
-            "equipo": "Pelicans",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Lesión de rodilla",
-            "fecha_regreso": "2026-12-02",
-            "impacto_simulador": "-0.1 pts"
         },
         {
             "jugador": "Matisse Thybulle",
@@ -390,17 +382,17 @@
         {
             "jugador": "Yanic Konan Niederhauser",
             "equipo": "Clippers",
-            "estatus": "OUT",
+            "estatus": "DAY-TO-DAY",
             "motivo": "Molestia muscular",
             "fecha_regreso": "2026-12-02",
-            "impacto_simulador": "-0.8 pts"
+            "impacto_simulador": "-0.2 pts"
         },
         {
             "jugador": "LaMelo Ball",
             "equipo": "Timberwolves",
             "estatus": "OUT",
-            "motivo": "Lesión de tobillo",
-            "fecha_regreso": "2026-12-02",
+            "motivo": "Esguince",
+            "fecha_regreso": "2026-12-06",
             "impacto_simulador": "-4.7 pts"
         },
         {
@@ -430,10 +422,10 @@
         {
             "jugador": "Leonard Miller",
             "equipo": "Bulls",
-            "estatus": "OUT",
+            "estatus": "DAY-TO-DAY",
             "motivo": "Molestia muscular",
             "fecha_regreso": "2026-12-03",
-            "impacto_simulador": "-0.8 pts"
+            "impacto_simulador": "-0.2 pts"
         },
         {
             "jugador": "Norman Powell",
@@ -454,10 +446,10 @@
         {
             "jugador": "James Harden",
             "equipo": "Cavaliers",
-            "estatus": "OUT",
+            "estatus": "DAY-TO-DAY",
             "motivo": "Enfermedad / Indispuesto",
             "fecha_regreso": "2026-12-03",
-            "impacto_simulador": "-4.9 pts"
+            "impacto_simulador": "-1.0 pts"
         },
         {
             "jugador": "Norchad Omier",
@@ -476,28 +468,28 @@
             "impacto_simulador": "-4.1 pts"
         },
         {
+            "jugador": "Robert Williams III",
+            "equipo": "Trail Blazers",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Enfermedad / Indispuesto",
+            "fecha_regreso": "2026-12-03",
+            "impacto_simulador": "-0.4 pts"
+        },
+        {
+            "jugador": "Yang Hansen",
+            "equipo": "Trail Blazers",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Esguince",
+            "fecha_regreso": "2026-12-03",
+            "impacto_simulador": "-0.2 pts"
+        },
+        {
             "jugador": "Chris Youngblood",
             "equipo": "Trail Blazers",
             "estatus": "OUT",
             "motivo": "Contusión / Golpe",
             "fecha_regreso": "2026-12-03",
             "impacto_simulador": "-1.5 pts"
-        },
-        {
-            "jugador": "Robert Williams III",
-            "equipo": "Trail Blazers",
-            "estatus": "OUT",
-            "motivo": "Enfermedad / Indispuesto",
-            "fecha_regreso": "2026-12-03",
-            "impacto_simulador": "-1.8 pts"
-        },
-        {
-            "jugador": "Yang Hansen",
-            "equipo": "Trail Blazers",
-            "estatus": "OUT",
-            "motivo": "Esguince",
-            "fecha_regreso": "2026-12-03",
-            "impacto_simulador": "-1.0 pts"
         },
         {
             "jugador": "Damian Lillard",
@@ -516,20 +508,20 @@
             "impacto_simulador": "-0.7 pts"
         },
         {
-            "jugador": "Josh Green",
-            "equipo": "Jazz",
-            "estatus": "OUT",
-            "motivo": "Esguince",
-            "fecha_regreso": "2026-12-03",
-            "impacto_simulador": "-1.1 pts"
-        },
-        {
             "jugador": "Svi Mykhailiuk",
             "equipo": "Jazz",
-            "estatus": "OUT",
+            "estatus": "DAY-TO-DAY",
             "motivo": "Distensión muscular",
             "fecha_regreso": "2026-12-03",
-            "impacto_simulador": "-2.0 pts"
+            "impacto_simulador": "-0.4 pts"
+        },
+        {
+            "jugador": "Josh Green",
+            "equipo": "Jazz",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Esguince",
+            "fecha_regreso": "2026-12-03",
+            "impacto_simulador": "-0.2 pts"
         },
         {
             "jugador": "Lauri Markkanen",
@@ -551,73 +543,73 @@
     "contexto_nlp": {
         "Pistons vs Grizzlies": {
             "ajuste_local": -3.5,
-            "ajuste_visita": -4.0,
-            "resumen_tactico": "Bajas múltiples de peso en ambos equipos limitarán drásticamente el potencial ofensivo."
+            "ajuste_visita": -2.0,
+            "resumen_tactico": "Bajas sensibles en ambos equipos condicionan el ritmo y la ofensiva exterior."
         },
         "76ers vs Nuggets": {
-            "ajuste_local": -2.0,
+            "ajuste_local": -2.5,
             "ajuste_visita": -1.5,
-            "resumen_tactico": "Philadelphia sin Jaylen Brown y Denver lidiando con la posible ausencia de Braun."
+            "resumen_tactico": "Filadelfia sin Jaylen Brown y Denver lidiando con la posible ausencia de Jokic."
         },
         "Celtics vs Hornets": {
             "ajuste_local": 0.0,
-            "ajuste_visita": -2.5,
-            "resumen_tactico": "Charlotte sufre importantes ausencias en el perímetro que reducen su producción anotadora."
+            "ajuste_visita": -3.0,
+            "resumen_tactico": "Charlotte muy disminuido por lesiones en su perímetro titular."
         },
         "Mavericks vs Magic": {
-            "ajuste_local": -1.0,
+            "ajuste_local": 0.0,
             "ajuste_visita": -3.0,
-            "resumen_tactico": "Orlando sigue sin su gran estrella Paolo Banchero afectando su ofensiva estática."
+            "resumen_tactico": "Orlando sigue sin Paolo Banchero, mermando su capacidad anotadora en la pintura."
         },
         "Bucks vs Knicks": {
-            "ajuste_local": -3.0,
-            "ajuste_visita": -3.0,
-            "resumen_tactico": "Milwaukee y Knicks con rotaciones diezmadas por lesiones clave en la pintura."
+            "ajuste_local": -2.0,
+            "ajuste_visita": -1.5,
+            "resumen_tactico": "Ambos equipos llegan con dudas físicas y necesidad de romper rachas negativas."
         },
         "Pelicans vs Lakers": {
-            "ajuste_local": -2.0,
+            "ajuste_local": -2.5,
             "ajuste_visita": 1.0,
-            "resumen_tactico": "Luka Doncic mantiene un ritmo ofensivo estelar mientras Nueva Orleans sufre dudas físicas."
+            "resumen_tactico": "Lakers con buen momento de Luka, mientras Pelicans arrastra múltiples molestias físicas."
         },
         "Thunder vs Nets": {
-            "ajuste_local": -5.0,
+            "ajuste_local": -4.0,
             "ajuste_visita": -2.0,
-            "resumen_tactico": "Oklahoma City sin Chet Holmgren y Jalen Williams pierde un volumen ofensivo masivo."
+            "resumen_tactico": "Thunder severamente diezmado por lesiones de larga duración en su núcleo joven."
         },
         "Hawks vs Pacers": {
             "ajuste_local": -2.5,
-            "ajuste_visita": -3.5,
-            "resumen_tactico": "Indiana descansa a Tyrese Haliburton y Atlanta carece de profundidad por lesiones."
+            "ajuste_visita": -3.0,
+            "resumen_tactico": "Pacers maneja con precaución el regreso de Tyrese Haliburton."
         },
         "Spurs vs Raptors": {
-            "ajuste_local": 1.0,
-            "ajuste_visita": -3.0,
-            "resumen_tactico": "San Antonio en gran momento contra unos Raptors mermados por ausencias estelares."
+            "ajuste_local": 1.5,
+            "ajuste_visita": -3.5,
+            "resumen_tactico": "Spurs fuertes en casa frente a unos Raptors sin Kawhi y con frustración arbitral."
         },
         "Suns vs Kings": {
-            "ajuste_local": -1.5,
+            "ajuste_local": -1.0,
             "ajuste_visita": -4.0,
-            "resumen_tactico": "Kings en crisis institucional profunda con técnico cuestionado y bajas sensibles."
+            "resumen_tactico": "Kings en crisis profunda institucional y deportiva, buscando detener mala racha."
         },
         "Clippers vs Timberwolves": {
             "ajuste_local": -2.0,
-            "ajuste_visita": -5.0,
-            "resumen_tactico": "Minnesota sin Edwards y LaMelo Ball depende de actuaciones secundarias."
+            "ajuste_visita": -3.0,
+            "resumen_tactico": "Minnesota gana jugando bien pero con ausencias pesadas como la de Anthony Edwards."
         },
         "Heat vs Wizards": {
-            "ajuste_local": 2.0,
-            "ajuste_visita": -2.0,
-            "resumen_tactico": "Miami aprovecha su localía frente a unos Wizards con problemas internos."
+            "ajuste_local": 1.5,
+            "ajuste_visita": -1.5,
+            "resumen_tactico": "Heat mantiene fuerte localía ante un limitado equipo de Washington."
         },
         "Bulls vs Cavaliers": {
             "ajuste_local": 2.0,
-            "ajuste_visita": -5.0,
-            "resumen_tactico": "Cleveland sin Harden y Mobley choca ante unos Bulls en racha ganadora."
+            "ajuste_visita": -3.0,
+            "resumen_tactico": "Bulls en racha ascendente frente a unos Cavs golpeados por lesiones y críticas internas."
         },
         "Trail Blazers vs Jazz": {
-            "ajuste_local": -3.5,
-            "ajuste_visita": -4.0,
-            "resumen_tactico": "Ambos conjuntos llegan con bajas críticas aunque el Jazz viene motivado."
+            "ajuste_local": -2.0,
+            "ajuste_visita": -2.5,
+            "resumen_tactico": "Jazz llega motivado tras remontada histórica liderada por el joven Ace Bailey."
         }
     }
 }
