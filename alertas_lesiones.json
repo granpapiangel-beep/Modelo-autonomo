@@ -1,6 +1,6 @@
 {
     "fecha": "2026-12-03",
-    "ultima_actualizacion": "12:23 UTC-6",
+    "ultima_actualizacion": "15:29 UTC-6",
     "mensaje_general": "🏥 Reporte médico y contexto NLP procesados (Hoy + Mañana).",
     "alertas_criticas": [
         {
@@ -52,20 +52,12 @@
             "impacto_simulador": "-4.1 pts"
         },
         {
-            "jugador": "Chris Youngblood",
-            "equipo": "Trail Blazers",
-            "estatus": "OUT",
-            "motivo": "Contusión / Golpe",
-            "fecha_regreso": "2026-12-03",
-            "impacto_simulador": "-1.5 pts"
-        },
-        {
             "jugador": "Robert Williams III",
             "equipo": "Trail Blazers",
-            "estatus": "DAY-TO-DAY",
+            "estatus": "OUT",
             "motivo": "Enfermedad / Indispuesto",
-            "fecha_regreso": "2026-12-03",
-            "impacto_simulador": "-0.4 pts"
+            "fecha_regreso": "2026-12-05",
+            "impacto_simulador": "-1.8 pts"
         },
         {
             "jugador": "Yang Hansen",
@@ -215,28 +207,28 @@
     "contexto_nlp": {
         "Heat vs Wizards": {
             "ajuste_local": 0.0,
-            "ajuste_visita": -1.0,
-            "resumen_tactico": "Heat favoritos en casa ante unos Wizards mermados por la baja de Justin Champagnie."
+            "ajuste_visita": -2.0,
+            "resumen_tactico": "Wizards sin Justin Champagnie busca frenar a los Heat."
         },
         "Bulls vs Cavaliers": {
             "ajuste_local": -3.5,
             "ajuste_visita": -4.0,
-            "resumen_tactico": "Bulls sin Powell y Wilson; Cavaliers sin Mobley y con Harden en duda por enfermedad."
+            "resumen_tactico": "Bulls sin Powell y Wilson; Cavaliers sin Harden, Mobley y Omier."
         },
         "Trail Blazers vs Jazz": {
-            "ajuste_local": -4.5,
+            "ajuste_local": -4.0,
             "ajuste_visita": -5.0,
-            "resumen_tactico": "Trail Blazers y Jazz sufren múltiples bajas importantes, afectando gravemente su potencial ofensivo."
+            "resumen_tactico": "Blazers con múltiples bajas importantes; Jazz sin Markkanen, Jackson Jr. y Green."
         },
         "Hawks vs 76ers": {
-            "ajuste_local": -3.0,
-            "ajuste_visita": -4.5,
-            "resumen_tactico": "Duelo de la NBA Cup. Hawks sin McCollum; 76ers con varias dudas físicas incluyendo a Embiid y LeBron."
+            "ajuste_local": -2.5,
+            "ajuste_visita": -3.5,
+            "resumen_tactico": "76ers con varias dudas y bajas de peso; Hawks sin McCollum."
         },
         "Mavericks vs Spurs": {
-            "ajuste_local": -2.0,
+            "ajuste_local": -1.5,
             "ajuste_visita": -1.0,
-            "resumen_tactico": "Choque texano en la NBA Cup con los Spurs dominando el Oeste pero con Castle en duda."
+            "resumen_tactico": "Duelo clave del grupo; Mavericks y Spurs lidilan con molestias en jugadores clave."
         }
     }
 }
