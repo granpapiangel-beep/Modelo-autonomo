@@ -772,6 +772,7 @@ def obtener_cartelera_y_boxscore_avanzado(memoria_aprendizaje, dias_adelante=2):
 
                 linea_apuesta = None
                 spread_local = 0.0
+                tiene_spread_real = False
                 momio_ml_local = 1.85
                 momio_ml_visita = 1.95
                 momio_spread_local = 1.90
@@ -792,13 +793,16 @@ def obtener_cartelera_y_boxscore_avanzado(memoria_aprendizaje, dias_adelante=2):
 
                     if o0.get("spread") is not None:
                         try:
-                            spread_local = float(o0.get("spread"))
-                            home_fav = o0.get("homeTeamOdds", {}).get("favorite")
-                            away_fav = o0.get("awayTeamOdds", {}).get("favorite")
-                            if home_fav is True and spread_local > 0:
-                                spread_local = -spread_local
-                            elif away_fav is True and spread_local < 0:
-                                spread_local = abs(spread_local)
+                            val_sp = float(o0.get("spread"))
+                            if val_sp != 0.0:
+                                spread_local = val_sp
+                                tiene_spread_real = True
+                                home_fav = o0.get("homeTeamOdds", {}).get("favorite")
+                                away_fav = o0.get("awayTeamOdds", {}).get("favorite")
+                                if home_fav is True and spread_local > 0:
+                                    spread_local = -spread_local
+                                elif away_fav is True and spread_local < 0:
+                                    spread_local = abs(spread_local)
                         except Exception:
                             pass
 
@@ -809,7 +813,7 @@ def obtener_cartelera_y_boxscore_avanzado(memoria_aprendizaje, dias_adelante=2):
 
                     if ml_loc_raw is not None:
                         momio_ml_local = americano_a_decimal(ml_loc_raw, 1.85)
-                    else:
+                    elif tiene_spread_real:
                         if spread_local <= -10.0:
                             momio_ml_local = round(max(1.08, 1.90 - abs(spread_local) * 0.055), 2)
                         elif spread_local < 0:
@@ -819,7 +823,7 @@ def obtener_cartelera_y_boxscore_avanzado(memoria_aprendizaje, dias_adelante=2):
 
                     if ml_vis_raw is not None:
                         momio_ml_visita = americano_a_decimal(ml_vis_raw, 1.95)
-                    else:
+                    elif tiene_spread_real:
                         spread_vis = -spread_local
                         if spread_vis <= -10.0:
                             momio_ml_visita = round(max(1.08, 1.90 - abs(spread_vis) * 0.055), 2)
@@ -843,6 +847,7 @@ def obtener_cartelera_y_boxscore_avanzado(memoria_aprendizaje, dias_adelante=2):
                     "stats_vis": stats_vis,
                     "linea": linea_apuesta,
                     "tiene_odds_reales": tiene_odds_reales,
+                    "tiene_spread_real": tiene_spread_real,
                     "spread_local": spread_local,
                     "momio_ml_local": momio_ml_local,
                     "momio_ml_visita": momio_ml_visita,
@@ -890,10 +895,17 @@ def evaluar_oportunidades_financieras(
     momio_spread_visita,
     memoria_aprendizaje,
     estilo_dominante="Equilibrado",
+    tiene_spread_real=False,
 ):
     std_margen = memoria_aprendizaje.get("std_margen", 11.5)
     std_total = memoria_aprendizaje.get("std_total", 13.5)
     ev_minimo = memoria_aprendizaje.get("ev_minimo", 0.05)
+
+    # Si ESPN no publicó spread real, derivar referencia del modelo (nunca inventar -3.5 al visitante)
+    if not tiene_spread_real or spread_local == 0.0:
+        spread_local = -round(margen_proyectado * 2.0) / 2.0
+        if spread_local == 0.0:
+            spread_local = -1.5 if margen_proyectado >= 0 else 1.5
 
     if spread_local < 0:
         fav_casa, dog_casa = local, visitante
@@ -905,7 +917,7 @@ def evaluar_oportunidades_financieras(
         momio_dog_ml = momio_ml_visita
     else:
         fav_casa, dog_casa = visitante, local
-        spread_fav = -spread_local if spread_local > 0 else -3.5
+        spread_fav = -spread_local
         spread_dog = abs(spread_fav)
         momio_fav_spread = momio_spread_visita
         momio_dog_spread = momio_spread_local
@@ -917,7 +929,7 @@ def evaluar_oportunidades_financieras(
     margen_fav_casa = margen_proyectado if fav_casa == local else -margen_proyectado
     prob_ml_fav = float(norm.cdf(margen_fav_casa / std_margen))
     ev_ml_fav = (prob_ml_fav * momio_fav_ml) - 1.0
-    if 1.20 <= momio_fav_ml <= 2.00 and prob_ml_fav >= 0.65 and ev_ml_fav >= 0.02:
+    if 1.25 <= momio_fav_ml <= 2.00 and prob_ml_fav >= 0.64 and ev_ml_fav >= 0.02:
         candidatos_lado.append({
             "tipo": "Moneyline Seguro",
             "texto": f"{fav_casa} a Ganar (ML) @ {momio_fav_ml:.2f}",
@@ -928,59 +940,68 @@ def evaluar_oportunidades_financieras(
             "score": prob_ml_fav * (1.0 + ev_ml_fav),
         })
 
-    for ajuste in [0.0, 2.5, 4.0, 5.5]:
-        linea_eval = spread_fav + ajuste
-        if linea_eval >= -1.0:
+    # Evaluar Hándicap NEGATIVO (-) para el favorito cuando el modelo proyecta ventaja sólida
+    lineas_negativas = [spread_fav] if tiene_spread_real else []
+    for base_neg in [-2.5, -3.5, -4.5, -5.5, -6.5]:
+        if abs(base_neg) <= abs(margen_fav_casa) - 2.5 and base_neg not in lineas_negativas:
+            lineas_negativas.append(base_neg)
+
+    for linea_eval in lineas_negativas:
+        if linea_eval >= -1.5:
             continue
-        momio_eval = estimar_momio_ajustado(momio_fav_spread, ajuste)
-        if not (1.40 <= momio_eval <= 2.00):
+        ajuste = max(0.0, linea_eval - spread_fav) if tiene_spread_real else 0.0
+        momio_eval = estimar_momio_ajustado(momio_fav_spread, ajuste) if tiene_spread_real else 1.90
+        if not (1.45 <= momio_eval <= 2.15):
             continue
         prob_cov = float(norm.cdf((margen_fav_casa + linea_eval) / std_margen))
         ev_cov = (prob_cov * momio_eval) - 1.0
-        if prob_cov >= 0.60 and ev_cov >= ev_minimo:
-            etiqueta = "Hándicap Casa" if ajuste == 0 else "Hándicap Ajustado"
+        if prob_cov >= 0.58 and ev_cov >= ev_minimo:
+            etiqueta = "Hándicap Favorito (-)" if tiene_spread_real and linea_eval == spread_fav else "Hándicap Alternativo (-)"
+            bonus_margen = 0.06 if margen_fav_casa >= (abs(linea_eval) + 3.5) else 0.0
             candidatos_lado.append({
                 "tipo": etiqueta,
                 "texto": f"{fav_casa} Hándicap ({linea_eval:+.1f}) @ {momio_eval:.2f}",
-                "detalle": f"Prob. cubrir {prob_cov*100:.1f}% · EV +{ev_cov*100:.1f}%",
+                "detalle": f"Prob. cubrir {prob_cov*100:.1f}% · EV +{ev_cov*100:.1f}% (Proy: {fav_casa} +{margen_fav_casa:.1f})",
                 "prob": prob_cov,
                 "ev": ev_cov,
                 "momio": momio_eval,
-                "score": prob_cov * (1.0 + ev_cov),
+                "score": (prob_cov * (1.0 + ev_cov)) + bonus_margen,
             })
 
-    margen_dog_casa = -margen_fav_casa
-    for extra in [0.0, 3.5]:
-        linea_dog_eval = spread_dog + extra
-        momio_eval = estimar_momio_ajustado(momio_dog_spread, extra)
-        if not (1.40 <= momio_eval <= 2.00):
-            continue
-        prob_cov = float(norm.cdf((margen_dog_casa + linea_dog_eval) / std_margen))
-        ev_cov = (prob_cov * momio_eval) - 1.0
-        if prob_cov >= 0.60 and ev_cov >= ev_minimo:
-            etiqueta = "Underdog Valor Casa" if extra == 0 else "Underdog Protegido"
+    # Solo ofrecer Hándicap POSITIVO (+) al underdog si la casa publicó un spread real
+    if tiene_spread_real:
+        margen_dog_casa = -margen_fav_casa
+        for extra in [0.0, 3.5]:
+            linea_dog_eval = spread_dog + extra
+            momio_eval = estimar_momio_ajustado(momio_dog_spread, extra)
+            if not (1.40 <= momio_eval <= 2.00):
+                continue
+            prob_cov = float(norm.cdf((margen_dog_casa + linea_dog_eval) / std_margen))
+            ev_cov = (prob_cov * momio_eval) - 1.0
+            if prob_cov >= 0.60 and ev_cov >= ev_minimo:
+                etiqueta = "Underdog Valor Casa (+)" if extra == 0 else "Underdog Protegido (+)"
+                candidatos_lado.append({
+                    "tipo": etiqueta,
+                    "texto": f"{dog_casa} Hándicap (+{linea_dog_eval:.1f}) @ {momio_eval:.2f}",
+                    "detalle": f"Prob. cubrir {prob_cov*100:.1f}% · EV +{ev_cov*100:.1f}% (Casa fav: {fav_casa} {spread_fav:+.1f})",
+                    "prob": prob_cov,
+                    "ev": ev_cov,
+                    "momio": momio_eval,
+                    "score": prob_cov * (1.0 + ev_cov),
+                })
+
+        prob_ml_dog = 1.0 - prob_ml_fav
+        ev_ml_dog = (prob_ml_dog * momio_dog_ml) - 1.0
+        if 1.40 <= momio_dog_ml <= 2.00 and prob_ml_dog >= 0.57 and ev_ml_dog >= (ev_minimo + 0.01):
             candidatos_lado.append({
-                "tipo": etiqueta,
-                "texto": f"{dog_casa} Hándicap (+{linea_dog_eval:.1f}) @ {momio_eval:.2f}",
-                "detalle": f"Prob. cubrir {prob_cov*100:.1f}% · EV +{ev_cov*100:.1f}% (Casa fav: {fav_casa} {spread_fav:+.1f})",
-                "prob": prob_cov,
-                "ev": ev_cov,
-                "momio": momio_eval,
-                "score": prob_cov * (1.0 + ev_cov),
+                "tipo": "Underdog Moneyline",
+                "texto": f"{dog_casa} a Ganar (ML) @ {momio_dog_ml:.2f}",
+                "detalle": f"Prob. modelo {prob_ml_dog*100:.1f}% · EV +{ev_ml_dog*100:.1f}%",
+                "prob": prob_ml_dog,
+                "ev": ev_ml_dog,
+                "momio": momio_dog_ml,
+                "score": prob_ml_dog * (1.0 + ev_ml_dog),
             })
-
-    prob_ml_dog = 1.0 - prob_ml_fav
-    ev_ml_dog = (prob_ml_dog * momio_dog_ml) - 1.0
-    if 1.40 <= momio_dog_ml <= 2.00 and prob_ml_dog >= 0.57 and ev_ml_dog >= (ev_minimo + 0.01):
-        candidatos_lado.append({
-            "tipo": "Underdog Moneyline",
-            "texto": f"{dog_casa} a Ganar (ML) @ {momio_dog_ml:.2f}",
-            "detalle": f"Prob. modelo {prob_ml_dog*100:.1f}% · EV +{ev_ml_dog*100:.1f}%",
-            "prob": prob_ml_dog,
-            "ev": ev_ml_dog,
-            "momio": momio_dog_ml,
-            "score": prob_ml_dog * (1.0 + ev_ml_dog),
-        })
 
     candidatos_lado.sort(key=lambda x: x["score"], reverse=True)
 
@@ -1025,17 +1046,19 @@ def generar_recomendacion_corta(
     memoria_aprendizaje,
     estilo_dominante="Equilibrado",
     nlp_resumen="",
+    tiene_spread_real=False,
 ):
     candidatos_lado, mejor_total, fav_casa, spread_fav = evaluar_oportunidades_financieras(
         local, visitante, margen_proyectado, promedio_simulado, linea_apuesta,
         tiene_odds_reales, spread_local, momio_ml_local, momio_ml_visita,
-        momio_spread_local, momio_spread_visita, memoria_aprendizaje, estilo_dominante
+        momio_spread_local, momio_spread_visita, memoria_aprendizaje,
+        estilo_dominante=estilo_dominante, tiene_spread_real=tiene_spread_real
     )
 
     margen_abs = abs(margen_proyectado)
+    etiqueta_linea = f"Línea casa: <b>{fav_casa} ({spread_fav:+.1f})</b>" if tiene_spread_real else f"Línea est. modelo: <b>{fav_casa} ({spread_fav:+.1f})</b>"
     lineas = [
-        f"• <b>Análisis:</b> Modelo proyecta <b>{pred_ganador}</b> (+{margen_abs:.1f} pts) · "
-        f"Línea casa: <b>{fav_casa} ({spread_fav:+.1f})</b>."
+        f"• <b>Análisis:</b> Modelo proyecta <b>{pred_ganador}</b> (+{margen_abs:.1f} pts) · {etiqueta_linea}."
     ]
 
     mejor_pick_parley = None
@@ -1048,7 +1071,7 @@ def generar_recomendacion_corta(
         )
     else:
         lineas.append(
-            "🛑 <b>Veredicto Lado:</b> Sin ventaja matemática o momios fuera de rango (1.20–2.00 ML / 1.40–2.00 Hándicap). <i>Evitar lado.</i>"
+            "🛑 <b>Veredicto Lado:</b> Sin ventaja matemática o momios fuera de rango (1.25–2.00 ML / 1.45–2.15 Hándicap). <i>Evitar lado.</i>"
         )
 
     if mejor_total:
@@ -1071,6 +1094,7 @@ def simular_monte_carlo_con_rotacion(partido, pesos_optimos, memoria_aprendizaje
     stats_vis = partido["stats_vis"]
     linea_apuesta = partido["linea"]
     tiene_odds_reales = partido.get("tiene_odds_reales", False)
+    tiene_spread_real = partido.get("tiene_spread_real", False)
     spread_local = partido.get("spread_local", 0.0)
     momio_ml_local = partido.get("momio_ml_local", 1.85)
     momio_ml_visita = partido.get("momio_ml_visita", 1.95)
@@ -1129,6 +1153,7 @@ def simular_monte_carlo_con_rotacion(partido, pesos_optimos, memoria_aprendizaje
         memoria_aprendizaje,
         estilo_dominante=estilo_dominante,
         nlp_resumen=nlp_resumen,
+        tiene_spread_real=tiene_spread_real,
     )
 
     if mejor_pick_parley and mejor_pick_parley["prob"] >= 0.65:
