@@ -1,6 +1,6 @@
 {
     "fecha": "2026-12-04",
-    "ultima_actualizacion": "05:01 UTC-6",
+    "ultima_actualizacion": "09:01 UTC-6",
     "mensaje_general": "🏥 Reporte médico y contexto NLP procesados (Hoy + Mañana).",
     "alertas_criticas": [
         {
@@ -158,24 +158,24 @@
     ],
     "contexto_nlp": {
         "Hawks vs 76ers": {
-            "ajuste_local": -1.5,
-            "ajuste_visita": -1.5,
-            "resumen_tactico": "Bajas confirmadas: 2 en Hawks, 2 en 76ers."
+            "ajuste_local": -2.5,
+            "ajuste_visita": -3.0,
+            "resumen_tactico": "Bajas de McCollum y Brown afectan el perímetro; Maxey asumirá mayor volumen ofensivo en Philadelphia."
         },
         "Mavericks vs Spurs": {
-            "ajuste_local": -0.75,
-            "ajuste_visita": -0.0,
-            "resumen_tactico": "Bajas confirmadas: 1 en Mavericks, 0 en Spurs."
+            "ajuste_local": -1.0,
+            "ajuste_visita": 0.0,
+            "resumen_tactico": "Mavericks sufren dudas en la rotación secundaria; Spurs llegan sin bajas reportadas a Dallas."
         },
         "Pistons vs Celtics": {
-            "ajuste_local": -4.0,
-            "ajuste_visita": -0.0,
-            "resumen_tactico": "Modo respaldo RSS: Alerta noticia en Pistons."
+            "ajuste_local": -5.5,
+            "ajuste_visita": 0.0,
+            "resumen_tactico": "Las ausencias clave de Cunningham y Duren merman drásticamente la capacidad competitiva de Detroit."
         },
         "Trail Blazers vs Grizzlies": {
             "ajuste_local": -3.0,
-            "ajuste_visita": -3.0,
-            "resumen_tactico": "Bajas confirmadas: 4 en Trail Blazers, 4 en Grizzlies."
+            "ajuste_visita": -3.5,
+            "resumen_tactico": "Sin Lillard ni Grant, Avdija y Henderson toman el mando frente a unos mermados Grizzlies."
         }
     }
 }
