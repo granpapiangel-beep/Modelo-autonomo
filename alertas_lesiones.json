@@ -1,6 +1,6 @@
 {
     "fecha": "2026-12-04",
-    "ultima_actualizacion": "09:01 UTC-6",
+    "ultima_actualizacion": "17:26 UTC-6",
     "mensaje_general": "🏥 Reporte médico y contexto NLP procesados (Hoy + Mañana).",
     "alertas_criticas": [
         {
@@ -60,28 +60,28 @@
             "impacto_simulador": "-0.3 pts"
         },
         {
-            "jugador": "Jalen Duren",
+            "jugador": "Ebuka Okorie",
             "equipo": "Pistons",
             "estatus": "OUT",
-            "motivo": "Esguince",
-            "fecha_regreso": "2026-12-13",
-            "impacto_simulador": "-3.2 pts"
+            "motivo": "Distensión muscular",
+            "fecha_regreso": "2026-12-05",
+            "impacto_simulador": "-0.6 pts"
         },
         {
             "jugador": "Cade Cunningham",
             "equipo": "Pistons",
             "estatus": "OUT",
             "motivo": "Lesión de rodilla",
-            "fecha_regreso": "2026-12-05",
+            "fecha_regreso": "2026-12-13",
             "impacto_simulador": "-6.4 pts"
         },
         {
-            "jugador": "Ebuka Okorie",
+            "jugador": "Jalen Duren",
             "equipo": "Pistons",
             "estatus": "OUT",
-            "motivo": "Distensión muscular",
+            "motivo": "Esguince",
             "fecha_regreso": "2026-12-13",
-            "impacto_simulador": "-0.6 pts"
+            "impacto_simulador": "-3.2 pts"
         },
         {
             "jugador": "Taurean Prince",
@@ -159,23 +159,23 @@
     "contexto_nlp": {
         "Hawks vs 76ers": {
             "ajuste_local": -2.5,
-            "ajuste_visita": -3.0,
-            "resumen_tactico": "Bajas de McCollum y Brown afectan el perímetro; Maxey asumirá mayor volumen ofensivo en Philadelphia."
+            "ajuste_visita": -2.0,
+            "resumen_tactico": "Ausencias de McCollum y Jaylen Brown recortan anotación perimetral; Maxey y Embiid lideran a Philadelphia."
         },
         "Mavericks vs Spurs": {
             "ajuste_local": -1.0,
-            "ajuste_visita": 0.0,
-            "resumen_tactico": "Mavericks sufren dudas en la rotación secundaria; Spurs llegan sin bajas reportadas a Dallas."
+            "ajuste_visita": 1.0,
+            "resumen_tactico": "Spurs llegan saludables liderados por Wembanyama; Mavericks lidian con dudas en su profundidad perimetral."
         },
         "Pistons vs Celtics": {
             "ajuste_local": -5.5,
-            "ajuste_visita": 0.0,
-            "resumen_tactico": "Las ausencias clave de Cunningham y Duren merman drásticamente la capacidad competitiva de Detroit."
+            "ajuste_visita": 1.0,
+            "resumen_tactico": "Bajas críticas de Cunningham y Duren destruyen la generación ofensiva y presencia interior de Detroit."
         },
         "Trail Blazers vs Grizzlies": {
-            "ajuste_local": -3.0,
+            "ajuste_local": -2.0,
             "ajuste_visita": -3.5,
-            "resumen_tactico": "Sin Lillard ni Grant, Avdija y Henderson toman el mando frente a unos mermados Grizzlies."
+            "resumen_tactico": "Ambos mermados por lesiones; Portland mantiene ritmo anotador con Henderson y Avdija ante bajas de Memphis."
         }
     }
 }
