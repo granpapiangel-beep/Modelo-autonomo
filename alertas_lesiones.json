@@ -1,8 +1,16 @@
 {
     "fecha": "2026-12-03",
-    "ultima_actualizacion": "15:29 UTC-6",
+    "ultima_actualizacion": "21:25 UTC-6",
     "mensaje_general": "🏥 Reporte médico y contexto NLP procesados (Hoy + Mañana).",
     "alertas_criticas": [
+        {
+            "jugador": "Pelle Larsson",
+            "equipo": "Heat",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Esguince",
+            "fecha_regreso": "2026-12-07",
+            "impacto_simulador": "-0.6 pts"
+        },
         {
             "jugador": "Justin Champagnie",
             "equipo": "Wizards",
@@ -26,14 +34,6 @@
             "motivo": "Lesión de mano",
             "fecha_regreso": "2026-12-13",
             "impacto_simulador": "-4.4 pts"
-        },
-        {
-            "jugador": "James Harden",
-            "equipo": "Cavaliers",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Enfermedad / Indispuesto",
-            "fecha_regreso": "2026-12-03",
-            "impacto_simulador": "-1.0 pts"
         },
         {
             "jugador": "Norchad Omier",
@@ -132,35 +132,11 @@
             "impacto_simulador": "-3.6 pts"
         },
         {
-            "jugador": "Joel Embiid",
-            "equipo": "76ers",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Lesión de pie",
-            "fecha_regreso": "2026-12-04",
-            "impacto_simulador": "-1.0 pts"
-        },
-        {
-            "jugador": "Dominick Barlow",
-            "equipo": "76ers",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Dolor de espalda",
-            "fecha_regreso": "2026-12-04",
-            "impacto_simulador": "-0.6 pts"
-        },
-        {
-            "jugador": "LeBron James",
-            "equipo": "76ers",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Dolor de espalda",
-            "fecha_regreso": "2026-12-04",
-            "impacto_simulador": "-0.9 pts"
-        },
-        {
             "jugador": "Dean Wade",
             "equipo": "76ers",
             "estatus": "OUT",
             "motivo": "Molestia en isquiotibiales",
-            "fecha_regreso": "2026-12-04",
+            "fecha_regreso": "2026-12-08",
             "impacto_simulador": "-1.1 pts"
         },
         {
@@ -168,7 +144,7 @@
             "equipo": "76ers",
             "estatus": "OUT",
             "motivo": "Molestia en isquiotibiales",
-            "fecha_regreso": "2026-12-04",
+            "fecha_regreso": "2026-12-08",
             "impacto_simulador": "-5.4 pts"
         },
         {
@@ -192,43 +168,35 @@
             "equipo": "Mavericks",
             "estatus": "OUT",
             "motivo": "Distensión muscular",
-            "fecha_regreso": "2026-12-14",
-            "impacto_simulador": "-0.3 pts"
-        },
-        {
-            "jugador": "Stephon Castle",
-            "equipo": "Spurs",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Molestia en cadera",
             "fecha_regreso": "2026-12-04",
-            "impacto_simulador": "-0.8 pts"
+            "impacto_simulador": "-0.3 pts"
         }
     ],
     "contexto_nlp": {
         "Heat vs Wizards": {
-            "ajuste_local": 0.0,
-            "ajuste_visita": -2.0,
-            "resumen_tactico": "Wizards sin Justin Champagnie busca frenar a los Heat."
+            "ajuste_local": 2.0,
+            "ajuste_visita": -1.5,
+            "resumen_tactico": "Heat con racha ganadora y gran actuación de Giannis; Wizards mermados por bajas."
         },
         "Bulls vs Cavaliers": {
-            "ajuste_local": -3.5,
+            "ajuste_local": -3.0,
             "ajuste_visita": -4.0,
-            "resumen_tactico": "Bulls sin Powell y Wilson; Cavaliers sin Harden, Mobley y Omier."
+            "resumen_tactico": "Bulls sin Powell ni Wilson; Cavaliers sufren múltiples bajas importantes como Mobley."
         },
         "Trail Blazers vs Jazz": {
             "ajuste_local": -4.0,
             "ajuste_visita": -5.0,
-            "resumen_tactico": "Blazers con múltiples bajas importantes; Jazz sin Markkanen, Jackson Jr. y Green."
+            "resumen_tactico": "Blazers sin Lillard y Williams; Jazz severamente debilitados sin Markkanen ni Jackson Jr."
         },
         "Hawks vs 76ers": {
-            "ajuste_local": -2.5,
+            "ajuste_local": -2.0,
             "ajuste_visita": -3.5,
-            "resumen_tactico": "76ers con varias dudas y bajas de peso; Hawks sin McCollum."
+            "resumen_tactico": "Hawks sin McCollum; 76ers lideran el Este pero afrontan el duelo sin Jaylen Brown."
         },
         "Mavericks vs Spurs": {
-            "ajuste_local": -1.5,
-            "ajuste_visita": -1.0,
-            "resumen_tactico": "Duelo clave del grupo; Mavericks y Spurs lidilan con molestias en jugadores clave."
+            "ajuste_local": -1.0,
+            "ajuste_visita": 3.0,
+            "resumen_tactico": "Spurs brillan en la cima del Oeste; Mavericks con dudas físicas en Sasser y Martin."
         }
     }
 }
