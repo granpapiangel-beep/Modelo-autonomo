@@ -1,120 +1,8 @@
 {
-    "fecha": "2026-12-03",
-    "ultima_actualizacion": "21:25 UTC-6",
+    "fecha": "2026-12-04",
+    "ultima_actualizacion": "05:01 UTC-6",
     "mensaje_general": "🏥 Reporte médico y contexto NLP procesados (Hoy + Mañana).",
     "alertas_criticas": [
-        {
-            "jugador": "Pelle Larsson",
-            "equipo": "Heat",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Esguince",
-            "fecha_regreso": "2026-12-07",
-            "impacto_simulador": "-0.6 pts"
-        },
-        {
-            "jugador": "Justin Champagnie",
-            "equipo": "Wizards",
-            "estatus": "OUT",
-            "motivo": "No especificado",
-            "fecha_regreso": "2027-02-25",
-            "impacto_simulador": "-1.8 pts"
-        },
-        {
-            "jugador": "Norman Powell",
-            "equipo": "Bulls",
-            "estatus": "OUT",
-            "motivo": "Distensión muscular",
-            "fecha_regreso": "2026-12-10",
-            "impacto_simulador": "-5.4 pts"
-        },
-        {
-            "jugador": "Caleb Wilson",
-            "equipo": "Bulls",
-            "estatus": "OUT",
-            "motivo": "Lesión de mano",
-            "fecha_regreso": "2026-12-13",
-            "impacto_simulador": "-4.4 pts"
-        },
-        {
-            "jugador": "Norchad Omier",
-            "equipo": "Cavaliers",
-            "estatus": "OUT",
-            "motivo": "Cirugía / Recuperación",
-            "fecha_regreso": "2027-01-13",
-            "impacto_simulador": "-0.8 pts"
-        },
-        {
-            "jugador": "Evan Mobley",
-            "equipo": "Cavaliers",
-            "estatus": "OUT",
-            "motivo": "Esguince",
-            "fecha_regreso": "2026-12-10",
-            "impacto_simulador": "-4.1 pts"
-        },
-        {
-            "jugador": "Robert Williams III",
-            "equipo": "Trail Blazers",
-            "estatus": "OUT",
-            "motivo": "Enfermedad / Indispuesto",
-            "fecha_regreso": "2026-12-05",
-            "impacto_simulador": "-1.8 pts"
-        },
-        {
-            "jugador": "Yang Hansen",
-            "equipo": "Trail Blazers",
-            "estatus": "OUT",
-            "motivo": "Esguince",
-            "fecha_regreso": "2026-12-05",
-            "impacto_simulador": "-1.0 pts"
-        },
-        {
-            "jugador": "Damian Lillard",
-            "equipo": "Trail Blazers",
-            "estatus": "OUT",
-            "motivo": "Molestia muscular",
-            "fecha_regreso": "2026-12-05",
-            "impacto_simulador": "-5.1 pts"
-        },
-        {
-            "jugador": "Vit Krejci",
-            "equipo": "Trail Blazers",
-            "estatus": "OUT",
-            "motivo": "Lesión de tobillo",
-            "fecha_regreso": "2027-01-12",
-            "impacto_simulador": "-0.7 pts"
-        },
-        {
-            "jugador": "Josh Green",
-            "equipo": "Jazz",
-            "estatus": "OUT",
-            "motivo": "Esguince",
-            "fecha_regreso": "2026-12-06",
-            "impacto_simulador": "-1.1 pts"
-        },
-        {
-            "jugador": "Svi Mykhailiuk",
-            "equipo": "Jazz",
-            "estatus": "OUT",
-            "motivo": "Distensión muscular",
-            "fecha_regreso": "2026-12-06",
-            "impacto_simulador": "-2.0 pts"
-        },
-        {
-            "jugador": "Lauri Markkanen",
-            "equipo": "Jazz",
-            "estatus": "OUT",
-            "motivo": "Fracture",
-            "fecha_regreso": "2027-01-04",
-            "impacto_simulador": "-5.0 pts"
-        },
-        {
-            "jugador": "Jaren Jackson Jr.",
-            "equipo": "Jazz",
-            "estatus": "OUT",
-            "motivo": "No especificado",
-            "fecha_regreso": "2026-12-14",
-            "impacto_simulador": "-4.1 pts"
-        },
         {
             "jugador": "Asa Newell",
             "equipo": "Hawks",
@@ -170,33 +58,124 @@
             "motivo": "Distensión muscular",
             "fecha_regreso": "2026-12-04",
             "impacto_simulador": "-0.3 pts"
+        },
+        {
+            "jugador": "Jalen Duren",
+            "equipo": "Pistons",
+            "estatus": "OUT",
+            "motivo": "Esguince",
+            "fecha_regreso": "2026-12-13",
+            "impacto_simulador": "-3.2 pts"
+        },
+        {
+            "jugador": "Cade Cunningham",
+            "equipo": "Pistons",
+            "estatus": "OUT",
+            "motivo": "Lesión de rodilla",
+            "fecha_regreso": "2026-12-05",
+            "impacto_simulador": "-6.4 pts"
+        },
+        {
+            "jugador": "Ebuka Okorie",
+            "equipo": "Pistons",
+            "estatus": "OUT",
+            "motivo": "Distensión muscular",
+            "fecha_regreso": "2026-12-13",
+            "impacto_simulador": "-0.6 pts"
+        },
+        {
+            "jugador": "Taurean Prince",
+            "equipo": "Pistons",
+            "estatus": "OUT",
+            "motivo": "Cirugía / Recuperación",
+            "fecha_regreso": "2026-12-26",
+            "impacto_simulador": "-0.5 pts"
+        },
+        {
+            "jugador": "Robert Williams III",
+            "equipo": "Trail Blazers",
+            "estatus": "OUT",
+            "motivo": "Enfermedad / Indispuesto",
+            "fecha_regreso": "2026-12-05",
+            "impacto_simulador": "-1.8 pts"
+        },
+        {
+            "jugador": "Yang Hansen",
+            "equipo": "Trail Blazers",
+            "estatus": "OUT",
+            "motivo": "Esguince",
+            "fecha_regreso": "2026-12-05",
+            "impacto_simulador": "-1.0 pts"
+        },
+        {
+            "jugador": "Damian Lillard",
+            "equipo": "Trail Blazers",
+            "estatus": "OUT",
+            "motivo": "Molestia muscular",
+            "fecha_regreso": "2026-12-05",
+            "impacto_simulador": "-5.1 pts"
+        },
+        {
+            "jugador": "Vit Krejci",
+            "equipo": "Trail Blazers",
+            "estatus": "OUT",
+            "motivo": "Lesión de tobillo",
+            "fecha_regreso": "2027-01-12",
+            "impacto_simulador": "-0.7 pts"
+        },
+        {
+            "jugador": "Scotty Pippen Jr.",
+            "equipo": "Grizzlies",
+            "estatus": "OUT",
+            "motivo": "Molestia muscular",
+            "fecha_regreso": "2026-12-12",
+            "impacto_simulador": "-0.5 pts"
+        },
+        {
+            "jugador": "Cameron Boozer",
+            "equipo": "Grizzlies",
+            "estatus": "OUT",
+            "motivo": "Esguince",
+            "fecha_regreso": "2026-12-21",
+            "impacto_simulador": "-4.3 pts"
+        },
+        {
+            "jugador": "Jerami Grant",
+            "equipo": "Grizzlies",
+            "estatus": "OUT",
+            "motivo": "No especificado",
+            "fecha_regreso": "2026-12-12",
+            "impacto_simulador": "-2.7 pts"
+        },
+        {
+            "jugador": "GG Jackson",
+            "equipo": "Grizzlies",
+            "estatus": "OUT",
+            "motivo": "Cirugía / Recuperación",
+            "fecha_regreso": "2027-01-18",
+            "impacto_simulador": "-1.9 pts"
         }
     ],
     "contexto_nlp": {
-        "Heat vs Wizards": {
-            "ajuste_local": 2.0,
-            "ajuste_visita": -1.5,
-            "resumen_tactico": "Heat con racha ganadora y gran actuación de Giannis; Wizards mermados por bajas."
-        },
-        "Bulls vs Cavaliers": {
-            "ajuste_local": -3.0,
-            "ajuste_visita": -4.0,
-            "resumen_tactico": "Bulls sin Powell ni Wilson; Cavaliers sufren múltiples bajas importantes como Mobley."
-        },
-        "Trail Blazers vs Jazz": {
-            "ajuste_local": -4.0,
-            "ajuste_visita": -5.0,
-            "resumen_tactico": "Blazers sin Lillard y Williams; Jazz severamente debilitados sin Markkanen ni Jackson Jr."
-        },
         "Hawks vs 76ers": {
-            "ajuste_local": -2.0,
-            "ajuste_visita": -3.5,
-            "resumen_tactico": "Hawks sin McCollum; 76ers lideran el Este pero afrontan el duelo sin Jaylen Brown."
+            "ajuste_local": -1.5,
+            "ajuste_visita": -1.5,
+            "resumen_tactico": "Bajas confirmadas: 2 en Hawks, 2 en 76ers."
         },
         "Mavericks vs Spurs": {
-            "ajuste_local": -1.0,
-            "ajuste_visita": 3.0,
-            "resumen_tactico": "Spurs brillan en la cima del Oeste; Mavericks con dudas físicas en Sasser y Martin."
+            "ajuste_local": -0.75,
+            "ajuste_visita": -0.0,
+            "resumen_tactico": "Bajas confirmadas: 1 en Mavericks, 0 en Spurs."
+        },
+        "Pistons vs Celtics": {
+            "ajuste_local": -4.0,
+            "ajuste_visita": -0.0,
+            "resumen_tactico": "Modo respaldo RSS: Alerta noticia en Pistons."
+        },
+        "Trail Blazers vs Grizzlies": {
+            "ajuste_local": -3.0,
+            "ajuste_visita": -3.0,
+            "resumen_tactico": "Bajas confirmadas: 4 en Trail Blazers, 4 en Grizzlies."
         }
     }
 }
