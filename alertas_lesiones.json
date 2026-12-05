@@ -1,8 +1,16 @@
 {
     "fecha": "2026-12-04",
-    "ultima_actualizacion": "17:26 UTC-6",
+    "ultima_actualizacion": "21:32 UTC-6",
     "mensaje_general": "🏥 Reporte médico y contexto NLP procesados (Hoy + Mañana).",
     "alertas_criticas": [
+        {
+            "jugador": "Luguentz Dort",
+            "equipo": "Hawks",
+            "estatus": "OUT",
+            "motivo": "Contusión / Golpe",
+            "fecha_regreso": "2026-12-12",
+            "impacto_simulador": "-2.2 pts"
+        },
         {
             "jugador": "Asa Newell",
             "equipo": "Hawks",
@@ -38,26 +46,26 @@
         {
             "jugador": "Marcus Sasser",
             "equipo": "Mavericks",
-            "estatus": "DAY-TO-DAY",
+            "estatus": "OUT",
             "motivo": "Leg",
-            "fecha_regreso": "2026-12-04",
-            "impacto_simulador": "-0.3 pts"
+            "fecha_regreso": "2026-12-14",
+            "impacto_simulador": "-1.4 pts"
         },
         {
             "jugador": "Caleb Martin",
             "equipo": "Mavericks",
-            "estatus": "DAY-TO-DAY",
+            "estatus": "OUT",
             "motivo": "Esguince",
-            "fecha_regreso": "2026-12-04",
-            "impacto_simulador": "-0.3 pts"
+            "fecha_regreso": "2026-12-14",
+            "impacto_simulador": "-1.5 pts"
         },
         {
-            "jugador": "Tobi Lawal",
+            "jugador": "Sergio de Larrea",
             "equipo": "Mavericks",
             "estatus": "OUT",
             "motivo": "Distensión muscular",
-            "fecha_regreso": "2026-12-04",
-            "impacto_simulador": "-0.3 pts"
+            "fecha_regreso": "2026-12-14",
+            "impacto_simulador": "-1.3 pts"
         },
         {
             "jugador": "Ebuka Okorie",
@@ -92,6 +100,14 @@
             "impacto_simulador": "-0.5 pts"
         },
         {
+            "jugador": "Yang Hansen",
+            "equipo": "Trail Blazers",
+            "estatus": "OUT",
+            "motivo": "Esguince",
+            "fecha_regreso": "2026-12-12",
+            "impacto_simulador": "-1.0 pts"
+        },
+        {
             "jugador": "Robert Williams III",
             "equipo": "Trail Blazers",
             "estatus": "OUT",
@@ -100,19 +116,19 @@
             "impacto_simulador": "-1.8 pts"
         },
         {
-            "jugador": "Yang Hansen",
+            "jugador": "Jrue Holiday",
             "equipo": "Trail Blazers",
-            "estatus": "OUT",
-            "motivo": "Esguince",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Molestia muscular",
             "fecha_regreso": "2026-12-05",
-            "impacto_simulador": "-1.0 pts"
+            "impacto_simulador": "-0.6 pts"
         },
         {
             "jugador": "Damian Lillard",
             "equipo": "Trail Blazers",
             "estatus": "OUT",
             "motivo": "Molestia muscular",
-            "fecha_regreso": "2026-12-05",
+            "fecha_regreso": "2026-12-12",
             "impacto_simulador": "-5.1 pts"
         },
         {
@@ -158,24 +174,24 @@
     ],
     "contexto_nlp": {
         "Hawks vs 76ers": {
-            "ajuste_local": -2.5,
-            "ajuste_visita": -2.0,
-            "resumen_tactico": "Ausencias de McCollum y Jaylen Brown recortan anotación perimetral; Maxey y Embiid lideran a Philadelphia."
+            "ajuste_local": -2.0,
+            "ajuste_visita": -2.5,
+            "resumen_tactico": "Bajas clave de McCollum y Brown; Maxey y LeBron lideran la ofensiva frente a Atlanta mermada."
         },
         "Mavericks vs Spurs": {
-            "ajuste_local": -1.0,
+            "ajuste_local": -1.5,
             "ajuste_visita": 1.0,
-            "resumen_tactico": "Spurs llegan saludables liderados por Wembanyama; Mavericks lidian con dudas en su profundidad perimetral."
+            "resumen_tactico": "Dallas pierde profundidad en el perímetro; San Antonio llega saludable con Wembanyama en plenitud."
         },
         "Pistons vs Celtics": {
             "ajuste_local": -5.5,
-            "ajuste_visita": 1.0,
-            "resumen_tactico": "Bajas críticas de Cunningham y Duren destruyen la generación ofensiva y presencia interior de Detroit."
+            "ajuste_visita": 1.5,
+            "resumen_tactico": "Detroit sin Cunningham ni Duren pierde generación ofensiva ante unos Celtics completos y superiores."
         },
         "Trail Blazers vs Grizzlies": {
-            "ajuste_local": -2.0,
+            "ajuste_local": -3.0,
             "ajuste_visita": -3.5,
-            "resumen_tactico": "Ambos mermados por lesiones; Portland mantiene ritmo anotador con Henderson y Avdija ante bajas de Memphis."
+            "resumen_tactico": "Múltiples bajas en ambos lados; Portland y Memphis dependerán del protagonismo de sus jugadores secundarios."
         }
     }
 }
