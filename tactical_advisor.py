@@ -128,37 +128,69 @@ def construir_parley_seguro(
     for _, row in matchups.iterrows():
         local = str(row.get("Local", "")).strip()
         visitante = str(row.get("Visitante", "")).strip()
+        partido = f"{local} vs {visitante}"
         semaforo = str(row.get("Semaforo_Ganador", "")).upper()
-        if "ROJO" in semaforo:
-            continue
 
-        pick = str(row.get("Parley_Pick", "")).strip()
-        prob = _numero(row.get("Parley_Prob"), 0.0)
-        ev = _numero(row.get("Parley_EV"), 0.0)
-        tipo = str(row.get("Parley_Tipo", "")).strip()
-        detalle = str(row.get("Parley_Detalle", "")).strip()
+        if "ROJO" not in semaforo:
+            pick = str(row.get("Parley_Pick", "")).strip()
+            prob = _numero(row.get("Parley_Prob"), 0.0)
+            ev = _numero(row.get("Parley_EV"), 0.0)
+            tipo = str(row.get("Parley_Tipo", "")).strip()
+            detalle = str(row.get("Parley_Detalle", "")).strip()
 
-        if pick and prob >= 58.0 and ev >= 2.0:
-            es_total = "total" in tipo.lower() or "over" in pick.lower() or "under" in pick.lower()
-            candidatos.append({
-                "partido": f"{local} vs {visitante}",
-                "seleccion": f"{pick} ({tipo})" if tipo else pick,
-                "confianza": round(prob, 1),
-                "tipo": tipo or "Pick EV+",
-                "es_total": es_total,
-                "razon": detalle,
-                "score": prob + (ev * 0.8) + (0.0 if es_total else 12.0),
-            })
+            if pick and prob >= 58.0 and ev >= 1.5:
+                tipo_low = tipo.lower()
+                if "moneyline" in tipo_low or "(ml)" in pick.lower():
+                    mercado = "ML"
+                elif "total" in tipo_low or "altas" in pick.lower() or "bajas" in pick.lower():
+                    mercado = "TOTAL"
+                else:
+                    mercado = "SPREAD"
+
+                candidatos.append({
+                    "partido": partido,
+                    "seleccion": f"{pick} ({tipo})" if tipo else pick,
+                    "confianza": round(prob, 1),
+                    "tipo": tipo or "Pick EV+",
+                    "mercado": mercado,
+                    "razon": detalle,
+                    "score": prob + (ev * 0.8) + (10.0 if mercado in ("ML", "SPREAD") else 4.0),
+                })
+
+        rec = str(row.get("Recomendacion_Autonoma", "")).strip()
+        m_tot = re.search(
+            r"Alternativa Totales[^:]*:\s*<b>([^<]+)</b>\s*\[([^\]]+)\]",
+            rec,
+            flags=re.IGNORECASE,
+        )
+        if m_tot and not any(c["partido"] == partido and c["mercado"] == "TOTAL" for c in candidatos):
+            texto_tot = m_tot.group(1).strip()
+            det_tot = m_tot.group(2).strip()
+            m_prob = re.search(r"Prob\.\s*([0-9]+(?:\.[0-9]+)?)%", det_tot)
+            prob_tot = float(m_prob.group(1)) if m_prob else 63.0
+            if prob_tot >= 60.0:
+                candidatos.append({
+                    "partido": partido,
+                    "seleccion": f"{texto_tot} (Totales)",
+                    "confianza": round(prob_tot, 1),
+                    "tipo": "Totales",
+                    "mercado": "TOTAL",
+                    "razon": det_tot,
+                    "score": prob_tot + 6.0,
+                })
 
     candidatos.sort(key=lambda item: item["score"], reverse=True)
     parley: list[dict[str, Any]] = []
-    totales = 0
+    mercados_por_partido: dict[str, set[str]] = {}
+
     for item in candidatos:
-        if item["es_total"] and totales >= 1:
+        p = item["partido"]
+        m = item["mercado"]
+        usados = mercados_por_partido.setdefault(p, set())
+        if m in usados or len(usados) >= 2:
             continue
         parley.append(item)
-        if item["es_total"]:
-            totales += 1
+        usados.add(m)
         if len(parley) >= max_picks:
             break
     return parley
@@ -178,8 +210,8 @@ def _extraer_con_gemini_vision(img: Image.Image, api_key: str) -> str:
 
     prompt = (
         "Extrae TODAS Y CADA UNA de las selecciones de apuestas de esta captura de parley NBA "
-        "(si un mismo partido tiene 2 selecciones como Total y Spread, escribe 2 líneas separadas). "
-        "Por cada selección escribe una sola línea con este formato exacto:\n"
+        "(si un mismo partido tiene 2 selecciones como Total y Spread o Total y Moneyline, escribe 2 líneas separadas). "
+        "Por cada selección escribe una sola línea sin saltos de línea internos con este formato exacto:\n"
         "EQUIPO_O_PARTIDO | TIPO (SPREAD / TEAM_TOTAL / TOTAL_PARTIDO / MONEYLINE) | SELECCION_Y_LINEA\n"
         "Ejemplo:\n"
         "BOS vs DET | TOTAL_PARTIDO | Menos 209.5\n"
@@ -261,8 +293,9 @@ def _analizar_bloque_apuesta(
     texto_bloque = " | ".join(bloque_lineas)
     bn = _norm(texto_bloque)
 
-    # Identificar equipo objetivo en la selección (ignorar el encabezado "BOS vs DET" si viene con "|")
-    parte_eval = texto_bloque.split("|")[-1] if "|" in texto_bloque else texto_bloque
+    partes = [p.strip() for p in texto_bloque.split("|") if p.strip()]
+    parte_tipo = _norm(partes[1]) if len(partes) >= 3 else bn
+    parte_eval = partes[-1] if partes else texto_bloque
     pn = _norm(parte_eval)
 
     tiene_loc = any(v in pn for v in _variantes_equipo(local) if len(v) >= 4)
@@ -273,7 +306,11 @@ def _analizar_bloque_apuesta(
 
     equipo_objetivo = local if (tiene_loc and not tiene_vis) else (visitante if (tiene_vis and not tiene_loc) else "")
 
-    es_spread = "spread" in bn or "handicap" in bn or bool(re.search(r"[+-]\d+(?:[.,]\d+)?", parte_eval))
+    es_spread = (
+        "spread" in parte_tipo
+        or "handicap" in parte_tipo
+        or bool(re.search(r"[+-]\d+(?:[.,]\d+)?", parte_eval))
+    )
     es_mas = bool(re.search(r"\b(mas|over)\b|\+", pn)) and not es_spread
     es_menos = bool(re.search(r"\b(menos|under)\b", pn))
 
@@ -291,7 +328,7 @@ def _analizar_bloque_apuesta(
     alerta_baja = f" · ⚠️ Bajas: {', '.join(bajas)}" if bajas else ""
 
     # 1. PUNTOS TOTALES DE UN SOLO EQUIPO (Team Total: 75 a 155)
-    if np.isfinite(valor_linea) and 75.0 <= abs(valor_linea) <= 155.0 and (es_mas or es_menos or "team total" in bn or "puntos totales" in bn):
+    if np.isfinite(valor_linea) and 75.0 <= abs(valor_linea) <= 155.0 and (es_mas or es_menos or "team total" in parte_tipo or "puntos totales" in bn):
         linea_eq = abs(valor_linea)
         eq_eval = equipo_objetivo or local
         proy_eq = proy_local if eq_eval == local else proy_visita
@@ -361,7 +398,18 @@ def auditar_parley_desde_texto(
     """Audita CADA selección del boleto por separado (incluyendo múltiples picks SGP en el mismo partido)."""
     del historico
     texto_norm = _norm(texto_ocr)
-    lineas_raw = [linea.strip() for linea in texto_ocr.splitlines() if linea.strip()]
+
+    # Reconstruir líneas estructuradas con "|" si Gemini Vision insertó saltos de línea en medio
+    lineas_raw: list[str] = []
+    for raw_l in texto_ocr.splitlines():
+        l_clean = raw_l.strip()
+        if not l_clean:
+            continue
+        if "|" not in l_clean and lineas_raw and "|" in lineas_raw[-1]:
+            lineas_raw[-1] = f"{lineas_raw[-1]} {l_clean}"
+        else:
+            lineas_raw.append(l_clean)
+
     diagnosticos: list[dict[str, str]] = []
 
     equipos_lesionados: dict[str, list[str]] = {}
@@ -444,7 +492,6 @@ def auditar_parley_desde_texto(
                     if b not in bajas:
                         bajas.append(b)
 
-        # Buscar todas las líneas individuales de apuesta asociadas a este partido
         sub_bloques: list[list[str]] = []
         en_partido = False
         for idx, l_txt in enumerate(lineas_raw):
@@ -455,7 +502,6 @@ def auditar_parley_desde_texto(
                 if re.search(r"([+-]?\d+(?:[.,]\d+)?)", l_txt) and not re.search(r"\d+\s*h\s*[:]\s*\d+", l_txt.lower()):
                     sub_bloques.append([l_txt])
             elif en_partido:
-                # Si aparece otro equipo distinto de la NBA, salimos de este partido
                 otro_equipo = any(
                     _equipo_en_texto(eq_otro, ln, l_txt)
                     for eq_otro in _SINONIMOS_BOLETO.keys()
