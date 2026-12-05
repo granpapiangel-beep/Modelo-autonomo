@@ -5,6 +5,7 @@ import io
 import json
 import re
 import unicodedata
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -185,67 +186,120 @@ def render_model_note(recommendation: str) -> None:
     st.markdown("".join(blocks_html), unsafe_allow_html=True)
 
 
-def armar_parley_rentable(matchups_df: pd.DataFrame, max_picks: int = 3) -> list[dict[str, Any]]:
-    """
-    Construye el parley priorizando picks con Valor Esperado positivo y momios filtrados
-    (1.20-2.00 ML / 1.40-2.00 Hándicap/Underdog/Totales), bloqueando partidos en ROJO
-    y limitando a máximo 1 total por boleto.
-    """
-    if "Parley_Pick" not in matchups_df.columns:
-        return construir_parley_seguro(matchups_df, max_picks=max_picks)
+def _extraer_candidatos_totales_desde_nota(row: pd.Series) -> dict[str, Any] | None:
+    """Extrae la alternativa de Totales (Altas/Bajas) desde la recomendación autónoma si tiene valor."""
+    rec = safe_text(row.get("Recomendacion_Autonoma"), "")
+    m = re.search(
+        r"Alternativa Totales[^:]*:\s*<b>([^<]+)</b>\s*\[([^\]]+)\]",
+        rec,
+        flags=re.IGNORECASE,
+    )
+    if not m:
+        return None
+    texto_pick = m.group(1).strip()
+    detalle = m.group(2).strip()
+    m_prob = re.search(r"Prob\.\s*([0-9]+(?:\.[0-9]+)?)%", detalle)
+    prob = float(m_prob.group(1)) if m_prob else 63.0
+    if prob < 60.0:
+        return None
+    local = safe_text(row.get("Local"), "Local")
+    visitante = safe_text(row.get("Visitante"), "Visitante")
+    return {
+        "partido": f"{local} vs {visitante}",
+        "seleccion": f"{texto_pick} (Totales)",
+        "confianza": round(prob, 1),
+        "razon": detalle,
+        "mercado": "TOTAL",
+        "score": prob + 6.0,
+    }
 
+
+def armar_parley_rentable(
+    matchups_df: pd.DataFrame,
+    max_picks: int = 3,
+    estilo_combo: str = "Mixto Inteligente (ML / Hándicap + Totales)",
+) -> list[dict[str, Any]]:
+    """
+    Construye el parley priorizando combinaciones rentables:
+    - Total + Moneyline (incluso SGP si ambos lados tienen alta confianza)
+    - Total + Spread (Hándicap alternativo o Underdog protegido + Over/Under)
+    - Mixto Inteligente
+    """
     candidatos: list[dict[str, Any]] = []
-    for _, row in matchups_df.iterrows():
-        pick = safe_text(row.get("Parley_Pick"), "")
-        semaforo = safe_text(row.get("Semaforo_Ganador"), "")
-        if not pick or "ROJO" in semaforo.upper():
-            continue
 
-        prob = safe_float(row.get("Parley_Prob"), 0.0)
-        ev = safe_float(row.get("Parley_EV"), 0.0)
-        tipo = safe_text(row.get("Parley_Tipo"), "")
-        detalle = safe_text(row.get("Parley_Detalle"), "")
+    for _, row in matchups_df.iterrows():
         local = safe_text(row.get("Local"), "Local")
         visitante = safe_text(row.get("Visitante"), "Visitante")
+        partido = f"{local} vs {visitante}"
+        semaforo = safe_text(row.get("Semaforo_Ganador"), "").upper()
 
-        if prob < 58.0 or ev < 2.0:
-            continue
+        # 1. Candidato de Lado (Moneyline o Hándicap/Spread)
+        pick = safe_text(row.get("Parley_Pick"), "")
+        if pick and "ROJO" not in semaforo:
+            prob = safe_float(row.get("Parley_Prob"), 0.0)
+            ev = safe_float(row.get("Parley_EV"), 0.0)
+            tipo = safe_text(row.get("Parley_Tipo"), "")
+            detalle = safe_text(row.get("Parley_Detalle"), "")
+            tipo_low = tipo.lower()
 
-        es_total = "total" in tipo.lower() or "over" in pick.lower() or "under" in pick.lower()
-        # Dar prioridad a Hándicaps de valor y Moneylines seguros sobre Totales
-        bonus_mercado = 0.0 if es_total else 12.0
-        score = prob + (ev * 0.8) + bonus_mercado
+            if prob >= 58.0 and ev >= 1.5:
+                if "moneyline" in tipo_low or "(ml)" in pick.lower():
+                    mercado = "ML"
+                elif "total" in tipo_low or "altas" in pick.lower() or "bajas" in pick.lower():
+                    mercado = "TOTAL"
+                else:
+                    mercado = "SPREAD"
 
-        candidatos.append({
-            "partido": f"{local} vs {visitante}",
-            "seleccion": f"{pick} ({tipo})",
-            "confianza": round(prob, 1),
-            "razon": detalle,
-            "es_total": es_total,
-            "score": score,
-        })
+                candidatos.append({
+                    "partido": partido,
+                    "seleccion": f"{pick} ({tipo})" if tipo else pick,
+                    "confianza": round(prob, 1),
+                    "razon": detalle,
+                    "mercado": mercado,
+                    "score": prob + (ev * 0.8) + (10.0 if mercado in ("ML", "SPREAD") else 4.0),
+                })
+
+        # 2. Candidato de Totales desde la nota del partido (permite armar SGP Total + ML o Total + Spread)
+        cand_total = _extraer_candidatos_totales_desde_nota(row)
+        if cand_total and not any(
+            c["partido"] == partido and c["mercado"] == "TOTAL" for c in candidatos
+        ):
+            candidatos.append(cand_total)
 
     if not candidatos:
         return construir_parley_seguro(matchups_df, max_picks=max_picks)
 
+    # Filtrar según la estrategia de combinación seleccionada
+    if "Total + Moneyline" in estilo_combo:
+        candidatos = [c for c in candidatos if c["mercado"] in ("TOTAL", "ML")]
+    elif "Total + Spread" in estilo_combo:
+        candidatos = [c for c in candidatos if c["mercado"] in ("TOTAL", "SPREAD")]
+
     candidatos.sort(key=lambda x: x["score"], reverse=True)
 
     seleccionados: list[dict[str, Any]] = []
-    totales_incluidos = 0
+    mercados_por_partido: dict[str, set[str]] = {}
+
     for c in candidatos:
-        if c["es_total"] and totales_incluidos >= 1:
+        p = c["partido"]
+        m = c["mercado"]
+        usados = mercados_por_partido.setdefault(p, set())
+
+        # No repetir el mismo mercado en el mismo juego, pero sí permitir SGP (ej. ML + TOTAL o SPREAD + TOTAL)
+        if m in usados:
             continue
+        if len(usados) >= 2:
+            continue
+
         seleccionados.append(c)
-        if c["es_total"]:
-            totales_incluidos += 1
+        usados.add(m)
         if len(seleccionados) >= max_picks:
             break
 
     return seleccionados
 
 
-@st.cache_data(ttl=600, show_spinner=False)
-def procesar_imagen_cacheada(image_bytes: bytes) -> str:
+def procesar_imagen_boleto(image_bytes: bytes) -> str:
     img = Image.open(io.BytesIO(image_bytes)).convert("RGB")
     if max(img.size) > 1100:
         img.thumbnail((1100, 1100), Image.Resampling.LANCZOS)
@@ -389,7 +443,7 @@ with st.sidebar:
     st.markdown("### 📡 Monitor IA Stephy")
     st.markdown('<div class="radar" aria-hidden="true"></div>', unsafe_allow_html=True)
     st.info("Monitoreo de datos activo")
-    st.caption("v 4.3 | Panel de análisis & EV Advisor")
+    st.caption("v 4.4 | Panel de análisis & EV Advisor")
     if st.button("↻ Actualizar datos", use_container_width=True):
         st.cache_data.clear()
         st.rerun()
@@ -445,10 +499,19 @@ if df.empty:
 df["Prob_Ganador_Pct"] = pd.to_numeric(df["Prob_Ganador_Pct"], errors="coerce").clip(0, 100)
 df["Line_Apuesta"] = pd.to_numeric(df["Line_Apuesta"], errors="coerce")
 df["Promedio_Simulado"] = pd.to_numeric(df["Promedio_Simulado"], errors="coerce")
-unique_dates = df["Fecha_Clean"].drop_duplicates().tolist()
-unique_dates.sort(key=lambda value: (pd.isna(date_sort_key(value)), date_sort_key(value), value))
 
-selected_date = st.selectbox("Jornada", unique_dates, index=len(unique_dates) - 1)
+# Ordenar fechas de la más reciente a la más antigua (arriba en el menú desplegable)
+unique_dates = df["Fecha_Clean"].drop_duplicates().tolist()
+unique_dates.sort(
+    key=lambda value: (pd.isna(date_sort_key(value)), date_sort_key(value), value),
+    reverse=True,
+)
+
+# Preseleccionar la fecha de hoy (UTC-6) si está en la lista; si no, la más reciente (index 0)
+hoy_mx = datetime.now(timezone(timedelta(hours=-6))).strftime("%Y-%m-%d")
+default_idx = unique_dates.index(hoy_mx) if hoy_mx in unique_dates else 0
+
+selected_date = st.selectbox("Jornada", unique_dates, index=default_idx)
 matchups = df[df["Fecha_Clean"] == selected_date].copy()
 
 c1, c2, c3, c4 = st.columns(4)
@@ -465,10 +528,21 @@ with st.expander("🎯 Asesor Táctico: Armar Parley Seguro o Revisar Captura de
     tab_builder, tab_scanner = st.tabs(["🎲 Parley Seguro Sugerido", "📸 Auditar mi Captura de Boleto"])
 
     with tab_builder:
-        num_picks = st.slider("Cantidad de selecciones en el parley", min_value=2, max_value=4, value=3)
-        parley_sugerido = armar_parley_rentable(matchups, max_picks=num_picks)
+        col_s1, col_s2 = st.columns([1, 1.4])
+        with col_s1:
+            num_picks = st.slider("Cantidad de selecciones en el parley", min_value=2, max_value=4, value=3)
+        with col_s2:
+            estilo_combo = st.selectbox(
+                "Tipo de combinación",
+                [
+                    "Mixto Inteligente (ML / Hándicap + Totales)",
+                    "Total + Moneyline",
+                    "Total + Spread (Hándicap)",
+                ],
+            )
+        parley_sugerido = armar_parley_rentable(matchups, max_picks=num_picks, estilo_combo=estilo_combo)
         if not parley_sugerido:
-            st.info("No hay suficientes selecciones con valor positivo y momios rentables en esta jornada.")
+            st.info("No hay suficientes selecciones con valor positivo y momios rentables para esta combinación en esta jornada.")
         else:
             for idx, leg in enumerate(parley_sugerido, start=1):
                 st.markdown(
@@ -495,19 +569,19 @@ with st.expander("🎯 Asesor Táctico: Armar Parley Seguro o Revisar Captura de
             with col_res:
                 with st.spinner("Leyendo boleto y cruzando estadísticas..."):
                     try:
-                        texto_detectado = procesar_imagen_cacheada(uploaded_ticket.getvalue())
+                        texto_detectado = procesar_imagen_boleto(uploaded_ticket.getvalue())
                         diagnosticos = auditar_parley_desde_texto(texto_detectado, matchups, alerts)
                         if not diagnosticos:
                             st.warning("No se identificaron equipos de la jornada seleccionada en la imagen. Asegúrate de haber elegido la fecha correcta arriba.")
                         else:
-                            for diag in diagnosticos:
+                            for idx_d, diag in enumerate(diagnosticos, start=1):
                                 accion = diag["accion"]
                                 tag_cls = "tag-CONSERVAR" if accion == "CONSERVAR" else ("tag-AJUSTAR" if "AJUSTAR" in accion else "tag-QUITAR")
                                 st.markdown(
                                     f"""
                                     <div class="parley-box">
                                       <div class="parley-header">
-                                        <strong>{html.escape(diag['partido'])}</strong>
+                                        <strong>#{idx_d} · {html.escape(diag['partido'])}</strong>
                                         <span class="{tag_cls}">{html.escape(accion)}</span>
                                       </div>
                                       <div style="color:#E2E8F0; font-size:0.9rem; margin-top:4px;">{sanitize_inline_html(diag['detalle'])}</div>
