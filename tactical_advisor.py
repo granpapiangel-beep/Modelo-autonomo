@@ -103,7 +103,7 @@ def _equipo_en_texto(equipo: str, texto_norm: str, texto_raw: str = "") -> bool:
             return True
     if texto_raw:
         raw_limpio = re.sub(
-            r"\b(BALANCE|DISPONIBLE|MONTO|MOMIO|GANANCIA|RECOMPENSA|ASCENSO|SELECCIONES|VER|TODOS|ACEPTAR|SIEMPRE|CAMBIO|TICKET|DESLIZA|JUGAR|SPREAD|PUNTOS|TOTALES|MAS|MENOS|OVER|UNDER|HOY)\b",
+            r"\b(BALANCE|DISPONIBLE|MONTO|MOMIO|GANANCIA|RECOMPENSA|ASCENSO|SELECCIONES|VER|TODOS|ACEPTAR|SIEMPRE|CAMBIO|TICKET|DESLIZA|JUGAR|SPREAD|PUNTOS|TOTALES|MAS|MENOS|OVER|UNDER|HOY|SGP)\b",
             "",
             texto_raw,
         )
@@ -177,13 +177,15 @@ def _extraer_con_gemini_vision(img: Image.Image, api_key: str) -> str:
     img_b64 = base64.b64encode(buf.getvalue()).decode("utf-8")
 
     prompt = (
-        "Extrae ÚNICAMENTE las selecciones de apuestas de esta captura de parley NBA. "
+        "Extrae TODAS Y CADA UNA de las selecciones de apuestas de esta captura de parley NBA "
+        "(si un mismo partido tiene 2 selecciones como Total y Spread, escribe 2 líneas separadas). "
         "Por cada selección escribe una sola línea con este formato exacto:\n"
         "EQUIPO_O_PARTIDO | TIPO (SPREAD / TEAM_TOTAL / TOTAL_PARTIDO / MONEYLINE) | SELECCION_Y_LINEA\n"
         "Ejemplo:\n"
-        "BKN vs CHA | TEAM_TOTAL | Brooklyn Nets Mas 103.5\n"
-        "ORL vs WAS | SPREAD | Washington Wizards +5.5\n"
-        "IND vs CHI | TOTAL_PARTIDO | Mas 231.5\n"
+        "BOS vs DET | TOTAL_PARTIDO | Menos 209.5\n"
+        "BOS vs DET | SPREAD | Boston Celtics +1.5\n"
+        "MEM vs POR | TOTAL_PARTIDO | Menos 236.5\n"
+        "MEM vs POR | SPREAD | Portland Trail Blazers +1.5\n"
         "No agregues encabezados, explicaciones ni texto extra."
     )
 
@@ -207,7 +209,7 @@ def _extraer_con_gemini_vision(img: Image.Image, api_key: str) -> str:
                     return data["candidates"][0]["content"]["parts"][0]["text"].strip()
                 if resp.status_code in (429, 500, 502, 503, 504):
                     if intento == 0:
-                        time.sleep(2.0)
+                        time.sleep(1.5)
                         continue
                     break
                 if resp.status_code == 404:
@@ -215,7 +217,7 @@ def _extraer_con_gemini_vision(img: Image.Image, api_key: str) -> str:
                 return ""
             except requests.RequestException:
                 if intento == 0:
-                    time.sleep(2.0)
+                    time.sleep(1.5)
                     continue
                 break
     return ""
@@ -259,16 +261,24 @@ def _analizar_bloque_apuesta(
     texto_bloque = " | ".join(bloque_lineas)
     bn = _norm(texto_bloque)
 
-    tiene_loc = any(v in bn for v in _variantes_equipo(local) if len(v) >= 4)
-    tiene_vis = any(v in bn for v in _variantes_equipo(visitante) if len(v) >= 4)
+    # Identificar equipo objetivo en la selección (ignorar el encabezado "BOS vs DET" si viene con "|")
+    parte_eval = texto_bloque.split("|")[-1] if "|" in texto_bloque else texto_bloque
+    pn = _norm(parte_eval)
+
+    tiene_loc = any(v in pn for v in _variantes_equipo(local) if len(v) >= 4)
+    tiene_vis = any(v in pn for v in _variantes_equipo(visitante) if len(v) >= 4)
+    if not tiene_loc and not tiene_vis:
+        tiene_loc = any(v in bn for v in _variantes_equipo(local) if len(v) >= 4)
+        tiene_vis = any(v in bn for v in _variantes_equipo(visitante) if len(v) >= 4)
+
     equipo_objetivo = local if (tiene_loc and not tiene_vis) else (visitante if (tiene_vis and not tiene_loc) else "")
 
-    es_mas = bool(re.search(r"\b(mas|over)\b|\+", bn)) and not bool(re.search(r"\bspread\b", bn))
-    es_menos = bool(re.search(r"\b(menos|under)\b", bn))
-    es_spread = "spread" in bn or "handicap" in bn or bool(re.search(r"[+-]\d+(?:[.,]\d+)?", texto_bloque))
+    es_spread = "spread" in bn or "handicap" in bn or bool(re.search(r"[+-]\d+(?:[.,]\d+)?", parte_eval))
+    es_mas = bool(re.search(r"\b(mas|over)\b|\+", pn)) and not es_spread
+    es_menos = bool(re.search(r"\b(menos|under)\b", pn))
 
     valor_linea = float("nan")
-    for l_txt in bloque_lineas:
+    for l_txt in ([parte_eval] + bloque_lineas):
         if re.search(r"\d+\s*h\s*[:]\s*\d+|\d+\.\d+\s*x|\$|hoy\s*\(", l_txt.lower()):
             continue
         m_num = re.search(r"([+-]?\d+(?:[.,]\d+)?)", l_txt)
@@ -325,11 +335,11 @@ def _analizar_bloque_apuesta(
         colchon = margen_eq + valor_linea
 
         if colchon >= 3.5:
-            return "CONSERVAR", f"{eq_eval} ({valor_linea:+.1f}) · Margen proyectado {margen_eq:+.1f} (+{colchon:.1f} pts de colchón){alerta_baja}"
+            return "CONSERVAR", f"Hándicap {eq_eval} ({valor_linea:+.1f}) · Margen proyectado {margen_eq:+.1f} (+{colchon:.1f} pts de colchón){alerta_baja}"
         elif colchon >= -1.0:
-            return "AJUSTAR LÍNEA", f"{eq_eval} ({valor_linea:+.1f}) cerrado · Margen proyectado {margen_eq:+.1f} (subir +2.5 pts al hándicap){alerta_baja}"
+            return "AJUSTAR LÍNEA", f"Hándicap {eq_eval} ({valor_linea:+.1f}) cerrado · Margen proyectado {margen_eq:+.1f} (subir +2.5 pts al hándicap){alerta_baja}"
         else:
-            return "QUITAR", f"{eq_eval} ({valor_linea:+.1f}) sin margen (Modelo ve {margen_eq:+.1f} pts){alerta_baja}"
+            return "QUITAR", f"Hándicap {eq_eval} ({valor_linea:+.1f}) sin margen (Modelo ve {margen_eq:+.1f} pts){alerta_baja}"
 
     # 4. MONEYLINE
     eq_eval = equipo_objetivo or ganador
@@ -348,7 +358,7 @@ def auditar_parley_desde_texto(
     alertas_lesiones: list[dict[str, Any]],
     historico: pd.DataFrame | None = None,
 ) -> list[dict[str, str]]:
-    """Audita cada selección del boleto con respuesta directa en 1 sola línea."""
+    """Audita CADA selección del boleto por separado (incluyendo múltiples picks SGP en el mismo partido)."""
     del historico
     texto_norm = _norm(texto_ocr)
     lineas_raw = [linea.strip() for linea in texto_ocr.splitlines() if linea.strip()]
@@ -364,6 +374,55 @@ def auditar_parley_desde_texto(
             if tag not in equipos_lesionados.setdefault(equipo, []):
                 equipos_lesionados[equipo].append(tag)
 
+    # Si Gemini Vision devolvió líneas estructuradas con "|", evaluar línea por línea
+    lineas_estructuradas = [l for l in lineas_raw if "|" in l]
+    if lineas_estructuradas:
+        for linea_sel in lineas_estructuradas:
+            ln = _norm(linea_sel)
+            for _, row in matchups.iterrows():
+                local = str(row.get("Local", "")).strip()
+                visitante = str(row.get("Visitante", "")).strip()
+                loc_n, vis_n = _norm(local), _norm(visitante)
+                if not (_equipo_en_texto(local, ln, linea_sel) or _equipo_en_texto(visitante, ln, linea_sel)):
+                    continue
+
+                ganador = str(row.get("Pred_Ganador", "N/A"))
+                prob = _numero(row.get("Prob_Ganador_Pct"), float("nan"))
+                linea_total = _numero(row.get("Line_Apuesta"))
+                sim_total = _numero(row.get("Promedio_Simulado"))
+                proy_local = _numero(row.get("Proy_Local"))
+                proy_visita = _numero(row.get("Proy_Visita"))
+
+                bajas: list[str] = []
+                for eq_n in (loc_n, vis_n):
+                    if eq_n in equipos_lesionados:
+                        for b in equipos_lesionados[eq_n]:
+                            if b not in bajas:
+                                bajas.append(b)
+
+                accion, detalle = _analizar_bloque_apuesta(
+                    [linea_sel],
+                    local,
+                    visitante,
+                    ganador,
+                    prob,
+                    linea_total,
+                    sim_total,
+                    proy_local,
+                    proy_visita,
+                    bajas,
+                )
+                diagnosticos.append({
+                    "partido": f"{local} vs {visitante}",
+                    "accion": accion,
+                    "detalle": detalle,
+                })
+                break
+
+        if diagnosticos:
+            return diagnosticos
+
+    # Respaldo OCR local: segmentar por cada selección detectada en el boleto
     for _, row in matchups.iterrows():
         local = str(row.get("Local", "")).strip()
         visitante = str(row.get("Visitante", "")).strip()
@@ -378,43 +437,60 @@ def auditar_parley_desde_texto(
         proy_local = _numero(row.get("Proy_Local"))
         proy_visita = _numero(row.get("Proy_Visita"))
 
-        bloque_lineas: list[str] = []
-        for idx, l_txt in enumerate(lineas_raw):
-            ln = _norm(l_txt)
-            if _equipo_en_texto(local, ln, l_txt) or _equipo_en_texto(visitante, ln, l_txt):
-                if "|" in l_txt:
-                    bloque_lineas.append(l_txt)
-                else:
-                    inicio = max(0, idx - 1)
-                    fin = min(len(lineas_raw), idx + 2)
-                    for sub in lineas_raw[inicio:fin]:
-                        if sub not in bloque_lineas:
-                            bloque_lineas.append(sub)
-
-        bajas: list[str] = []
+        bajas = []
         for eq_n in (loc_n, vis_n):
             if eq_n in equipos_lesionados:
                 for b in equipos_lesionados[eq_n]:
                     if b not in bajas:
                         bajas.append(b)
 
-        accion, detalle = _analizar_bloque_apuesta(
-            bloque_lineas,
-            local,
-            visitante,
-            ganador,
-            prob,
-            linea_total,
-            sim_total,
-            proy_local,
-            proy_visita,
-            bajas,
-        )
+        # Buscar todas las líneas individuales de apuesta asociadas a este partido
+        sub_bloques: list[list[str]] = []
+        en_partido = False
+        for idx, l_txt in enumerate(lineas_raw):
+            ln = _norm(l_txt)
+            es_este_partido = _equipo_en_texto(local, ln, l_txt) or _equipo_en_texto(visitante, ln, l_txt)
+            if es_este_partido:
+                en_partido = True
+                if re.search(r"([+-]?\d+(?:[.,]\d+)?)", l_txt) and not re.search(r"\d+\s*h\s*[:]\s*\d+", l_txt.lower()):
+                    sub_bloques.append([l_txt])
+            elif en_partido:
+                # Si aparece otro equipo distinto de la NBA, salimos de este partido
+                otro_equipo = any(
+                    _equipo_en_texto(eq_otro, ln, l_txt)
+                    for eq_otro in _SINONIMOS_BOLETO.keys()
+                    if eq_otro not in loc_n and eq_otro not in vis_n
+                )
+                if otro_equipo:
+                    en_partido = False
+                    continue
+                if re.search(r"\b(menos|mas|over|under)\b|[+-]\d+(?:[.,]\d+)?", ln):
+                    ctx = [lineas_raw[idx - 1], l_txt] if idx > 0 else [l_txt]
+                    sub_bloques.append(ctx)
 
-        diagnosticos.append({
-            "partido": f"{local} vs {visitante}",
-            "accion": accion,
-            "detalle": detalle,
-        })
+        if not sub_bloques:
+            sub_bloques = [[l for l in lineas_raw if _equipo_en_texto(local, _norm(l), l) or _equipo_en_texto(visitante, _norm(l), l)]]
+
+        vistos_detalle: set[str] = set()
+        for bloque in sub_bloques:
+            accion, detalle = _analizar_bloque_apuesta(
+                bloque,
+                local,
+                visitante,
+                ganador,
+                prob,
+                linea_total,
+                sim_total,
+                proy_local,
+                proy_visita,
+                bajas,
+            )
+            if detalle not in vistos_detalle:
+                vistos_detalle.add(detalle)
+                diagnosticos.append({
+                    "partido": f"{local} vs {visitante}",
+                    "accion": accion,
+                    "detalle": detalle,
+                })
 
     return diagnosticos
