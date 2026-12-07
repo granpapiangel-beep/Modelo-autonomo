@@ -1,6 +1,6 @@
 {
     "fecha": "2026-12-06",
-    "ultima_actualizacion": "16:53 UTC-6",
+    "ultima_actualizacion": "21:17 UTC-6",
     "mensaje_general": "🏥 Reporte médico y contexto NLP procesados (Hoy + Mañana).",
     "alertas_criticas": [
         {
@@ -54,10 +54,10 @@
         {
             "jugador": "Meleek Thomas",
             "equipo": "Cavaliers",
-            "estatus": "OUT",
+            "estatus": "DAY-TO-DAY",
             "motivo": "Enfermedad / Indispuesto",
             "fecha_regreso": "2026-12-10",
-            "impacto_simulador": "-3.0 pts"
+            "impacto_simulador": "-0.6 pts"
         },
         {
             "jugador": "Norchad Omier",
@@ -86,10 +86,10 @@
         {
             "jugador": "OG Anunoby",
             "equipo": "Knicks",
-            "estatus": "OUT",
+            "estatus": "DAY-TO-DAY",
             "motivo": "Molestia muscular",
             "fecha_regreso": "2026-12-10",
-            "impacto_simulador": "-4.0 pts"
+            "impacto_simulador": "-0.8 pts"
         },
         {
             "jugador": "Jordan Clarkson",
@@ -110,10 +110,10 @@
         {
             "jugador": "Deandre Ayton",
             "equipo": "Wizards",
-            "estatus": "OUT",
+            "estatus": "DAY-TO-DAY",
             "motivo": "Enfermedad / Indispuesto",
             "fecha_regreso": "2026-12-10",
-            "impacto_simulador": "-1.1 pts"
+            "impacto_simulador": "-0.2 pts"
         },
         {
             "jugador": "Justin Champagnie",
@@ -358,59 +358,59 @@
     ],
     "contexto_nlp": {
         "Rockets vs Suns": {
-            "ajuste_local": 0.0,
+            "ajuste_local": 2.0,
             "ajuste_visita": -2.0,
-            "resumen_tactico": "Rockets llegan encendidos tras cinco victorias; Suns sin Dejounte Murray buscan romper la mala racha."
+            "resumen_tactico": "Rockets llegan encendidos tras barrer su estancia en casa y Suns lidian con ausencias importantes."
         },
         "Jazz vs Bucks": {
-            "ajuste_local": -3.5,
-            "ajuste_visita": 1.5,
-            "resumen_tactico": "Jazz diezmados por lesiones múltiples (Markkanen, Jackson Jr.); Bucks buscan afianzar su cuarta victoria consecutiva."
+            "ajuste_local": 1.0,
+            "ajuste_visita": -3.0,
+            "resumen_tactico": "Jazz viene de frenar a Milwaukee, pero enfrentan múltiples bajas sensibles en su rotación."
         },
         "Cavaliers vs Magic": {
             "ajuste_local": -3.0,
-            "ajuste_visita": -2.5,
-            "resumen_tactico": "Cavaliers sin Evan Mobley y Magic sin Paolo Banchero reducen notablemente su potencial ofensivo."
+            "ajuste_visita": 2.0,
+            "resumen_tactico": "Magic llega motivado tras vencer a Cleveland, impulsado por una gran actuación ofensiva reciente."
         },
         "Knicks vs Wizards": {
-            "ajuste_local": -2.0,
-            "ajuste_visita": -2.0,
-            "resumen_tactico": "Knicks en mala racha de 4 juegos sin OG Anunoby; Wizards sin Deandre Ayton buscando frenar la caída."
+            "ajuste_local": -3.0,
+            "ajuste_visita": 2.0,
+            "resumen_tactico": "Wizards buscarán mantener el impulso tras su victoria con Caporn, aprovechando la mala racha de Knicks."
         },
         "Timberwolves vs Clippers": {
-            "ajuste_local": -4.0,
-            "ajuste_visita": 0.0,
-            "resumen_tactico": "Timberwolves sin Anthony Edwards y LaMelo Ball; Clippers intentarán aprovechar las bajas locales."
+            "ajuste_local": 1.0,
+            "ajuste_visita": -1.0,
+            "resumen_tactico": "Timberwolves se coronaron en cerrado duelo a pesar de sus múltiples bajas por lesión."
         },
         "Thunder vs Lakers": {
-            "ajuste_local": -4.0,
-            "ajuste_visita": 1.0,
-            "resumen_tactico": "Thunder con bajas sensibles como Chet Holmgren y Jalen Williams; Lakers con la motivación del regreso de Bronny James."
+            "ajuste_local": -2.0,
+            "ajuste_visita": 2.0,
+            "resumen_tactico": "Lakers llegan entonados tras superar a Thunder en un cerrado duelo decidido en el cuarto periodo."
         },
         "Nuggets vs Kings": {
             "ajuste_local": 0.0,
             "ajuste_visita": -2.0,
-            "resumen_tactico": "Nuggets en racha negativa de 3 derrotas reciben a unos Kings mermados y sin Zach LaVine."
+            "resumen_tactico": "Kings sufren problemas físicos recientes en su plantilla principal y buscan mayor estabilidad táctica."
         },
         "Pacers vs Heat": {
-            "ajuste_local": -2.0,
-            "ajuste_visita": 1.5,
-            "resumen_tactico": "Heat en buena racha de 4 victorias con duda de Giannis; Pacers sin piezas clave por lesión."
+            "ajuste_local": -1.0,
+            "ajuste_visita": 2.0,
+            "resumen_tactico": "Heat mantiene una sólida racha de victorias visitando a unos Pacers disminuidos físicamente."
         },
         "Raptors vs Hornets": {
-            "ajuste_local": -3.0,
-            "ajuste_visita": -2.0,
-            "resumen_tactico": "Raptors sin Kawhi Leonard y RJ Barrett; Hornets con problemas de visitante y duda de Coby White."
+            "ajuste_local": -2.0,
+            "ajuste_visita": -1.0,
+            "resumen_tactico": "Ambos equipos sufren ausencias prolongadas y buscan cortar rachas negativas jugando como visitantes."
         },
         "Bulls vs Nets": {
-            "ajuste_local": -2.0,
-            "ajuste_visita": -2.0,
-            "resumen_tactico": "Ambos equipos con ausencias importantes (Powell en Bulls, Moritz Wagner en Nets) buscando consistencia."
+            "ajuste_local": -1.0,
+            "ajuste_visita": -1.0,
+            "resumen_tactico": "Duelo directo en la parte baja del Este con planteles afectados por lesiones musculares."
         },
         "Pelicans vs Warriors": {
-            "ajuste_local": -1.5,
+            "ajuste_local": -1.0,
             "ajuste_visita": 2.0,
-            "resumen_tactico": "Warriors recuperan a Stephen Curry tras nueve juegos de ausencia; Pelicans con múltiples dudas físicas."
+            "resumen_tactico": "Warriors recuperan a Stephen Curry para inyectar dinamismo a su ofensiva en gira."
         }
     }
 }
