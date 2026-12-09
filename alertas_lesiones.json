@@ -1,6 +1,6 @@
 {
     "fecha": "2026-12-08",
-    "ultima_actualizacion": "01:33 UTC-6",
+    "ultima_actualizacion": "20:02 UTC-6",
     "mensaje_general": "🏥 Reporte médico y contexto NLP procesados (Hoy + Mañana).",
     "alertas_criticas": [
         {
@@ -28,6 +28,22 @@
             "impacto_simulador": "-3.6 pts"
         },
         {
+            "jugador": "Jerami Grant",
+            "equipo": "Grizzlies",
+            "estatus": "OUT",
+            "motivo": "Distensión muscular",
+            "fecha_regreso": "2026-12-11",
+            "impacto_simulador": "-2.7 pts"
+        },
+        {
+            "jugador": "Ty Jerome",
+            "equipo": "Grizzlies",
+            "estatus": "OUT",
+            "motivo": "Distensión muscular",
+            "fecha_regreso": "2026-12-11",
+            "impacto_simulador": "-5.0 pts"
+        },
+        {
             "jugador": "Cedric Coward",
             "equipo": "Grizzlies",
             "estatus": "DAY-TO-DAY",
@@ -36,28 +52,12 @@
             "impacto_simulador": "-0.8 pts"
         },
         {
-            "jugador": "Jerami Grant",
-            "equipo": "Grizzlies",
-            "estatus": "OUT",
-            "motivo": "Distensión muscular",
-            "fecha_regreso": "2026-12-08",
-            "impacto_simulador": "-2.7 pts"
-        },
-        {
             "jugador": "Scotty Pippen Jr.",
             "equipo": "Grizzlies",
             "estatus": "OUT",
-            "motivo": "Molestia muscular",
-            "fecha_regreso": "2026-12-08",
+            "motivo": "No especificado",
+            "fecha_regreso": "Por definir",
             "impacto_simulador": "-0.5 pts"
-        },
-        {
-            "jugador": "Ty Jerome",
-            "equipo": "Grizzlies",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Molestia en isquiotibiales",
-            "fecha_regreso": "2026-12-08",
-            "impacto_simulador": "-1.0 pts"
         },
         {
             "jugador": "Cameron Boozer",
@@ -66,18 +66,26 @@
             "motivo": "Esguince",
             "fecha_regreso": "2026-12-21",
             "impacto_simulador": "-4.3 pts"
+        },
+        {
+            "jugador": "Luke Kornet",
+            "equipo": "Spurs",
+            "estatus": "OUT",
+            "motivo": "Personal",
+            "fecha_regreso": "2026-12-13",
+            "impacto_simulador": "-0.9 pts"
         }
     ],
     "contexto_nlp": {
         "Hawks vs Celtics": {
             "ajuste_local": -3.5,
             "ajuste_visita": 0.0,
-            "resumen_tactico": "Hawks sufre bajas sensibles de Luguentz Dort, Asa Newell y CJ McCollum, afectando su rotación."
+            "resumen_tactico": "Hawks sin Luguentz Dort, Asa Newell y CJ McCollum afecta profundamente su rotación ofensiva frente a Boston."
         },
         "Grizzlies vs Spurs": {
-            "ajuste_local": -4.0,
-            "ajuste_visita": 1.0,
-            "resumen_tactico": "Grizzlies muy mermado sin Grant, Pippen Jr., Boozer y dudas en la plantilla, favoreciendo a Spurs."
+            "ajuste_local": 0.0,
+            "ajuste_visita": -2.5,
+            "resumen_tactico": "Grizzlies no contará con Ty Jerome ni Jerami Grant para la semifinal de la NBA Cup."
         }
     }
 }
