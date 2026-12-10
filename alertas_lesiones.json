@@ -1,6 +1,6 @@
 {
     "fecha": "2026-12-10",
-    "ultima_actualizacion": "00:23 UTC-6",
+    "ultima_actualizacion": "04:19 UTC-6",
     "mensaje_general": "🏥 Reporte médico y contexto NLP procesados (Hoy + Mañana).",
     "alertas_criticas": [
         {
@@ -496,72 +496,72 @@
         "Hornets vs Knicks": {
             "ajuste_local": 0.0,
             "ajuste_visita": -2.0,
-            "resumen_tactico": "Knicks llega en mala racha pero busca frenarla ante unos debilitados Hornets."
+            "resumen_tactico": "Knicks sin Clarkson y con dudas físicas de Anunoby y Knecht; Hornets sin Kon Knueppel."
         },
         "Magic vs Bulls": {
             "ajuste_local": -3.0,
-            "ajuste_visita": 0.0,
-            "resumen_tactico": "Magic sufre la baja sensible de Paolo Banchero por esguince."
+            "ajuste_visita": -1.5,
+            "resumen_tactico": "Magic baja a Paolo Banchero por esguince; Bulls con Giddey en duda y Wilson fuera."
         },
         "Wizards vs Pacers": {
-            "ajuste_local": 0.0,
-            "ajuste_visita": -2.0,
-            "resumen_tactico": "Pacers presenta múltiples bajas por lesión afectando su rotación."
+            "ajuste_local": -1.0,
+            "ajuste_visita": -2.5,
+            "resumen_tactico": "Wizards sin Champagnie; Pacers con múltiples bajas importantes como Sheppard y Jackson."
         },
         "76ers vs Pistons": {
-            "ajuste_local": -3.0,
-            "ajuste_visita": -4.0,
-            "resumen_tactico": "Pistons sin Cade Cunningham y múltiples lesionados; 76ers sin Jaylen Brown."
+            "ajuste_local": -4.0,
+            "ajuste_visita": -5.0,
+            "resumen_tactico": "76ers sin Jaylen Brown ni Wade; Pistons muy diezmados sin Cunningham, Duren y compañía."
         },
         "Nets vs Pelicans": {
-            "ajuste_local": -1.0,
-            "ajuste_visita": -1.0,
-            "resumen_tactico": "Ambos equipos con bajas en la pintura y rachas negativas."
+            "ajuste_local": -2.0,
+            "ajuste_visita": -2.0,
+            "resumen_tactico": "Nets con bajas en la pintura; Pelicans con múltiples jugadores clave en duda por lesiones."
         },
         "Heat vs Cavaliers": {
-            "ajuste_local": -2.0,
+            "ajuste_local": -2.5,
             "ajuste_visita": -4.0,
-            "resumen_tactico": "Cavaliers sin Evan Mobley y Heat con dudas físicas en sus estrellas."
+            "resumen_tactico": "Heat con dudas en Giannis y Klay; Cavaliers sin Evan Mobley ni Porter Jr."
         },
         "Bucks vs Raptors": {
             "ajuste_local": -2.0,
             "ajuste_visita": -4.0,
-            "resumen_tactico": "Raptors sin Kawhi Leonard ni RJ Barrett frente a unos disminuidos Bucks."
+            "resumen_tactico": "Bucks sin Myles Turner; Raptors sin Kawhi Leonard, RJ Barrett y Jackson-Davis."
         },
         "Mavericks vs Trail Blazers": {
-            "ajuste_local": -1.0,
-            "ajuste_visita": -4.0,
-            "resumen_tactico": "Trail Blazers sin Lillard ni Holiday; Mavericks con dudas de rotación."
+            "ajuste_local": -1.5,
+            "ajuste_visita": -5.0,
+            "resumen_tactico": "Mavs con dudas en Washington y Clayton; Blazers sin Lillard, Holiday y otros referentes."
         },
         "Suns vs Thunder": {
             "ajuste_local": 2.0,
-            "ajuste_visita": -4.0,
-            "resumen_tactico": "Suns debuta a Dejounte Murray ante un Thunder diezmado por lesiones."
+            "ajuste_visita": -5.0,
+            "resumen_tactico": "Suns suman el debut de Dejounte Murray; Thunder sin Chet Holmgren, Jalen Williams y compañía."
         },
         "Warriors vs Nuggets": {
-            "ajuste_local": 2.0,
-            "ajuste_visita": 0.0,
-            "resumen_tactico": "Curry lidera a Warriors tras gran actuación ofensiva reciente."
+            "ajuste_local": 0.0,
+            "ajuste_visita": -1.0,
+            "resumen_tactico": "Warriors con Gary Payton II en duda; Nuggets sin Spencer Jones."
         },
         "Lakers vs Jazz": {
-            "ajuste_local": -3.0,
-            "ajuste_visita": -3.0,
-            "resumen_tactico": "Lakers sin Luka Doncic por contusión y Jazz sin múltiples piezas clave."
+            "ajuste_local": -4.0,
+            "ajuste_visita": -5.0,
+            "resumen_tactico": "Lakers pierden a Luka Doncic por contusión; Jazz sin Markkanen, Jackson Jr. y más."
         },
         "Kings vs Timberwolves": {
             "ajuste_local": -2.0,
-            "ajuste_visita": -3.0,
-            "resumen_tactico": "Kings busca traspasos y Timberwolves sin LaMelo Ball por esguince."
+            "ajuste_visita": -4.0,
+            "resumen_tactico": "Kings sin Zach LaVine; Timberwolves sin LaMelo Ball y con dudas en jugadores secundarios."
         },
         "Clippers vs Rockets": {
-            "ajuste_local": -2.0,
-            "ajuste_visita": 2.0,
-            "resumen_tactico": "Rockets sólidos en casa ante unos Clippers en la parte baja."
+            "ajuste_local": -1.0,
+            "ajuste_visita": 0.0,
+            "resumen_tactico": "Clippers buscan romper racha negativa sin Konan Niederhauser; Rockets llegan estables."
         },
         "Celtics vs Spurs": {
-            "ajuste_local": 3.0,
+            "ajuste_local": 1.0,
             "ajuste_visita": -2.0,
-            "resumen_tactico": "Celtics en gran momento tras avanzar en la Copa, Spurs con dudas físicas."
+            "resumen_tactico": "Celtics tras gran actuación de Tatum; Spurs con dudas físicas recientes como Dylan Harper."
         }
     }
 }
