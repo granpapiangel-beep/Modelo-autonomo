@@ -14,19 +14,14 @@ import pandas as pd
 from PIL import Image
 import streamlit as st
 
-from tactical_advisor import (
-    auditar_parley_desde_texto,
-    construir_parley_seguro,
-    extraer_texto_captura,
-)
-
-# Archivos base (Asumiendo que el bot_actualizado generará este historial)
+# Archivos base (Asumiendo que el Bot_NFL generará este historial)
 EVALUATIONS_FILE = Path("historial_evaluaciones_nfl.csv")
 INJURIES_FILE = Path("alertas_lesiones_nfl.json")
-LOGO_FILE = Path("Logo de stephy.png")
+# Aquí definimos el nombre de la imagen que subirás después
+LOGO_FILE = Path("Logo de cristina.png") 
 
 st.set_page_config(
-    page_title="NFL AI Stephy | Analytics",
+    page_title="NFL AI Cristina | Analytics",
     page_icon="🏈",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -67,10 +62,6 @@ st.markdown(
       .sig-VERDE { background-color: rgba(16, 185, 129, 0.18); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.4); }
       .sig-ROJO { background-color: rgba(239, 68, 68, 0.18); color: #F87171; border: 1px solid rgba(239, 68, 68, 0.4); }
       .sig-AMARILLO { background-color: rgba(245, 158, 11, 0.18); color: #FBBF24; border: 1px solid rgba(245, 158, 11, 0.4); }
-
-      .parley-box { background-color: #131822; border: 1px solid #2A3548; border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
-      .parley-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
-      .tag-CONSERVAR { background: rgba(16, 185, 129, 0.2); color: #34D399; padding: 2px 8px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; }
     </style>
     """,
     unsafe_allow_html=True,
@@ -128,12 +119,14 @@ def load_csv(path: str) -> tuple[pd.DataFrame, str | None]:
         return pd.DataFrame(), f"Error al leer {Path(path).name}: {exc}"
 
 # Header
-st.markdown('<p class="main-title">🏈 NFL AI Stephy</p>', unsafe_allow_html=True)
+st.markdown('<p class="main-title">🏈 NFL AI Cristina</p>', unsafe_allow_html=True)
 st.markdown('<p class="sub-title">Panel de análisis de Hándicaps, Totales y Factores Climáticos NFL.</p>', unsafe_allow_html=True)
 
 with st.sidebar:
-    if LOGO_FILE.is_file(): st.image(str(LOGO_FILE), use_container_width=True)
-    st.markdown("### 📡 Monitor IA Stephy")
+    # Si la imagen existe, la muestra. Si no, no marca error, solo muestra el radar.
+    if LOGO_FILE.is_file(): 
+        st.image(str(LOGO_FILE), use_container_width=True)
+    st.markdown("### 📡 Monitor IA Cristina")
     st.markdown('<div class="radar" aria-hidden="true"></div>', unsafe_allow_html=True)
     if st.button("↻ Actualizar datos", use_container_width=True):
         st.cache_data.clear()
@@ -141,18 +134,18 @@ with st.sidebar:
 
 df, load_error = load_csv(str(EVALUATIONS_FILE))
 if load_error:
-    st.warning(load_error)
+    st.info("Esperando que Cristina ejecute sus primeras simulaciones. Ejecuta el archivo Bot_NFL.py para iniciar.")
     st.stop()
 
-# Procesamiento de Fechas (Semanas NFL)
+# Filtro de seguridad para evitar "nan" en el menú
 if "Semana" not in df.columns and "Fecha" in df.columns:
     df["Semana"] = df["Fecha"]
 
-df["Semana_Clean"] = df.get("Semana", pd.Series(dtype=str)).map(lambda v: safe_text(v, ""))
-unique_weeks = df[df["Semana_Clean"] != ""]["Semana_Clean"].drop_duplicates().tolist()
+df["Semana_Clean"] = df.get("Semana", pd.Series(dtype=str)).astype(str).replace("nan", "")
+unique_weeks = [w for w in df["Semana_Clean"].drop_duplicates().tolist() if w.strip()]
 
 if not unique_weeks:
-    st.info("Esperando simulaciones. El bot generará las predicciones NFL aquí.")
+    st.info("Esperando resultados... Ejecuta 'Bot_NFL.py' para que Cristina genere las predicciones y aparezcan aquí.")
     st.stop()
 
 selected_week = st.selectbox("Semana NFL", unique_weeks, index=0)
@@ -161,7 +154,7 @@ matchups = df[df["Semana_Clean"] == selected_week].copy()
 c1, c2, c3, c4 = st.columns(4)
 c1.metric("Encuentros", len(matchups))
 c3.metric("Semana", selected_week)
-c4.metric("Estado", "Datos NFL Cargados")
+c4.metric("Estado", "Datos de Cristina Cargados")
 
 st.divider()
 
@@ -170,13 +163,11 @@ for _, row in matchups.iterrows():
     home = safe_text(row.get("home_team"), "Local")
     away = safe_text(row.get("away_team"), "Visitante")
     
-    # Datos Predictivos (Vienen de tu bot_actualizado)
     winner = safe_text(row.get("Pred_Ganador", "N/A"))
     probability = safe_float(row.get("Prob_Ganador_Pct", 0.0))
     spread = safe_float(row.get("spread_line", float("nan")))
     total_line = safe_float(row.get("total_line", float("nan")))
     
-    # Factores NFL
     techado = row.get("es_techado", False)
     viento = safe_float(row.get("viento_efectivo", 0.0))
     home_qb_out = safe_float(row.get("home_qb_out", 0))
@@ -196,12 +187,10 @@ for _, row in matchups.iterrows():
             st.write(f"Línea Total: **{total_line if np.isfinite(total_line) else 'N/D'}**")
             st.caption("Clima y Techo impactan directamente esta proyección.")
 
-        # Reemplazo de jugadores por Análisis Situacional NFL
         st.markdown("**Factores Situacionales Clave**")
         sit_c1, sit_c2 = st.columns(2)
         
         with sit_c1:
-            # Clima
             roof_status = "Domos / Cerrado" if techado else "Aire Libre"
             roof_sig = "VERDE" if techado else ("AMARILLO" if viento < 15 else "ROJO")
             st.markdown(
@@ -211,7 +200,6 @@ for _, row in matchups.iterrows():
             )
             
         with sit_c2:
-            # Lesiones de QB
             qb_status = "Ambos QB1 Sanos"
             qb_sig = "VERDE"
             if home_qb_out > 0 or away_qb_out > 0:
