@@ -936,6 +936,7 @@ def evaluar_oportunidades_financieras(
         momio_dog_ml = momio_ml_local
 
     candidatos_lado = []
+    trampa_vegas = False
     margen_fav_casa = margen_proyectado if fav_casa == local else -margen_proyectado
     prob_ml_fav = float(norm.cdf(margen_fav_casa / std_margen))
     ev_ml_fav = (prob_ml_fav * momio_fav_ml) - 1.0
@@ -952,17 +953,15 @@ def evaluar_oportunidades_financieras(
             "score": (prob_ml_fav * (1.0 + ev_ml_fav)) + 0.12,
         })
 
-    # 2. HÁNDICAP NEGATIVO REBAJADO (Alt Spread): Cuando el ML paga muy bajo (< 1.48, ej. 1.07x - 1.35x)
+    # 2. HÁNDICAP NEGATIVO REBAJADO (Alt Spread): Cuando el ML paga muy bajo (< 1.48)
     #    o el spread oficial es muy alto (-8.5 / -14.5), bajar la línea a un margen seguro con colchón.
     if margen_fav_casa >= 6.5:
-        # Buscar una línea segura al menos 4.5 pts por debajo de la ventaja proyectada (ej. proy +11.4 -> -6.5)
         linea_segura_ideal = -max(3.5, round((margen_fav_casa - 4.5) * 2.0) / 2.0)
         candidatos_neg = sorted({spread_fav, linea_segura_ideal, -4.5, -5.5, -6.5})
 
         for linea_eval in candidatos_neg:
             if linea_eval >= -2.5:
                 continue
-            # No pedir más puntos de los que el modelo proyecta menos 3.5 pts de colchón
             if abs(linea_eval) > (margen_fav_casa - 3.5):
                 continue
 
@@ -992,40 +991,47 @@ def evaluar_oportunidades_financieras(
                     "score": (prob_cov * (1.0 + ev_cov)) + bonus_ml_bajo,
                 })
 
-    # 3. UNDERDOG (+): Solo cuando la casa publicó un spread real y el modelo favorece al underdog
+    # 3. UNDERDOG (+): Con Filtro de Humildad (Gravedad de Vegas)
     if tiene_spread_real:
         margen_dog_casa = -margen_fav_casa
-        for extra in [0.0, 3.5]:
-            linea_dog_eval = spread_dog + extra
-            momio_eval = estimar_momio_ajustado(momio_dog_spread, extra)
-            if not (1.40 <= momio_eval <= 2.00):
-                continue
-            prob_cov = float(norm.cdf((margen_dog_casa + linea_dog_eval) / std_margen))
-            ev_cov = (prob_cov * momio_eval) - 1.0
-            if prob_cov >= 0.62 and ev_cov >= ev_minimo:
-                etiqueta = "Underdog Valor Casa (+)" if extra == 0 else "Underdog Protegido (+)"
-                candidatos_lado.append({
-                    "tipo": etiqueta,
-                    "texto": f"{dog_casa} Hándicap (+{linea_dog_eval:.1f}) @ {momio_eval:.2f}",
-                    "detalle": f"Prob. cubrir {prob_cov*100:.1f}% · EV +{ev_cov*100:.1f}% (Casa fav: {fav_casa} {spread_fav:+.1f})",
-                    "prob": prob_cov,
-                    "ev": ev_cov,
-                    "momio": momio_eval,
-                    "score": prob_cov * (1.0 + ev_cov),
-                })
+        diferencia_masiva = abs(margen_fav_casa - abs(spread_fav))
 
-        prob_ml_dog = 1.0 - prob_ml_fav
-        ev_ml_dog = (prob_ml_dog * momio_dog_ml) - 1.0
-        if 1.48 <= momio_dog_ml <= 2.15 and prob_ml_dog >= 0.58 and ev_ml_dog >= (ev_minimo + 0.01):
-            candidatos_lado.append({
-                "tipo": "Underdog Moneyline",
-                "texto": f"{dog_casa} a Ganar (ML) @ {momio_dog_ml:.2f}",
-                "detalle": f"Prob. modelo {prob_ml_dog*100:.1f}% · EV +{ev_ml_dog*100:.1f}%",
-                "prob": prob_ml_dog,
-                "ev": ev_ml_dog,
-                "momio": momio_dog_ml,
-                "score": (prob_ml_dog * (1.0 + ev_ml_dog)) + 0.12,
-            })
+        # Si Vegas favorece al rival por -3.5 o más y nuestro modelo difiere por 6.5+ pts,
+        # se bloquea el Underdog para evitar trampas de Vegas.
+        if spread_fav <= -3.5 and diferencia_masiva >= 6.5:
+            trampa_vegas = True
+        else:
+            for extra in [0.0, 3.5]:
+                linea_dog_eval = spread_dog + extra
+                momio_eval = estimar_momio_ajustado(momio_dog_spread, extra)
+                if not (1.40 <= momio_eval <= 2.00):
+                    continue
+                prob_cov = float(norm.cdf((margen_dog_casa + linea_dog_eval) / std_margen))
+                ev_cov = (prob_cov * momio_eval) - 1.0
+                if prob_cov >= 0.65 and ev_cov >= (ev_minimo + 0.03):
+                    etiqueta = "Underdog Valor Casa (+)" if extra == 0 else "Underdog Protegido (+)"
+                    candidatos_lado.append({
+                        "tipo": etiqueta,
+                        "texto": f"{dog_casa} Hándicap (+{linea_dog_eval:.1f}) @ {momio_eval:.2f}",
+                        "detalle": f"Prob. cubrir {prob_cov*100:.1f}% · EV +{ev_cov*100:.1f}% (Casa fav: {fav_casa} {spread_fav:+.1f})",
+                        "prob": prob_cov,
+                        "ev": ev_cov,
+                        "momio": momio_eval,
+                        "score": prob_cov * (1.0 + ev_cov),
+                    })
+
+            prob_ml_dog = 1.0 - prob_ml_fav
+            ev_ml_dog = (prob_ml_dog * momio_dog_ml) - 1.0
+            if 1.48 <= momio_dog_ml <= 2.15 and prob_ml_dog >= 0.60 and ev_ml_dog >= (ev_minimo + 0.04):
+                candidatos_lado.append({
+                    "tipo": "Underdog Moneyline",
+                    "texto": f"{dog_casa} a Ganar (ML) @ {momio_dog_ml:.2f}",
+                    "detalle": f"Prob. modelo {prob_ml_dog*100:.1f}% · EV +{ev_ml_dog*100:.1f}%",
+                    "prob": prob_ml_dog,
+                    "ev": ev_ml_dog,
+                    "momio": momio_dog_ml,
+                    "score": (prob_ml_dog * (1.0 + ev_ml_dog)) + 0.12,
+                })
 
     candidatos_lado.sort(key=lambda x: x["score"], reverse=True)
 
@@ -1050,7 +1056,7 @@ def evaluar_oportunidades_financieras(
                 "score": prob_ou * (1.0 + ev_ou),
             }
 
-    return candidatos_lado, mejor_total, fav_casa, spread_fav
+    return candidatos_lado, mejor_total, fav_casa, spread_fav, trampa_vegas
 
 
 def generar_recomendacion_corta(
@@ -1072,7 +1078,7 @@ def generar_recomendacion_corta(
     nlp_resumen="",
     tiene_spread_real=False,
 ):
-    candidatos_lado, mejor_total, fav_casa, spread_fav = evaluar_oportunidades_financieras(
+    candidatos_lado, mejor_total, fav_casa, spread_fav, trampa_vegas = evaluar_oportunidades_financieras(
         local, visitante, margen_proyectado, promedio_simulado, linea_apuesta,
         tiene_odds_reales, spread_local, momio_ml_local, momio_ml_visita,
         momio_spread_local, momio_spread_visita, memoria_aprendizaje,
@@ -1092,6 +1098,10 @@ def generar_recomendacion_corta(
         mejor_pick_parley = top
         lineas.append(
             f"🎯 <b>Apuesta Recomendada ({top['tipo']}):</b> <b>{top['texto']}</b> ({top['detalle']})"
+        )
+    elif trampa_vegas:
+        lineas.append(
+            f"🛑 <b>Veredicto Lado (Filtro de Humildad):</b> Divergencia extrema contra Las Vegas ({fav_casa} {spread_fav:+.1f}). Posible trampa del mercado. <i>Evitar lado.</i>"
         )
     else:
         lineas.append(
