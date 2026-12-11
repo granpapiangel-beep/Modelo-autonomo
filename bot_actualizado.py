@@ -200,7 +200,7 @@ def traducir_motivo_lesion(motivo):
 # MÉTODOS NUMÉRICOS: EXTRAPOLACIÓN DE RICHARDSON + GAUSS-LEGENDRE CON RITMO (PACE)
 # ==============================================================================
 
-def extrapolacion_richardson(q_h, q_h2, p=2, max_delta=7.5):
+def extrapolacion_richardson(q_h, q_h2, p=2, max_delta=4.0):
     r = ((2**p) * q_h2 - q_h) / ((2**p) - 1)
     return float(np.clip(r, q_h - max_delta, q_h + max_delta))
 
@@ -760,8 +760,9 @@ def obtener_cartelera_y_boxscore_avanzado(memoria_aprendizaje, dias_adelante=2):
                 pen_vis, alert_vis = detectar_lesiones_y_calcular_impacto(event_id, visitante_team)
                 todas_las_alertas.extend(alert_loc + alert_vis)
 
-                fatiga_loc = 2.5 if local_team in equipos_b2b else 0.0
-                fatiga_vis = 3.5 if visitante_team in equipos_b2b else 0.0
+                # Fatiga back-to-back suavizada para evitar doble castigo frente a la línea de Vegas
+                fatiga_loc = 1.0 if local_team in equipos_b2b else 0.0
+                fatiga_vis = 1.5 if visitante_team in equipos_b2b else 0.0
                 ajuste_aprendido_loc = sesgos_eq.get(local_team, 0.0)
                 ajuste_aprendido_vis = sesgos_eq.get(visitante_team, 0.0)
 
@@ -907,7 +908,6 @@ def evaluar_oportunidades_financieras(
     std_total = memoria_aprendizaje.get("std_total", 13.5)
     ev_minimo = memoria_aprendizaje.get("ev_minimo", 0.05)
 
-    # Si ESPN aún no publica spread real, estimarlo con el margen proyectado del modelo
     if not tiene_spread_real or spread_local == 0.0:
         spread_local = -round(margen_proyectado * 2.0) / 2.0
         if spread_local == 0.0:
@@ -953,8 +953,7 @@ def evaluar_oportunidades_financieras(
             "score": (prob_ml_fav * (1.0 + ev_ml_fav)) + 0.12,
         })
 
-    # 2. HÁNDICAP NEGATIVO REBAJADO (Alt Spread): Cuando el ML paga muy bajo (< 1.48)
-    #    o el spread oficial es muy alto (-8.5 / -14.5), bajar la línea a un margen seguro con colchón.
+    # 2. HÁNDICAP NEGATIVO REBAJADO (Alt Spread)
     if margen_fav_casa >= 6.5:
         linea_segura_ideal = -max(3.5, round((margen_fav_casa - 4.5) * 2.0) / 2.0)
         candidatos_neg = sorted({spread_fav, linea_segura_ideal, -4.5, -5.5, -6.5})
@@ -996,8 +995,6 @@ def evaluar_oportunidades_financieras(
         margen_dog_casa = -margen_fav_casa
         diferencia_masiva = abs(margen_fav_casa - abs(spread_fav))
 
-        # Si Vegas favorece al rival por -3.5 o más y nuestro modelo difiere por 6.5+ pts,
-        # se bloquea el Underdog para evitar trampas de Vegas.
         if spread_fav <= -3.5 and diferencia_masiva >= 6.5:
             trampa_vegas = True
         else:
@@ -1035,26 +1032,39 @@ def evaluar_oportunidades_financieras(
 
     candidatos_lado.sort(key=lambda x: x["score"], reverse=True)
 
+    # 4. TOTALES (OVER / UNDER): Filtro asimétrico basado en auditoría real
     mejor_total = None
     diferencia_ou = promedio_simulado - linea_apuesta
-    if tiene_odds_reales and abs(spread_local) < 11.5 and 7.0 <= abs(diferencia_ou) <= 18.0:
+    if tiene_odds_reales and abs(spread_local) < 11.5:
         es_over = diferencia_ou > 0
-        tipo_ou = "Altas (Over)" if es_over else "Bajas (Under)"
-        linea_ou_segura = round(linea_apuesta - 3.0, 1) if es_over else round(linea_apuesta + 3.0, 1)
-        momio_ou_est = estimar_momio_ajustado(1.90, 3.0)
-        prob_ou = float(norm.cdf((promedio_simulado - linea_ou_segura) / std_total)) if es_over else float(norm.cdf((linea_ou_segura - promedio_simulado) / std_total))
-        ev_ou = (prob_ou * momio_ou_est) - 1.0
 
-        if 1.40 <= momio_ou_est <= 2.00 and prob_ou >= 0.62 and ev_ou >= ev_minimo:
-            mejor_total = {
-                "tipo": f"Totales {tipo_ou}",
-                "texto": f"{tipo_ou} ({linea_ou_segura}) @ ~{momio_ou_est:.2f}",
-                "detalle": f"Proyección: {promedio_simulado:.1f} vs Casa: {linea_apuesta} · Prob. {prob_ou*100:.1f}% · Ritmo {estilo_dominante}",
-                "prob": prob_ou,
-                "ev": ev_ou,
-                "momio": momio_ou_est,
-                "score": prob_ou * (1.0 + ev_ou),
-            }
+        cumple_filtro_ou = (
+            (es_over and 6.5 <= diferencia_ou <= 18.0) or
+            (not es_over and -18.0 <= diferencia_ou <= -9.5 and estilo_dominante == "Defensivo")
+        )
+
+        if cumple_filtro_ou:
+            tipo_ou = "Altas (Over)" if es_over else "Bajas (Under)"
+            linea_ou_segura = round(linea_apuesta - 3.0, 1) if es_over else round(linea_apuesta + 3.0, 1)
+            momio_ou_est = estimar_momio_ajustado(1.90, 3.0)
+            prob_ou = (
+                float(norm.cdf((promedio_simulado - linea_ou_segura) / std_total))
+                if es_over else
+                float(norm.cdf((linea_ou_segura - promedio_simulado) / std_total))
+            )
+            ev_ou = (prob_ou * momio_ou_est) - 1.0
+            prob_min_req = 0.62 if es_over else 0.68
+
+            if 1.40 <= momio_ou_est <= 2.00 and prob_ou >= prob_min_req and ev_ou >= ev_minimo:
+                mejor_total = {
+                    "tipo": f"Totales {tipo_ou}",
+                    "texto": f"{tipo_ou} ({linea_ou_segura}) @ ~{momio_ou_est:.2f}",
+                    "detalle": f"Proyección: {promedio_simulado:.1f} vs Casa: {linea_apuesta} · Prob. {prob_ou*100:.1f}% · Ritmo {estilo_dominante}",
+                    "prob": prob_ou,
+                    "ev": ev_ou,
+                    "momio": momio_ou_est,
+                    "score": prob_ou * (1.0 + ev_ou),
+                }
 
     return candidatos_lado, mejor_total, fav_casa, spread_fav, trampa_vegas
 
