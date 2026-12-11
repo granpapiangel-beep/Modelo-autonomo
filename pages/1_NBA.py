@@ -35,25 +35,56 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-      .stApp { background-color: #0E1117; color: #E2E8F0; }
-      section[data-testid="stSidebar"] { background-color: #111827; }
-      [data-testid="stMetricValue"] { color: #F8FAFC; font-weight: 800; }
-      [data-testid="stMetricLabel"] { color: #94A3B8; }
-      .main-title { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800;
-        background: linear-gradient(45deg, #FF4B4B, #FF8C00);
-        -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-      .sub-title { color: #94A3B8; margin-top: -1rem; }
+      /* Fondo principal y barra lateral en carbón cálido (contraste sutil vs el azul de NFL) */
+      .stApp { background-color: #120F0D; color: #F5F5F4; }
+      section[data-testid="stSidebar"] {
+        background-color: #191411;
+        border-right: 1px solid #2E241E;
+      }
+
+      /* Métricas y divisores con tinte cálido */
+      [data-testid="stMetricValue"] { color: #FFF7ED; font-weight: 800; }
+      [data-testid="stMetricLabel"] { color: #A8A29E; }
+      hr { border-color: #2E241E !important; }
+
+      /* Título principal y radar en degradado naranja cálido */
+      .main-title {
+        font-size: clamp(2rem, 5vw, 3rem);
+        font-weight: 800;
+        background: linear-gradient(45deg, #EA580C, #FB923C, #FBBF24);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .sub-title { color: #A8A29E; margin-top: -1rem; }
+
       .radar { width: 76px; height: 76px; margin: 18px auto; position: relative; }
-      .radar:before, .radar:after { content: ""; position: absolute; inset: 0;
-        border: 2px solid #FF4B4B; border-radius: 50%; animation: pulse 2s linear infinite; }
-      .radar:after { border-color: #FF8C00; animation-delay: 1s; }
-      @keyframes pulse { from { transform: scale(.2); opacity: 1; }
-        to { transform: scale(1.45); opacity: 0; } }
+      .radar:before, .radar:after {
+        content: ""; position: absolute; inset: 0;
+        border: 2px solid #F97316; border-radius: 50%; animation: pulse 2s linear infinite;
+      }
+      .radar:after { border-color: #FBBF24; animation-delay: 1s; }
+      @keyframes pulse {
+        from { transform: scale(.2); opacity: 1; }
+        to { transform: scale(1.45); opacity: 0; }
+      }
       @media (prefers-reduced-motion: reduce) { .radar:before, .radar:after { animation: none; } }
 
+      /* Botones con acento naranja sutil */
+      .stButton > button {
+        border: 1px solid rgba(249, 115, 22, 0.45);
+        background-color: #1F1814;
+        color: #FFEDD5;
+      }
+      .stButton > button:hover {
+        border-color: #F97316;
+        background-color: rgba(249, 115, 22, 0.16);
+        color: #FFFFFF;
+      }
+
+      /* Tarjetas de notas con base oscura cálida */
       .note-card {
-        background-color: #161B26;
-        border: 1px solid #263042;
+        background-color: #1B1613;
+        border: 1px solid #332720;
         border-radius: 10px;
         padding: 14px 16px;
         margin: 8px 0 16px 0;
@@ -66,12 +97,12 @@ st.markdown(
         border-radius: 8px;
         font-size: 0.95rem;
         line-height: 1.45;
-        border-left: 4px solid #64748B;
-        background-color: #1E2534;
-        color: #E2E8F0;
+        border-left: 4px solid #78716C;
+        background-color: #241D19;
+        color: #F5F5F4;
       }
       .note-item b { color: #FFFFFF; font-weight: 700; }
-      .note-analysis { border-left-color: #38BDF8; background-color: rgba(56, 189, 248, 0.08); }
+      .note-analysis { border-left-color: #FB923C; background-color: rgba(249, 115, 22, 0.09); }
       .note-pick { border-left-color: #10B981; background-color: rgba(16, 185, 129, 0.12); }
       .note-pick b { color: #6EE7B7; }
       .note-total { border-left-color: #F59E0B; background-color: rgba(245, 158, 11, 0.12); }
@@ -79,6 +110,7 @@ st.markdown(
       .note-avoid { border-left-color: #EF4444; background-color: rgba(239, 68, 68, 0.12); }
       .note-avoid b { color: #FCA5A5; }
 
+      /* Filas de jugadores */
       .player-row {
         display: flex;
         align-items: center;
@@ -86,8 +118,8 @@ st.markdown(
         padding: 6px 10px;
         margin-bottom: 6px;
         border-radius: 6px;
-        background-color: #161B26;
-        border: 1px solid #232B3A;
+        background-color: #1B1613;
+        border: 1px solid #332720;
         font-size: 0.9rem;
       }
       .badge-signal {
@@ -101,9 +133,10 @@ st.markdown(
       .sig-AMARILLO { background-color: rgba(245, 158, 11, 0.18); color: #FBBF24; border: 1px solid rgba(245, 158, 11, 0.4); }
       .sig-ROJO { background-color: rgba(239, 68, 68, 0.18); color: #F87171; border: 1px solid rgba(239, 68, 68, 0.4); }
 
+      /* Cajas del Asesor de Parleys */
       .parley-box {
-        background-color: #131822;
-        border: 1px solid #2A3548;
+        background-color: #181310;
+        border: 1px solid #3A2B22;
         border-radius: 10px;
         padding: 12px 14px;
         margin-bottom: 10px;
@@ -425,7 +458,7 @@ def show_players(team: str, patterns: list[tuple[str, float, str, str]]) -> None
         sig_class = signal if signal in {"VERDE", "AMARILLO", "ROJO"} else "AMARILLO"
         rows_html.append(
             f'<div class="player-row">'
-            f'<span><strong>{safe_name}</strong> · <span style="color:#94A3B8;">{average:.1f} pts</span></span>'
+            f'<span><strong>{safe_name}</strong> · <span style="color:#A8A29E;">{average:.1f} pts</span></span>'
             f'<span class="badge-signal sig-{sig_class}">{safe_pattern}</span>'
             f'</div>'
         )
@@ -553,7 +586,7 @@ with st.expander("🎯 Asesor Táctico: Armar Parley Seguro o Revisar Captura de
                         <span class="tag-CONSERVAR">Confianza {leg['confianza']}%</span>
                       </div>
                       <div style="color:#6EE7B7; font-weight:700; font-size:1rem;">👉 {html.escape(leg['seleccion'])}</div>
-                      <div style="color:#94A3B8; font-size:0.86rem; margin-top:4px;">{html.escape(leg['razon'])}</div>
+                      <div style="color:#A8A29E; font-size:0.86rem; margin-top:4px;">{html.escape(leg['razon'])}</div>
                     </div>
                     """,
                     unsafe_allow_html=True,
@@ -584,7 +617,7 @@ with st.expander("🎯 Asesor Táctico: Armar Parley Seguro o Revisar Captura de
                                         <strong>#{idx_d} · {html.escape(diag['partido'])}</strong>
                                         <span class="{tag_cls}">{html.escape(accion)}</span>
                                       </div>
-                                      <div style="color:#E2E8F0; font-size:0.9rem; margin-top:4px;">{sanitize_inline_html(diag['detalle'])}</div>
+                                      <div style="color:#F5F5F4; font-size:0.9rem; margin-top:4px;">{sanitize_inline_html(diag['detalle'])}</div>
                                     </div>
                                     """,
                                     unsafe_allow_html=True,
