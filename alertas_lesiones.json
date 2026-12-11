@@ -1,16 +1,8 @@
 {
     "fecha": "2026-12-11",
-    "ultima_actualizacion": "05:31 UTC-6",
+    "ultima_actualizacion": "16:35 UTC-6",
     "mensaje_general": "🏥 Reporte médico y contexto NLP procesados (Hoy + Mañana).",
     "alertas_criticas": [
-        {
-            "jugador": "Luke Kornet",
-            "equipo": "Spurs",
-            "estatus": "OUT",
-            "motivo": "Personal",
-            "fecha_regreso": "2026-12-13",
-            "impacto_simulador": "-0.9 pts"
-        },
         {
             "jugador": "Dylan Harper",
             "equipo": "Spurs",
@@ -26,6 +18,14 @@
             "motivo": "Lesión de rodilla",
             "fecha_regreso": "2026-12-11",
             "impacto_simulador": "-1.4 pts"
+        },
+        {
+            "jugador": "Luke Kornet",
+            "equipo": "Spurs",
+            "estatus": "OUT",
+            "motivo": "Personal",
+            "fecha_regreso": "2026-12-13",
+            "impacto_simulador": "-0.9 pts"
         },
         {
             "jugador": "Keldon Johnson",
@@ -76,6 +76,14 @@
             "impacto_simulador": "-0.2 pts"
         },
         {
+            "jugador": "Kyle Kuzma",
+            "equipo": "Bucks",
+            "estatus": "OUT",
+            "motivo": "Groin",
+            "fecha_regreso": "2026-12-14",
+            "impacto_simulador": "-3.2 pts"
+        },
+        {
             "jugador": "Myles Turner",
             "equipo": "Bucks",
             "estatus": "OUT",
@@ -104,7 +112,7 @@
             "equipo": "76ers",
             "estatus": "OUT",
             "motivo": "Molestia en isquiotibiales",
-            "fecha_regreso": "2026-12-12",
+            "fecha_regreso": "2026-12-14",
             "impacto_simulador": "-1.1 pts"
         },
         {
@@ -112,7 +120,7 @@
             "equipo": "76ers",
             "estatus": "OUT",
             "motivo": "Molestia en isquiotibiales",
-            "fecha_regreso": "2026-12-12",
+            "fecha_regreso": "2026-12-14",
             "impacto_simulador": "-5.4 pts"
         },
         {
@@ -124,20 +132,20 @@
             "impacto_simulador": "-6.1 pts"
         },
         {
-            "jugador": "Meleek Thomas",
-            "equipo": "Cavaliers",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Enfermedad / Indispuesto",
-            "fecha_regreso": "2026-12-12",
-            "impacto_simulador": "-0.6 pts"
-        },
-        {
             "jugador": "Craig Porter Jr.",
             "equipo": "Cavaliers",
             "estatus": "DAY-TO-DAY",
             "motivo": "Enfermedad / Indispuesto",
             "fecha_regreso": "2026-12-12",
             "impacto_simulador": "-0.1 pts"
+        },
+        {
+            "jugador": "Meleek Thomas",
+            "equipo": "Cavaliers",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Enfermedad / Indispuesto",
+            "fecha_regreso": "2026-12-12",
+            "impacto_simulador": "-0.6 pts"
         },
         {
             "jugador": "Norchad Omier",
@@ -156,6 +164,14 @@
             "impacto_simulador": "-0.5 pts"
         },
         {
+            "jugador": "Charles Bassey",
+            "equipo": "Warriors",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Quadriceps",
+            "fecha_regreso": "2026-12-12",
+            "impacto_simulador": "-0.4 pts"
+        },
+        {
             "jugador": "Draymond Green",
             "equipo": "Warriors",
             "estatus": "DAY-TO-DAY",
@@ -164,28 +180,36 @@
             "impacto_simulador": "-0.2 pts"
         },
         {
-            "jugador": "OG Anunoby",
-            "equipo": "Knicks",
+            "jugador": "Pelle Larsson",
+            "equipo": "Heat",
             "estatus": "DAY-TO-DAY",
-            "motivo": "Molestia en isquiotibiales",
+            "motivo": "Lesión de tobillo",
             "fecha_regreso": "2026-12-12",
-            "impacto_simulador": "-0.8 pts"
+            "impacto_simulador": "-0.6 pts"
+        },
+        {
+            "jugador": "Miles McBride",
+            "equipo": "Knicks",
+            "estatus": "OUT",
+            "motivo": "Groin",
+            "fecha_regreso": "2026-12-14",
+            "impacto_simulador": "-1.6 pts"
         },
         {
             "jugador": "Jordan Clarkson",
             "equipo": "Knicks",
             "estatus": "OUT",
             "motivo": "Plantar Fasciitis",
-            "fecha_regreso": "2026-12-12",
+            "fecha_regreso": "2026-12-14",
             "impacto_simulador": "-1.5 pts"
         },
         {
-            "jugador": "Dalton Knecht",
+            "jugador": "OG Anunoby",
             "equipo": "Knicks",
             "estatus": "DAY-TO-DAY",
-            "motivo": "Lesión de rodilla",
-            "fecha_regreso": "2026-12-11",
-            "impacto_simulador": "-0.1 pts"
+            "motivo": "Molestia en isquiotibiales",
+            "fecha_regreso": "2026-12-12",
+            "impacto_simulador": "-0.8 pts"
         },
         {
             "jugador": "Luke Kennard",
@@ -311,48 +335,48 @@
     "contexto_nlp": {
         "Celtics vs Spurs": {
             "ajuste_local": 0.0,
-            "ajuste_visita": -3.5,
-            "resumen_tactico": "Wembanyama planea jugar con contusión, pero Keldon Johnson es baja varias semanas por distensión."
+            "ajuste_visita": -2.0,
+            "resumen_tactico": "Spurs con dudas en Wembanyama y Harper para el NBA Cup Final frente a Celtics."
         },
         "Grizzlies vs Bucks": {
-            "ajuste_local": -2.0,
-            "ajuste_visita": -2.5,
-            "resumen_tactico": "Memphis pierde a Ty Jerome por lesión y Milwaukee sufre múltiples bajas en su plantilla."
+            "ajuste_local": 0.0,
+            "ajuste_visita": -3.5,
+            "resumen_tactico": "Bucks sin Turner ni Kuzma y con plantel diezmado visitan a unos sólidos Grizzlies."
         },
         "Wizards vs Hornets": {
             "ajuste_local": 0.0,
             "ajuste_visita": -1.5,
-            "resumen_tactico": "Charlotte llega en racha negativa de tres derrotas consecutivas y con Kon Knueppel fuera."
+            "resumen_tactico": "Duelo de la parte baja del Este con Hornets en racha negativa y Wizards abiertos a traspasos."
         },
         "76ers vs Magic": {
-            "ajuste_local": -2.0,
-            "ajuste_visita": -1.5,
-            "resumen_tactico": "Philadelphia sin Jaylen Brown y Magic buscando extender su racha visitante sin Paolo Banchero."
+            "ajuste_local": -2.5,
+            "ajuste_visita": -2.0,
+            "resumen_tactico": "76ers sin Jaylen Brown y Magic sin Banchero en duelo divisional del Este."
         },
         "Cavaliers vs Warriors": {
-            "ajuste_local": -1.5,
-            "ajuste_visita": 1.5,
-            "resumen_tactico": "Warriors vienen de anotar 142 puntos ante Denver y Cavaliers arrastran racha negativa como locales."
+            "ajuste_local": -3.0,
+            "ajuste_visita": -1.5,
+            "resumen_tactico": "Cavs en crisis tras reunión de vestidor y racha local negativa reciben a Warriors con dudas."
         },
         "Heat vs Knicks": {
-            "ajuste_local": 1.0,
-            "ajuste_visita": -1.5,
-            "resumen_tactico": "Knicks con dudas físicas de OG Anunoby y baja de Jordan Clarkson visitan a un fuerte Heat."
+            "ajuste_local": 0.0,
+            "ajuste_visita": -3.0,
+            "resumen_tactico": "Knicks sin McBride ni Clarkson visitan a un Heat fuerte como local en racha."
         },
         "Suns vs Timberwolves": {
-            "ajuste_local": 0.0,
+            "ajuste_local": -1.0,
             "ajuste_visita": -4.0,
-            "resumen_tactico": "Timberwolves sin Edwards, LaMelo Ball y tras dolorosa derrota reciente ante Sacramento."
+            "resumen_tactico": "Timberwolves sin Edwards y Ball visitan a unos Suns con dudas físicas de Kennard."
         },
         "Jazz vs Nuggets": {
-            "ajuste_local": 1.5,
-            "ajuste_visita": -1.5,
-            "resumen_tactico": "Jazz motivados tras agónica victoria agónica sobre Lakers, Nuggets buscan frenar su mala racha visitante."
+            "ajuste_local": -2.5,
+            "ajuste_visita": 0.0,
+            "resumen_tactico": "Jazz sin Jackson Jr. reciben a Nuggets que buscan cortar mala racha fuera de casa."
         },
         "Trail Blazers vs Hawks": {
-            "ajuste_local": 0.0,
+            "ajuste_local": -3.0,
             "ajuste_visita": -2.5,
-            "resumen_tactico": "Hawks sin CJ McCollum y Portland gestionando ausencias musculares en su rotación exterior."
+            "resumen_tactico": "Blazers sin Lillard y Hawks sin McCollum ni Dort en enfrentamiento de conferencias."
         }
     }
 }
