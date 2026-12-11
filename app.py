@@ -20,7 +20,7 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-st.markdown('<div class="titulo-principal">🤖 Modelos Predictivos</div>', unsafe_allow_html=True)
+st.markdown('<div class="titulo-principal"> Modelos Predictivos</div>', unsafe_allow_html=True)
 st.markdown('<div class="subtitulo">Selecciona tu asistente de Inteligencia Artificial.</div>', unsafe_allow_html=True)
 
 # 3. Creación de las "Tarjetas" (Columnas con borde)
