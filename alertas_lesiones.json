@@ -1,6 +1,6 @@
 {
     "fecha": "2026-12-11",
-    "ultima_actualizacion": "02:10 UTC-6",
+    "ultima_actualizacion": "05:31 UTC-6",
     "mensaje_general": "🏥 Reporte médico y contexto NLP procesados (Hoy + Mañana).",
     "alertas_criticas": [
         {
@@ -309,50 +309,50 @@
         }
     ],
     "contexto_nlp": {
-        "Celtics vs Spurs (2026-12-11)": {
-            "ajuste_local": 0.5,
+        "Celtics vs Spurs": {
+            "ajuste_local": 0.0,
+            "ajuste_visita": -3.5,
+            "resumen_tactico": "Wembanyama planea jugar con contusión, pero Keldon Johnson es baja varias semanas por distensión."
+        },
+        "Grizzlies vs Bucks": {
+            "ajuste_local": -2.0,
             "ajuste_visita": -2.5,
-            "resumen_tactico": "Wembanyama jugará con molestias; Spurs mermados en profundidad ante Celtics al completo."
+            "resumen_tactico": "Memphis pierde a Ty Jerome por lesión y Milwaukee sufre múltiples bajas en su plantilla."
         },
-        "Grizzlies vs Bucks (2026-12-12)": {
-            "ajuste_local": -2.5,
-            "ajuste_visita": -3.0,
-            "resumen_tactico": "Bajas sensibles de volumen anotador en Memphis y ausencia de Turner condicionan a Milwaukee."
+        "Wizards vs Hornets": {
+            "ajuste_local": 0.0,
+            "ajuste_visita": -1.5,
+            "resumen_tactico": "Charlotte llega en racha negativa de tres derrotas consecutivas y con Kon Knueppel fuera."
         },
-        "Wizards vs Hornets (2026-12-12)": {
-            "ajuste_local": -0.5,
-            "ajuste_visita": -1.0,
-            "resumen_tactico": "Duelo de baja eficiencia ofensiva; Hornets llegan en mala racha y con rotación corta."
+        "76ers vs Magic": {
+            "ajuste_local": -2.0,
+            "ajuste_visita": -1.5,
+            "resumen_tactico": "Philadelphia sin Jaylen Brown y Magic buscando extender su racha visitante sin Paolo Banchero."
         },
-        "76ers vs Magic (2026-12-12)": {
-            "ajuste_local": -3.0,
-            "ajuste_visita": -4.0,
-            "resumen_tactico": "Ausencias capitales de Banchero y Jaylen Brown mermarán significativamente la producción anotadora."
-        },
-        "Cavaliers vs Warriors (2026-12-12)": {
+        "Cavaliers vs Warriors": {
             "ajuste_local": -1.5,
             "ajuste_visita": 1.5,
-            "resumen_tactico": "Cleveland sufre bache ofensivo y Golden State llega desatado tras anotar 142 puntos."
+            "resumen_tactico": "Warriors vienen de anotar 142 puntos ante Denver y Cavaliers arrastran racha negativa como locales."
         },
-        "Heat vs Knicks (2026-12-12)": {
+        "Heat vs Knicks": {
             "ajuste_local": 1.0,
-            "ajuste_visita": -2.0,
-            "resumen_tactico": "Heat sólido como local mientras Knicks pierden profundidad exterior con Anunoby y Clarkson afectados."
+            "ajuste_visita": -1.5,
+            "resumen_tactico": "Knicks con dudas físicas de OG Anunoby y baja de Jordan Clarkson visitan a un fuerte Heat."
         },
-        "Suns vs Timberwolves (2026-12-12)": {
+        "Suns vs Timberwolves": {
+            "ajuste_local": 0.0,
+            "ajuste_visita": -4.0,
+            "resumen_tactico": "Timberwolves sin Edwards, LaMelo Ball y tras dolorosa derrota reciente ante Sacramento."
+        },
+        "Jazz vs Nuggets": {
             "ajuste_local": 1.5,
-            "ajuste_visita": -5.5,
-            "resumen_tactico": "Pérdidas masivas de Edwards y Ball destruyen la creación ofensiva exterior de Minnesota."
+            "ajuste_visita": -1.5,
+            "resumen_tactico": "Jazz motivados tras agónica victoria agónica sobre Lakers, Nuggets buscan frenar su mala racha visitante."
         },
-        "Jazz vs Nuggets (2026-12-12)": {
-            "ajuste_local": -2.0,
-            "ajuste_visita": 0.5,
-            "resumen_tactico": "Jazz sin Jaren Jackson Jr. y Nuggets obligados a reaccionar tras su debacle defensiva previa."
-        },
-        "Trail Blazers vs Hawks (2026-12-12)": {
-            "ajuste_local": -3.5,
+        "Trail Blazers vs Hawks": {
+            "ajuste_local": 0.0,
             "ajuste_visita": -2.5,
-            "resumen_tactico": "Bajas clave en el perímetro con Lillard y McCollum descartados reducen el ritmo anotador."
+            "resumen_tactico": "Hawks sin CJ McCollum y Portland gestionando ausencias musculares en su rotación exterior."
         }
     }
 }
