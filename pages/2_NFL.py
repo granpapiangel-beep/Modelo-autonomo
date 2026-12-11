@@ -176,13 +176,21 @@ for _, row in matchups.iterrows():
     away_qb_out = safe_float(row.get("away_qb_out", 0))
     
     with st.container():
-        st.markdown(f"### 🏈 {away} @ {home}")
+        st.markdown(f"### 🏈 {home} vs {away}")
         left, right = st.columns(2)
         
         with left:
-            st.markdown("**Proyección de Hándicap (Spread)**")
             st.write(f"🏆 Favorito Proyectado: **{winner}** ({probability:.1f}%)")
-            st.caption(f"Línea de Apuesta (Vegas): {spread if np.isfinite(spread) else 'N/D'}")
+            
+            # Lógica inteligente para mostrar el Spread
+            if spread == 0.0 and (home_qb_out > 0 or away_qb_out > 0):
+                texto_spread = "🚫 Línea congelada por Vegas (Incertidumbre de QB)"
+            elif spread == 0.0:
+                texto_spread = "⚖️ Pick 'em (0.0)"
+            else:
+                texto_spread = spread if np.isfinite(spread) else 'N/D'
+                
+            st.caption(f"Línea de Apuesta (Vegas): {texto_spread}")
             
         with right:
             st.markdown("**Mercado de Totales**")
