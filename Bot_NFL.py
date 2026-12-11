@@ -32,6 +32,12 @@ TIERS_BASE_EQUIPOS = {
     "Patriots": 17.5, "Panthers": 17.0
 }
 
+# Estadios NFL techados o con techo retráctil (respaldo si ESPN omite el campo indoor)
+ESTADIOS_TECHADOS = {
+    "Falcons", "Saints", "Vikings", "Lions", "Cowboys",
+    "Texans", "Colts", "Cardinals", "Rams", "Chargers", "Raiders"
+}
+
 
 def normalizar_texto(texto):
     if not isinstance(texto, str):
@@ -121,7 +127,7 @@ def actualizar_resultados_historicos_nfl():
         if "Evaluado" not in df_hist.columns:
             df_hist["Evaluado"] = False
         else:
-            df_hist["Evaluado"] = df_hist["Evaluado"].fillna(False).astype(bool)
+            df_hist["Evaluado"] = df_hist["Evaluado"].astype("boolean").fillna(False).astype(bool)
 
         for idx, row in df_hist.iterrows():
             if bool(row.get("Evaluado", False)) and pd.notna(row.get("Puntaje_Local_Real")):
@@ -228,7 +234,7 @@ def analizar_contexto_gemini_nfl(partidos, alertas):
         return {}
 
     resumen_juegos = [
-        f"{p['local']} vs {p['visitante']} (Vegas spread local: {p['spread_local']:+.1f}, Total: {p['linea']}, Viento: {p['viento_efectivo']} mph)"
+        f"{p['local']} vs {p['visitante']} (Vegas spread local: {p['spread_local']:+.1f}, Total: {p['linea']}, Viento: {p['viento_efectivo']} mph, Techado: {p['es_techado']})"
         for p in partidos
     ]
     prompt = (
@@ -332,7 +338,7 @@ def generar_picks_jugadores_nfl(equipo_local, equipo_visita, es_techado, viento_
 
 
 # ==============================================================================
-# 5. MOTOR MATEMÁTICO Y CARTELERA NFL
+# 5. MOTOR MATEMÁTICO, CLIMA PRECISO Y CARTELERA NFL
 # ==============================================================================
 def proyectar_gauss_legendre_nfl(off_loc, def_loc, off_vis, def_vis, memoria, local, visitante):
     nodos, pesos = np.polynomial.legendre.leggauss(3)
@@ -355,13 +361,51 @@ def proyectar_gauss_legendre_nfl(off_loc, def_loc, off_vis, def_vis, memoria, lo
     return total_gauss * ratio_loc, total_gauss * (1.0 - ratio_loc)
 
 
-def detectar_lesiones_qb_nfl(event_id, equipo):
+def extraer_clima_y_estadio_nfl(event, comp_data, summary_json, local_team):
+    """Detecta si el estadio es techado y extrae la velocidad real del viento desde scoreboard y summary."""
+    venue_comp = comp_data.get("venue", {}) or {}
+    game_info = summary_json.get("gameInfo", {}) if isinstance(summary_json, dict) else {}
+    venue_sum = game_info.get("venue", {}) or {}
+
+    weather_ev = event.get("weather", {}) or {}
+    weather_sum = game_info.get("weather", {}) or {}
+
+    desc_clima = f"{weather_ev.get('displayValue', '')} {weather_sum.get('displayValue', '')}".lower()
+
+    es_techado = bool(
+        venue_comp.get("indoor", False)
+        or venue_sum.get("indoor", False)
+        or "indoor" in desc_clima
+        or "dome" in desc_clima
+        or local_team in ESTADIOS_TECHADOS
+    )
+
+    viento_mph = 0.0
+    if not es_techado:
+        # 1. Buscar campo numérico directo (gust o wind)
+        for fuente in (weather_sum, weather_ev):
+            for clave in ("gust", "wind"):
+                val = fuente.get(clave)
+                if val is not None:
+                    try:
+                        viento_mph = max(viento_mph, float(val))
+                    except (TypeError, ValueError):
+                        pass
+
+        # 2. Respaldo por texto si viene escrito como "14 mph"
+        if viento_mph == 0.0:
+            wind_match = re.search(r'(\d+(?:\.\d+)?)\s*mph', desc_clima)
+            if wind_match:
+                viento_mph = float(wind_match.group(1))
+
+    return es_techado, round(viento_mph, 1)
+
+
+def detectar_lesiones_qb_nfl(summary_json, equipo):
     qb_out = False
     alertas = []
-    resp = pedido_espn(f"{ESPN_BASE}/summary?event={event_id}")
-
-    if resp:
-        for team_inj in resp.json().get("injuries", []):
+    if isinstance(summary_json, dict):
+        for team_inj in summary_json.get("injuries", []):
             if normalizar_texto(equipo) in normalizar_texto(team_inj.get("team", {}).get("displayName", "")):
                 for inj in team_inj.get("injuries", []):
                     status = inj.get("status", "").upper()
@@ -404,14 +448,13 @@ def obtener_cartelera_nfl(stats_reales, dias_adelante=4):
             if not local_team or not visitante_team:
                 continue
 
-            weather_data = event.get("weather", {})
-            desc_clima = weather_data.get("displayValue", "").lower()
-            es_techado = "indoor" in desc_clima or "dome" in desc_clima
-            wind_match = re.search(r'(\d+)\s*mph', desc_clima)
-            viento_mph = float(wind_match.group(1)) if wind_match else 0.0
+            # Una sola consulta a /summary por partido para clima, estadio y lesiones QB
+            sum_resp = pedido_espn(f"{ESPN_BASE}/summary?event={event_id}")
+            summary_json = sum_resp.json() if sum_resp else {}
 
-            qb_out_loc, al_loc = detectar_lesiones_qb_nfl(event_id, local_team)
-            qb_out_vis, al_vis = detectar_lesiones_qb_nfl(event_id, visitante_team)
+            es_techado, viento_mph = extraer_clima_y_estadio_nfl(event, comp_data, summary_json, local_team)
+            qb_out_loc, al_loc = detectar_lesiones_qb_nfl(summary_json, local_team)
+            qb_out_vis, al_vis = detectar_lesiones_qb_nfl(summary_json, visitante_team)
             todas_las_alertas.extend(al_loc + al_vis)
 
             ajustes = evaluar_factores_contextuales_nfl(
@@ -420,7 +463,6 @@ def obtener_cartelera_nfl(stats_reales, dias_adelante=4):
                 qb_out_local=qb_out_loc, qb_out_visita=qb_out_vis
             )
 
-            # Usamos estadísticas reales de las últimas 5 semanas (fallback a TIERS_BASE)
             base_loc = stats_reales.get(local_team, {"off": TIERS_BASE_EQUIPOS.get(local_team, 22.0), "def": 22.0})
             base_vis = stats_reales.get(visitante_team, {"off": TIERS_BASE_EQUIPOS.get(visitante_team, 22.0), "def": 22.0})
 
