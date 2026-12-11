@@ -1,26 +1,4 @@
 {
-    "ultima_actualizacion": "2026-12-10 21:25",
-    "alertas_criticas": [
-        {
-            "jugador": "Drake Maye",
-            "equipo": "Patriots",
-            "estatus": "OUT",
-            "motivo": "QB1 Lesionado",
-            "impacto_simulador": "CRÍTICO (-18% Ofensiva)"
-        },
-        {
-            "jugador": "Carson Wentz",
-            "equipo": "Vikings",
-            "estatus": "OUT",
-            "motivo": "QB1 Lesionado",
-            "impacto_simulador": "CRÍTICO (-18% Ofensiva)"
-        },
-        {
-            "jugador": "Tyler Shough",
-            "equipo": "Saints",
-            "estatus": "OUT",
-            "motivo": "QB1 Lesionado",
-            "impacto_simulador": "CRÍTICO (-18% Ofensiva)"
-        }
-    ]
+    "ultima_actualizacion": "2026-12-11 17:31",
+    "alertas_criticas": []
 }
