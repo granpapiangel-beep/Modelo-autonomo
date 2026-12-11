@@ -17,7 +17,6 @@ import streamlit as st
 # Archivos base (Asumiendo que el Bot_NFL generará este historial)
 EVALUATIONS_FILE = Path("historial_evaluaciones_nfl.csv")
 INJURIES_FILE = Path("alertas_lesiones_nfl.json")
-# Aquí definimos el nombre de la imagen que subirás después
 LOGO_FILE = Path("Logo de cristina.png") 
 
 st.set_page_config(
@@ -123,7 +122,6 @@ st.markdown('<p class="main-title">🏈 NFL AI Cristina</p>', unsafe_allow_html=
 st.markdown('<p class="sub-title">Panel de análisis de Hándicaps, Totales y Factores Climáticos NFL.</p>', unsafe_allow_html=True)
 
 with st.sidebar:
-    # Si la imagen existe, la muestra. Si no, no marca error, solo muestra el radar.
     if LOGO_FILE.is_file(): 
         st.image(str(LOGO_FILE), use_container_width=True)
     st.markdown("### 📡 Monitor IA Cristina")
@@ -225,4 +223,10 @@ for _, row in matchups.iterrows():
         st.markdown("**Nota del Modelo NFL**")
         recommendation = safe_text(row.get("Recomendacion_Autonoma"), "Sin recomendación generada aún.")
         render_model_note(recommendation)
+
+        picks_jug = safe_text(row.get("Picks_Jugadores"), "")
+        if picks_jug and picks_jug != "N/A":
+            with st.expander("🏃🎯 Picks de Jugadores (Clima y Promedios Reales)", expanded=True):
+                render_model_note(picks_jug)
+
         st.divider()
