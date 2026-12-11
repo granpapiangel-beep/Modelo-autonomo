@@ -11,7 +11,7 @@ from scipy.optimize import minimize
 from scipy.stats import norm
 
 # Importamos tu nuevo módulo de contexto NFL
-from context_factors import evaluar_factores_contextuales_nfl
+from NFL_Contex_Factory import evaluar_factores_contextuales_nfl
 
 logging.basicConfig(
     level=logging.INFO,
