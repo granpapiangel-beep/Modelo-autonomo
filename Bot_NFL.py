@@ -118,7 +118,10 @@ def actualizar_resultados_historicos_nfl():
         if "Puntaje_Local_Real" not in df_hist.columns:
             df_hist["Puntaje_Local_Real"] = np.nan
             df_hist["Puntaje_Visita_Real"] = np.nan
+        if "Evaluado" not in df_hist.columns:
             df_hist["Evaluado"] = False
+        else:
+            df_hist["Evaluado"] = df_hist["Evaluado"].fillna(False).astype(bool)
 
         for idx, row in df_hist.iterrows():
             if bool(row.get("Evaluado", False)) and pd.notna(row.get("Puntaje_Local_Real")):
@@ -221,6 +224,7 @@ def aprender_de_errores_nfl():
 def analizar_contexto_gemini_nfl(partidos, alertas):
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key or not partidos:
+        logging.warning("⚠️ GEMINI_API_KEY vacía o sin partidos para analizar.")
         return {}
 
     resumen_juegos = [
@@ -236,14 +240,14 @@ def analizar_contexto_gemini_nfl(partidos, alertas):
         f"Alertas QB: {json.dumps(alertas, ensure_ascii=False)}"
     )
 
-    modelos = ["gemini-2.5-flash", "gemini-2.0-flash"]
+    modelos = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"]
     for modelo in modelos:
         try:
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={api_key}"
             resp = requests.post(
                 url,
                 json={"contents": [{"parts": [{"text": prompt}]}]},
-                timeout=20
+                timeout=25
             )
             if resp.status_code == 200:
                 texto = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
@@ -251,8 +255,10 @@ def analizar_contexto_gemini_nfl(partidos, alertas):
                 data = json.loads(texto)
                 logging.info(f"✅ Capa NLP NFL completada usando {modelo}.")
                 return data
+            else:
+                logging.warning(f"⏳ {modelo} respondió HTTP {resp.status_code}. Probando siguiente modelo...")
         except Exception as e:
-            logging.warning(f"Gemini NLP NFL ({modelo}) no disponible: {e}")
+            logging.warning(f"Gemini NLP NFL ({modelo}) error: {e}")
     return {}
 
 
