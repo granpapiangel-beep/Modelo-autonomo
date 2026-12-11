@@ -1,6 +1,6 @@
 {
     "fecha": "2026-12-11",
-    "ultima_actualizacion": "16:35 UTC-6",
+    "ultima_actualizacion": "17:08 UTC-6",
     "mensaje_general": "🏥 Reporte médico y contexto NLP procesados (Hoy + Mañana).",
     "alertas_criticas": [
         {
@@ -122,6 +122,14 @@
             "motivo": "Molestia en isquiotibiales",
             "fecha_regreso": "2026-12-14",
             "impacto_simulador": "-5.4 pts"
+        },
+        {
+            "jugador": "Alex Morales",
+            "equipo": "Magic",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Esguince",
+            "fecha_regreso": "2026-12-12",
+            "impacto_simulador": "-0.1 pts"
         },
         {
             "jugador": "Paolo Banchero",
@@ -336,47 +344,47 @@
         "Celtics vs Spurs": {
             "ajuste_local": 0.0,
             "ajuste_visita": -2.0,
-            "resumen_tactico": "Spurs con dudas en Wembanyama y Harper para el NBA Cup Final frente a Celtics."
+            "resumen_tactico": "Spurs llegan enfocados tras avance a la final de la NBA Cup con dudas físicas."
         },
         "Grizzlies vs Bucks": {
             "ajuste_local": 0.0,
             "ajuste_visita": -3.5,
-            "resumen_tactico": "Bucks sin Turner ni Kuzma y con plantel diezmado visitan a unos sólidos Grizzlies."
+            "resumen_tactico": "Bucks muy disminuidos por lesiones y con problemas defensivos en la pintura."
         },
         "Wizards vs Hornets": {
             "ajuste_local": 0.0,
             "ajuste_visita": -1.5,
-            "resumen_tactico": "Duelo de la parte baja del Este con Hornets en racha negativa y Wizards abiertos a traspasos."
+            "resumen_tactico": "Duelo de la parte baja del Este con Hornets buscando cortar racha negativa."
         },
         "76ers vs Magic": {
             "ajuste_local": -2.5,
             "ajuste_visita": -2.0,
-            "resumen_tactico": "76ers sin Jaylen Brown y Magic sin Banchero en duelo divisional del Este."
+            "resumen_tactico": "76ers sin Jaylen Brown y Magic sin Paolo Banchero por lesión."
         },
         "Cavaliers vs Warriors": {
-            "ajuste_local": -3.0,
+            "ajuste_local": -2.0,
             "ajuste_visita": -1.5,
-            "resumen_tactico": "Cavs en crisis tras reunión de vestidor y racha local negativa reciben a Warriors con dudas."
+            "resumen_tactico": "Cleveland en crisis tras reunión de emergencia y mala racha como local."
         },
         "Heat vs Knicks": {
             "ajuste_local": 0.0,
-            "ajuste_visita": -3.0,
-            "resumen_tactico": "Knicks sin McBride ni Clarkson visitan a un Heat fuerte como local en racha."
+            "ajuste_visita": -2.5,
+            "resumen_tactico": "Knicks sufren múltiples bajas sensibles visitando a un sólido Heat."
         },
         "Suns vs Timberwolves": {
-            "ajuste_local": -1.0,
+            "ajuste_local": 0.0,
             "ajuste_visita": -4.0,
-            "resumen_tactico": "Timberwolves sin Edwards y Ball visitan a unos Suns con dudas físicas de Kennard."
+            "resumen_tactico": "Timberwolves diezmados sin LaMelo Ball y Anthony Edwards."
         },
         "Jazz vs Nuggets": {
-            "ajuste_local": -2.5,
+            "ajuste_local": 0.0,
             "ajuste_visita": 0.0,
-            "resumen_tactico": "Jazz sin Jackson Jr. reciben a Nuggets que buscan cortar mala racha fuera de casa."
+            "resumen_tactico": "Jazz motivados en casa tras agónica victoria reciente ante Lakers."
         },
         "Trail Blazers vs Hawks": {
-            "ajuste_local": -3.0,
+            "ajuste_local": -2.0,
             "ajuste_visita": -2.5,
-            "resumen_tactico": "Blazers sin Lillard y Hawks sin McCollum ni Dort en enfrentamiento de conferencias."
+            "resumen_tactico": "Blazers sin Damian Lillard y Hawks sin CJ McCollum por lesiones."
         }
     }
 }
