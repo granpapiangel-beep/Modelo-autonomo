@@ -1,27 +1,57 @@
 import streamlit as st
+from pathlib import Path
 
-# 1. Configuración de la página principal
+# 1. Configuración de la página (Ocultamos el menú lateral al inicio)
 st.set_page_config(
-    page_title="Panel Stephy AI",
+    page_title="Centro IA Deportiva",
     page_icon="🤖",
-    layout="centered"
+    layout="centered",
+    initial_sidebar_state="collapsed" 
 )
 
-# 2. Título y diseño de la portada
-st.title("🤖 Centro de Predicciones Stephy")
-st.markdown("---")
+# 2. CSS para darle estilo moderno y centrado
+st.markdown(
+    """
+    <style>
+    .titulo-principal { text-align: center; font-size: 2.8rem; font-weight: 800; margin-bottom: 0.2rem; }
+    .subtitulo { text-align: center; color: #94A3B8; margin-bottom: 3rem; font-size: 1.1rem; }
+    </style>
+    """,
+    unsafe_allow_html=True
+)
 
-st.markdown("""
-### ¡Bienvenido a tu panel de análisis predictivo!
+st.markdown('<div class="titulo-principal">🤖 Modelos Predictivos</div>', unsafe_allow_html=True)
+st.markdown('<div class="subtitulo">Selecciona tu asistente de Inteligencia Artificial.</div>', unsafe_allow_html=True)
 
-Este es tu centro de control de inteligencia artificial para apuestas deportivas. El sistema está conectado a las APIs en tiempo real para procesar simulaciones de Monte Carlo.
+# 3. Creación de las "Tarjetas" (Columnas con borde)
+col1, col2 = st.columns(2)
 
-👈 **Abre el menú lateral a la izquierda para seleccionar tu modelo:**
+with col1:
+    with st.container(border=True):
+        # Muestra la imagen si existe, si no muestra un emoji gigante
+        if Path("Logo de stephy.png").is_file():
+            st.image("Logo de stephy.png", use_container_width=True)
+        else:
+            st.markdown("<h1 style='text-align: center; font-size: 4rem;'>🏀</h1>", unsafe_allow_html=True)
+        
+        st.markdown("### NBA AI Stephy")
+        st.caption("Proyecciones de baloncesto, hándicaps, puntajes totales y bajas médicas.")
+        st.write("") # Espacio
+        # Botón dinámico que te lleva directo a la página de la NBA
+        st.page_link("pages/1_NBA.py", label="Abrir Stephy", icon="🏀", use_container_width=True)
 
-*   🏀 **NBA AI Stephy:** Proyecciones de baloncesto, hándicaps, puntajes totales y cruce de lesiones.
-*   🏈 **NFL AI Stephy:** Simulador de fútbol americano con análisis de viento, estadios techados y números clave (3 y 7).
+with col2:
+    with st.container(border=True):
+        if Path("Logo de cristina.png").is_file():
+            st.image("Logo de cristina.png", use_container_width=True)
+        else:
+            st.markdown("<h1 style='text-align: center; font-size: 4rem;'>🏈</h1>", unsafe_allow_html=True)
+            
+        st.markdown("### NFL AI Cristina")
+        st.caption("Simulador con análisis de clima, techo y ausencias críticas de Quarterbacks.")
+        st.write("") # Espacio
+        # Botón dinámico que te lleva directo a la página de la NFL
+        st.page_link("pages/2_NFL.py", label="Abrir Cristina", icon="🏈", use_container_width=True)
 
-""")
-
-# 3. Mensaje de estado
-st.info("Sistemas en línea y listos para ejecutar simulaciones.")
+st.divider()
+st.info("💡 Sistemas en línea y listos para ejecutar simulaciones.")
