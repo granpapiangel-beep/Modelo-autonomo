@@ -141,8 +141,10 @@ if load_error:
 if "Semana" not in df.columns and "Fecha" in df.columns:
     df["Semana"] = df["Fecha"]
 
-df["Semana_Clean"] = df.get("Semana", pd.Series(dtype=str)).astype(str).replace("nan", "")
-unique_weeks = [w for w in df["Semana_Clean"].drop_duplicates().tolist() if w.strip()]
+df["Semana_Clean"] = df.get("Semana", pd.Series(dtype=str)).astype(str)
+
+# Extraemos valores únicos convirtiendo forzosamente todo a texto (str)
+unique_weeks = [str(w).strip() for w in df["Semana_Clean"].drop_duplicates().tolist() if str(w).strip() and str(w).strip().lower() != "nan"]
 
 if not unique_weeks:
     st.info("Esperando resultados... Ejecuta 'Bot_NFL.py' para que Cristina genere las predicciones y aparezcan aquí.")
