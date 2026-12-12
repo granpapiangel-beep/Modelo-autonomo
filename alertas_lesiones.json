@@ -1,6 +1,6 @@
 {
     "fecha": "2026-12-12",
-    "ultima_actualizacion": "02:23 UTC-6",
+    "ultima_actualizacion": "05:50 UTC-6",
     "mensaje_general": "🏥 Reporte médico y contexto NLP procesados (Hoy + Mañana).",
     "alertas_criticas": [
         {
@@ -510,74 +510,74 @@
     ],
     "contexto_nlp": {
         "Grizzlies vs Bucks": {
-            "ajuste_local": -2.0,
+            "ajuste_local": -2.5,
             "ajuste_visita": -3.0,
-            "resumen_tactico": "Bajas sensibles en ambos equipos condicionan el ritmo ofensivo y la profundidad de banquillo."
+            "resumen_tactico": "Bajas sensibles en ambos bandos limitan el potencial ofensivo."
         },
         "Wizards vs Hornets": {
-            "ajuste_local": 0.0,
+            "ajuste_local": -1.0,
             "ajuste_visita": -1.5,
-            "resumen_tactico": "La ausencia de Kon Knueppel limita las opciones ofensivas de los Hornets en la carretera."
+            "resumen_tactico": "Ausencias importantes en la rotación restan fluidez al encuentro."
         },
         "76ers vs Magic": {
             "ajuste_local": -4.0,
             "ajuste_visita": -3.5,
-            "resumen_tactico": "Sin Jaylen Brown ni Paolo Banchero, el peso ofensivo recae en rotaciones secundarias."
+            "resumen_tactico": "La ausencia de Jaylen Brown y Paolo Banchero golpea fuertemente."
         },
         "Cavaliers vs Warriors": {
             "ajuste_local": -2.0,
             "ajuste_visita": -2.5,
-            "resumen_tactico": "Dudas físicas en estrellas de ambos planteles merman el potencial anotador esperado."
+            "resumen_tactico": "Dudas físicas en piezas clave y banquillo mermado para ambos."
         },
         "Heat vs Knicks": {
             "ajuste_local": -1.0,
-            "ajuste_visita": -4.0,
-            "resumen_tactico": "Knicks muy mermados por lesiones de perimetrales clave reducen su producción ofensiva."
+            "ajuste_visita": -3.5,
+            "resumen_tactico": "Knicks sin profundidad por lesiones enfrentan a un Heat regulado."
         },
         "Suns vs Timberwolves": {
             "ajuste_local": -1.5,
             "ajuste_visita": -5.0,
-            "resumen_tactico": "Minnesota sin Anthony Edwards ni LaMelo Ball sufre una caída drástica en su proyección."
+            "resumen_tactico": "Minnesota sin Edwards ni Ball reduce drásticamente su producción."
         },
         "Jazz vs Nuggets": {
             "ajuste_local": -3.0,
             "ajuste_visita": -1.0,
-            "resumen_tactico": "Jazz con múltiples ausencias importantes, buscando reajustar su estructura táctica tras recientes polémicas."
+            "resumen_tactico": "Jazz con múltiples bajas clave frente a unos Nuggets estables."
         },
         "Trail Blazers vs Hawks": {
-            "ajuste_local": -4.5,
-            "ajuste_visita": -4.0,
-            "resumen_tactico": "Bajas masivas en Portland y Atlanta desploman drásticamente la capacidad ofensiva de este duelo."
+            "ajuste_local": -5.0,
+            "ajuste_visita": -4.5,
+            "resumen_tactico": "Portland y Atlanta sin sus principales estrellas por lesión."
         },
         "Nets vs Celtics": {
             "ajuste_local": -2.0,
-            "ajuste_visita": 1.0,
-            "resumen_tactico": "Celtics llegan en gran momento tras ganar la NBA Cup, con Tatum liderando el impulso."
+            "ajuste_visita": 0.0,
+            "resumen_tactico": "Celtics llegan tras ganar la NBA Cup con solidez defensiva."
         },
         "Thunder vs Raptors": {
             "ajuste_local": -4.5,
-            "ajuste_visita": -2.0,
-            "resumen_tactico": "Thunder sin Chet Holmgren y Jalen Williams pierde un volumen anotador crítico en casa."
+            "ajuste_visita": -2.5,
+            "resumen_tactico": "Thunder sin Holmgren ni Jalen Williams; Raptors con ausencias."
         },
         "Pacers vs Pistons": {
-            "ajuste_local": -2.5,
-            "ajuste_visita": -3.5,
-            "resumen_tactico": "Pistons sin Cade Cunningham y Pacers con rotaciones limitadas por lesiones."
+            "ajuste_local": -2.0,
+            "ajuste_visita": -4.5,
+            "resumen_tactico": "Pistons sin Cade Cunningham pierden el eje de su ofensiva."
         },
         "Bulls vs Rockets": {
             "ajuste_local": -1.0,
-            "ajuste_visita": 2.0,
-            "resumen_tactico": "Rockets buscan su octava victoria consecutiva apoyados en una racha ofensiva muy sólida."
+            "ajuste_visita": 1.5,
+            "resumen_tactico": "Rockets buscan su octava victoria consecutiva en gran momento."
         },
         "Spurs vs Clippers": {
             "ajuste_local": -3.5,
-            "ajuste_visita": -1.5,
-            "resumen_tactico": "Spurs sufren la baja por lesión de De'Aaron Fox tras intensa actividad en la NBA Cup."
+            "ajuste_visita": -1.0,
+            "resumen_tactico": "Spurs sin De'Aaron Fox por lesión en el tendón de la corva."
         },
         "Kings vs Pelicans": {
             "ajuste_local": -2.0,
-            "ajuste_visita": -2.5,
-            "resumen_tactico": "Ambos equipos con bajas sensibles y rumores de traspasos que afectan la estabilidad táctica."
+            "ajuste_visita": -2.0,
+            "resumen_tactico": "Duelo de equipos en mala racha con planteles incompletos."
         }
     }
 }
