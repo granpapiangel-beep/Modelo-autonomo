@@ -1,23 +1,18 @@
 from __future__ import annotations
 
 import html
-import io
 import json
 import re
-import unicodedata
-from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 import pandas as pd
-from PIL import Image
 import streamlit as st
 
-# Archivos base (Asumiendo que el Bot_NFL generará este historial)
 EVALUATIONS_FILE = Path("historial_evaluaciones_nfl.csv")
 INJURIES_FILE = Path("alertas_lesiones_nfl.json")
-LOGO_FILE = Path("Logo de cristina.png") 
+LOGO_FILE = Path("Logo de cristina.png")
 
 st.set_page_config(
     page_title="NFL AI Cristina | Analytics",
@@ -66,13 +61,17 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+
 def safe_text(value: Any, default: str = "N/A") -> str:
-    if value is None or pd.isna(value): return default
+    if value is None or pd.isna(value):
+        return default
     text = str(value).strip()
     return text if text and text.lower() not in {"nan", "none", "null"} else default
 
+
 def safe_float(value: Any, default: float = float("nan")) -> float:
-    if value is None: return default
+    if value is None:
+        return default
     try:
         text = str(value).strip().lower().replace(",", ".")
         text = re.sub(r"\s*(pts|pt|%)\s*$", "", text)
@@ -80,12 +79,14 @@ def safe_float(value: Any, default: float = float("nan")) -> float:
     except (TypeError, ValueError):
         return default
 
+
 def sanitize_inline_html(raw_html: str) -> str:
     escaped = html.escape(raw_html)
     for tag in ("b", "i", "strong", "em"):
         escaped = re.sub(rf"&lt;{tag}&gt;", f"<{tag}>", escaped, flags=re.IGNORECASE)
         escaped = re.sub(rf"&lt;/{tag}&gt;", f"</{tag}>", escaped, flags=re.IGNORECASE)
     return escaped
+
 
 def render_model_note(recommendation: str) -> None:
     parts = [p.strip() for p in re.split(r"<br\s*/?>", recommendation, flags=re.IGNORECASE) if p.strip()]
@@ -98,15 +99,20 @@ def render_model_note(recommendation: str) -> None:
         clean_part = re.sub(r"^•\s*", "", part)
         lower_part = clean_part.lower()
 
-        if "evitar" in lower_part or "no apostar" in lower_part or "trampa" in lower_part: css_class = "note-avoid"
-        elif "apuesta recomendada" in lower_part or "moneyline" in lower_part or "spread" in lower_part: css_class = "note-pick"
-        elif "totales" in lower_part or "over" in lower_part or "under" in lower_part: css_class = "note-total"
-        else: css_class = "note-analysis"
+        if "evitar" in lower_part or "no apostar" in lower_part or "trampa" in lower_part:
+            css_class = "note-avoid"
+        elif "apuesta recomendada" in lower_part or "moneyline" in lower_part or "spread" in lower_part:
+            css_class = "note-pick"
+        elif "totales" in lower_part or "over" in lower_part or "under" in lower_part:
+            css_class = "note-total"
+        else:
+            css_class = "note-analysis"
 
         blocks_html.append(f'<div class="note-item {css_class}">{sanitize_inline_html(clean_part)}</div>')
 
     blocks_html.append("</div>")
     st.markdown("".join(blocks_html), unsafe_allow_html=True)
+
 
 @st.cache_data(ttl=300, show_spinner=False)
 def load_csv(path: str) -> tuple[pd.DataFrame, str | None]:
@@ -117,12 +123,28 @@ def load_csv(path: str) -> tuple[pd.DataFrame, str | None]:
     except Exception as exc:
         return pd.DataFrame(), f"Error al leer {Path(path).name}: {exc}"
 
+
+def load_injuries(path: Path) -> tuple[dict[str, Any], str | None]:
+    if not path.is_file():
+        return {"mensaje_general": "Sin bajas críticas registradas.", "alertas_criticas": []}, None
+    try:
+        with path.open("r", encoding="utf-8") as file:
+            data = json.load(file)
+        if not isinstance(data, dict):
+            raise ValueError("El contenido debe ser un objeto JSON.")
+        alerts = data.get("alertas_criticas", [])
+        data["alertas_criticas"] = alerts if isinstance(alerts, list) else []
+        return data, None
+    except Exception as exc:
+        return {"mensaje_general": "No se pudieron cargar las alertas.", "alertas_criticas": []}, str(exc)
+
+
 # Header
 st.markdown('<p class="main-title">🏈 NFL AI Cristina</p>', unsafe_allow_html=True)
 st.markdown('<p class="sub-title">Panel de análisis de Hándicaps, Totales y Factores Climáticos NFL.</p>', unsafe_allow_html=True)
 
 with st.sidebar:
-    if LOGO_FILE.is_file(): 
+    if LOGO_FILE.is_file():
         st.image(str(LOGO_FILE), use_container_width=True)
     st.markdown("### 📡 Monitor IA Cristina")
     st.markdown('<div class="radar" aria-hidden="true"></div>', unsafe_allow_html=True)
@@ -130,18 +152,45 @@ with st.sidebar:
         st.cache_data.clear()
         st.rerun()
 
+    injury_data, injury_error = load_injuries(INJURIES_FILE)
+    st.markdown("---")
+    st.markdown(f"**Última actualización médica:** {safe_text(injury_data.get('ultima_actualizacion'))}")
+    if injury_error:
+        st.warning(f"No se pudieron cargar las alertas médicas: {injury_error}")
+
+    alerts = injury_data.get("alertas_criticas", [])
+    if alerts:
+        st.markdown("#### 🏥 Reporte de Lesionados NFL")
+        equipos_disp = ["Todos"] + sorted({safe_text(a.get("equipo"), "") for a in alerts if isinstance(a, dict) and safe_text(a.get("equipo"), "")})
+        filtro_eq = st.selectbox("Filtrar equipo", equipos_disp, key="filtro_lesiones_nfl")
+
+        filtradas = [
+            a for a in alerts
+            if isinstance(a, dict) and (filtro_eq == "Todos" or safe_text(a.get("equipo")) == filtro_eq)
+        ]
+        for alert in filtradas:
+            jugador = safe_text(alert.get("jugador"), "Jugador")
+            equipo = safe_text(alert.get("equipo"), "Equipo")
+            posicion = safe_text(alert.get("posicion"), "N/A")
+            motivo = safe_text(alert.get("motivo"), "Lesión")
+            estatus = safe_text(alert.get("estatus"), "N/A")
+
+            st.warning(
+                f"**{jugador}** ({posicion} · {equipo})\n\n"
+                f"Motivo: {motivo} · Estado: **{estatus}**"
+            )
+    else:
+        st.success(safe_text(injury_data.get("mensaje_general"), "Sin bajas críticas."))
+
 df, load_error = load_csv(str(EVALUATIONS_FILE))
 if load_error:
     st.info("Esperando que Cristina ejecute sus primeras simulaciones. Ejecuta el archivo Bot_NFL.py para iniciar.")
     st.stop()
 
-# Filtro de seguridad para evitar "nan" en el menú
 if "Semana" not in df.columns and "Fecha" in df.columns:
     df["Semana"] = df["Fecha"]
 
 df["Semana_Clean"] = df.get("Semana", pd.Series(dtype=str)).astype(str)
-
-# Extraemos valores únicos convirtiendo forzosamente todo a texto (str)
 unique_weeks = [str(w).strip() for w in df["Semana_Clean"].drop_duplicates().tolist() if str(w).strip() and str(w).strip().lower() != "nan"]
 
 if not unique_weeks:
@@ -158,38 +207,34 @@ c4.metric("Estado", "Datos de Cristina Cargados")
 
 st.divider()
 
-# Loop de partidos NFL
 for _, row in matchups.iterrows():
     home = safe_text(row.get("home_team"), "Local")
     away = safe_text(row.get("away_team"), "Visitante")
-    
+
     winner = safe_text(row.get("Pred_Ganador", "N/A"))
     probability = safe_float(row.get("Prob_Ganador_Pct", 0.0))
     spread = safe_float(row.get("spread_line", float("nan")))
     total_line = safe_float(row.get("total_line", float("nan")))
-    
+
     techado = row.get("es_techado", False)
     viento = safe_float(row.get("viento_efectivo", 0.0))
     home_qb_out = safe_float(row.get("home_qb_out", 0))
     away_qb_out = safe_float(row.get("away_qb_out", 0))
-    
+
     with st.container():
         st.markdown(f"### 🏈 {home} vs {away}")
         left, right = st.columns(2)
-        
+
         with left:
             st.write(f"🏆 Favorito Proyectado: **{winner}** ({probability:.1f}%)")
-            
-            # Lógica inteligente para mostrar el Spread
             if spread == 0.0 and (home_qb_out > 0 or away_qb_out > 0):
                 texto_spread = "🚫 Línea congelada por Vegas (Incertidumbre de QB)"
             elif spread == 0.0:
                 texto_spread = "⚖️ Pick 'em (0.0)"
             else:
-                texto_spread = spread if np.isfinite(spread) else 'N/D'
-                
+                texto_spread = spread if np.isfinite(spread) else "N/D"
             st.caption(f"Línea de Apuesta (Vegas): {texto_spread}")
-            
+
         with right:
             st.markdown("**Mercado de Totales**")
             st.write(f"Línea Total: **{total_line if np.isfinite(total_line) else 'N/D'}**")
@@ -197,7 +242,7 @@ for _, row in matchups.iterrows():
 
         st.markdown("**Factores Situacionales Clave**")
         sit_c1, sit_c2 = st.columns(2)
-        
+
         with sit_c1:
             roof_status = "Domos / Cerrado" if techado else "Aire Libre"
             roof_sig = "VERDE" if techado else ("AMARILLO" if viento < 15 else "ROJO")
@@ -206,14 +251,13 @@ for _, row in matchups.iterrows():
                 f'<span class="badge-signal sig-{roof_sig}">Viento: {viento} mph</span></div>',
                 unsafe_allow_html=True
             )
-            
+
         with sit_c2:
             qb_status = "Ambos QB1 Sanos"
             qb_sig = "VERDE"
             if home_qb_out > 0 or away_qb_out > 0:
                 qb_status = f"Baja QB: {'Local' if home_qb_out else ''} {'Visitante' if away_qb_out else ''}"
                 qb_sig = "ROJO"
-                
             st.markdown(
                 f'<div class="stat-row"><span><strong>Estatus Quarterback:</strong></span>'
                 f'<span class="badge-signal sig-{qb_sig}">{qb_status}</span></div>',
