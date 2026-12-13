@@ -36,6 +36,31 @@ ESTADIOS_TECHADOS = {
     "Texans", "Colts", "Cardinals", "Rams", "Chargers", "Raiders"
 }
 
+# Coordenadas exactas (lat, lon) de los 21 estadios NFL al aire libre para Open-Meteo
+COORDENADAS_ESTADIOS_NFL = {
+    "Ravens": (39.2780, -76.6227),
+    "Bills": (42.7738, -78.7870),
+    "Bengals": (39.0955, -84.5161),
+    "Browns": (41.5061, -81.6995),
+    "Broncos": (39.7439, -105.0201),
+    "Jaguars": (30.3239, -81.6373),
+    "Chiefs": (39.0489, -94.4839),
+    "Dolphins": (25.9580, -80.2389),
+    "Patriots": (42.0909, -71.2643),
+    "Jets": (40.8128, -74.0742),
+    "Giants": (40.8128, -74.0742),
+    "Steelers": (40.4468, -80.0158),
+    "Titans": (36.1665, -86.7713),
+    "Bears": (41.8623, -87.6167),
+    "Packers": (44.5013, -88.0622),
+    "Panthers": (35.2258, -80.8528),
+    "Eagles": (39.9008, -75.1675),
+    "49ers": (37.4032, -121.9698),
+    "Seahawks": (47.5952, -122.3316),
+    "Buccaneers": (27.9759, -82.5033),
+    "Commanders": (38.9076, -76.8645),
+}
+
 
 def normalizar_texto(texto):
     if not isinstance(texto, str):
@@ -395,7 +420,7 @@ def generar_picks_jugadores_nfl(
 
 
 # ==============================================================================
-# 5. MOTOR MATEMÁTICO, CLIMA PRECISO, LESIONES COMPLETAS Y CARTELERA NFL
+# 5. MOTOR MATEMÁTICO, CLIMA OPEN-METEO, LESIONES COMPLETAS Y CARTELERA NFL
 # ==============================================================================
 def proyectar_gauss_legendre_nfl(off_loc, def_loc, off_vis, def_vis, memoria, local, visitante):
     nodos, pesos = np.polynomial.legendre.leggauss(3)
@@ -418,6 +443,45 @@ def proyectar_gauss_legendre_nfl(off_loc, def_loc, off_vis, def_vis, memoria, lo
     return total_gauss * ratio_loc, total_gauss * (1.0 - ratio_loc)
 
 
+def obtener_viento_open_meteo(local_team, event_date_iso):
+    """Consulta Open-Meteo (gratis, sin API key) para la hora exacta del kickoff en estadios al aire libre."""
+    coords = COORDENADAS_ESTADIOS_NFL.get(local_team)
+    if not coords or not event_date_iso:
+        return None
+
+    lat, lon = coords
+    try:
+        dt_utc = datetime.fromisoformat(str(event_date_iso).replace("Z", "+00:00"))
+        fecha_dia = dt_utc.strftime("%Y-%m-%d")
+        hora_objetivo = dt_utc.strftime("%Y-%m-%dT%H:00")
+
+        url = (
+            f"https://api.open-meteo.com/v1/forecast"
+            f"?latitude={lat}&longitude={lon}"
+            f"&hourly=wind_speed_10m,wind_gusts_10m"
+            f"&wind_speed_unit=mph&timezone=UTC"
+            f"&start_date={fecha_dia}&end_date={fecha_dia}"
+        )
+        resp = requests.get(url, timeout=8)
+        if resp.status_code != 200:
+            return None
+
+        hourly = resp.json().get("hourly", {})
+        tiempos = hourly.get("time", [])
+        vientos = hourly.get("wind_speed_10m", [])
+        rachas = hourly.get("wind_gusts_10m", [])
+
+        if hora_objetivo in tiempos:
+            idx = tiempos.index(hora_objetivo)
+            v_sostenido = float(vientos[idx]) if idx < len(vientos) and vientos[idx] is not None else 0.0
+            v_racha = float(rachas[idx]) if idx < len(rachas) and rachas[idx] is not None else 0.0
+            # Viento efectivo: el mayor entre viento sostenido y 75% de la racha máxima
+            return round(max(v_sostenido, v_racha * 0.75), 1)
+    except Exception as e:
+        logging.warning(f"Open-Meteo no disponible para {local_team}: {e}")
+    return None
+
+
 def extraer_clima_y_estadio_nfl(event, comp_data, summary_json, local_team):
     venue_comp = comp_data.get("venue", {}) or {}
     game_info = summary_json.get("gameInfo", {}) if isinstance(summary_json, dict) else {}
@@ -436,29 +500,34 @@ def extraer_clima_y_estadio_nfl(event, comp_data, summary_json, local_team):
         or local_team in ESTADIOS_TECHADOS
     )
 
+    if es_techado:
+        return True, 0.0
+
+    # 1. Fuente principal: Open-Meteo (precisión por hora y estadio)
+    viento_om = obtener_viento_open_meteo(local_team, event.get("date"))
+    if viento_om is not None:
+        return False, viento_om
+
+    # 2. Respaldo: ESPN
     viento_mph = 0.0
-    if not es_techado:
-        for fuente in (weather_sum, weather_ev):
-            for clave in ("gust", "wind"):
-                val = fuente.get(clave)
-                if val is not None:
-                    try:
-                        viento_mph = max(viento_mph, float(val))
-                    except (TypeError, ValueError):
-                        pass
+    for fuente in (weather_sum, weather_ev):
+        for clave in ("gust", "wind"):
+            val = fuente.get(clave)
+            if val is not None:
+                try:
+                    viento_mph = max(viento_mph, float(val))
+                except (TypeError, ValueError):
+                    pass
 
-        if viento_mph == 0.0:
-            wind_match = re.search(r'(\d+(?:\.\d+)?)\s*mph', desc_clima)
-            if wind_match:
-                viento_mph = float(wind_match.group(1))
+    if viento_mph == 0.0:
+        wind_match = re.search(r'(\d+(?:\.\d+)?)\s*mph', desc_clima)
+        if wind_match:
+            viento_mph = float(wind_match.group(1))
 
-    return es_techado, round(viento_mph, 1)
+    return False, round(viento_mph, 1)
 
 
 def detectar_lesiones_nfl(summary_json, equipo):
-    """
-    Extrae TODAS las lesiones del equipo (OUT, DOUBTFUL, IR, QUESTIONABLE) con posición y motivo.
-    """
     qb_out = False
     bajas_skill = 0
     jugadores_fuera = set()
@@ -559,7 +628,6 @@ def obtener_cartelera_nfl(stats_reales, dias_adelante=4):
                 qb_out_local=qb_out_loc, qb_out_visita=qb_out_vis
             )
 
-            # Penalización adicional moderada por bajas de RB/WR/TE (máx -10%)
             mult_skill_loc = max(0.90, 1.0 - (0.05 * skill_loc))
             mult_skill_vis = max(0.90, 1.0 - (0.05 * skill_vis))
 
@@ -710,7 +778,7 @@ def simular_partido_nfl(p, memoria):
 
 
 if __name__ == "__main__":
-    logging.info("🏈 Iniciando bot predictivo NFL (Datos Reales + Humildad + Gemini + Lesionados + Jugadores)...")
+    logging.info("🏈 Iniciando bot predictivo NFL (Datos Reales + Open-Meteo + Humildad + Gemini + Lesionados)...")
     sincronizar_jugadores_nfl(dias_atras=35)
     actualizar_resultados_historicos_nfl()
     memoria_aprendida = aprender_de_errores_nfl()
@@ -735,6 +803,6 @@ if __name__ == "__main__":
         else:
             df_new.to_csv(ARCHIVO_HISTORIAL, index=False)
 
-        logging.info("✨ Pronósticos NFL, lesiones y picks de jugadores generados con éxito.")
+        logging.info("✨ Pronósticos NFL, clima Open-Meteo, lesiones y picks de jugadores generados con éxito.")
     else:
         logging.warning("No se encontraron partidos NFL programados.")
