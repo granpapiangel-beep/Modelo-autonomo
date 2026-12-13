@@ -21,7 +21,6 @@ ARCHIVO_HISTORIAL = "historial_evaluaciones_nfl.csv"
 ARCHIVO_LESIONES = "alertas_lesiones_nfl.json"
 ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/football/nfl"
 
-# Respaldo en caso de que un equipo no tenga partidos recientes en ESPN
 TIERS_BASE_EQUIPOS = {
     "Ravens": 25.0, "49ers": 24.0, "Lions": 26.0, "Bills": 25.5, "Dolphins": 22.0,
     "Cowboys": 22.0, "Eagles": 24.5, "Chiefs": 24.0, "Rams": 23.0, "Texans": 23.0,
@@ -32,7 +31,6 @@ TIERS_BASE_EQUIPOS = {
     "Patriots": 17.5, "Panthers": 17.0
 }
 
-# Estadios NFL techados o con techo retráctil (respaldo si ESPN omite el campo indoor)
 ESTADIOS_TECHADOS = {
     "Falcons", "Saints", "Vikings", "Lions", "Cowboys",
     "Texans", "Colts", "Cardinals", "Rams", "Chargers", "Raiders"
@@ -54,6 +52,41 @@ def pedido_espn(url, timeout=10, max_retries=3):
         except Exception:
             pass
     return None
+
+
+def traducir_motivo_lesion(motivo):
+    if not isinstance(motivo, str) or not motivo.strip():
+        return "No especificado"
+    m_lower = motivo.lower().strip()
+    diccionario = {
+        "knee": "Lesión de rodilla",
+        "ankle": "Lesión de tobillo",
+        "hamstring": "Isquiotibiales",
+        "shoulder": "Lesión de hombro",
+        "concussion": "Protocolo de conmoción",
+        "back": "Dolor de espalda",
+        "foot": "Lesión de pie",
+        "hip": "Molestia en cadera",
+        "groin": "Lesión en la ingle",
+        "calf": "Pantorrilla",
+        "quad": "Cuádriceps",
+        "rib": "Costillas",
+        "wrist": "Muñeca",
+        "hand": "Mano",
+        "elbow": "Codo",
+        "neck": "Cuello",
+        "achilles": "Talón de Aquiles",
+        "illness": "Enfermedad",
+        "rest": "Descanso",
+        "pectoral": "Pectoral",
+        "toe": "Dedo del pie",
+        "thumb": "Pulgar",
+        "not specified": "No especificado",
+    }
+    for eng, esp in diccionario.items():
+        if eng in m_lower:
+            return esp
+    return motivo.strip()
 
 
 # ==============================================================================
@@ -237,13 +270,15 @@ def analizar_contexto_gemini_nfl(partidos, alertas):
         f"{p['local']} vs {p['visitante']} (Vegas spread local: {p['spread_local']:+.1f}, Total: {p['linea']}, Viento: {p['viento_efectivo']} mph, Techado: {p['es_techado']})"
         for p in partidos
     ]
+    alertas_clave = [a for a in alertas if a.get("posicion") in {"QB", "RB", "WR", "TE"}][:30]
+
     prompt = (
         "Eres un analista cuantitativo de la NFL. Para cada partido listado, da un resumen táctico breve (máx 18 palabras) "
         "y un ajuste ofensivo conservador entre -2.5 y +2.5 puntos si hay factor clave.\n"
         "Responde SOLO en JSON válido con la estructura:\n"
         '{"Local vs Visitante": {"ajuste_local": 0.0, "ajuste_visita": 0.0, "resumen": "texto"}}\n'
         f"Partidos:\n" + "\n".join(resumen_juegos) + "\n"
-        f"Alertas QB: {json.dumps(alertas, ensure_ascii=False)}"
+        f"Lesiones ofensivas clave: {json.dumps(alertas_clave, ensure_ascii=False)}"
     )
 
     modelos = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"]
@@ -269,9 +304,17 @@ def analizar_contexto_gemini_nfl(partidos, alertas):
 
 
 # ==============================================================================
-# 4. PICKS DE JUGADORES CON LÓGICA CLIMÁTICA
+# 4. PICKS DE JUGADORES CON LÓGICA CLIMÁTICA Y FILTRO DE LESIONADOS
 # ==============================================================================
-def generar_picks_jugadores_nfl(equipo_local, equipo_visita, es_techado, viento_mph, alerta_clima):
+def generar_picks_jugadores_nfl(
+    equipo_local,
+    equipo_visita,
+    es_techado,
+    viento_mph,
+    alerta_clima,
+    jugadores_fuera=None,
+    jugadores_duda=None,
+):
     if not os.path.exists(ARCHIVO_JUGADORES_NFL):
         return "Sin base de jugadores aún (ejecuta sync_jugadores_nfl.py)."
 
@@ -282,23 +325,35 @@ def generar_picks_jugadores_nfl(equipo_local, equipo_visita, es_techado, viento_
     except Exception:
         return "Error leyendo base de jugadores."
 
+    fuera_set = jugadores_fuera or set()
+    duda_set = jugadores_duda or set()
     mal_clima = (not es_techado) and (alerta_clima or viento_mph >= 15.0)
     picks = []
 
     for eq in [equipo_local, equipo_visita]:
-        df_eq = df[df["Equipo"].apply(lambda x: normalizar_texto(eq) in normalizar_texto(str(x)))]
+        df_eq = df[df["Equipo"].apply(lambda x: normalizar_texto(eq) in normalizar_texto(str(x)))].copy()
         if df_eq.empty:
             continue
 
-        # Top RB1 (Ataque terrestre)
-        df_rush = df_eq[df_eq["Categoria"] == "rushing"]
+        # Excluimos jugadores confirmados OUT / DOUBTFUL / IR
+        df_eq["jug_norm"] = df_eq["Jugador"].apply(normalizar_texto)
+        df_eq = df_eq[~df_eq["jug_norm"].isin(fuera_set)]
+        if df_eq.empty:
+            continue
+
+        # Identificamos QBs del equipo para no ponerlos como RB1
+        qbs_equipo = set(df_eq[df_eq["Categoria"] == "passing"]["jug_norm"].unique())
+
+        # Top RB1 (Ataque terrestre, excluyendo QBs)
+        df_rush = df_eq[(df_eq["Categoria"] == "rushing") & (~df_eq["jug_norm"].isin(qbs_equipo))]
         rb_info = None
         if not df_rush.empty:
             grp_rb = df_rush.groupby("Jugador").agg(yds=("Yardas", "mean"), td=("TD", "mean"), car=("Acarreos", "mean")).sort_values("yds", ascending=False)
             if not grp_rb.empty and grp_rb.iloc[0]["yds"] >= 35:
                 rb_nom = grp_rb.index[0]
                 rb_row = grp_rb.iloc[0]
-                rb_info = f"🏃 <b>{eq} (RB1): {rb_nom}</b> — Prom. {rb_row['yds']:.0f} yds tierra | {rb_row['car']:.1f} acarreos | {rb_row['td']:.2f} TD/j"
+                tag_q = " ⚠️ <i>(Cuestionable)</i>" if normalizar_texto(rb_nom) in duda_set else ""
+                rb_info = f"🏃 <b>{eq} (RB1): {rb_nom}</b>{tag_q} — Prom. {rb_row['yds']:.0f} yds tierra | {rb_row['car']:.1f} acarreos | {rb_row['td']:.2f} TD/j"
 
         # Top QB1 (Pase)
         df_pass = df_eq[df_eq["Categoria"] == "passing"]
@@ -308,7 +363,8 @@ def generar_picks_jugadores_nfl(equipo_local, equipo_visita, es_techado, viento_
             if not grp_qb.empty and grp_qb.iloc[0]["yds"] >= 140:
                 qb_nom = grp_qb.index[0]
                 qb_row = grp_qb.iloc[0]
-                qb_info = f"🎯 <b>{eq} (QB1): {qb_nom}</b> — Prom. {qb_row['yds']:.0f} yds pase | {qb_row['td']:.2f} TD/j"
+                tag_q = " ⚠️ <i>(Cuestionable)</i>" if normalizar_texto(qb_nom) in duda_set else ""
+                qb_info = f"🎯 <b>{eq} (QB1): {qb_nom}</b>{tag_q} — Prom. {qb_row['yds']:.0f} yds pase | {qb_row['td']:.2f} TD/j"
 
         # Receptor favorito del QB (por Targets)
         df_rec = df_eq[df_eq["Categoria"] == "receiving"]
@@ -318,7 +374,8 @@ def generar_picks_jugadores_nfl(equipo_local, equipo_visita, es_techado, viento_
             if not grp_wr.empty and grp_wr.iloc[0]["tgts"] >= 4:
                 wr_nom = grp_wr.index[0]
                 wr_row = grp_wr.iloc[0]
-                wr_info = f"🙌 <b>{eq} (Obj. #1): {wr_nom}</b> — {wr_row['tgts']:.1f} targets/j | {wr_row['yds']:.0f} yds | {wr_row['td']:.2f} TD/j"
+                tag_q = " ⚠️ <i>(Cuestionable)</i>" if normalizar_texto(wr_nom) in duda_set else ""
+                wr_info = f"🙌 <b>{eq} (Obj. #1): {wr_nom}</b>{tag_q} — {wr_row['tgts']:.1f} targets/j | {wr_row['yds']:.0f} yds | {wr_row['td']:.2f} TD/j"
 
         if mal_clima:
             if rb_info:
@@ -334,11 +391,11 @@ def generar_picks_jugadores_nfl(equipo_local, equipo_visita, es_techado, viento_
     if mal_clima:
         picks.insert(0, "🌬️ <b>Estrategia Climática:</b> Viento/clima adverso detectado -> Se prioriza <b>ataque terrestre (RB)</b> y se bloquean picks aéreos.")
 
-    return "<br>".join(picks) if picks else "Sin promedios suficientes de jugadores para este encuentro."
+    return "<br>".join(picks) if picks else "Sin promedios suficientes de jugadores activos para este encuentro."
 
 
 # ==============================================================================
-# 5. MOTOR MATEMÁTICO, CLIMA PRECISO Y CARTELERA NFL
+# 5. MOTOR MATEMÁTICO, CLIMA PRECISO, LESIONES COMPLETAS Y CARTELERA NFL
 # ==============================================================================
 def proyectar_gauss_legendre_nfl(off_loc, def_loc, off_vis, def_vis, memoria, local, visitante):
     nodos, pesos = np.polynomial.legendre.leggauss(3)
@@ -362,7 +419,6 @@ def proyectar_gauss_legendre_nfl(off_loc, def_loc, off_vis, def_vis, memoria, lo
 
 
 def extraer_clima_y_estadio_nfl(event, comp_data, summary_json, local_team):
-    """Detecta si el estadio es techado y extrae la velocidad real del viento desde scoreboard y summary."""
     venue_comp = comp_data.get("venue", {}) or {}
     game_info = summary_json.get("gameInfo", {}) if isinstance(summary_json, dict) else {}
     venue_sum = game_info.get("venue", {}) or {}
@@ -382,7 +438,6 @@ def extraer_clima_y_estadio_nfl(event, comp_data, summary_json, local_team):
 
     viento_mph = 0.0
     if not es_techado:
-        # 1. Buscar campo numérico directo (gust o wind)
         for fuente in (weather_sum, weather_ev):
             for clave in ("gust", "wind"):
                 val = fuente.get(clave)
@@ -392,7 +447,6 @@ def extraer_clima_y_estadio_nfl(event, comp_data, summary_json, local_team):
                     except (TypeError, ValueError):
                         pass
 
-        # 2. Respaldo por texto si viene escrito como "14 mph"
         if viento_mph == 0.0:
             wind_match = re.search(r'(\d+(?:\.\d+)?)\s*mph', desc_clima)
             if wind_match:
@@ -401,25 +455,68 @@ def extraer_clima_y_estadio_nfl(event, comp_data, summary_json, local_team):
     return es_techado, round(viento_mph, 1)
 
 
-def detectar_lesiones_qb_nfl(summary_json, equipo):
+def detectar_lesiones_nfl(summary_json, equipo):
+    """
+    Extrae TODAS las lesiones del equipo (OUT, DOUBTFUL, IR, QUESTIONABLE) con posición y motivo.
+    """
     qb_out = False
+    bajas_skill = 0
+    jugadores_fuera = set()
+    jugadores_duda = set()
     alertas = []
+    vistos = set()
+
     if isinstance(summary_json, dict):
         for team_inj in summary_json.get("injuries", []):
-            if normalizar_texto(equipo) in normalizar_texto(team_inj.get("team", {}).get("displayName", "")):
-                for inj in team_inj.get("injuries", []):
-                    status = inj.get("status", "").upper()
-                    if "OUT" in status or "DOUBTFUL" in status:
-                        if inj.get("athlete", {}).get("position", {}).get("abbreviation", "") == "QB":
-                            qb_out = True
-                            alertas.append({
-                                "jugador": inj.get("athlete", {}).get("displayName", ""),
-                                "equipo": equipo,
-                                "estatus": status,
-                                "motivo": "QB1 Lesionado",
-                                "impacto_simulador": "CRÍTICO (-18% Ofensiva)"
-                            })
-    return qb_out, alertas
+            team_name = team_inj.get("team", {}).get("displayName", "")
+            if normalizar_texto(equipo) not in normalizar_texto(team_name):
+                continue
+
+            for inj in team_inj.get("injuries", []):
+                status_raw = str(inj.get("status", "")).upper().strip()
+                es_fuera = any(k in status_raw for k in ("OUT", "DOUBTFUL", "INJURED RESERVE", "IR"))
+                es_duda = "QUESTIONABLE" in status_raw
+                if not (es_fuera or es_duda):
+                    continue
+
+                athlete = inj.get("athlete", {}) or {}
+                jugador = str(athlete.get("displayName", "")).strip()
+                if not jugador:
+                    continue
+                jug_norm = normalizar_texto(jugador)
+                if jug_norm in vistos:
+                    continue
+                vistos.add(jug_norm)
+
+                posicion = str(athlete.get("position", {}).get("abbreviation", "N/A")).upper()
+                details = inj.get("details", {}) or {}
+                motivo_raw = details.get("detail") or details.get("type") or inj.get("shortComment") or "No especificado"
+                motivo = traducir_motivo_lesion(str(motivo_raw))
+
+                if es_fuera:
+                    jugadores_fuera.add(jug_norm)
+                    if posicion == "QB":
+                        qb_out = True
+                        impacto = "CRÍTICO (-18% Ofensiva)"
+                    elif posicion in {"RB", "WR", "TE"}:
+                        bajas_skill += 1
+                        impacto = "ALTO (-5% Ofensiva)"
+                    else:
+                        impacto = "Baja confirmada"
+                else:
+                    jugadores_duda.add(jug_norm)
+                    impacto = "En duda (monitorear)"
+
+                alertas.append({
+                    "jugador": jugador,
+                    "equipo": equipo,
+                    "posicion": posicion,
+                    "estatus": status_raw,
+                    "motivo": motivo,
+                    "impacto_simulador": impacto,
+                })
+
+    return qb_out, bajas_skill, jugadores_fuera, jugadores_duda, alertas
 
 
 def obtener_cartelera_nfl(stats_reales, dias_adelante=4):
@@ -448,13 +545,12 @@ def obtener_cartelera_nfl(stats_reales, dias_adelante=4):
             if not local_team or not visitante_team:
                 continue
 
-            # Una sola consulta a /summary por partido para clima, estadio y lesiones QB
             sum_resp = pedido_espn(f"{ESPN_BASE}/summary?event={event_id}")
             summary_json = sum_resp.json() if sum_resp else {}
 
             es_techado, viento_mph = extraer_clima_y_estadio_nfl(event, comp_data, summary_json, local_team)
-            qb_out_loc, al_loc = detectar_lesiones_qb_nfl(summary_json, local_team)
-            qb_out_vis, al_vis = detectar_lesiones_qb_nfl(summary_json, visitante_team)
+            qb_out_loc, skill_loc, fuera_loc, duda_loc, al_loc = detectar_lesiones_nfl(summary_json, local_team)
+            qb_out_vis, skill_vis, fuera_vis, duda_vis, al_vis = detectar_lesiones_nfl(summary_json, visitante_team)
             todas_las_alertas.extend(al_loc + al_vis)
 
             ajustes = evaluar_factores_contextuales_nfl(
@@ -463,11 +559,15 @@ def obtener_cartelera_nfl(stats_reales, dias_adelante=4):
                 qb_out_local=qb_out_loc, qb_out_visita=qb_out_vis
             )
 
+            # Penalización adicional moderada por bajas de RB/WR/TE (máx -10%)
+            mult_skill_loc = max(0.90, 1.0 - (0.05 * skill_loc))
+            mult_skill_vis = max(0.90, 1.0 - (0.05 * skill_vis))
+
             base_loc = stats_reales.get(local_team, {"off": TIERS_BASE_EQUIPOS.get(local_team, 22.0), "def": 22.0})
             base_vis = stats_reales.get(visitante_team, {"off": TIERS_BASE_EQUIPOS.get(visitante_team, 22.0), "def": 22.0})
 
-            off_loc = base_loc["off"] * ajustes["factor_local"]
-            off_vis = base_vis["off"] * ajustes["factor_visita"]
+            off_loc = base_loc["off"] * ajustes["factor_local"] * mult_skill_loc
+            off_vis = base_vis["off"] * ajustes["factor_visita"] * mult_skill_vis
 
             linea_apuesta, spread_local, tiene_odds = 44.5, 0.0, False
             if comp_data.get("odds"):
@@ -494,12 +594,13 @@ def obtener_cartelera_nfl(stats_reales, dias_adelante=4):
                 "viento_efectivo": viento_mph,
                 "home_qb_out": 1 if qb_out_loc else 0,
                 "away_qb_out": 1 if qb_out_vis else 0,
+                "jugadores_fuera": fuera_loc | fuera_vis,
+                "jugadores_duda": duda_loc | duda_vis,
                 "tiene_odds": tiene_odds,
                 "nota_contexto": ajustes["nota_analitica"],
                 "alerta_clima": ajustes["clima_extremo"]
             })
 
-    # Enriquecimiento con Gemini NLP
     nlp_data = analizar_contexto_gemini_nfl(partidos, todas_las_alertas)
     for p in partidos:
         llave = f"{p['local']} vs {p['visitante']}"
@@ -511,7 +612,8 @@ def obtener_cartelera_nfl(stats_reales, dias_adelante=4):
     with open(ARCHIVO_LESIONES, "w", encoding="utf-8") as f:
         json.dump(
             {
-                "ultima_actualizacion": datetime.now(timezone(timedelta(hours=-6))).strftime("%Y-%m-%d %H:%M"),
+                "ultima_actualizacion": datetime.now(timezone(timedelta(hours=-6))).strftime("%Y-%m-%d %H:%M UTC-6"),
+                "mensaje_general": "🏥 Reporte médico NFL actualizado.",
                 "alertas_criticas": todas_las_alertas
             },
             f,
@@ -537,7 +639,6 @@ def generar_recomendacion_nfl(local, visitante, margen_proy, prom_simulado, line
     else:
         fav, dog, spread_fav, margen_fav = visitante, local, -spread_loc, -margen_proy
 
-    # FILTRO DE HUMILDAD NFL: Si Vegas tiene un favorito claro (-6.5 o más) y el modelo difiere por 6.0+ pts
     diferencia_vegas = abs(margen_fav - abs(spread_fav))
     if spread_fav <= -6.5 and margen_fav < 0 and diferencia_vegas >= 6.0:
         lineas.append(
@@ -579,7 +680,13 @@ def simular_partido_nfl(p, memoria):
     )
 
     picks_jugadores = generar_picks_jugadores_nfl(
-        p["local"], p["visitante"], p["es_techado"], p["viento_efectivo"], p["alerta_clima"]
+        p["local"],
+        p["visitante"],
+        p["es_techado"],
+        p["viento_efectivo"],
+        p["alerta_clima"],
+        jugadores_fuera=p.get("jugadores_fuera"),
+        jugadores_duda=p.get("jugadores_duda"),
     )
 
     return {
@@ -603,7 +710,7 @@ def simular_partido_nfl(p, memoria):
 
 
 if __name__ == "__main__":
-    logging.info("🏈 Iniciando bot predictivo NFL (Datos Reales + Humildad + Gemini + Jugadores)...")
+    logging.info("🏈 Iniciando bot predictivo NFL (Datos Reales + Humildad + Gemini + Lesionados + Jugadores)...")
     sincronizar_jugadores_nfl(dias_atras=35)
     actualizar_resultados_historicos_nfl()
     memoria_aprendida = aprender_de_errores_nfl()
@@ -628,6 +735,6 @@ if __name__ == "__main__":
         else:
             df_new.to_csv(ARCHIVO_HISTORIAL, index=False)
 
-        logging.info("✨ Pronósticos NFL y picks de jugadores generados con éxito.")
+        logging.info("✨ Pronósticos NFL, lesiones y picks de jugadores generados con éxito.")
     else:
         logging.warning("No se encontraron partidos NFL programados.")
