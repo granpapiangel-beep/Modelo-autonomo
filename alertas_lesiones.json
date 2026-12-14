@@ -1,6 +1,6 @@
 {
     "fecha": "2026-12-14",
-    "ultima_actualizacion": "00:40 UTC-6",
+    "ultima_actualizacion": "03:58 UTC-6",
     "mensaje_general": "🏥 Reporte médico y contexto NLP procesados (Hoy + Mañana).",
     "alertas_criticas": [
         {
@@ -510,69 +510,69 @@
     ],
     "contexto_nlp": {
         "Hornets vs Raptors": {
-            "ajuste_local": 0.0,
-            "ajuste_visita": -2.0,
-            "resumen_tactico": "Hornets sin Kon Knueppel; Raptors bajas sensibles de Murray-Boyles y Jackson-Davis afectando rotación interior."
+            "ajuste_local": -0.75,
+            "ajuste_visita": -1.5,
+            "resumen_tactico": "Bajas confirmadas: 1 en Hornets, 2 en Raptors."
         },
         "Pistons vs Nets": {
-            "ajuste_local": -5.0,
-            "ajuste_visita": -3.0,
-            "resumen_tactico": "Pistons muy diezmados sin Cunningham ni Duren; Nets con múltiples bajas por lesión."
-        },
-        "Magic vs 76ers": {
-            "ajuste_local": -4.0,
-            "ajuste_visita": -4.0,
-            "resumen_tactico": "Magic sin Franz Wagner (tobillo) y Banchero; 76ers sin Jaylen Brown y con mala racha."
-        },
-        "Celtics vs Wizards": {
-            "ajuste_local": -2.0,
-            "ajuste_visita": -1.0,
-            "resumen_tactico": "Celtics descansan a Paul George y Queta tras ganar la Copa; Wizards con dudas en su plantilla."
-        },
-        "Bulls vs Heat": {
-            "ajuste_local": -2.0,
-            "ajuste_visita": -1.0,
-            "resumen_tactico": "Bulls sin Norman Powell y Miller; Heat atentos a la molestia en tobillo de Pelle Larsson."
-        },
-        "Mavericks vs Bucks": {
-            "ajuste_local": -1.0,
-            "ajuste_visita": -3.0,
-            "resumen_tactico": "Kyrie Irving jugará con pulgar fracturado; Bucks sin Myles Turner y con dudas físicas de Kuzma."
-        },
-        "Grizzlies vs Warriors": {
-            "ajuste_local": -2.0,
-            "ajuste_visita": -1.0,
-            "resumen_tactico": "Grizzlies sin Ty Jerome y GG Jackson; Warriors con Draymond Green y Payton II en duda."
-        },
-        "Rockets vs Knicks": {
-            "ajuste_local": 0.0,
-            "ajuste_visita": -3.0,
-            "resumen_tactico": "Knicks sufren bajas clave como Miles McBride y Jordan Clarkson; Jalen Brunson en duda muscular."
-        },
-        "Suns vs Hawks": {
-            "ajuste_local": -1.0,
-            "ajuste_visita": -4.0,
-            "resumen_tactico": "Suns sin Luke Kennard; Hawks sin Jalen Johnson (tobillo), Luguentz Dort y CJ McCollum."
-        },
-        "Jazz vs Timberwolves": {
             "ajuste_local": -3.0,
             "ajuste_visita": -4.0,
-            "resumen_tactico": "Jazz sin Jaren Jackson Jr; Timberwolves sin LaMelo Ball y con dudas en jugadores secundarios."
+            "resumen_tactico": "Modo respaldo RSS: Alerta noticia en Nets."
+        },
+        "Magic vs 76ers": {
+            "ajuste_local": -2.5,
+            "ajuste_visita": -2.5,
+            "resumen_tactico": "Modo respaldo RSS: Alerta noticia en Magic, Alerta noticia en 76ers."
+        },
+        "Celtics vs Wizards": {
+            "ajuste_local": -3.25,
+            "ajuste_visita": -0.75,
+            "resumen_tactico": "Modo respaldo RSS: Alerta noticia en Celtics."
+        },
+        "Bulls vs Heat": {
+            "ajuste_local": -2.25,
+            "ajuste_visita": -0.0,
+            "resumen_tactico": "Bajas confirmadas: 3 en Bulls, 0 en Heat."
+        },
+        "Mavericks vs Bucks": {
+            "ajuste_local": -1.75,
+            "ajuste_visita": -0.75,
+            "resumen_tactico": "Modo respaldo RSS: Alerta noticia en Mavericks."
+        },
+        "Grizzlies vs Warriors": {
+            "ajuste_local": -3.25,
+            "ajuste_visita": -0.0,
+            "resumen_tactico": "Modo respaldo RSS: Alerta noticia en Grizzlies."
+        },
+        "Rockets vs Knicks": {
+            "ajuste_local": -0.0,
+            "ajuste_visita": -1.5,
+            "resumen_tactico": "Bajas confirmadas: 0 en Rockets, 2 en Knicks."
+        },
+        "Suns vs Hawks": {
+            "ajuste_local": -0.75,
+            "ajuste_visita": -4.0,
+            "resumen_tactico": "Modo respaldo RSS: Alerta noticia en Hawks."
+        },
+        "Jazz vs Timberwolves": {
+            "ajuste_local": -1.5,
+            "ajuste_visita": -1.5,
+            "resumen_tactico": "Bajas confirmadas: 2 en Jazz, 2 en Timberwolves."
         },
         "Lakers vs Pelicans": {
-            "ajuste_local": -4.0,
-            "ajuste_visita": 2.0,
-            "resumen_tactico": "Lakers sin Luka Doncic (contusión); Pelicans motivados tras gran debut de Michael Porter Jr."
+            "ajuste_local": -2.75,
+            "ajuste_visita": -5.5,
+            "resumen_tactico": "Modo respaldo RSS: Alerta noticia en Lakers, Alerta noticia en Pelicans."
         },
         "Cavaliers vs Spurs": {
-            "ajuste_local": 0.0,
-            "ajuste_visita": -5.0,
-            "resumen_tactico": "Spurs pierden a De'Aaron Fox por varias semanas (isquiotibiales), restando poder ofensivo junto a Wembanyama."
+            "ajuste_local": -0.75,
+            "ajuste_visita": -4.25,
+            "resumen_tactico": "Modo respaldo RSS: Alerta noticia en Spurs."
         },
         "Trail Blazers vs Nuggets": {
-            "ajuste_local": -5.0,
-            "ajuste_visita": -1.0,
-            "resumen_tactico": "Trail Blazers sin Lillard y Holiday por lesiones musculares; Nuggets con baja menor de Spencer Jones."
+            "ajuste_local": -2.25,
+            "ajuste_visita": -0.75,
+            "resumen_tactico": "Bajas confirmadas: 3 en Trail Blazers, 1 en Nuggets."
         }
     }
 }
