@@ -1,6 +1,6 @@
 {
     "fecha": "2026-12-15",
-    "ultima_actualizacion": "06:56 UTC-6",
+    "ultima_actualizacion": "10:01 UTC-6",
     "mensaje_general": "🏥 Reporte médico y contexto NLP procesados (Hoy + Mañana).",
     "alertas_criticas": [
         {
@@ -33,6 +33,14 @@
             "estatus": "OUT",
             "motivo": "Distensión muscular",
             "fecha_regreso": "2027-01-01",
+            "impacto_simulador": "Ya descontada en promedio"
+        },
+        {
+            "jugador": "Yang Hansen",
+            "equipo": "Trail Blazers",
+            "estatus": "OUT",
+            "motivo": "Esguince",
+            "fecha_regreso": "2026-12-17",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -276,6 +284,14 @@
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
+            "jugador": "Kawhi Leonard",
+            "equipo": "Raptors",
+            "estatus": "OUT",
+            "motivo": "Inflamación",
+            "fecha_regreso": "2026-12-22",
+            "impacto_simulador": "Ya descontada en promedio"
+        },
+        {
             "jugador": "Collin Murray-Boyles",
             "equipo": "Raptors",
             "estatus": "DAY-TO-DAY",
@@ -287,7 +303,7 @@
             "jugador": "RJ Barrett",
             "equipo": "Raptors",
             "estatus": "DAY-TO-DAY",
-            "motivo": "Molestia en isquiotibiales",
+            "motivo": "Descanso programado",
             "fecha_regreso": "2026-12-16",
             "impacto_simulador": "-1.0 pts"
         },
@@ -361,6 +377,14 @@
             "estatus": "OUT",
             "motivo": "Esguince",
             "fecha_regreso": "2026-12-16",
+            "impacto_simulador": "Ya descontada en promedio"
+        },
+        {
+            "jugador": "Lawson Lovering",
+            "equipo": "Grizzlies",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Esguince",
+            "fecha_regreso": "2026-12-15",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -479,7 +503,7 @@
             "jugador": "Fred VanVleet",
             "equipo": "Rockets",
             "estatus": "DAY-TO-DAY",
-            "motivo": "Lesión de rodilla",
+            "motivo": "Descanso programado",
             "fecha_regreso": "2026-12-16",
             "impacto_simulador": "Ya descontada en promedio"
         },
@@ -566,79 +590,79 @@
     ],
     "contexto_nlp": {
         "Cavaliers vs Spurs": {
-            "ajuste_local": -3.5,
-            "ajuste_visita": -4.0,
-            "resumen_tactico": "Cleveland en mala racha busca técnico; Spurs sin De'Aaron Fox ni Keldon Johnson."
-        },
-        "Trail Blazers vs Nuggets": {
-            "ajuste_local": -2.5,
-            "ajuste_visita": 0.0,
-            "resumen_tactico": "Blazers con baja de Lillard y Holiday, empeorando su Net Rating."
-        },
-        "Celtics vs Wizards": {
-            "ajuste_local": 2.0,
-            "ajuste_visita": -2.0,
-            "resumen_tactico": "Celtics en racha ganadora con gran nivel de Scheierman; Wizards sufren tras derrota."
-        },
-        "Hornets vs Clippers": {
-            "ajuste_local": -1.0,
-            "ajuste_visita": -1.5,
-            "resumen_tactico": "Duelo de equipos en malos momentos; Clippers buscando cortar racha negativa."
-        },
-        "Pistons vs Suns": {
-            "ajuste_local": -4.0,
-            "ajuste_visita": 1.5,
-            "resumen_tactico": "Pistons sin Cade Cunningham y múltiples bajas; Suns repunteados por Booker."
-        },
-        "Pacers vs Warriors": {
-            "ajuste_local": -1.5,
-            "ajuste_visita": 2.0,
-            "resumen_tactico": "Warriors liderados por Curry tras gran juego; Pacers con dudas físicas."
-        },
-        "Magic vs Cavaliers": {
-            "ajuste_local": -3.0,
-            "ajuste_visita": -2.0,
-            "resumen_tactico": "Magic sin Wagner ni Banchero; Cavaliers en medio de severa crisis."
-        },
-        "Nets vs Mavericks": {
-            "ajuste_local": -1.0,
-            "ajuste_visita": 1.0,
-            "resumen_tactico": "Mavericks con racha visitante y Trey Murphy en radar de traspasos para Nets."
-        },
-        "Raptors vs Spurs": {
             "ajuste_local": -1.0,
             "ajuste_visita": -3.0,
-            "resumen_tactico": "Raptors con molestias en Barrett; Spurs severamente disminuidos por lesiones."
+            "resumen_tactico": "Modo respaldo RSS: Alerta noticia en Cavaliers."
+        },
+        "Trail Blazers vs Nuggets": {
+            "ajuste_local": -3.0,
+            "ajuste_visita": -2.75,
+            "resumen_tactico": "Modo respaldo RSS: Alerta noticia en Nuggets."
+        },
+        "Celtics vs Wizards": {
+            "ajuste_local": 0.0,
+            "ajuste_visita": -0.75,
+            "resumen_tactico": "Modo respaldo RSS: Posible regreso en Celtics, Posible regreso en Wizards, Alerta noticia en Celtics, Alerta notic."
+        },
+        "Hornets vs Clippers": {
+            "ajuste_local": -0.75,
+            "ajuste_visita": -0.0,
+            "resumen_tactico": "Bajas confirmadas: 1 en Hornets, 0 en Clippers."
+        },
+        "Pistons vs Suns": {
+            "ajuste_local": -3.0,
+            "ajuste_visita": -0.75,
+            "resumen_tactico": "Bajas confirmadas: 5 en Pistons, 1 en Suns."
+        },
+        "Pacers vs Warriors": {
+            "ajuste_local": -0.5,
+            "ajuste_visita": -2.0,
+            "resumen_tactico": "Modo respaldo RSS: Alerta noticia en Warriors, Posible regreso en Pacers."
+        },
+        "Magic vs Cavaliers": {
+            "ajuste_local": -1.5,
+            "ajuste_visita": -1.0,
+            "resumen_tactico": "Modo respaldo RSS: Alerta noticia en Cavaliers."
+        },
+        "Nets vs Mavericks": {
+            "ajuste_local": -3.25,
+            "ajuste_visita": -1.75,
+            "resumen_tactico": "Modo respaldo RSS: Alerta noticia en Nets, Alerta noticia en Mavericks."
+        },
+        "Raptors vs Spurs": {
+            "ajuste_local": -1.5,
+            "ajuste_visita": -3.0,
+            "resumen_tactico": "Bajas confirmadas: 2 en Raptors, 6 en Spurs."
         },
         "Bulls vs Jazz": {
-            "ajuste_local": -1.0,
-            "ajuste_visita": -1.0,
-            "resumen_tactico": "Encuentro de la parte baja de ambas conferencias con ausencias menores."
+            "ajuste_local": -1.5,
+            "ajuste_visita": -0.75,
+            "resumen_tactico": "Bajas confirmadas: 2 en Bulls, 1 en Jazz."
         },
         "Grizzlies vs Heat": {
-            "ajuste_local": 3.0,
-            "ajuste_visita": 1.5,
-            "resumen_tactico": "Grizzlies inspirados tras la histórica actuación de 44 puntos de Cedric Coward."
+            "ajuste_local": -3.25,
+            "ajuste_visita": -0.0,
+            "resumen_tactico": "Modo respaldo RSS: Alerta noticia en Grizzlies."
         },
         "Pelicans vs Knicks": {
-            "ajuste_local": -2.0,
-            "ajuste_visita": 1.0,
-            "resumen_tactico": "Pelicans acumulan derrotas locales; Knicks buscando refuerzo interior en mercado."
+            "ajuste_local": -2.5,
+            "ajuste_visita": -1.75,
+            "resumen_tactico": "Modo respaldo RSS: Alerta noticia en Knicks, Alerta noticia en Pelicans."
         },
         "Thunder vs Kings": {
-            "ajuste_local": -3.0,
+            "ajuste_local": -2.25,
             "ajuste_visita": -2.0,
-            "resumen_tactico": "Thunder sin Jalen Williams y Holmgren; Kings sufriendo fuera de casa."
+            "resumen_tactico": "Modo respaldo RSS: Alerta noticia en Kings."
         },
         "Rockets vs Bucks": {
-            "ajuste_local": 2.0,
-            "ajuste_visita": -3.5,
-            "resumen_tactico": "Rockets sólidos en casa ante unos Bucks en profunda racha negativa."
+            "ajuste_local": -0.0,
+            "ajuste_visita": -0.75,
+            "resumen_tactico": "Bajas confirmadas: 0 en Rockets, 1 en Bucks."
         },
         "Timberwolves vs Lakers": {
-            "ajuste_local": -2.5,
-            "ajuste_visita": 2.0,
-            "resumen_tactico": "Timberwolves sin Anthony Edwards; Lakers motivados tras ganar sin Doncic."
+            "ajuste_local": -1.5,
+            "ajuste_visita": -1.0,
+            "resumen_tactico": "Modo respaldo RSS: Alerta noticia en Lakers."
         }
     }
 }
