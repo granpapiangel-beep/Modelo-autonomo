@@ -32,6 +32,7 @@ jobs:
       - name: Ejecutar el script del Bot (Doble ventana de análisis)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: python bot_actualizado.py
 
       - name: Sincronizar y subir cambios al repositorio
