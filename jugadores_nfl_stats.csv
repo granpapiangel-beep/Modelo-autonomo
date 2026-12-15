@@ -1,4 +1,29 @@
 ﻿Event_ID,Fecha,Equipo,Jugador,Categoria,Yardas,TD,Acarreos,Recepciones,Targets,FG_Anotados,FG_Intentados,XP_Anotados
+401873123,2026-12-14,Jaguars,Cam Little,kicking,0,0,0,0,0,2,2,3
+401873123,2026-12-14,Jaguars,Trevor Lawrence,passing,175,1,0,0,0,0,0,0
+401873123,2026-12-14,Jaguars,Jakobi Meyers,receiving,88,1,0,9,12,0,0,0
+401873123,2026-12-14,Jaguars,Josh Cameron,receiving,49,0,0,5,6,0,0,0
+401873123,2026-12-14,Jaguars,Nate Boerkircher,receiving,17,0,0,1,1,0,0,0
+401873123,2026-12-14,Jaguars,LeQuint Allen Jr.,receiving,11,0,0,1,1,0,0,0
+401873123,2026-12-14,Jaguars,Brian Thomas Jr.,receiving,10,0,0,1,4,0,0,0
+401873123,2026-12-14,Jaguars,Brenton Strange,receiving,0,0,0,0,1,0,0,0
+401873123,2026-12-14,Jaguars,Bhayshul Tuten,receiving,0,0,0,0,1,0,0,0
+401873123,2026-12-14,Jaguars,Bhayshul Tuten,rushing,79,1,20,0,0,0,0,0
+401873123,2026-12-14,Jaguars,J.K. Dobbins,rushing,47,1,9,0,0,0,0,0
+401873123,2026-12-14,Jaguars,Trevor Lawrence,rushing,2,0,7,0,0,0,0,0
+401873123,2026-12-14,Steelers,Chris Boswell,kicking,0,0,0,0,0,3,3,0
+401873123,2026-12-14,Steelers,Mason Rudolph,passing,231,0,0,0,0,0,0,0
+401873123,2026-12-14,Steelers,DK Metcalf,receiving,91,0,0,3,6,0,0,0
+401873123,2026-12-14,Steelers,Pat Freiermuth,receiving,52,0,0,4,4,0,0,0
+401873123,2026-12-14,Steelers,Germie Bernard,receiving,26,0,0,3,4,0,0,0
+401873123,2026-12-14,Steelers,Jaylen Warren,receiving,22,0,0,3,5,0,0,0
+401873123,2026-12-14,Steelers,Roman Wilson,receiving,20,0,0,1,1,0,0,0
+401873123,2026-12-14,Steelers,Michael Pittman Jr.,receiving,7,0,0,1,1,0,0,0
+401873123,2026-12-14,Steelers,Rico Dowdle,receiving,7,0,0,3,3,0,0,0
+401873123,2026-12-14,Steelers,Darnell Washington,receiving,6,0,0,1,2,0,0,0
+401873123,2026-12-14,Steelers,Jaylen Warren,rushing,42,0,13,0,0,0,0,0
+401873123,2026-12-14,Steelers,Rico Dowdle,rushing,8,0,6,0,0,0,0,0
+401873123,2026-12-14,Steelers,Mason Rudolph,rushing,6,0,2,0,0,0,0,0
 401873120,2026-12-13,49ers,Eddy Pineiro,kicking,0,0,0,0,0,2,3,3
 401873120,2026-12-13,49ers,Brock Purdy,passing,217,2,0,0,0,0,0,0
 401873120,2026-12-13,49ers,Deebo Samuel Sr.,receiving,80,0,0,6,8,0,0,0

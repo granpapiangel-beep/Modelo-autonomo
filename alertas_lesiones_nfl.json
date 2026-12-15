@@ -1,86 +1,30 @@
 {
-    "ultima_actualizacion": "2026-12-14 23:36 UTC-6",
+    "ultima_actualizacion": "2026-12-15 07:12 UTC-6",
     "mensaje_general": "🏥 Reporte médico NFL actualizado.",
     "alertas_criticas": [
         {
-            "jugador": "Trevor Lawrence",
-            "equipo": "Jaguars",
-            "posicion": "QB",
-            "estatus": "QUESTIONABLE",
-            "motivo": "Protocolo de conmoción",
-            "impacto_simulador": "En duda (monitorear)"
-        },
-        {
-            "jugador": "Chris Rodriguez Jr.",
-            "equipo": "Jaguars",
+            "jugador": "Kimani Vidal",
+            "equipo": "Chargers",
             "posicion": "RB",
-            "estatus": "OUT",
-            "motivo": "No especificado",
+            "estatus": "DOUBTFUL",
+            "motivo": "Sprain",
             "impacto_simulador": "ALTO (-4% Ofensiva)"
         },
         {
-            "jugador": "CJ Williams",
-            "equipo": "Jaguars",
+            "jugador": "Tre' Harris",
+            "equipo": "Chargers",
             "posicion": "WR",
-            "estatus": "OUT",
-            "motivo": "No especificado",
-            "impacto_simulador": "ALTO (-4% Ofensiva)"
-        },
-        {
-            "jugador": "Albert Regis",
-            "equipo": "Jaguars",
-            "posicion": "DT",
-            "estatus": "OUT",
-            "motivo": "No especificado",
-            "impacto_simulador": "Baja confirmada"
-        },
-        {
-            "jugador": "Bryan Thomas Jr.",
-            "equipo": "Jaguars",
-            "posicion": "DE",
-            "estatus": "OUT",
-            "motivo": "No especificado",
-            "impacto_simulador": "Baja confirmada"
-        },
-        {
-            "jugador": "Sean Murphy-Bunting",
-            "equipo": "Steelers",
-            "posicion": "CB",
             "estatus": "QUESTIONABLE",
             "motivo": "No especificado",
             "impacto_simulador": "En duda (monitorear)"
         },
         {
-            "jugador": "Travis Homer",
-            "equipo": "Steelers",
-            "posicion": "RB",
-            "estatus": "QUESTIONABLE",
-            "motivo": "No especificado",
-            "impacto_simulador": "En duda (monitorear)"
-        },
-        {
-            "jugador": "Drew Allar",
-            "equipo": "Steelers",
-            "posicion": "QB",
-            "estatus": "OUT",
-            "motivo": "No especificado",
-            "impacto_simulador": "CRÍTICO (-18% Ofensiva)"
-        },
-        {
-            "jugador": "Gabriel Rubio",
-            "equipo": "Steelers",
-            "posicion": "DE",
-            "estatus": "OUT",
-            "motivo": "No especificado",
-            "impacto_simulador": "Baja confirmada"
-        },
-        {
-            "jugador": "Jack Sawyer",
-            "equipo": "Steelers",
+            "jugador": "Daiyan Henley",
+            "equipo": "Chargers",
             "posicion": "LB",
-            "estatus": "OUT",
-            "motivo": "No especificado",
-            "impacto_simulador": "Baja confirmada"
+            "estatus": "QUESTIONABLE",
+            "motivo": "Soreness",
+            "impacto_simulador": "En duda (monitorear)"
         },
         {
             "jugador": "Denzel Perryman",
@@ -97,30 +41,6 @@
             "estatus": "INJURED RESERVE",
             "motivo": "No especificado",
             "impacto_simulador": "Baja confirmada"
-        },
-        {
-            "jugador": "Kimani Vidal",
-            "equipo": "Chargers",
-            "posicion": "RB",
-            "estatus": "OUT",
-            "motivo": "Sprain",
-            "impacto_simulador": "ALTO (-4% Ofensiva)"
-        },
-        {
-            "jugador": "David Njoku",
-            "equipo": "Chargers",
-            "posicion": "TE",
-            "estatus": "QUESTIONABLE",
-            "motivo": "No especificado",
-            "impacto_simulador": "En duda (monitorear)"
-        },
-        {
-            "jugador": "Tre' Harris",
-            "equipo": "Chargers",
-            "posicion": "WR",
-            "estatus": "OUT",
-            "motivo": "No especificado",
-            "impacto_simulador": "ALTO (-4% Ofensiva)"
         },
         {
             "jugador": "Deommodore Lenoir",
