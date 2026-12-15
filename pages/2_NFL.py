@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from datetime import datetime, timedelta, timezone
 import html
 import json
 import re
@@ -101,7 +102,7 @@ def render_model_note(recommendation: str) -> None:
 
         if "evitar" in lower_part or "no apostar" in lower_part or "trampa" in lower_part:
             css_class = "note-avoid"
-        elif "apuesta recomendada" in lower_part or "moneyline" in lower_part or "spread" in lower_part:
+        elif "apuesta recomendada" in lower_part or "mejor opción" in lower_part or "moneyline" in lower_part or "spread" in lower_part:
             css_class = "note-pick"
         elif "totales" in lower_part or "over" in lower_part or "under" in lower_part:
             css_class = "note-total"
@@ -161,7 +162,9 @@ with st.sidebar:
     alerts = injury_data.get("alertas_criticas", [])
     if alerts:
         st.markdown("#### 🏥 Reporte de Lesionados NFL")
-        equipos_disp = ["Todos"] + sorted({safe_text(a.get("equipo"), "") for a in alerts if isinstance(a, dict) and safe_text(a.get("equipo"), "")})
+        equipos_disp = ["Todos"] + sorted(
+            {safe_text(a.get("equipo"), "") for a in alerts if isinstance(a, dict) and safe_text(a.get("equipo"), "")}
+        )
         filtro_eq = st.selectbox("Filtrar equipo", equipos_disp, key="filtro_lesiones_nfl")
 
         filtradas = [
@@ -190,14 +193,33 @@ if load_error:
 if "Semana" not in df.columns and "Fecha" in df.columns:
     df["Semana"] = df["Fecha"]
 
-df["Semana_Clean"] = df.get("Semana", pd.Series(dtype=str)).astype(str)
-unique_weeks = [str(w).strip() for w in df["Semana_Clean"].drop_duplicates().tolist() if str(w).strip() and str(w).strip().lower() != "nan"]
+df["Semana_Clean"] = df.get("Semana", pd.Series(dtype=str)).astype(str).str.strip()
+unique_weeks = sorted(
+    {
+        w for w in df["Semana_Clean"].tolist()
+        if w and w.lower() not in {"nan", "none", "null"}
+    },
+    reverse=True,
+)
 
 if not unique_weeks:
     st.info("Esperando resultados... Ejecuta 'Bot_NFL.py' para que Cristina genere las predicciones y aparezcan aquí.")
     st.stop()
 
-selected_week = st.selectbox("Semana NFL", unique_weeks, index=0)
+# Fecha actual en hora de México (UTC-6)
+hoy_str = datetime.now(timezone(timedelta(hours=-6))).strftime("%Y-%m-%d")
+
+# Prioridad: 1) Hoy, 2) Próxima fecha futura registrada, 3) Último registro disponible
+fechas_futuras = [w for w in unique_weeks if w >= hoy_str]
+if hoy_str in unique_weeks:
+    default_week = hoy_str
+elif fechas_futuras:
+    default_week = min(fechas_futuras)
+else:
+    default_week = unique_weeks[0]
+
+default_idx = unique_weeks.index(default_week)
+selected_week = st.selectbox("Semana NFL", unique_weeks, index=default_idx)
 matchups = df[df["Semana_Clean"] == selected_week].copy()
 
 c1, c2, c3, c4 = st.columns(4)
@@ -249,7 +271,7 @@ for _, row in matchups.iterrows():
             st.markdown(
                 f'<div class="stat-row"><span><strong>Clima/Estadio:</strong> {roof_status}</span>'
                 f'<span class="badge-signal sig-{roof_sig}">Viento: {viento} mph</span></div>',
-                unsafe_allow_html=True
+                unsafe_allow_html=True,
             )
 
         with sit_c2:
@@ -261,7 +283,7 @@ for _, row in matchups.iterrows():
             st.markdown(
                 f'<div class="stat-row"><span><strong>Estatus Quarterback:</strong></span>'
                 f'<span class="badge-signal sig-{qb_sig}">{qb_status}</span></div>',
-                unsafe_allow_html=True
+                unsafe_allow_html=True,
             )
 
         st.markdown("**Nota del Modelo NFL**")
