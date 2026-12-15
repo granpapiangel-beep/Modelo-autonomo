@@ -1,14 +1,22 @@
 {
-    "ultima_actualizacion": "2026-12-14 19:48 UTC-6",
+    "ultima_actualizacion": "2026-12-14 23:36 UTC-6",
     "mensaje_general": "🏥 Reporte médico NFL actualizado.",
     "alertas_criticas": [
+        {
+            "jugador": "Trevor Lawrence",
+            "equipo": "Jaguars",
+            "posicion": "QB",
+            "estatus": "QUESTIONABLE",
+            "motivo": "Protocolo de conmoción",
+            "impacto_simulador": "En duda (monitorear)"
+        },
         {
             "jugador": "Chris Rodriguez Jr.",
             "equipo": "Jaguars",
             "posicion": "RB",
             "estatus": "OUT",
             "motivo": "No especificado",
-            "impacto_simulador": "ALTO (-5% Ofensiva)"
+            "impacto_simulador": "ALTO (-4% Ofensiva)"
         },
         {
             "jugador": "CJ Williams",
@@ -16,7 +24,7 @@
             "posicion": "WR",
             "estatus": "OUT",
             "motivo": "No especificado",
-            "impacto_simulador": "ALTO (-5% Ofensiva)"
+            "impacto_simulador": "ALTO (-4% Ofensiva)"
         },
         {
             "jugador": "Albert Regis",
@@ -35,12 +43,20 @@
             "impacto_simulador": "Baja confirmada"
         },
         {
-            "jugador": "Parker Washington",
-            "equipo": "Jaguars",
-            "posicion": "WR",
-            "estatus": "OUT",
-            "motivo": "Sprain",
-            "impacto_simulador": "ALTO (-5% Ofensiva)"
+            "jugador": "Sean Murphy-Bunting",
+            "equipo": "Steelers",
+            "posicion": "CB",
+            "estatus": "QUESTIONABLE",
+            "motivo": "No especificado",
+            "impacto_simulador": "En duda (monitorear)"
+        },
+        {
+            "jugador": "Travis Homer",
+            "equipo": "Steelers",
+            "posicion": "RB",
+            "estatus": "QUESTIONABLE",
+            "motivo": "No especificado",
+            "impacto_simulador": "En duda (monitorear)"
         },
         {
             "jugador": "Drew Allar",
@@ -67,18 +83,10 @@
             "impacto_simulador": "Baja confirmada"
         },
         {
-            "jugador": "Kaden Wetjen",
-            "equipo": "Steelers",
-            "posicion": "WR",
-            "estatus": "OUT",
-            "motivo": "No especificado",
-            "impacto_simulador": "ALTO (-5% Ofensiva)"
-        },
-        {
-            "jugador": "Brandin Echols",
-            "equipo": "Steelers",
-            "posicion": "CB",
-            "estatus": "OUT",
+            "jugador": "Denzel Perryman",
+            "equipo": "Chargers",
+            "posicion": "LB",
+            "estatus": "INJURED RESERVE",
             "motivo": "No especificado",
             "impacto_simulador": "Baja confirmada"
         },
@@ -96,7 +104,7 @@
             "posicion": "RB",
             "estatus": "OUT",
             "motivo": "Sprain",
-            "impacto_simulador": "ALTO (-5% Ofensiva)"
+            "impacto_simulador": "ALTO (-4% Ofensiva)"
         },
         {
             "jugador": "David Njoku",
@@ -112,15 +120,7 @@
             "posicion": "WR",
             "estatus": "OUT",
             "motivo": "No especificado",
-            "impacto_simulador": "ALTO (-5% Ofensiva)"
-        },
-        {
-            "jugador": "Travis Burke",
-            "equipo": "Chargers",
-            "posicion": "OT",
-            "estatus": "QUESTIONABLE",
-            "motivo": "No especificado",
-            "impacto_simulador": "En duda (monitorear)"
+            "impacto_simulador": "ALTO (-4% Ofensiva)"
         },
         {
             "jugador": "Deommodore Lenoir",
@@ -135,7 +135,7 @@
             "equipo": "49ers",
             "posicion": "LB",
             "estatus": "QUESTIONABLE",
-            "motivo": "Cuello",
+            "motivo": "No especificado",
             "impacto_simulador": "En duda (monitorear)"
         },
         {
@@ -151,7 +151,7 @@
             "equipo": "49ers",
             "posicion": "G",
             "estatus": "QUESTIONABLE",
-            "motivo": "Lesión de rodilla",
+            "motivo": "No especificado",
             "impacto_simulador": "En duda (monitorear)"
         },
         {
@@ -159,7 +159,7 @@
             "equipo": "49ers",
             "posicion": "CB",
             "estatus": "QUESTIONABLE",
-            "motivo": "Lesión de hombro",
+            "motivo": "No especificado",
             "impacto_simulador": "En duda (monitorear)"
         }
     ]
