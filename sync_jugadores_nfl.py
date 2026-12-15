@@ -32,23 +32,38 @@ def _parse_int(valor):
         return 0
 
 
+def _parse_fraccion(valor):
+    try:
+        partes = str(valor).split("/")
+        if len(partes) == 2:
+            return int(float(partes[0].strip())), int(float(partes[1].strip()))
+        return int(float(partes[0].strip())), 0
+    except Exception:
+        return 0, 0
+
+
 def sincronizar_jugadores_nfl(dias_atras=35):
     """
-    Escanea únicamente partidos TERMINADOS de la NFL en los últimos `dias_atras`
-    y guarda/actualiza `jugadores_nfl_stats.csv` con yardas, TDs, acarreos y targets.
+    Escanea partidos TERMINADOS de la NFL en los últimos `dias_atras`
+    y guarda/actualiza `jugadores_nfl_stats.csv` con yardas, TDs, acarreos, targets y goles de campo (FG).
     """
     logging.info(f"🏈 Sincronizando estadísticas reales de jugadores NFL (últimos {dias_atras} días)...")
     tz_mexico = timezone(timedelta(hours=-6))
     hoy = datetime.now(tz_mexico).date()
 
-    # Cargamos historial previo para no re-procesar partidos ya guardados
     df_existente = pd.DataFrame()
     eventos_procesados = set()
     if os.path.exists(ARCHIVO_JUGADORES_NFL):
         try:
             df_existente = pd.read_csv(ARCHIVO_JUGADORES_NFL, encoding="utf-8-sig")
-            if not df_existente.empty and "Event_ID" in df_existente.columns:
+            if (
+                not df_existente.empty
+                and "Event_ID" in df_existente.columns
+                and "FG_Anotados" in df_existente.columns
+            ):
                 eventos_procesados = set(df_existente["Event_ID"].astype(str).unique())
+            else:
+                df_existente = pd.DataFrame()
         except Exception as e:
             logging.warning(f"No se pudo leer {ARCHIVO_JUGADORES_NFL}: {e}")
 
@@ -72,9 +87,7 @@ def sincronizar_jugadores_nfl(dias_atras=35):
             if not comps:
                 continue
 
-            # FILTRO ESTRICTO: Solo partidos 100% terminados
-            completado = comps[0].get("status", {}).get("type", {}).get("completed", False)
-            if not completado:
+            if not comps[0].get("status", {}).get("type", {}).get("completed", False):
                 continue
 
             sum_resp = pedido_espn(f"{ESPN_BASE}/summary?event={event_id}")
@@ -87,7 +100,7 @@ def sincronizar_jugadores_nfl(dias_atras=35):
 
                 for stat_group in team_block.get("statistics", []):
                     categoria = stat_group.get("name", "").lower()
-                    if categoria not in ("passing", "rushing", "receiving"):
+                    if categoria not in ("passing", "rushing", "receiving", "kicking"):
                         continue
 
                     labels = [lbl.upper() for lbl in stat_group.get("labels", [])]
@@ -96,6 +109,8 @@ def sincronizar_jugadores_nfl(dias_atras=35):
                     idx_car = labels.index("CAR") if "CAR" in labels else -1
                     idx_rec = labels.index("REC") if "REC" in labels else -1
                     idx_tgts = labels.index("TGTS") if "TGTS" in labels else -1
+                    idx_fg = labels.index("FG") if "FG" in labels else -1
+                    idx_xp = labels.index("XP") if "XP" in labels else -1
 
                     for athlete_entry in stat_group.get("athletes", []):
                         athlete = athlete_entry.get("athlete", {})
@@ -109,9 +124,10 @@ def sincronizar_jugadores_nfl(dias_atras=35):
                         car = _parse_int(stats[idx_car]) if idx_car >= 0 and len(stats) > idx_car else 0
                         rec = _parse_int(stats[idx_rec]) if idx_rec >= 0 and len(stats) > idx_rec else 0
                         tgts = _parse_int(stats[idx_tgts]) if idx_tgts >= 0 and len(stats) > idx_tgts else 0
+                        fg_anot, fg_int = _parse_fraccion(stats[idx_fg]) if idx_fg >= 0 and len(stats) > idx_fg else (0, 0)
+                        xp_anot, _ = _parse_fraccion(stats[idx_xp]) if idx_xp >= 0 and len(stats) > idx_xp else (0, 0)
 
-                        # Ignoramos registros en cero para mantener el CSV limpio
-                        if yds == 0 and td == 0 and car == 0 and tgts == 0:
+                        if yds == 0 and td == 0 and car == 0 and tgts == 0 and fg_int == 0 and xp_anot == 0:
                             continue
 
                         nuevos_registros.append({
@@ -119,12 +135,15 @@ def sincronizar_jugadores_nfl(dias_atras=35):
                             "Fecha": fecha_iso,
                             "Equipo": equipo,
                             "Jugador": jugador,
-                            "Categoria": categoria,  # passing, rushing, receiving
+                            "Categoria": categoria,
                             "Yardas": yds,
                             "TD": td,
                             "Acarreos": car,
                             "Recepciones": rec,
                             "Targets": tgts,
+                            "FG_Anotados": fg_anot,
+                            "FG_Intentados": fg_int,
+                            "XP_Anotados": xp_anot,
                         })
 
             eventos_procesados.add(event_id)
@@ -139,7 +158,9 @@ def sincronizar_jugadores_nfl(dias_atras=35):
         else:
             df_final = df_nuevo
 
-        df_final = df_final.sort_values(by=["Fecha", "Equipo", "Categoria", "Yardas"], ascending=[False, True, True, False])
+        df_final = df_final.sort_values(
+            by=["Fecha", "Equipo", "Categoria", "Yardas"], ascending=[False, True, True, False]
+        )
         df_final.to_csv(ARCHIVO_JUGADORES_NFL, index=False, encoding="utf-8-sig")
         logging.info(f"✅ {ARCHIVO_JUGADORES_NFL} actualizado: {len(nuevos_registros)} registros nuevos (Total: {len(df_final)}).")
     else:
