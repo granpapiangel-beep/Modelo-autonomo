@@ -1,6 +1,6 @@
 {
     "fecha": "2026-12-16",
-    "ultima_actualizacion": "01:46 UTC-6",
+    "ultima_actualizacion": "03:48 UTC-6",
     "mensaje_general": "🏥 Reporte médico y contexto NLP procesados (Hoy + Mañana).",
     "alertas_criticas": [
         {
@@ -662,84 +662,84 @@
     ],
     "contexto_nlp": {
         "Celtics vs Wizards": {
-            "ajuste_local": 0.0,
-            "ajuste_visita": -2.0,
-            "resumen_tactico": ""
+            "ajuste_local": -0.0,
+            "ajuste_visita": -0.75,
+            "resumen_tactico": "Bajas confirmadas: 0 en Celtics, 1 en Wizards."
         },
         "Hornets vs Clippers": {
-            "ajuste_local": -1.5,
-            "ajuste_visita": 0.0,
-            "resumen_tactico": ""
+            "ajuste_local": -0.75,
+            "ajuste_visita": -1.75,
+            "resumen_tactico": "Modo respaldo RSS: Alerta noticia en Clippers."
         },
         "Pistons vs Suns": {
-            "ajuste_local": -4.0,
-            "ajuste_visita": -3.0,
-            "resumen_tactico": ""
+            "ajuste_local": -3.0,
+            "ajuste_visita": -2.25,
+            "resumen_tactico": "Bajas confirmadas: 5 en Pistons, 3 en Suns."
         },
         "Pacers vs Warriors": {
-            "ajuste_local": -2.0,
-            "ajuste_visita": -1.0,
-            "resumen_tactico": ""
+            "ajuste_local": -3.0,
+            "ajuste_visita": -0.0,
+            "resumen_tactico": "Bajas confirmadas: 4 en Pacers, 0 en Warriors."
         },
         "Magic vs Cavaliers": {
-            "ajuste_local": -5.0,
+            "ajuste_local": -1.5,
             "ajuste_visita": -2.0,
-            "resumen_tactico": ""
+            "resumen_tactico": "Modo respaldo RSS: Alerta noticia en Cavaliers."
         },
         "Nets vs Mavericks": {
-            "ajuste_local": -2.0,
-            "ajuste_visita": -3.0,
-            "resumen_tactico": ""
+            "ajuste_local": -2.25,
+            "ajuste_visita": -1.5,
+            "resumen_tactico": "Bajas confirmadas: 3 en Nets, 2 en Mavericks."
         },
         "Raptors vs Spurs": {
-            "ajuste_local": -3.0,
+            "ajuste_local": -1.5,
             "ajuste_visita": -4.0,
-            "resumen_tactico": ""
+            "resumen_tactico": "Modo respaldo RSS: Alerta noticia en Spurs."
         },
         "Bulls vs Jazz": {
-            "ajuste_local": -2.0,
+            "ajuste_local": -1.5,
             "ajuste_visita": -2.5,
-            "resumen_tactico": ""
+            "resumen_tactico": "Modo respaldo RSS: Alerta noticia en Jazz."
         },
         "Grizzlies vs Heat": {
             "ajuste_local": -3.0,
-            "ajuste_visita": -1.5,
-            "resumen_tactico": ""
+            "ajuste_visita": -0.0,
+            "resumen_tactico": "Bajas confirmadas: 4 en Grizzlies, 0 en Heat."
         },
         "Pelicans vs Knicks": {
-            "ajuste_local": -3.0,
-            "ajuste_visita": -3.0,
-            "resumen_tactico": ""
+            "ajuste_local": -2.5,
+            "ajuste_visita": -2.25,
+            "resumen_tactico": "Modo respaldo RSS: Alerta noticia en Pelicans."
         },
         "Thunder vs Kings": {
-            "ajuste_local": -4.0,
-            "ajuste_visita": -1.5,
-            "resumen_tactico": ""
+            "ajuste_local": -2.25,
+            "ajuste_visita": -1.0,
+            "resumen_tactico": "Modo respaldo RSS: Alerta noticia en Kings."
         },
         "Rockets vs Bucks": {
-            "ajuste_local": -1.0,
-            "ajuste_visita": -4.0,
-            "resumen_tactico": ""
+            "ajuste_local": -0.0,
+            "ajuste_visita": -1.5,
+            "resumen_tactico": "Bajas confirmadas: 0 en Rockets, 2 en Bucks."
         },
         "Timberwolves vs Lakers": {
-            "ajuste_local": -3.0,
-            "ajuste_visita": -1.5,
-            "resumen_tactico": ""
+            "ajuste_local": -1.5,
+            "ajuste_visita": -0.75,
+            "resumen_tactico": "Bajas confirmadas: 2 en Timberwolves, 1 en Lakers."
         },
         "Pacers vs Trail Blazers": {
-            "ajuste_local": -2.0,
-            "ajuste_visita": -5.0,
-            "resumen_tactico": ""
+            "ajuste_local": -3.0,
+            "ajuste_visita": -3.0,
+            "resumen_tactico": "Bajas confirmadas: 4 en Pacers, 4 en Trail Blazers."
         },
         "76ers vs Mavericks": {
-            "ajuste_local": -4.0,
-            "ajuste_visita": -3.0,
-            "resumen_tactico": ""
+            "ajuste_local": -1.5,
+            "ajuste_visita": -1.5,
+            "resumen_tactico": "Bajas confirmadas: 2 en 76ers, 2 en Mavericks."
         },
         "Nuggets vs Hawks": {
-            "ajuste_local": 1.0,
-            "ajuste_visita": -4.0,
-            "resumen_tactico": ""
+            "ajuste_local": -1.75,
+            "ajuste_visita": -2.25,
+            "resumen_tactico": "Modo respaldo RSS: Alerta noticia en Nuggets."
         }
     }
 }
