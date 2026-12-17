@@ -202,11 +202,7 @@ def traducir_motivo_lesion(motivo):
     return motivo if motivo else "No especificado"
 
 
-# ==============================================================================
-# MOTOR MATEMÁTICO CALIBRADO (SUAVIZADO ESTABLE + SIN DUPLICACIÓN DE DESVIACIÓN)
-# ==============================================================================
 def extrapolacion_richardson(q_h, q_h2, p=2, max_delta=4.0):
-    """Promedio ponderado estable (60% últimos 8 juegos + 40% últimos 4 juegos)."""
     return float(0.60 * q_h + 0.40 * q_h2)
 
 
@@ -297,7 +293,6 @@ def obtener_ventanas_richardson_espn(fuerzas_base, dias_atras=22):
 
 
 def proyectar_gauss_legendre(off_loc, def_loc, off_vis, def_vis, media_liga=113.5, adapt_loc=10.0, adapt_vis=10.0):
-    """Proyección calibrada con regresión a la media (sin duplicar desviaciones)."""
     off_l = 0.80 * off_loc + 0.20 * media_liga
     def_l = 0.80 * def_loc + 0.20 * media_liga
     off_v = 0.80 * off_vis + 0.20 * media_liga
@@ -317,9 +312,6 @@ def proyectar_gauss_legendre(off_loc, def_loc, off_vis, def_vis, media_liga=113.
     return float(proy_loc), float(proy_vis), estilo_dominante
 
 
-# ==============================================================================
-# SINCRONIZACIÓN DE TITULARES, RESULTADOS Y LESIONES (SIN DOBLE CASTIGO)
-# ==============================================================================
 def sincronizar_titulares_y_puntajes():
     logging.info("🔄 Sincronizando plantillas y puntajes desde ESPN...")
     tz_mexico = timezone(timedelta(hours=-6))
@@ -480,10 +472,6 @@ def actualizar_resultados_historicos_desde_espn():
 
 
 def detectar_lesiones_y_calcular_impacto(event_id, nombre_equipo, df_titulares=None):
-    """
-    Calcula impacto real solo para bajas NUEVAS (jugadores que sí jugaron en las últimas fechas)
-    para evitar castigar doble a lesionados crónicos que ya están descontados en los promedios del equipo.
-    """
     penizacion_total = 0.0
     alertas_equipo = []
     jugadores_fuera = set()
@@ -553,7 +541,6 @@ def detectar_lesiones_y_calcular_impacto(event_id, nombre_equipo, df_titulares=N
                             if puntos_lista:
                                 prom = float(np.mean(puntos_lista))
                                 factor_rol = 1.15 if ("PG" in str(fila_jug.get("Posicion", "")).upper() or "SG" in str(fila_jug.get("Posicion", "")).upper()) else 1.0
-                                # Solo penalizar al equipo si es baja reciente (no crónica ya descontada)
                                 impacto_neto = (prom * multiplicador * factor_rol) if jugo_reciente else 0.0
                                 penizacion_total += impacto_neto
                                 alertas_equipo.append({
@@ -565,7 +552,6 @@ def detectar_lesiones_y_calcular_impacto(event_id, nombre_equipo, df_titulares=N
                                     "impacto_simulador": f"-{round(impacto_neto, 1)} pts" if impacto_neto > 0 else "Ya descontada en promedio",
                                 })
 
-        # Tope máximo para evitar desplomes artificiales de puntaje
         penizacion_total = min(penizacion_total, 8.5)
 
     except Exception as e:
@@ -573,9 +559,6 @@ def detectar_lesiones_y_calcular_impacto(event_id, nombre_equipo, df_titulares=N
     return penizacion_total, alertas_equipo, jugadores_fuera
 
 
-# ==============================================================================
-# MOTOR DE APRENDIZAJE AUTOMÁTICO
-# ==============================================================================
 def aprender_de_errores_historicos():
     memoria = {
         "sesgo_equipos": {},
@@ -701,7 +684,6 @@ def obtener_cartelera_y_boxscore_avanzado(memoria_aprendizaje, df_titulares=None
     ventanas_richardson, media_liga = obtener_ventanas_richardson_espn(TIERS_BASE_EQUIPOS, dias_atras=22)
     sesgos_eq = memoria_aprendizaje.get("sesgo_equipos", {})
 
-    # Conexión a casa de apuestas (The Odds API)
     mapa_odds = obtener_lineas_principales("basketball_nba")
 
     todas_las_alertas = []
@@ -769,7 +751,6 @@ def obtener_cartelera_y_boxscore_avanzado(memoria_aprendizaje, df_titulares=None
                     "FACTOR_FORMA": 1.0,
                 }
 
-                # 1. Líneas desde The Odds API -> 2. Respaldo ESPN
                 linea_apuesta = None
                 spread_local = 0.0
                 tiene_spread_real = False
@@ -866,6 +847,7 @@ def obtener_cartelera_y_boxscore_avanzado(memoria_aprendizaje, df_titulares=None
                     "over_odds": over_odds,
                     "under_odds": under_odds,
                     "jugadores_fuera": fuera_loc | fuera_vis,
+                    "equipos_b2b": equipos_b2b,
                 })
         except Exception as e:
             logging.error(f"Error procesando cartelera ({fecha_str_iso}): {e}")
@@ -916,7 +898,7 @@ def evaluar_oportunidades_financieras(
     std_margen = memoria_aprendizaje.get("std_margen", 12.0)
     std_total = memoria_aprendizaje.get("std_total", 14.0)
     ev_minimo = memoria_aprendizaje.get("ev_minimo", 0.04)
-    ev_max_sano = 0.20  # Tope anti-espejismo: si el EV supera 20% contra Vegas, sospechar
+    ev_max_sano = 0.20
 
     if not tiene_spread_real or spread_local == 0.0:
         spread_local = -round(margen_proyectado * 2.0) / 2.0
@@ -951,13 +933,11 @@ def evaluar_oportunidades_financieras(
     prob_ml_fav = float(norm.cdf(margen_fav_casa / std_margen))
     ev_ml_fav = (prob_ml_fav * momio_fav_ml) - 1.0
 
-    # Filtro de Humildad global: si diferimos > 6.5 pts del spread real de Vegas, bloquear lado
     diferencia_masiva = abs(margen_fav_casa - abs(spread_fav))
     if tiene_spread_real and diferencia_masiva >= 6.5:
         trampa_vegas = True
 
     if tiene_spread_real and not trampa_vegas:
-        # 1. MONEYLINE SEGURO
         if 1.48 <= momio_fav_ml <= 2.10 and prob_ml_fav >= 0.62 and ev_minimo <= ev_ml_fav <= ev_max_sano:
             candidatos_lado.append({
                 "tipo": "Moneyline Seguro",
@@ -969,7 +949,6 @@ def evaluar_oportunidades_financieras(
                 "score": (prob_ml_fav * 100) + (ev_ml_fav * 80) + 10.0,
             })
 
-        # 2. HÁNDICAP NEGATIVO REBAJADO (Alt Spread)
         if margen_fav_casa >= 6.5:
             linea_segura_ideal = -max(3.5, round((margen_fav_casa - 4.0) * 2.0) / 2.0)
             for linea_eval in sorted({spread_fav, linea_segura_ideal, -4.5, -5.5}):
@@ -993,7 +972,6 @@ def evaluar_oportunidades_financieras(
                         "score": (prob_cov * 100) + (ev_cov * 80) + 6.0,
                     })
 
-        # 3. UNDERDOG (+)
         margen_dog_casa = -margen_fav_casa
         for extra in [0.0, 3.0]:
             linea_dog_eval = spread_dog + extra
@@ -1016,7 +994,6 @@ def evaluar_oportunidades_financieras(
 
     candidatos_lado.sort(key=lambda x: x["score"], reverse=True)
 
-    # 4. TOTALES (OVER / UNDER) calibrado: rango sano 4.5 a 13.0 pts
     mejor_total = None
     diferencia_ou = promedio_simulado - linea_apuesta
     if tiene_odds_reales and abs(spread_local) < 11.5:
@@ -1049,7 +1026,6 @@ def evaluar_oportunidades_financieras(
                     "score": (prob_ou * 100) + (ev_ou * 80) + 3.0,
                 }
 
-    # 5. PLAYER PROPS NBA (Patrón ≥ 75% hit rate en últimos juegos)
     mejor_prop = props_patron[0] if props_patron else None
 
     return candidatos_lado, mejor_total, mejor_prop, fav_casa, spread_fav, trampa_vegas
@@ -1110,7 +1086,7 @@ def generar_recomendacion_corta(
 
     if mejor_prop:
         pool_parley.append(mejor_prop)
-        lineas.append(f"⭐ <b>Player Prop Patrón (≥75%):</b> <b>{mejor_prop['texto']}</b> [{mejor_prop['detalle']}]")
+        lineas.append(f"⭐ <b>Player Prop Patrón (Peso Rival / Uso):</b> <b>{mejor_prop['texto']}</b> [{mejor_prop['detalle']}]")
 
     if nlp_resumen:
         lineas.append(f"📰 <b>Contexto NLP:</b> <i>{nlp_resumen}</i>")
@@ -1168,12 +1144,10 @@ def simular_monte_carlo_con_rotacion(partido, pesos_optimos, memoria_aprendizaje
     prob_over = float(np.sum(total_puntos_sim > linea_apuesta) / n_sims * 100)
 
     margen_proyectado = (proyeccion_loc_final + ventaja_local) - proyeccion_vis_final
-    # Probabilidad normal real (alineada con evaluar_oportunidades_financieras)
     prob_local = float(norm.cdf(margen_proyectado / std_margen))
     prob_ganador_pct = max(prob_local, 1.0 - prob_local) * 100.0
     pred_ganador = local if prob_local >= 0.5 else visitante
 
-    # Consultar Player Props NBA en vivo desde The Odds API
     props_patron = []
     if partido.get("odds_event_id") and df_titulares is not None and not df_titulares.empty:
         props_raw = obtener_player_props("basketball_nba", partido["odds_event_id"], ["player_points"])
@@ -1182,6 +1156,13 @@ def simular_monte_carlo_con_rotacion(partido, pesos_optimos, memoria_aprendizaje
             df_titulares,
             spread_abs=abs(spread_local),
             jugadores_fuera=partido.get("jugadores_fuera"),
+            local=local,
+            visitante=visitante,
+            def_loc=def_loc,
+            def_vis=def_vis,
+            media_liga=media_liga,
+            es_torneo=PLAYOFFS_MODE,
+            equipos_b2b=partido.get("equipos_b2b"),
         )
 
     recomendacion_texto, mejor_pick_parley = generar_recomendacion_corta(
@@ -1248,7 +1229,7 @@ def simular_monte_carlo_con_rotacion(partido, pesos_optimos, memoria_aprendizaje
 
 
 if __name__ == "__main__":
-    logging.info("🤖 Iniciando ejecución autónoma NBA (Motor Calibrado + The Odds API + Patrones + NLP)...")
+    logging.info("🤖 Iniciando ejecución autónoma NBA (Motor Calibrado + The Odds API + Peso Rival + Uso + B2B + NLP)...")
     sincronizar_titulares_y_puntajes()
     actualizar_resultados_historicos_desde_espn()
     memoria_aprendida = aprender_de_errores_historicos()
