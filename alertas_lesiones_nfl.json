@@ -1,12 +1,20 @@
 {
-    "ultima_actualizacion": "2026-12-15 07:12 UTC-6",
+    "ultima_actualizacion": "2026-12-16 21:09 UTC-6",
     "mensaje_general": "🏥 Reporte médico NFL actualizado.",
     "alertas_criticas": [
+        {
+            "jugador": "Daiyan Henley",
+            "equipo": "Chargers",
+            "posicion": "LB",
+            "estatus": "OUT",
+            "motivo": "Soreness",
+            "impacto_simulador": "Baja confirmada"
+        },
         {
             "jugador": "Kimani Vidal",
             "equipo": "Chargers",
             "posicion": "RB",
-            "estatus": "DOUBTFUL",
+            "estatus": "OUT",
             "motivo": "Sprain",
             "impacto_simulador": "ALTO (-4% Ofensiva)"
         },
@@ -19,19 +27,11 @@
             "impacto_simulador": "En duda (monitorear)"
         },
         {
-            "jugador": "Daiyan Henley",
+            "jugador": "Rashawn Slater",
             "equipo": "Chargers",
-            "posicion": "LB",
-            "estatus": "QUESTIONABLE",
-            "motivo": "Soreness",
-            "impacto_simulador": "En duda (monitorear)"
-        },
-        {
-            "jugador": "Denzel Perryman",
-            "equipo": "Chargers",
-            "posicion": "LB",
+            "posicion": "OT",
             "estatus": "INJURED RESERVE",
-            "motivo": "No especificado",
+            "motivo": "Surgery",
             "impacto_simulador": "Baja confirmada"
         },
         {
@@ -43,9 +43,9 @@
             "impacto_simulador": "Baja confirmada"
         },
         {
-            "jugador": "Deommodore Lenoir",
+            "jugador": "Dominick Puni",
             "equipo": "49ers",
-            "posicion": "CB",
+            "posicion": "G",
             "estatus": "QUESTIONABLE",
             "motivo": "No especificado",
             "impacto_simulador": "En duda (monitorear)"
@@ -59,25 +59,185 @@
             "impacto_simulador": "En duda (monitorear)"
         },
         {
-            "jugador": "Mac Jones",
-            "equipo": "49ers",
-            "posicion": "QB",
-            "estatus": "QUESTIONABLE",
-            "motivo": "No especificado",
-            "impacto_simulador": "En duda (monitorear)"
-        },
-        {
-            "jugador": "Dominick Puni",
-            "equipo": "49ers",
-            "posicion": "G",
-            "estatus": "QUESTIONABLE",
-            "motivo": "No especificado",
-            "impacto_simulador": "En duda (monitorear)"
-        },
-        {
-            "jugador": "Upton Stout",
+            "jugador": "Deommodore Lenoir",
             "equipo": "49ers",
             "posicion": "CB",
+            "estatus": "OUT",
+            "motivo": "Sprain",
+            "impacto_simulador": "Baja confirmada"
+        },
+        {
+            "jugador": "Deebo Samuel Sr.",
+            "equipo": "49ers",
+            "posicion": "WR",
+            "estatus": "QUESTIONABLE",
+            "motivo": "No especificado",
+            "impacto_simulador": "En duda (monitorear)"
+        },
+        {
+            "jugador": "Mike Evans",
+            "equipo": "49ers",
+            "posicion": "WR",
+            "estatus": "QUESTIONABLE",
+            "motivo": "Tendinitis",
+            "impacto_simulador": "En duda (monitorear)"
+        },
+        {
+            "jugador": "Riq Woolen",
+            "equipo": "Eagles",
+            "posicion": "CB",
+            "estatus": "QUESTIONABLE",
+            "motivo": "No especificado",
+            "impacto_simulador": "En duda (monitorear)"
+        },
+        {
+            "jugador": "Jalen Carter",
+            "equipo": "Eagles",
+            "posicion": "DT",
+            "estatus": "QUESTIONABLE",
+            "motivo": "Cuello",
+            "impacto_simulador": "En duda (monitorear)"
+        },
+        {
+            "jugador": "Jihaad Campbell",
+            "equipo": "Eagles",
+            "posicion": "LB",
+            "estatus": "QUESTIONABLE",
+            "motivo": "Lesión de rodilla",
+            "impacto_simulador": "En duda (monitorear)"
+        },
+        {
+            "jugador": "Jeremiah Trotter Jr.",
+            "equipo": "Eagles",
+            "posicion": "LB",
+            "estatus": "QUESTIONABLE",
+            "motivo": "Protocolo de conmoción",
+            "impacto_simulador": "En duda (monitorear)"
+        },
+        {
+            "jugador": "Darius Cooper",
+            "equipo": "Eagles",
+            "posicion": "WR",
+            "estatus": "QUESTIONABLE",
+            "motivo": "Lesión de rodilla",
+            "impacto_simulador": "En duda (monitorear)"
+        },
+        {
+            "jugador": "Quenton Nelson",
+            "equipo": "Seahawks",
+            "posicion": "G",
+            "estatus": "QUESTIONABLE",
+            "motivo": "Lesión de rodilla",
+            "impacto_simulador": "En duda (monitorear)"
+        },
+        {
+            "jugador": "Irv Charles",
+            "equipo": "Seahawks",
+            "posicion": "WR",
+            "estatus": "QUESTIONABLE",
+            "motivo": "Protocolo de conmoción",
+            "impacto_simulador": "En duda (monitorear)"
+        },
+        {
+            "jugador": "DeMarcus Lawrence",
+            "equipo": "Seahawks",
+            "posicion": "LB",
+            "estatus": "QUESTIONABLE",
+            "motivo": "Lesión de hombro",
+            "impacto_simulador": "En duda (monitorear)"
+        },
+        {
+            "jugador": "Ty Okada",
+            "equipo": "Seahawks",
+            "posicion": "S",
+            "estatus": "OUT",
+            "motivo": "Fracture",
+            "impacto_simulador": "Baja confirmada"
+        },
+        {
+            "jugador": "Nehemiah Pritchett",
+            "equipo": "Seahawks",
+            "posicion": "CB",
+            "estatus": "QUESTIONABLE",
+            "motivo": "No especificado",
+            "impacto_simulador": "En duda (monitorear)"
+        },
+        {
+            "jugador": "Greg Rousseau",
+            "equipo": "Bills",
+            "posicion": "LB",
+            "estatus": "QUESTIONABLE",
+            "motivo": "No especificado",
+            "impacto_simulador": "En duda (monitorear)"
+        },
+        {
+            "jugador": "Keleki Latu",
+            "equipo": "Bills",
+            "posicion": "TE",
+            "estatus": "QUESTIONABLE",
+            "motivo": "Pulgar",
+            "impacto_simulador": "En duda (monitorear)"
+        },
+        {
+            "jugador": "Joshua Palmer",
+            "equipo": "Bills",
+            "posicion": "WR",
+            "estatus": "INJURED RESERVE",
+            "motivo": "No especificado",
+            "impacto_simulador": "ALTO (-4% Ofensiva)"
+        },
+        {
+            "jugador": "Dee Alford",
+            "equipo": "Bills",
+            "posicion": "CB",
+            "estatus": "INJURED RESERVE",
+            "motivo": "Surgery",
+            "impacto_simulador": "Baja confirmada"
+        },
+        {
+            "jugador": "Ar'maj Reed-Adams",
+            "equipo": "Bills",
+            "posicion": "G",
+            "estatus": "INJURED RESERVE",
+            "motivo": "No especificado",
+            "impacto_simulador": "Baja confirmada"
+        },
+        {
+            "jugador": "Coby Bryant",
+            "equipo": "Bears",
+            "posicion": "S",
+            "estatus": "INJURED RESERVE",
+            "motivo": "Surgery",
+            "impacto_simulador": "Baja confirmada"
+        },
+        {
+            "jugador": "Cole Kmet",
+            "equipo": "Bears",
+            "posicion": "TE",
+            "estatus": "INJURED RESERVE",
+            "motivo": "No especificado",
+            "impacto_simulador": "ALTO (-4% Ofensiva)"
+        },
+        {
+            "jugador": "Hayden Large",
+            "equipo": "Bears",
+            "posicion": "TE",
+            "estatus": "INJURED RESERVE",
+            "motivo": "No especificado",
+            "impacto_simulador": "ALTO (-4% Ofensiva)"
+        },
+        {
+            "jugador": "Clark Phillips III",
+            "equipo": "Bears",
+            "posicion": "CB",
+            "estatus": "QUESTIONABLE",
+            "motivo": "Lesión de rodilla",
+            "impacto_simulador": "En duda (monitorear)"
+        },
+        {
+            "jugador": "Austin Booker",
+            "equipo": "Bears",
+            "posicion": "DE",
             "estatus": "QUESTIONABLE",
             "motivo": "No especificado",
             "impacto_simulador": "En duda (monitorear)"
