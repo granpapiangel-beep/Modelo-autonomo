@@ -134,9 +134,6 @@ def traducir_motivo_lesion(motivo):
     return motivo.strip()
 
 
-# ==============================================================================
-# 1. ESTADÍSTICAS REALES DE EQUIPOS (ÚLTIMAS 5 SEMANAS DESDE ESPN)
-# ==============================================================================
 def obtener_stats_reales_equipos_nfl(dias_atras=35):
     logging.info("📐 Calculando promedios reales ofensivos y defensivos NFL (últimas 5 semanas)...")
     tz_mexico = timezone(timedelta(hours=-6))
@@ -188,9 +185,6 @@ def obtener_stats_reales_equipos_nfl(dias_atras=35):
     return stats_reales
 
 
-# ==============================================================================
-# 2. ACTUALIZACIÓN DE RESULTADOS REALES Y AUTO-AJUSTE
-# ==============================================================================
 def actualizar_resultados_historicos_nfl():
     if not os.path.exists(ARCHIVO_HISTORIAL):
         return
@@ -304,9 +298,6 @@ def aprender_de_errores_nfl():
     return memoria
 
 
-# ==============================================================================
-# 3. CONEXIÓN A GEMINI (NLP NFL)
-# ==============================================================================
 def analizar_contexto_gemini_nfl(partidos, alertas):
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key or not partidos:
@@ -350,9 +341,6 @@ def analizar_contexto_gemini_nfl(partidos, alertas):
     return {}
 
 
-# ==============================================================================
-# 4. PICKS DE JUGADORES (YARDAS, TD Y GOLES DE CAMPO)
-# ==============================================================================
 def generar_picks_jugadores_nfl(
     equipo_local,
     equipo_visita,
@@ -366,7 +354,7 @@ def generar_picks_jugadores_nfl(
 ):
     picks = []
     if props_patron:
-        picks.append("🔥 <b>Props de Alta Probabilidad vs Casa (Patrón ≥75%):</b>")
+        picks.append("🔥 <b>Props de Alta Probabilidad vs Casa (Patrón + Peso Rival):</b>")
         for pr in props_patron[:3]:
             picks.append(f"✅ <b>{pr['texto']}</b> — <i>{pr['detalle']}</i>")
 
@@ -389,7 +377,6 @@ def generar_picks_jugadores_nfl(
 
         qbs_equipo = set(df_eq[df_eq["Categoria"] == "passing"]["jug_norm"].unique())
 
-        # RB1
         df_rush = df_eq[(df_eq["Categoria"] == "rushing") & (~df_eq["jug_norm"].isin(qbs_equipo))]
         rb_info = None
         if not df_rush.empty:
@@ -400,7 +387,6 @@ def generar_picks_jugadores_nfl(
                 tag_q = " ⚠️ <i>(Cuestionable)</i>" if normalizar_texto(rb_nom) in duda_set else ""
                 rb_info = f"🏃 <b>{eq} (RB1): {rb_nom}</b>{tag_q} — Prom. {rb_row['yds']:.0f} yds tierra | {rb_row['car']:.1f} acarreos | {rb_row['td']:.2f} TD/j"
 
-        # QB1
         df_pass = df_eq[df_eq["Categoria"] == "passing"]
         qb_info = None
         if not df_pass.empty:
@@ -411,7 +397,6 @@ def generar_picks_jugadores_nfl(
                 tag_q = " ⚠️ <i>(Cuestionable)</i>" if normalizar_texto(qb_nom) in duda_set else ""
                 qb_info = f"🎯 <b>{eq} (QB1): {qb_nom}</b>{tag_q} — Prom. {qb_row['yds']:.0f} yds pase | {qb_row['td']:.2f} TD/j"
 
-        # WR1
         df_rec = df_eq[df_eq["Categoria"] == "receiving"]
         wr_info = None
         if not df_rec.empty:
@@ -422,7 +407,6 @@ def generar_picks_jugadores_nfl(
                 tag_q = " ⚠️ <i>(Cuestionable)</i>" if normalizar_texto(wr_nom) in duda_set else ""
                 wr_info = f"🙌 <b>{eq} (Obj. #1): {wr_nom}</b>{tag_q} — {wr_row['tgts']:.1f} targets/j | {wr_row['yds']:.0f} yds | {wr_row['td']:.2f} TD/j"
 
-        # Pateador (Goles de Campo)
         k_info = None
         if "FG_Anotados" in df_eq.columns:
             df_k = df_eq[df_eq["Categoria"] == "kicking"]
@@ -447,13 +431,8 @@ def generar_picks_jugadores_nfl(
     return "<br>".join(picks) if picks else "Sin promedios suficientes de jugadores activos para este encuentro."
 
 
-# ==============================================================================
-# 5. MOTOR MATEMÁTICO CALIBRADO (SIN DUPLICACIÓN DE ERROR) + CLIMA + CARTELERA
-# ==============================================================================
 def proyectar_gauss_legendre_nfl(off_loc, def_loc, off_vis, def_vis, memoria, local, visitante):
     media_liga = 22.0
-
-    # Regresión a la media (75% rendimiento reciente + 25% media NFL) para evitar ruido de muestra pequeña
     off_l = (0.75 * off_loc + 0.25 * media_liga) + memoria["sesgo_equipos"].get(local, 0.0)
     def_l = 0.75 * def_loc + 0.25 * media_liga
     off_v = (0.75 * off_vis + 0.25 * media_liga) + memoria["sesgo_equipos"].get(visitante, 0.0)
@@ -610,7 +589,6 @@ def obtener_cartelera_nfl(stats_reales, dias_adelante=4):
     hoy_dt = datetime.now(timezone(timedelta(hours=-6))).date()
     todas_las_alertas = []
 
-    # Conexión a casa de apuestas (The Odds API)
     mapa_odds = obtener_lineas_principales("americanfootball_nfl")
 
     for offset in range(dias_adelante):
@@ -648,7 +626,6 @@ def obtener_cartelera_nfl(stats_reales, dias_adelante=4):
                 qb_out_local=qb_out_loc, qb_out_visita=qb_out_vis
             )
 
-            # Tope conservador para lesiones skill (evita hundir proyecciones)
             mult_skill_loc = max(0.92, 1.0 - (0.04 * min(skill_loc, 2)))
             mult_skill_vis = max(0.92, 1.0 - (0.04 * min(skill_vis, 2)))
 
@@ -658,7 +635,6 @@ def obtener_cartelera_nfl(stats_reales, dias_adelante=4):
             off_loc = base_loc["off"] * ajustes["factor_local"] * mult_skill_loc
             off_vis = base_vis["off"] * ajustes["factor_visita"] * mult_skill_vis
 
-            # 1. Líneas desde The Odds API (prioridad) -> 2. Respaldo ESPN
             linea_apuesta, spread_local, tiene_odds = 44.5, 0.0, False
             ml_local, ml_visita = 1.90, 1.90
             spread_loc_odds, spread_vis_odds = 1.90, 1.90
@@ -750,19 +726,13 @@ def obtener_cartelera_nfl(stats_reales, dias_adelante=4):
 
 
 def seleccionar_mejor_pick_nfl(p, margen_proy, prom_simulado, memoria, props_patron):
-    """
-    Selector Multimercado NFL: compite ML, Spread, Totales y Player Props (Yardas, TD, FG)
-    bajo filtros estrictos de probabilidad real y EV sano (evita espejismos contra Vegas).
-    """
     std_m = memoria["std_margen"]
     std_t = memoria["std_total"]
     candidatos = []
 
-    # 1. Player Props con patrón verificado (>= 75% hit rate)
     for pr in props_patron[:3]:
         candidatos.append(pr)
 
-    # 2. Clima severo -> Patrón histórico sólido de Bajas (Under)
     if p["alerta_clima"] and p["tiene_odds"]:
         prob_u = float(norm.cdf((p["linea"] - prom_simulado + 2.5) / std_t))
         ev_u = (prob_u * p["under_odds"]) - 1.0
@@ -777,13 +747,11 @@ def seleccionar_mejor_pick_nfl(p, margen_proy, prom_simulado, memoria, props_pat
                 "score": (prob_u * 100) + (ev_u * 80) + 12.0,
             })
 
-    # 3. Moneyline y Spread (con Filtro de Humildad)
     spread_loc = p["spread_local"]
     diferencia_vegas = abs(margen_proy - (-spread_loc))
     trampa_vegas = p["tiene_odds"] and diferencia_vegas >= 6.0 and not (p["home_qb_out"] or p["away_qb_out"])
 
     if p["tiene_odds"] and not trampa_vegas:
-        # Moneyline Local / Visita
         prob_ml_loc = float(norm.cdf(margen_proy / std_m))
         prob_ml_vis = 1.0 - prob_ml_loc
         for eq, prob_ml, momio in [
@@ -802,7 +770,6 @@ def seleccionar_mejor_pick_nfl(p, margen_proy, prom_simulado, memoria, props_pat
                     "score": (prob_ml * 100) + (ev * 80) + 6.0,
                 })
 
-        # Spread Local / Visita
         if spread_loc != 0.0:
             prob_sp_loc = float(norm.cdf((margen_proy + spread_loc) / std_m))
             prob_sp_vis = 1.0 - prob_sp_loc
@@ -822,7 +789,6 @@ def seleccionar_mejor_pick_nfl(p, margen_proy, prom_simulado, memoria, props_pat
                         "score": (prob_sp * 100) + (ev * 80) + 4.0,
                     })
 
-    # 4. Totales estándar (sin clima extremo, rango sano 3.5 a 9.0 pts de diferencia)
     if p["tiene_odds"] and not p["alerta_clima"]:
         diff_tot = prom_simulado - p["linea"]
         if 3.5 <= abs(diff_tot) <= 9.0:
@@ -876,7 +842,6 @@ def simular_partido_nfl(p, memoria, df_jugadores=None):
     prob_loc = float(norm.cdf(margen_proyectado / memoria["std_margen"]))
     pred_ganador = p["local"] if prob_loc >= 0.5 else p["visitante"]
 
-    # Consultar Player Props en vivo desde The Odds API (yardas, TDs y Goles de Campo)
     props_patron = []
     if p.get("odds_event_id") and df_jugadores is not None and not df_jugadores.empty:
         props_raw = obtener_player_props(
@@ -890,6 +855,12 @@ def simular_partido_nfl(p, memoria, df_jugadores=None):
             es_techado=p["es_techado"],
             viento_mph=p["viento_efectivo"],
             jugadores_fuera=p.get("jugadores_fuera"),
+            local=p["local"],
+            visitante=p["visitante"],
+            def_loc=p["def_loc"],
+            def_vis=p["def_vis"],
+            media_liga=22.0,
+            spread_abs=abs(p["spread_local"]),
         )
 
     recomendacion, mejor_pick = seleccionar_mejor_pick_nfl(
@@ -933,7 +904,7 @@ def simular_partido_nfl(p, memoria, df_jugadores=None):
 
 
 if __name__ == "__main__":
-    logging.info("🏈 Iniciando bot predictivo NFL (Motor Calibrado + The Odds API + Patrones + Clima + FG)...")
+    logging.info("🏈 Iniciando bot predictivo NFL (Motor Calibrado + The Odds API + Peso Rival + Clima + FG)...")
     sincronizar_jugadores_nfl(dias_atras=35)
     actualizar_resultados_historicos_nfl()
     memoria_aprendida = aprender_de_errores_nfl()
