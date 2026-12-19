@@ -46,20 +46,23 @@ evaluados["Total_Real"] = evaluados["Puntaje_Local_Real"] + evaluados["Puntaje_V
 evaluados["Line_Apuesta_Num"] = pd.to_numeric(evaluados.get("Line_Apuesta"), errors="coerce")
 evaluados["Pred_OU_Clean"] = evaluados.get("Pred_OU", "").astype(str).str.upper().str.strip()
 
-# Filtramos solo partidos con línea válida y que no hayan quedado en empate exacto (push)
-ou_validos = evaluados[
-    evaluados["Line_Apuesta_Num"].notna() &
-    (evaluados["Total_Real"] != evaluados["Line_Apuesta_Num"]) &
-    (evaluados["Pred_OU_Clean"].isin(["OVER", "DEBAJO", "UNDER"]))
-].copy()
+# Columna unificada de Acierto_OU (NaN en empates o líneas inválidas)
+ou_valido_mask = (
+    evaluados["Line_Apuesta_Num"].notna()
+    & (evaluados["Total_Real"] != evaluados["Line_Apuesta_Num"])
+    & (evaluados["Pred_OU_Clean"].isin(["OVER", "DEBAJO", "UNDER"]))
+)
+es_over_real_all = evaluados["Total_Real"] > evaluados["Line_Apuesta_Num"]
+pred_es_over_all = evaluados["Pred_OU_Clean"] == "OVER"
+evaluados["Acierto_OU"] = np.where(
+    ou_valido_mask,
+    ((pred_es_over_all & es_over_real_all) | (~pred_es_over_all & ~es_over_real_all)).astype(float),
+    np.nan
+)
 
+ou_validos = evaluados[ou_valido_mask].copy()
 if not ou_validos.empty:
-    es_over_real = ou_validos["Total_Real"] > ou_validos["Line_Apuesta_Num"]
-    pred_es_over = ou_validos["Pred_OU_Clean"] == "OVER"
-    ou_validos["Acierto_OU"] = (pred_es_over & es_over_real) | (~pred_es_over & ~es_over_real)
     win_rate_ou = ou_validos["Acierto_OU"].mean() * 100
-    
-    # Desglose Over vs Under
     overs = ou_validos[ou_validos["Pred_OU_Clean"] == "OVER"]
     unders = ou_validos[ou_validos["Pred_OU_Clean"].isin(["DEBAJO", "UNDER"])]
     rate_over = overs["Acierto_OU"].mean() * 100 if not overs.empty else 0.0
@@ -71,9 +74,11 @@ else:
 
 # Error promedio en puntos totales
 if "Promedio_Simulado" in evaluados.columns:
-    sim_num = pd.to_numeric(evaluados["Promedio_Simulado"], errors="coerce")
-    error_promedio_pts = (evaluados["Total_Real"] - sim_num).abs().mean()
+    evaluados["Promedio_Simulado_Num"] = pd.to_numeric(evaluados["Promedio_Simulado"], errors="coerce")
+    evaluados["Error_Abs"] = (evaluados["Total_Real"] - evaluados["Promedio_Simulado_Num"]).abs()
+    error_promedio_pts = evaluados["Error_Abs"].mean()
 else:
+    evaluados["Error_Abs"] = np.nan
     error_promedio_pts = np.nan
 
 # 3. Detección de "Trampas de Vegas"
@@ -117,6 +122,83 @@ c_ou1, c_ou2, c_ou3 = st.columns(3)
 c_ou1.metric("Acierto en Altas (OVER)", f"{rate_over:.1f}%", f"{len(overs) if not ou_validos.empty else 0} picks")
 c_ou2.metric("Acierto en Bajas (UNDER)", f"{rate_under:.1f}%", f"{len(unders) if not ou_validos.empty else 0} picks")
 c_ou3.metric("Error Promedio en Total", f"{error_promedio_pts:.1f} pts" if np.isfinite(error_promedio_pts) else "N/D")
+
+st.divider()
+
+# ==============================================================================
+# 4. EVOLUCIÓN DEL MARGEN DE ERROR (POR DÍA Y POR SEMANA)
+# ==============================================================================
+st.subheader("📈 Evolución de Precisión y Margen de Error")
+
+df_trend = evaluados.copy()
+df_trend["Fecha_DT"] = pd.to_datetime(df_trend.get("Fecha"), errors="coerce")
+df_trend = df_trend.dropna(subset=["Fecha_DT"]).sort_values("Fecha_DT")
+
+if not df_trend.empty:
+    # Comparativa: Últimos 7 días vs Histórico General
+    fecha_max = df_trend["Fecha_DT"].max()
+    df_7d = df_trend[df_trend["Fecha_DT"] >= (fecha_max - pd.Timedelta(days=6))]
+
+    err_hist = df_trend["Error_Abs"].mean()
+    err_7d = df_7d["Error_Abs"].mean()
+    ml_hist = df_trend["Acierto_Moneyline"].mean() * 100
+    ml_7d = df_7d["Acierto_Moneyline"].mean() * 100
+    ou_hist = df_trend["Acierto_OU"].mean() * 100
+    ou_7d = df_7d["Acierto_OU"].mean() * 100
+
+    k1, k2, k3 = st.columns(3)
+    k1.metric(
+        "Error Promedio (Últimos 7 días)",
+        f"{err_7d:.1f} pts" if pd.notna(err_7d) else "N/D",
+        delta=f"{err_7d - err_hist:+.1f} pts vs histórico" if pd.notna(err_7d) and pd.notna(err_hist) else None,
+        delta_color="inverse",
+    )
+    k2.metric(
+        "Acierto ML (Últimos 7 días)",
+        f"{ml_7d:.1f}%",
+        delta=f"{ml_7d - ml_hist:+.1f}% vs histórico",
+    )
+    k3.metric(
+        "Acierto Totales (Últimos 7 días)",
+        f"{ou_7d:.1f}%" if pd.notna(ou_7d) else "N/D",
+        delta=f"{ou_7d - ou_hist:+.1f}% vs histórico" if pd.notna(ou_7d) and pd.notna(ou_hist) else None,
+    )
+
+    tab_dia, tab_sem = st.tabs(["📅 Por Día", "🗓️ Por Semana"])
+
+    with tab_dia:
+        resumen_dia = (
+            df_trend.groupby(df_trend["Fecha_DT"].dt.strftime("%Y-%m-%d"))
+            .agg(
+                Juegos=("Acierto_Moneyline", "count"),
+                Error_Prom_Pts=("Error_Abs", "mean"),
+                Acierto_ML_Pct=("Acierto_Moneyline", lambda x: round(x.mean() * 100, 1)),
+                Acierto_OU_Pct=("Acierto_OU", lambda x: round(x.mean() * 100, 1) if x.notna().any() else np.nan),
+            )
+            .round(1)
+        )
+        resumen_dia.index.name = "Fecha"
+        st.caption("Error Promedio Diario (mientras más baja la línea, más preciso es el modelo)")
+        st.line_chart(resumen_dia[["Error_Prom_Pts"]], use_container_width=True)
+        st.dataframe(resumen_dia.sort_index(ascending=False), use_container_width=True)
+
+    with tab_sem:
+        df_trend["Semana"] = df_trend["Fecha_DT"].dt.to_period("W").apply(lambda r: r.start_time.strftime("%Y-%m-%d"))
+        resumen_sem = (
+            df_trend.groupby("Semana")
+            .agg(
+                Juegos=("Acierto_Moneyline", "count"),
+                Error_Prom_Pts=("Error_Abs", "mean"),
+                Acierto_ML_Pct=("Acierto_Moneyline", lambda x: round(x.mean() * 100, 1)),
+                Acierto_OU_Pct=("Acierto_OU", lambda x: round(x.mean() * 100, 1) if x.notna().any() else np.nan),
+            )
+            .round(1)
+        )
+        st.caption("Error Promedio Semanal (ideal para validar si la estabilidad mejora semana a semana)")
+        st.line_chart(resumen_sem[["Error_Prom_Pts"]], use_container_width=True)
+        st.dataframe(resumen_sem.sort_index(ascending=False), use_container_width=True)
+else:
+    st.info("No hay fechas válidas suficientes para graficar la evolución temporal.")
 
 st.divider()
 
