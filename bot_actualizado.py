@@ -12,6 +12,7 @@ from scipy.optimize import minimize
 from scipy.stats import norm
 
 from nlp_context import analizar_contexto_nlp_jornada
+from sync_jugadores_nba import sincronizar_jugadores_nba, ARCHIVO_JUGADORES_NBA
 from odds_api import (
     obtener_lineas_principales,
     buscar_linea_partido,
@@ -31,15 +32,17 @@ ARCHIVO_LESIONES = "alertas_lesiones.json"
 PLAYOFFS_MODE = False
 
 ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
+ESPN_STANDINGS_URL = "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings"
 
+# Respaldo de emergencia únicamente si falla la API de ESPN
 TIERS_BASE_EQUIPOS = {
-    "Celtics": 118.0, "Thunder": 114.5, "Cavaliers": 113.5, "Nuggets": 113.0, "Mavericks": 115.5,
-    "Spurs": 117.0, "Bucks": 103.0, "76ers": 116.5, "Timberwolves": 114.0, "Knicks": 114.0,
-    "Suns": 109.5, "Rockets": 113.0, "Lakers": 116.5, "Warriors": 112.0, "Kings": 112.0,
-    "Magic": 111.0, "Pacers": 109.0, "Grizzlies": 110.5, "Pistons": 112.0, "Heat": 109.5,
-    "Clippers": 109.0, "Pelicans": 108.5, "Hawks": 108.0, "Bulls": 107.5, "Raptors": 106.0,
-    "Jazz": 105.0, "Hornets": 104.5, "Blazers": 104.0, "Trail Blazers": 104.0, "Wizards": 103.5,
-    "Nets": 103.0,
+    "Celtics": 113.0, "Thunder": 113.0, "Cavaliers": 113.0, "Nuggets": 113.0, "Mavericks": 113.0,
+    "Spurs": 113.0, "Bucks": 113.0, "76ers": 113.0, "Timberwolves": 113.0, "Knicks": 113.0,
+    "Suns": 113.0, "Rockets": 113.0, "Lakers": 113.0, "Warriors": 113.0, "Kings": 113.0,
+    "Magic": 113.0, "Pacers": 113.0, "Grizzlies": 113.0, "Pistons": 113.0, "Heat": 113.0,
+    "Clippers": 113.0, "Pelicans": 113.0, "Hawks": 113.0, "Bulls": 113.0, "Raptors": 113.0,
+    "Jazz": 113.0, "Hornets": 113.0, "Blazers": 113.0, "Trail Blazers": 113.0, "Wizards": 113.0,
+    "Nets": 113.0,
 }
 
 ALIAS_EQUIPOS = {
@@ -202,14 +205,50 @@ def traducir_motivo_lesion(motivo):
     return motivo if motivo else "No especificado"
 
 
+# ==============================================================================
+# 1. PESO REAL DE EQUIPOS NBA (60% FORMA RECIENTE + 40% TEMPORADA COMPLETA)
+# ==============================================================================
 def extrapolacion_richardson(q_h, q_h2, p=2, max_delta=4.0):
     return float(0.60 * q_h + 0.40 * q_h2)
 
 
+def obtener_standings_temporada_nba():
+    """Descarga PPG y Puntos Permitidos de toda la temporada desde ESPN Standings."""
+    resp = pedido_espn(ESPN_STANDINGS_URL, timeout=10, max_retries=3)
+    if not resp or resp.status_code != 200:
+        return {}
+
+    temporada = {}
+    try:
+        data = resp.json()
+        for conf in data.get("children", []):
+            entries = conf.get("standings", {}).get("entries", [])
+            for entry in entries:
+                nombre = resolver_nombre_equipo(entry.get("team", {}).get("name", ""))
+                if not nombre:
+                    continue
+                stats_map = {
+                    s.get("name"): float(s.get("value", 0.0))
+                    for s in entry.get("stats", [])
+                    if s.get("value") is not None
+                }
+                ppg = stats_map.get("avgPointsFor")
+                papg = stats_map.get("avgPointsAgainst")
+                if ppg and papg and ppg > 80.0 and papg > 80.0:
+                    temporada[nombre] = {"off": float(ppg), "def": float(papg)}
+    except Exception as e:
+        logging.warning(f"No se pudieron leer standings NBA de temporada: {e}")
+
+    logging.info(f"🏆 Standings de temporada cargados para {len(temporada)} equipos NBA.")
+    return temporada
+
+
 def obtener_ventanas_richardson_espn(fuerzas_base, dias_atras=22):
-    logging.info("📐 Calculando ventanas de 8 y 4 partidos + Ritmo (Pace) desde ESPN...")
+    logging.info("📐 Calculando peso real NBA (60% forma reciente + 40% temporada completa)...")
     tz_mexico = timezone(timedelta(hours=-6))
     hoy = datetime.now(tz_mexico).date()
+
+    stats_temporada = obtener_standings_temporada_nba()
 
     historial_equipos = {
         eq: {"anotados": [], "recibidos": [], "totales": []}
@@ -263,26 +302,33 @@ def obtener_ventanas_richardson_espn(fuerzas_base, dias_atras=22):
         recibidos = datos["recibidos"]
         totales = datos["totales"]
         base_fallback = float(fuerzas_base.get(eq, 113.0))
+        temp = stats_temporada.get(eq)
 
         if len(anotados) >= 4:
-            off_8 = float(np.mean(anotados[:8]))
-            off_4 = float(np.mean(anotados[:4]))
-            def_8 = float(np.mean(recibidos[:8]))
-            def_4 = float(np.mean(recibidos[:4]))
+            off_rec = extrapolacion_richardson(float(np.mean(anotados[:8])), float(np.mean(anotados[:4])))
+            def_rec = extrapolacion_richardson(float(np.mean(recibidos[:8])), float(np.mean(recibidos[:4])))
             todos_los_puntajes.extend(anotados[:8])
         elif len(anotados) > 0:
-            off_8 = off_4 = float(np.mean(anotados))
-            def_8 = def_4 = float(np.mean(recibidos))
+            off_rec = float(np.mean(anotados))
+            def_rec = float(np.mean(recibidos))
             todos_los_puntajes.extend(anotados)
         else:
-            off_8 = off_4 = base_fallback
-            def_8 = def_4 = 113.0
+            off_rec = temp["off"] if temp else base_fallback
+            def_rec = temp["def"] if temp else 113.0
+
+        # Mezcla 60% forma reciente + 40% temporada completa
+        if temp:
+            off_final = round(0.60 * off_rec + 0.40 * temp["off"], 2)
+            def_final = round(0.60 * def_rec + 0.40 * temp["def"], 2)
+        else:
+            off_final = round(off_rec, 2)
+            def_final = round(def_rec, 2)
 
         adaptabilidad_ritmo = float(np.std(totales[:8])) if len(totales) >= 3 else 10.0
 
         ventanas[eq] = {
-            "off_R": extrapolacion_richardson(off_8, off_4),
-            "def_R": extrapolacion_richardson(def_8, def_4),
+            "off_R": off_final,
+            "def_R": def_final,
             "ritmo_total_8": float(np.mean(totales[:8])) if totales else 226.0,
             "adaptabilidad": adaptabilidad_ritmo,
         }
@@ -1086,7 +1132,7 @@ def generar_recomendacion_corta(
 
     if mejor_prop:
         pool_parley.append(mejor_prop)
-        lineas.append(f"⭐ <b>Player Prop Patrón (Peso Rival / Uso):</b> <b>{mejor_prop['texto']}</b> [{mejor_prop['detalle']}]")
+        lineas.append(f"⭐ <b>Player Prop Patrón (Minutos / Peso Rival / Uso):</b> <b>{mejor_prop['texto']}</b> [{mejor_prop['detalle']}]")
 
     if nlp_resumen:
         lineas.append(f"📰 <b>Contexto NLP:</b> <i>{nlp_resumen}</i>")
@@ -1097,7 +1143,7 @@ def generar_recomendacion_corta(
     return "<br>".join(lineas), mejor_pick_parley
 
 
-def simular_monte_carlo_con_rotacion(partido, pesos_optimos, memoria_aprendizaje, df_titulares=None):
+def simular_monte_carlo_con_rotacion(partido, pesos_optimos, memoria_aprendizaje, df_jugadores_nba=None):
     local = partido["local"]
     visitante = partido["visitante"]
     stats_loc = partido["stats_loc"]
@@ -1148,12 +1194,22 @@ def simular_monte_carlo_con_rotacion(partido, pesos_optimos, memoria_aprendizaje
     prob_ganador_pct = max(prob_local, 1.0 - prob_local) * 100.0
     pred_ganador = local if prob_local >= 0.5 else visitante
 
+    # Consultar Player Props NBA (Puntos, Rebotes, Asistencias y PRA) desde The Odds API
     props_patron = []
-    if partido.get("odds_event_id") and df_titulares is not None and not df_titulares.empty:
-        props_raw = obtener_player_props("basketball_nba", partido["odds_event_id"], ["player_points"])
+    if partido.get("odds_event_id") and df_jugadores_nba is not None and not df_jugadores_nba.empty:
+        props_raw = obtener_player_props(
+            "basketball_nba",
+            partido["odds_event_id"],
+            [
+                "player_points",
+                "player_rebounds",
+                "player_assists",
+                "player_points_rebounds_assists",
+            ],
+        )
         props_patron = evaluar_patrones_props_nba(
             props_raw,
-            df_titulares,
+            df_jugadores_nba,
             spread_abs=abs(spread_local),
             jugadores_fuera=partido.get("jugadores_fuera"),
             local=local,
@@ -1163,6 +1219,7 @@ def simular_monte_carlo_con_rotacion(partido, pesos_optimos, memoria_aprendizaje
             media_liga=media_liga,
             es_torneo=PLAYOFFS_MODE,
             equipos_b2b=partido.get("equipos_b2b"),
+            total_vegas=linea_apuesta,
         )
 
     recomendacion_texto, mejor_pick_parley = generar_recomendacion_corta(
@@ -1229,8 +1286,9 @@ def simular_monte_carlo_con_rotacion(partido, pesos_optimos, memoria_aprendizaje
 
 
 if __name__ == "__main__":
-    logging.info("🤖 Iniciando ejecución autónoma NBA (Motor Calibrado + The Odds API + Peso Rival + Uso + B2B + NLP)...")
+    logging.info("🤖 Iniciando ejecución autónoma NBA (Standings 60/40 + Minutos/PPM + PTS/REB/AST/PRA + Uso + B2B)...")
     sincronizar_titulares_y_puntajes()
+    sincronizar_jugadores_nba(dias_atras=25)
     actualizar_resultados_historicos_desde_espn()
     memoria_aprendida = aprender_de_errores_historicos()
     pesos_calibrados = optimizar_pesos_modelo()
@@ -1242,6 +1300,13 @@ if __name__ == "__main__":
         except Exception:
             pass
 
+    df_jugadores_nba = pd.DataFrame()
+    if os.path.exists(ARCHIVO_JUGADORES_NBA):
+        try:
+            df_jugadores_nba = pd.read_csv(ARCHIVO_JUGADORES_NBA, encoding="utf-8-sig")
+        except Exception:
+            pass
+
     partidos_cartelera = obtener_cartelera_y_boxscore_avanzado(
         memoria_aprendida, df_titulares=df_titulares, dias_adelante=2
     )
@@ -1250,7 +1315,9 @@ if __name__ == "__main__":
         logging.warning("No hubo partidos en cartelera o la API no respondió; no se registran predicciones artificiales.")
     else:
         nuevos_registros = [
-            simular_monte_carlo_con_rotacion(p, pesos_calibrados, memoria_aprendida, df_titulares=df_titulares)
+            simular_monte_carlo_con_rotacion(
+                p, pesos_calibrados, memoria_aprendida, df_jugadores_nba=df_jugadores_nba
+            )
             for p in partidos_cartelera
         ]
         df_new = pd.DataFrame(nuevos_registros)
