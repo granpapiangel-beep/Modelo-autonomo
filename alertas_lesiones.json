@@ -1,6 +1,6 @@
 {
     "fecha": "2026-12-18",
-    "ultima_actualizacion": "18:43 UTC-6",
+    "ultima_actualizacion": "19:10 UTC-6",
     "mensaje_general": "🏥 Reporte médico y contexto NLP procesados (Hoy + Mañana).",
     "alertas_criticas": [
         {
@@ -17,6 +17,14 @@
             "estatus": "OUT",
             "motivo": "Distensión muscular",
             "fecha_regreso": "2026-12-21",
+            "impacto_simulador": "Ya descontada en promedio"
+        },
+        {
+            "jugador": "Ajay Mitchell",
+            "equipo": "Thunder",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Lesión de rodilla",
+            "fecha_regreso": "2026-12-18",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -41,14 +49,6 @@
             "estatus": "OUT",
             "motivo": "Cirugía / Recuperación",
             "fecha_regreso": "2027-03-02",
-            "impacto_simulador": "Ya descontada en promedio"
-        },
-        {
-            "jugador": "Chet Holmgren",
-            "equipo": "Thunder",
-            "estatus": "OUT",
-            "motivo": "Lesión de rodilla",
-            "fecha_regreso": "2027-01-02",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -212,6 +212,14 @@
             "impacto_simulador": "-5.6 pts"
         },
         {
+            "jugador": "Jalen Duren",
+            "equipo": "Pistons",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Molestia en isquiotibiales",
+            "fecha_regreso": "2026-12-20",
+            "impacto_simulador": "Ya descontada en promedio"
+        },
+        {
             "jugador": "Javonte Green",
             "equipo": "Pistons",
             "estatus": "OUT",
@@ -328,7 +336,7 @@
             "equipo": "Bucks",
             "estatus": "OUT",
             "motivo": "Lesión de rodilla",
-            "fecha_regreso": "2026-12-18",
+            "fecha_regreso": "2026-12-20",
             "impacto_simulador": "-0.6 pts"
         },
         {
@@ -694,9 +702,9 @@
     ],
     "contexto_nlp": {
         "Hornets vs Thunder": {
-            "ajuste_local": -1.0,
-            "ajuste_visita": -5.0,
-            "resumen_tactico": "Thunder sin Jalen Williams, Chet Holmgren y Alex Caruso."
+            "ajuste_local": 0.0,
+            "ajuste_visita": -4.5,
+            "resumen_tactico": "Thunder sin Jalen Williams, Caruso y Wallace por lesiones."
         },
         "Wizards vs Knicks": {
             "ajuste_local": -2.0,
@@ -706,72 +714,72 @@
         "Raptors vs Warriors": {
             "ajuste_local": -5.0,
             "ajuste_visita": -3.0,
-            "resumen_tactico": "Raptors sin Kawhi Leonard por cirugía; Warriors sin Draymond Green."
+            "resumen_tactico": "Raptors sin Barnes y Kawhi operado; Warriors sin Green."
         },
         "Celtics vs Jazz": {
             "ajuste_local": 0.0,
             "ajuste_visita": -2.0,
-            "resumen_tactico": "Celtics con plantel estable; Jazz afectado por lesiones de rotación."
+            "resumen_tactico": "Jazz con ausencias en rotación; Celtics con extensión de Brad Stevens."
         },
         "Nets vs Magic": {
-            "ajuste_local": -2.0,
+            "ajuste_local": -1.5,
             "ajuste_visita": -6.0,
-            "resumen_tactico": "Magic sin Banchero, Wagner y Carter Jr.; Nets con ausencias secundarias."
+            "resumen_tactico": "Magic sin su núcleo Banchero, Wagner y Carter Jr."
         },
         "Pistons vs Cavaliers": {
             "ajuste_local": -5.0,
             "ajuste_visita": 0.0,
-            "resumen_tactico": "Pistons sin Cade Cunningham y otras piezas clave por lesión."
+            "resumen_tactico": "Pistons sin Cade Cunningham y Duren en duda."
         },
         "Heat vs Clippers": {
             "ajuste_local": -2.0,
-            "ajuste_visita": -2.0,
-            "resumen_tactico": "Clippers sin Aaron Gordon recién traspasado; Heat con ausencias menores."
+            "ajuste_visita": 2.0,
+            "resumen_tactico": "Clippers integran a Aaron Gordon tras trade; Heat con bajas."
         },
         "Grizzlies vs Rockets": {
-            "ajuste_local": -4.0,
-            "ajuste_visita": -1.0,
-            "resumen_tactico": "Grizzlies con múltiples bajas en la pintura y perímetro."
+            "ajuste_local": -3.0,
+            "ajuste_visita": -1.5,
+            "resumen_tactico": "Grizzlies con varias bajas médicas; Rockets sin Steven Adams."
         },
         "Bucks vs Suns": {
-            "ajuste_local": -5.0,
+            "ajuste_local": -5.5,
             "ajuste_visita": -3.0,
-            "resumen_tactico": "Bucks sin Tyler Herro, Myles Turner y Caris LeVert."
+            "resumen_tactico": "Bucks severamente afectados por lesiones múltiples; Suns sin piezas clave."
         },
         "Timberwolves vs Lakers": {
-            "ajuste_local": -5.0,
-            "ajuste_visita": 1.0,
-            "resumen_tactico": "Timberwolves sin Anthony Edwards; Lakers liderados por Luka Doncic."
+            "ajuste_local": -4.5,
+            "ajuste_visita": -1.0,
+            "resumen_tactico": "Wolves sin Anthony Edwards; Lakers gestionan alto volumen de Luka Doncic."
         },
         "Pelicans vs Kings": {
-            "ajuste_local": -3.0,
-            "ajuste_visita": -2.0,
-            "resumen_tactico": "Pelicans sin Bennedict Mathurin; Kings sin Keegan Murray."
+            "ajuste_local": -3.5,
+            "ajuste_visita": -2.5,
+            "resumen_tactico": "Pelicans sin Mathurin y otros; Kings sin Keegan Murray."
         },
         "Spurs vs Bulls": {
             "ajuste_local": -4.0,
-            "ajuste_visita": -2.0,
-            "resumen_tactico": "Spurs sin De'Aaron Fox y Keldon Johnson; Bulls con ausencias sensibles."
+            "ajuste_visita": -2.5,
+            "resumen_tactico": "Spurs sin De'Aaron Fox y Keldon Johnson; Bulls con ausencias."
         },
         "Hornets vs Trail Blazers": {
-            "ajuste_local": -1.0,
-            "ajuste_visita": -5.0,
-            "resumen_tactico": "Trail Blazers sin Damian Lillard, Jrue Holiday y Yang Hansen."
+            "ajuste_local": 0.0,
+            "ajuste_visita": -4.0,
+            "resumen_tactico": "Trail Blazers sin Damian Lillard ni Jrue Holiday."
         },
         "Hawks vs Magic": {
-            "ajuste_local": -4.0,
+            "ajuste_local": 1.5,
             "ajuste_visita": -6.0,
-            "resumen_tactico": "Hawks sin Jalen Johnson ni CJ McCollum; Magic sin su trío estelar."
+            "resumen_tactico": "Hawks repuntan con buen momento; Magic sin su tridente estelar."
         },
         "Mavericks vs Bulls": {
             "ajuste_local": -4.0,
             "ajuste_visita": -2.0,
-            "resumen_tactico": "Mavericks sin Kyrie Irving y PJ Washington; Bulls con bajas menores."
+            "resumen_tactico": "Mavericks sin Irving y PJ Washington lesionado; Bulls mermados."
         },
         "Nuggets vs Lakers": {
-            "ajuste_local": -2.0,
-            "ajuste_visita": 1.0,
-            "resumen_tactico": "Nuggets tras traspaso de Aaron Gordon; Lakers con alta carga ofensiva."
+            "ajuste_local": -2.5,
+            "ajuste_visita": -1.0,
+            "resumen_tactico": "Nuggets tras baja de Aaron Gordon y fatiga; Lakers con Luka."
         }
     }
 }
