@@ -223,7 +223,6 @@ def evaluar_patrones_props_nba(
     cols_fechas = [c for c in df_titulares.columns if c not in ("Equipo", "Posicion", "Jugador")]
     duelo_parejo = spread_abs <= 5.5
 
-    # Detectar estrellas (>= 19 pts/j) que están OUT por equipo para redistribución de uso
     estrellas_fuera_por_equipo = {}
     for _, r_eq in df_titulares.iterrows():
         jug_r = str(r_eq.get("Jugador", "")).strip()
@@ -256,11 +255,9 @@ def evaluar_patrones_props_nba(
         if es_torneo and duelo_parejo:
             factor_rival *= 1.03
 
-        # 1. Efecto Baja de Compañero (Redistribución de Uso)
         estrellas_out = estrellas_fuera_por_equipo.get(eq_jug_n, [])
         factor_uso = 1.0
 
-        # 2. Fatiga Back-to-Back
         es_b2b = any(eq_jug_n in b or b in eq_jug_n for b in b2b_set) if eq_jug_n else False
         es_visita = _norm(visitante) in eq_jug_n or eq_jug_n in _norm(visitante)
         factor_b2b = (0.94 if es_visita else 0.96) if es_b2b else 1.0
@@ -274,7 +271,6 @@ def evaluar_patrones_props_nba(
         mediana_raw = float(np.median(recientes))
         std = float(np.std(recientes))
 
-        # Aplicar impulso de uso solo a anotadores secundarios/terciarios activos (>= 10 pts/j)
         if estrellas_out and prom_raw >= 10.0:
             factor_uso = min(1.18, 1.0 + 0.12 * len(estrellas_out))
 
@@ -288,16 +284,13 @@ def evaluar_patrones_props_nba(
         gravedad_activa = duelo_parejo and defensa_elite
         tag_rival = f"Def rival {def_rival:.1f} vs liga {media_liga:.1f}"
 
-        # --- EVALUAR OVER ---
         if prop["over_odds"] and 1.45 <= prop["over_odds"] <= 2.20:
             hits_over = sum(1 for x in recientes if x > linea)
             hit_rate = hits_over / len(recientes)
 
             if factor_uso > 1.0 and not es_b2b:
-                # Baja de estrella compañera: el historial era CON la estrella, por eso relajamos hit_rate
                 cumple_over = hit_rate >= 0.55 and prom_adj >= linea + 2.0 and std <= 8.0
             elif es_b2b:
-                # En Back-to-Back exigimos un patrón extremo para aprobar un Over
                 cumple_over = hit_rate >= 0.85 and prom_adj >= linea + 3.0 and mediana_adj > linea and std <= 6.5
             elif gravedad_activa and es_estrella:
                 cumple_over = hit_rate >= 0.85 and prom_adj >= linea + 3.5 and mediana_adj > linea and std <= 6.5
@@ -330,7 +323,6 @@ def evaluar_patrones_props_nba(
                         "score": (prob_est * 100) + (ev * 80) + (hit_rate * 15) + bonus,
                     })
 
-        # --- EVALUAR UNDER ---
         if prop["under_odds"] and 1.45 <= prop["under_odds"] <= 2.20 and factor_uso == 1.0:
             hits_under = sum(1 for x in recientes if x < linea)
             hit_rate = hits_under / len(recientes)
@@ -369,7 +361,7 @@ def evaluar_patrones_props_nba(
 
 
 # ==============================================================================
-# MOTOR DE PATRONES NFL: PESO RIVAL + USO EXTRA POR BAJA + CLIMA + VOLUMEN
+# MOTOR DE PATRONES NFL: YARDAS, ACARREOS, RECEPCIONES, TD Y GOLES DE CAMPO
 # ==============================================================================
 def evaluar_patrones_props_nfl(
     props_lista,
@@ -391,7 +383,6 @@ def evaluar_patrones_props_nfl(
     mal_clima = (not es_techado) and viento_mph >= 15.0
     duelo_parejo = spread_abs <= 4.5
 
-    # Detectar WR1 (>= 6.5 targets/j) o RB1 (>= 14 acarreos/j) que estén OUT por equipo
     bajas_volumen_nfl = {}
     for (eq_g, cat_g, jug_g), grp in df_jugadores.groupby(["Equipo", "Categoria", "Jugador"]):
         if _norm(str(jug_g)) not in fuera_set:
@@ -406,6 +397,8 @@ def evaluar_patrones_props_nfl(
         "player_pass_yds": ("passing", "Yardas", "yds pase"),
         "player_rush_yds": ("rushing", "Yardas", "yds tierra"),
         "player_reception_yds": ("receiving", "Yardas", "yds rec"),
+        "player_receptions": ("receiving", "Recepciones", "recepciones"),
+        "player_rush_attempts": ("rushing", "Acarreos", "acarreos"),
         "player_field_goals": ("kicking", "FG_Anotados", "FG anotados"),
     }
 
@@ -416,7 +409,7 @@ def evaluar_patrones_props_nfl(
         if jug_n in fuera_set:
             continue
 
-        if mal_clima and mercado in ("player_pass_yds", "player_reception_yds", "player_field_goals"):
+        if mal_clima and mercado in ("player_pass_yds", "player_reception_yds", "player_receptions", "player_field_goals"):
             continue
 
         df_j = df_jugadores[df_jugadores["Jugador"].apply(lambda x: _norm(str(x)) == jug_n)]
@@ -476,7 +469,6 @@ def evaluar_patrones_props_nfl(
         prom_raw = float(np.mean(valores))
         mediana_raw = float(np.median(valores))
 
-        # Impulso de volumen si el WR1/RB1 titular del mismo equipo está OUT
         titulares_out = bajas_volumen_nfl.get((eq_jug_n, cat), [])
         factor_uso = 1.12 if titulares_out else 1.0
 
