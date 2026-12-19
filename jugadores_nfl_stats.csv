@@ -1,4 +1,36 @@
 ﻿Event_ID,Fecha,Equipo,Jugador,Categoria,Yardas,TD,Acarreos,Recepciones,Targets,FG_Anotados,FG_Intentados,XP_Anotados
+401873124,2026-12-17,49ers,Eddy Pineiro,kicking,0,0,0,0,0,1,3,4
+401873124,2026-12-17,49ers,Brock Purdy,passing,327,3,0,0,0,0,0,0
+401873124,2026-12-17,49ers,Christian McCaffrey,receiving,113,1,0,7,7,0,0,0
+401873124,2026-12-17,49ers,Mike Evans,receiving,106,0,0,5,7,0,0,0
+401873124,2026-12-17,49ers,Deebo Samuel Sr.,receiving,51,0,0,4,5,0,0,0
+401873124,2026-12-17,49ers,George Kittle,receiving,38,1,0,4,6,0,0,0
+401873124,2026-12-17,49ers,Keenan Allen,receiving,13,0,0,2,3,0,0,0
+401873124,2026-12-17,49ers,Kyle Juszczyk,receiving,6,1,0,2,2,0,0,0
+401873124,2026-12-17,49ers,Demarcus Robinson,receiving,0,0,0,0,1,0,0,0
+401873124,2026-12-17,49ers,Jordan Watkins,receiving,0,0,0,0,1,0,0,0
+401873124,2026-12-17,49ers,Kaelon Black,receiving,0,0,0,0,1,0,0,0
+401873124,2026-12-17,49ers,Christian McCaffrey,rushing,39,0,15,0,0,0,0,0
+401873124,2026-12-17,49ers,Kaelon Black,rushing,31,1,9,0,0,0,0,0
+401873124,2026-12-17,49ers,Jordan James,rushing,20,0,5,0,0,0,0,0
+401873124,2026-12-17,49ers,Brock Purdy,rushing,15,0,2,0,0,0,0,0
+401873124,2026-12-17,49ers,Jordan Watkins,rushing,14,0,1,0,0,0,0,0
+401873124,2026-12-17,49ers,Deebo Samuel Sr.,rushing,4,0,1,0,0,0,0,0
+401873124,2026-12-17,49ers,Mac Jones,rushing,-2,0,2,0,0,0,0,0
+401873124,2026-12-17,Chargers,Cameron Dicker,kicking,0,0,0,0,0,0,1,1
+401873124,2026-12-17,Chargers,Justin Herbert,passing,291,2,0,0,0,0,0,0
+401873124,2026-12-17,Chargers,Quentin Johnston,receiving,62,0,0,6,9,0,0,0
+401873124,2026-12-17,Chargers,Charlie Kolar,receiving,52,1,0,5,6,0,0,0
+401873124,2026-12-17,Chargers,David Njoku,receiving,48,0,0,4,6,0,0,0
+401873124,2026-12-17,Chargers,Derius Davis,receiving,44,1,0,4,5,0,0,0
+401873124,2026-12-17,Chargers,Ladd McConkey,receiving,33,0,0,3,4,0,0,0
+401873124,2026-12-17,Chargers,Omarion Hampton,receiving,22,0,0,4,5,0,0,0
+401873124,2026-12-17,Chargers,KeAndre Lambert-Smith,receiving,20,0,0,1,2,0,0,0
+401873124,2026-12-17,Chargers,Oronde Gadsden,receiving,7,0,0,1,3,0,0,0
+401873124,2026-12-17,Chargers,Keaton Mitchell,receiving,3,0,0,1,2,0,0,0
+401873124,2026-12-17,Chargers,Omarion Hampton,rushing,44,0,12,0,0,0,0,0
+401873124,2026-12-17,Chargers,Justin Herbert,rushing,8,0,3,0,0,0,0,0
+401873124,2026-12-17,Chargers,Keaton Mitchell,rushing,6,0,1,0,0,0,0,0
 401873123,2026-12-14,Jaguars,Cam Little,kicking,0,0,0,0,0,2,2,3
 401873123,2026-12-14,Jaguars,Trevor Lawrence,passing,175,1,0,0,0,0,0,0
 401873123,2026-12-14,Jaguars,Jakobi Meyers,receiving,88,1,0,9,12,0,0,0
