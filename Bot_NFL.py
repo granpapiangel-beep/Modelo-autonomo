@@ -27,15 +27,17 @@ logging.basicConfig(
 ARCHIVO_HISTORIAL = "historial_evaluaciones_nfl.csv"
 ARCHIVO_LESIONES = "alertas_lesiones_nfl.json"
 ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/football/nfl"
+ESPN_STANDINGS_URL = "https://site.api.espn.com/apis/v2/sports/football/nfl/standings"
 
+# Respaldo de emergencia únicamente si falla la API de ESPN
 TIERS_BASE_EQUIPOS = {
-    "Ravens": 25.0, "49ers": 24.0, "Lions": 26.0, "Bills": 25.5, "Dolphins": 22.0,
-    "Cowboys": 22.0, "Eagles": 24.5, "Chiefs": 24.0, "Rams": 23.0, "Texans": 23.0,
-    "Packers": 24.0, "Bengals": 23.5, "Browns": 19.0, "Saints": 20.5, "Bears": 21.5,
-    "Colts": 21.0, "Jaguars": 20.0, "Buccaneers": 23.0, "Seahawks": 22.0, "Falcons": 21.5,
-    "Chargers": 22.0, "Vikings": 23.5, "Raiders": 18.5, "Broncos": 21.0, "Cardinals": 21.5,
-    "Commanders": 23.5, "Steelers": 21.5, "Titans": 18.0, "Giants": 17.0, "Jets": 18.5,
-    "Patriots": 17.5, "Panthers": 17.0
+    "Ravens": 22.0, "49ers": 22.0, "Lions": 22.0, "Bills": 22.0, "Dolphins": 22.0,
+    "Cowboys": 22.0, "Eagles": 22.0, "Chiefs": 22.0, "Rams": 22.0, "Texans": 22.0,
+    "Packers": 22.0, "Bengals": 22.0, "Browns": 22.0, "Saints": 22.0, "Bears": 22.0,
+    "Colts": 22.0, "Jaguars": 22.0, "Buccaneers": 22.0, "Seahawks": 22.0, "Falcons": 22.0,
+    "Chargers": 22.0, "Vikings": 22.0, "Raiders": 22.0, "Broncos": 22.0, "Cardinals": 22.0,
+    "Commanders": 22.0, "Steelers": 22.0, "Titans": 22.0, "Giants": 22.0, "Jets": 22.0,
+    "Patriots": 22.0, "Panthers": 22.0
 }
 
 ESTADIOS_TECHADOS = {
@@ -134,10 +136,55 @@ def traducir_motivo_lesion(motivo):
     return motivo.strip()
 
 
+# ==============================================================================
+# 1. ESTADÍSTICAS REALES DE EQUIPOS (60% ÚLTIMAS 5 SEMANAS + 40% TEMPORADA)
+# ==============================================================================
+def obtener_standings_temporada_nfl():
+    """Descarga PPG y Puntos Permitidos de toda la temporada desde ESPN Standings."""
+    resp = pedido_espn(ESPN_STANDINGS_URL, timeout=10, max_retries=3)
+    if not resp:
+        return {}
+
+    temporada = {}
+    try:
+        data = resp.json()
+        for conf in data.get("children", []):
+            entries = conf.get("standings", {}).get("entries", [])
+            for entry in entries:
+                nombre = entry.get("team", {}).get("name", "")
+                if not nombre:
+                    continue
+                stats_map = {
+                    s.get("name"): float(s.get("value", 0.0))
+                    for s in entry.get("stats", [])
+                    if s.get("value") is not None
+                }
+                juegos = max(
+                    stats_map.get("gamesPlayed", 0.0),
+                    stats_map.get("wins", 0.0) + stats_map.get("losses", 0.0) + stats_map.get("ties", 0.0),
+                )
+                ppg = stats_map.get("avgPointsFor")
+                papg = stats_map.get("avgPointsAgainst")
+                if ppg is None and juegos > 0 and "pointsFor" in stats_map:
+                    ppg = stats_map["pointsFor"] / juegos
+                if papg is None and juegos > 0 and "pointsAgainst" in stats_map:
+                    papg = stats_map["pointsAgainst"] / juegos
+
+                if ppg and papg and ppg > 0 and papg > 0:
+                    temporada[nombre] = {"off": float(ppg), "def": float(papg)}
+    except Exception as e:
+        logging.warning(f"No se pudieron leer standings NFL de temporada: {e}")
+
+    logging.info(f"🏆 Standings de temporada cargados para {len(temporada)} equipos NFL.")
+    return temporada
+
+
 def obtener_stats_reales_equipos_nfl(dias_atras=35):
-    logging.info("📐 Calculando promedios reales ofensivos y defensivos NFL (últimas 5 semanas)...")
+    logging.info("📐 Calculando peso real NFL (60% últimas 5 semanas + 40% temporada completa)...")
     tz_mexico = timezone(timedelta(hours=-6))
     hoy = datetime.now(tz_mexico).date()
+
+    stats_temporada = obtener_standings_temporada_nfl()
 
     historial = {}
     for d in range(1, dias_atras + 1):
@@ -173,15 +220,28 @@ def obtener_stats_reales_equipos_nfl(dias_atras=35):
                 historial[eq_b]["anotados"].append(pts_b)
                 historial[eq_b]["recibidos"].append(pts_a)
 
+    todos_equipos = set(historial.keys()) | set(stats_temporada.keys())
     stats_reales = {}
-    for eq, datos in historial.items():
-        if datos["anotados"]:
-            stats_reales[eq] = {
-                "off": float(np.mean(datos["anotados"][:5])),
-                "def": float(np.mean(datos["recibidos"][:5])),
-            }
+    for eq in todos_equipos:
+        rec = historial.get(eq, {})
+        temp = stats_temporada.get(eq)
 
-    logging.info(f"📊 Estadísticas reales cargadas para {len(stats_reales)} equipos NFL.")
+        if rec.get("anotados") and temp:
+            rec_off = float(np.mean(rec["anotados"][:5]))
+            rec_def = float(np.mean(rec["recibidos"][:5]))
+            stats_reales[eq] = {
+                "off": round(0.60 * rec_off + 0.40 * temp["off"], 2),
+                "def": round(0.60 * rec_def + 0.40 * temp["def"], 2),
+            }
+        elif rec.get("anotados"):
+            stats_reales[eq] = {
+                "off": float(np.mean(rec["anotados"][:5])),
+                "def": float(np.mean(rec["recibidos"][:5])),
+            }
+        elif temp:
+            stats_reales[eq] = temp
+
+    logging.info(f"📊 Estadísticas reales combinadas cargadas para {len(stats_reales)} equipos NFL.")
     return stats_reales
 
 
@@ -354,8 +414,8 @@ def generar_picks_jugadores_nfl(
 ):
     picks = []
     if props_patron:
-        picks.append("🔥 <b>Props de Alta Probabilidad vs Casa (Patrón + Peso Rival):</b>")
-        for pr in props_patron[:3]:
+        picks.append("🔥 <b>Props de Alta Probabilidad vs Casa (Yardas, Acarreos, Recepciones, TD y FG):</b>")
+        for pr in props_patron[:4]:
             picks.append(f"✅ <b>{pr['texto']}</b> — <i>{pr['detalle']}</i>")
 
     if df_jugadores is None or df_jugadores.empty:
@@ -400,12 +460,12 @@ def generar_picks_jugadores_nfl(
         df_rec = df_eq[df_eq["Categoria"] == "receiving"]
         wr_info = None
         if not df_rec.empty:
-            grp_wr = df_rec.groupby("Jugador").agg(tgts=("Targets", "mean"), yds=("Yardas", "mean"), td=("TD", "mean")).sort_values(["tgts", "yds"], ascending=False)
+            grp_wr = df_rec.groupby("Jugador").agg(tgts=("Targets", "mean"), rec=("Recepciones", "mean"), yds=("Yardas", "mean"), td=("TD", "mean")).sort_values(["tgts", "yds"], ascending=False)
             if not grp_wr.empty and grp_wr.iloc[0]["tgts"] >= 4:
                 wr_nom = grp_wr.index[0]
                 wr_row = grp_wr.iloc[0]
                 tag_q = " ⚠️ <i>(Cuestionable)</i>" if normalizar_texto(wr_nom) in duda_set else ""
-                wr_info = f"🙌 <b>{eq} (Obj. #1): {wr_nom}</b>{tag_q} — {wr_row['tgts']:.1f} targets/j | {wr_row['yds']:.0f} yds | {wr_row['td']:.2f} TD/j"
+                wr_info = f"🙌 <b>{eq} (Obj. #1): {wr_nom}</b>{tag_q} — {wr_row['rec']:.1f} rec / {wr_row['tgts']:.1f} tgts | {wr_row['yds']:.0f} yds | {wr_row['td']:.2f} TD/j"
 
         k_info = None
         if "FG_Anotados" in df_eq.columns:
@@ -730,7 +790,7 @@ def seleccionar_mejor_pick_nfl(p, margen_proy, prom_simulado, memoria, props_pat
     std_t = memoria["std_total"]
     candidatos = []
 
-    for pr in props_patron[:3]:
+    for pr in props_patron[:4]:
         candidatos.append(pr)
 
     if p["alerta_clima"] and p["tiene_odds"]:
@@ -847,7 +907,15 @@ def simular_partido_nfl(p, memoria, df_jugadores=None):
         props_raw = obtener_player_props(
             "americanfootball_nfl",
             p["odds_event_id"],
-            ["player_pass_yds", "player_rush_yds", "player_reception_yds", "player_anytime_td", "player_field_goals"],
+            [
+                "player_pass_yds",
+                "player_rush_yds",
+                "player_reception_yds",
+                "player_receptions",
+                "player_rush_attempts",
+                "player_anytime_td",
+                "player_field_goals",
+            ],
         )
         props_patron = evaluar_patrones_props_nfl(
             props_raw,
@@ -904,7 +972,7 @@ def simular_partido_nfl(p, memoria, df_jugadores=None):
 
 
 if __name__ == "__main__":
-    logging.info("🏈 Iniciando bot predictivo NFL (Motor Calibrado + The Odds API + Peso Rival + Clima + FG)...")
+    logging.info("🏈 Iniciando bot predictivo NFL (Standings Reales + The Odds API + Acarreos/Recepciones/TD/FG)...")
     sincronizar_jugadores_nfl(dias_atras=35)
     actualizar_resultados_historicos_nfl()
     memoria_aprendida = aprender_de_errores_nfl()
