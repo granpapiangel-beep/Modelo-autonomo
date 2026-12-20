@@ -1,4 +1,64 @@
 ﻿Event_ID,Fecha,Equipo,Jugador,Categoria,Yardas,TD,Acarreos,Recepciones,Targets,FG_Anotados,FG_Intentados,XP_Anotados
+401873126,2026-12-19,Bears,Cairo Santos,kicking,0,0,0,0,0,0,1,4
+401873126,2026-12-19,Bears,Caleb Williams,passing,391,1,0,0,0,0,0,0
+401873126,2026-12-19,Bears,Rome Odunze,receiving,102,0,0,5,6,0,0,0
+401873126,2026-12-19,Bears,Luther Burden III,receiving,92,1,0,6,8,0,0,0
+401873126,2026-12-19,Bears,Kalif Raymond,receiving,46,0,0,3,6,0,0,0
+401873126,2026-12-19,Bears,D'Andre Swift,receiving,40,0,0,4,4,0,0,0
+401873126,2026-12-19,Bears,Jahdae Walker,receiving,39,0,0,1,1,0,0,0
+401873126,2026-12-19,Bears,Sam Roush,receiving,22,0,0,3,3,0,0,0
+401873126,2026-12-19,Bears,Kyle Monangai,receiving,17,0,0,1,1,0,0,0
+401873126,2026-12-19,Bears,Hayden Large,receiving,16,0,0,1,1,0,0,0
+401873126,2026-12-19,Bears,Caleb Williams,receiving,11,0,0,1,1,0,0,0
+401873126,2026-12-19,Bears,Zavion Thomas,receiving,6,0,0,1,1,0,0,0
+401873126,2026-12-19,Bears,Caleb Williams,rushing,48,1,5,0,0,0,0,0
+401873126,2026-12-19,Bears,Kyle Monangai,rushing,42,1,9,0,0,0,0,0
+401873126,2026-12-19,Bears,D'Andre Swift,rushing,25,1,9,0,0,0,0,0
+401873126,2026-12-19,Bills,Tyler Bass,kicking,0,0,0,0,0,2,2,2
+401873126,2026-12-19,Bills,Josh Allen,passing,296,4,0,0,0,0,0,0
+401873126,2026-12-19,Bills,Khalil Shakir,receiving,130,1,0,5,5,0,0,0
+401873126,2026-12-19,Bills,DJ Moore,receiving,113,2,0,6,8,0,0,0
+401873126,2026-12-19,Bills,Ty Johnson,receiving,24,0,0,2,2,0,0,0
+401873126,2026-12-19,Bills,Keon Coleman,receiving,23,1,0,3,6,0,0,0
+401873126,2026-12-19,Bills,Dalton Kincaid,receiving,6,0,0,1,4,0,0,0
+401873126,2026-12-19,Bills,Dawson Knox,receiving,0,0,0,0,1,0,0,0
+401873126,2026-12-19,Bills,Jackson Hawes,receiving,0,0,0,0,1,0,0,0
+401873126,2026-12-19,Bills,James Cook III,rushing,115,0,20,0,0,0,0,0
+401873126,2026-12-19,Bills,Josh Allen,rushing,47,0,7,0,0,0,0,0
+401873126,2026-12-19,Bills,Khalil Shakir,rushing,10,0,1,0,0,0,0,0
+401873126,2026-12-19,Bills,Ray Davis,rushing,-3,0,1,0,0,0,0,0
+401873125,2026-12-19,Eagles,Jake Elliott,kicking,0,0,0,0,0,1,1,2
+401873125,2026-12-19,Eagles,Joe Milton III,passing,235,1,0,0,0,0,0,0
+401873125,2026-12-19,Eagles,Tanner McKee,passing,19,0,0,0,0,0,0,0
+401873125,2026-12-19,Eagles,DeVonta Smith,receiving,99,1,0,4,7,0,0,0
+401873125,2026-12-19,Eagles,Makai Lemon,receiving,64,0,0,4,5,0,0,0
+401873125,2026-12-19,Eagles,Eli Stowers,receiving,38,0,0,4,5,0,0,0
+401873125,2026-12-19,Eagles,Elijah Moore,receiving,22,0,0,2,2,0,0,0
+401873125,2026-12-19,Eagles,Saquon Barkley,receiving,19,0,0,2,2,0,0,0
+401873125,2026-12-19,Eagles,Zach Ertz,receiving,12,0,0,2,2,0,0,0
+401873125,2026-12-19,Eagles,Tank Bigsby,receiving,0,0,0,0,1,0,0,0
+401873125,2026-12-19,Eagles,Will Shipley,receiving,0,0,0,0,2,0,0,0
+401873125,2026-12-19,Eagles,Saquon Barkley,rushing,37,0,11,0,0,0,0,0
+401873125,2026-12-19,Eagles,Joe Milton III,rushing,34,1,3,0,0,0,0,0
+401873125,2026-12-19,Eagles,Tanner McKee,rushing,20,0,2,0,0,0,0,0
+401873125,2026-12-19,Eagles,Will Shipley,rushing,17,0,5,0,0,0,0,0
+401873125,2026-12-19,Eagles,Tank Bigsby,rushing,13,0,4,0,0,0,0,0
+401873125,2026-12-19,Eagles,Britain Covey,rushing,11,0,1,0,0,0,0,0
+401873125,2026-12-19,Seahawks,Jason Myers,kicking,0,0,0,0,0,4,4,1
+401873125,2026-12-19,Seahawks,Sam Darnold,passing,221,2,0,0,0,0,0,0
+401873125,2026-12-19,Seahawks,Jaxon Smith-Njigba,receiving,65,1,0,5,8,0,0,0
+401873125,2026-12-19,Seahawks,AJ Barner,receiving,48,0,0,3,3,0,0,0
+401873125,2026-12-19,Seahawks,Cooper Kupp,receiving,46,1,0,6,7,0,0,0
+401873125,2026-12-19,Seahawks,Emanuel Wilson,receiving,37,0,0,3,4,0,0,0
+401873125,2026-12-19,Seahawks,Tory Horton,receiving,9,0,0,1,1,0,0,0
+401873125,2026-12-19,Seahawks,Zach Charbonnet,receiving,7,0,0,1,2,0,0,0
+401873125,2026-12-19,Seahawks,Nick Kallerup,receiving,7,0,0,1,1,0,0,0
+401873125,2026-12-19,Seahawks,Eric Saubert,receiving,2,0,0,1,2,0,0,0
+401873125,2026-12-19,Seahawks,Zach Charbonnet,rushing,60,0,15,0,0,0,0,0
+401873125,2026-12-19,Seahawks,Emanuel Wilson,rushing,49,0,9,0,0,0,0,0
+401873125,2026-12-19,Seahawks,Rashid Shaheed,rushing,18,0,1,0,0,0,0,0
+401873125,2026-12-19,Seahawks,AJ Barner,rushing,2,0,1,0,0,0,0,0
+401873125,2026-12-19,Seahawks,Sam Darnold,rushing,-1,0,1,0,0,0,0,0
 401873124,2026-12-17,49ers,Eddy Pineiro,kicking,0,0,0,0,0,1,3,4
 401873124,2026-12-17,49ers,Brock Purdy,passing,327,3,0,0,0,0,0,0
 401873124,2026-12-17,49ers,Christian McCaffrey,receiving,113,1,0,7,7,0,0,0
