@@ -1,19 +1,27 @@
 {
-    "ultima_actualizacion": "2026-12-20 11:24 UTC-6",
+    "ultima_actualizacion": "2026-12-20 12:59 UTC-6",
     "mensaje_general": "🏥 Reporte médico NFL actualizado.",
     "alertas_criticas": [
         {
-            "jugador": "Tanner Arkin",
+            "jugador": "MarShawn Lloyd",
             "equipo": "Packers",
-            "posicion": "TE",
+            "posicion": "RB",
             "estatus": "OUT",
             "motivo": "No especificado",
             "impacto_simulador": "ALTO (-4% Ofensiva)"
         },
         {
-            "jugador": "MarShawn Lloyd",
+            "jugador": "Aaron Banks",
             "equipo": "Packers",
-            "posicion": "RB",
+            "posicion": "G",
+            "estatus": "OUT",
+            "motivo": "No especificado",
+            "impacto_simulador": "Baja confirmada"
+        },
+        {
+            "jugador": "Tanner Arkin",
+            "equipo": "Packers",
+            "posicion": "TE",
             "estatus": "OUT",
             "motivo": "No especificado",
             "impacto_simulador": "ALTO (-4% Ofensiva)"
@@ -32,14 +40,6 @@
             "posicion": "C",
             "estatus": "OUT",
             "motivo": "No especificado",
-            "impacto_simulador": "Baja confirmada"
-        },
-        {
-            "jugador": "Brandon Cisse",
-            "equipo": "Packers",
-            "posicion": "CB",
-            "estatus": "OUT",
-            "motivo": "Sprain",
             "impacto_simulador": "Baja confirmada"
         },
         {
@@ -83,6 +83,14 @@
             "impacto_simulador": "Baja confirmada"
         },
         {
+            "jugador": "Carnell Tate",
+            "equipo": "Titans",
+            "posicion": "WR",
+            "estatus": "QUESTIONABLE",
+            "motivo": "No especificado",
+            "impacto_simulador": "En duda (monitorear)"
+        },
+        {
             "jugador": "Chandler Zavala",
             "equipo": "Titans",
             "posicion": "G",
@@ -115,19 +123,19 @@
             "impacto_simulador": "Baja confirmada"
         },
         {
-            "jugador": "Tatum Bethune",
-            "equipo": "Titans",
-            "posicion": "LB",
-            "estatus": "OUT",
-            "motivo": "No especificado",
-            "impacto_simulador": "Baja confirmada"
+            "jugador": "Justin Walley",
+            "equipo": "Colts",
+            "posicion": "CB",
+            "estatus": "QUESTIONABLE",
+            "motivo": "Protocolo de conmoción",
+            "impacto_simulador": "En duda (monitorear)"
         },
         {
             "jugador": "Shane Buechele",
             "equipo": "Colts",
             "posicion": "QB",
             "estatus": "OUT",
-            "motivo": "Coach's Decision",
+            "motivo": "No especificado",
             "impacto_simulador": "CRÍTICO (-18% Ofensiva)"
         },
         {
@@ -155,12 +163,20 @@
             "impacto_simulador": "ALTO (-4% Ofensiva)"
         },
         {
-            "jugador": "Kenneth Harris",
-            "equipo": "Colts",
+            "jugador": "Jevon Holland",
+            "equipo": "Giants",
+            "posicion": "S",
+            "estatus": "QUESTIONABLE",
+            "motivo": "Lesión de hombro",
+            "impacto_simulador": "En duda (monitorear)"
+        },
+        {
+            "jugador": "Deonte Banks",
+            "equipo": "Giants",
             "posicion": "CB",
-            "estatus": "OUT",
-            "motivo": "No especificado",
-            "impacto_simulador": "Baja confirmada"
+            "estatus": "QUESTIONABLE",
+            "motivo": "Protocolo de conmoción",
+            "impacto_simulador": "En duda (monitorear)"
         },
         {
             "jugador": "Von Miller",
@@ -187,20 +203,12 @@
             "impacto_simulador": "Baja confirmada"
         },
         {
-            "jugador": "Francis Mauigoa",
-            "equipo": "Giants",
-            "posicion": "OT",
+            "jugador": "Taylen Green",
+            "equipo": "Browns",
+            "posicion": "QB",
             "estatus": "OUT",
             "motivo": "No especificado",
-            "impacto_simulador": "Baja confirmada"
-        },
-        {
-            "jugador": "Darnell Mooney",
-            "equipo": "Giants",
-            "posicion": "WR",
-            "estatus": "OUT",
-            "motivo": "No especificado",
-            "impacto_simulador": "ALTO (-4% Ofensiva)"
+            "impacto_simulador": "CRÍTICO (-18% Ofensiva)"
         },
         {
             "jugador": "Isaiah Bond",
@@ -233,14 +241,6 @@
             "estatus": "OUT",
             "motivo": "Protocolo de conmoción",
             "impacto_simulador": "ALTO (-4% Ofensiva)"
-        },
-        {
-            "jugador": "Taylen Green",
-            "equipo": "Browns",
-            "posicion": "QB",
-            "estatus": "OUT",
-            "motivo": "No especificado",
-            "impacto_simulador": "CRÍTICO (-18% Ofensiva)"
         },
         {
             "jugador": "Eli Heidenreich",
@@ -443,6 +443,14 @@
             "impacto_simulador": "Baja confirmada"
         },
         {
+            "jugador": "Drake London",
+            "equipo": "Falcons",
+            "posicion": "WR",
+            "estatus": "OUT",
+            "motivo": "Protocolo de conmoción",
+            "impacto_simulador": "ALTO (-4% Ofensiva)"
+        },
+        {
             "jugador": "Olamide Zaccheaus",
             "equipo": "Falcons",
             "posicion": "WR",
@@ -473,14 +481,6 @@
             "estatus": "OUT",
             "motivo": "No especificado",
             "impacto_simulador": "Baja confirmada"
-        },
-        {
-            "jugador": "Jam Miller",
-            "equipo": "Falcons",
-            "posicion": "RB",
-            "estatus": "OUT",
-            "motivo": "No especificado",
-            "impacto_simulador": "ALTO (-4% Ofensiva)"
         },
         {
             "jugador": "Haynes King",
@@ -563,28 +563,12 @@
             "impacto_simulador": "Baja confirmada"
         },
         {
-            "jugador": "Kayshon Boutte",
+            "jugador": "Dominique Robinson",
             "equipo": "Texans",
-            "posicion": "WR",
-            "estatus": "OUT",
+            "posicion": "DE",
+            "estatus": "QUESTIONABLE",
             "motivo": "No especificado",
-            "impacto_simulador": "ALTO (-4% Ofensiva)"
-        },
-        {
-            "jugador": "Wyatt Teller",
-            "equipo": "Texans",
-            "posicion": "G",
-            "estatus": "OUT",
-            "motivo": "No especificado",
-            "impacto_simulador": "Baja confirmada"
-        },
-        {
-            "jugador": "Marlin Klein",
-            "equipo": "Texans",
-            "posicion": "TE",
-            "estatus": "OUT",
-            "motivo": "Protocolo de conmoción",
-            "impacto_simulador": "ALTO (-4% Ofensiva)"
+            "impacto_simulador": "En duda (monitorear)"
         },
         {
             "jugador": "Logan Hall",
@@ -603,9 +587,17 @@
             "impacto_simulador": "Baja confirmada"
         },
         {
-            "jugador": "Kaevon Merriweather",
-            "equipo": "Jaguars",
-            "posicion": "S",
+            "jugador": "Kayshon Boutte",
+            "equipo": "Texans",
+            "posicion": "WR",
+            "estatus": "OUT",
+            "motivo": "No especificado",
+            "impacto_simulador": "ALTO (-4% Ofensiva)"
+        },
+        {
+            "jugador": "Wyatt Teller",
+            "equipo": "Texans",
+            "posicion": "G",
             "estatus": "OUT",
             "motivo": "No especificado",
             "impacto_simulador": "Baja confirmada"
@@ -617,6 +609,14 @@
             "estatus": "OUT",
             "motivo": "No especificado",
             "impacto_simulador": "ALTO (-4% Ofensiva)"
+        },
+        {
+            "jugador": "Kaevon Merriweather",
+            "equipo": "Jaguars",
+            "posicion": "S",
+            "estatus": "OUT",
+            "motivo": "No especificado",
+            "impacto_simulador": "Baja confirmada"
         },
         {
             "jugador": "Albert Regis",
