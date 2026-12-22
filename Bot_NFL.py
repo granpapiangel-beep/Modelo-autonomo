@@ -29,7 +29,6 @@ ARCHIVO_LESIONES = "alertas_lesiones_nfl.json"
 ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/football/nfl"
 ESPN_STANDINGS_URL = "https://site.api.espn.com/apis/v2/sports/football/nfl/standings"
 
-# Respaldo de emergencia únicamente si falla la API de ESPN
 TIERS_BASE_EQUIPOS = {
     "Ravens": 22.0, "49ers": 22.0, "Lions": 22.0, "Bills": 22.0, "Dolphins": 22.0,
     "Cowboys": 22.0, "Eagles": 22.0, "Chiefs": 22.0, "Rams": 22.0, "Texans": 22.0,
@@ -136,11 +135,7 @@ def traducir_motivo_lesion(motivo):
     return motivo.strip()
 
 
-# ==============================================================================
-# 1. ESTADÍSTICAS REALES DE EQUIPOS (60% ÚLTIMAS 5 SEMANAS + 40% TEMPORADA)
-# ==============================================================================
 def obtener_standings_temporada_nfl():
-    """Descarga PPG y Puntos Permitidos de toda la temporada desde ESPN Standings."""
     resp = pedido_espn(ESPN_STANDINGS_URL, timeout=10, max_retries=3)
     if not resp:
         return {}
@@ -791,81 +786,47 @@ def seleccionar_mejor_pick_nfl(p, margen_proy, prom_simulado, memoria, props_pat
     candidatos = []
 
     for pr in props_patron[:4]:
-        candidatos.append(pr)
+        if pr.get("prob", 0) >= 0.70:
+            candidatos.append(pr)
 
     if p["alerta_clima"] and p["tiene_odds"]:
         prob_u = float(norm.cdf((p["linea"] - prom_simulado + 2.5) / std_t))
-        ev_u = (prob_u * p["under_odds"]) - 1.0
-        if prob_u >= 0.60 and ev_u >= 0.03:
+        if prob_u >= 0.72:
             candidatos.append({
                 "tipo": "Totales Clima (Under)",
                 "texto": f"Bajas (Under) {p['linea']} @ {p['under_odds']:.2f}",
-                "detalle": f"Viento {p['viento_efectivo']} mph · Proy {prom_simulado:.1f} · Prob {prob_u*100:.1f}% · EV +{ev_u*100:.1f}%",
+                "detalle": f"Viento {p['viento_efectivo']} mph · Proy {prom_simulado:.1f} · Prob {prob_u*100:.1f}%",
                 "prob": prob_u,
-                "ev": ev_u,
+                "ev": (prob_u * p["under_odds"]) - 1.0,
                 "momio": p["under_odds"],
-                "score": (prob_u * 100) + (ev_u * 80) + 12.0,
+                "score": (prob_u * 100) + 5.0,
             })
 
     spread_loc = p["spread_local"]
-    diferencia_vegas = abs(margen_proy - (-spread_loc))
-    trampa_vegas = p["tiene_odds"] and diferencia_vegas >= 6.0 and not (p["home_qb_out"] or p["away_qb_out"])
+    trampa_vegas = (
+        p["tiene_odds"]
+        and abs(spread_loc) >= 4.0
+        and ((spread_loc < 0 and margen_proy < -1.5) or (spread_loc > 0 and margen_proy > 1.5))
+        and not (p["home_qb_out"] or p["away_qb_out"])
+    )
 
-    if p["tiene_odds"] and not trampa_vegas:
+    if not trampa_vegas:
         prob_ml_loc = float(norm.cdf(margen_proy / std_m))
         prob_ml_vis = 1.0 - prob_ml_loc
-        for eq, prob_ml, momio in [
-            (p["local"], prob_ml_loc, p["ml_local"]),
-            (p["visitante"], prob_ml_vis, p["ml_visita"]),
+        for eq, prob_ml, momio, es_fav_vegas in [
+            (p["local"], prob_ml_loc, p["ml_local"], spread_loc < 0),
+            (p["visitante"], prob_ml_vis, p["ml_visita"], spread_loc > 0),
         ]:
-            ev = (prob_ml * momio) - 1.0
-            if 1.45 <= momio <= 2.15 and prob_ml >= 0.60 and 0.03 <= ev <= 0.18:
+            prob_req = 0.66 if (p["tiene_odds"] and es_fav_vegas) else 0.72
+            if 1.04 <= momio <= 1.75 and prob_ml >= prob_req:
                 candidatos.append({
-                    "tipo": "Moneyline NFL",
+                    "tipo": "Moneyline Seguro NFL",
                     "texto": f"{eq} a Ganar (ML) @ {momio:.2f}",
-                    "detalle": f"Prob {prob_ml*100:.1f}% · EV +{ev*100:.1f}% ({p['bookmaker']})",
+                    "detalle": f"Prob {prob_ml*100:.1f}% · Consenso ({p['bookmaker']})",
                     "prob": prob_ml,
-                    "ev": ev,
+                    "ev": (prob_ml * momio) - 1.0,
                     "momio": momio,
-                    "score": (prob_ml * 100) + (ev * 80) + 6.0,
-                })
-
-        if spread_loc != 0.0:
-            prob_sp_loc = float(norm.cdf((margen_proy + spread_loc) / std_m))
-            prob_sp_vis = 1.0 - prob_sp_loc
-            for eq, sp, prob_sp, momio in [
-                (p["local"], spread_loc, prob_sp_loc, p["spread_loc_odds"]),
-                (p["visitante"], -spread_loc, prob_sp_vis, p["spread_vis_odds"]),
-            ]:
-                ev = (prob_sp * momio) - 1.0
-                if 1.75 <= momio <= 2.10 and prob_sp >= 0.58 and 0.03 <= ev <= 0.18:
-                    candidatos.append({
-                        "tipo": "Spread NFL",
-                        "texto": f"{eq} ({sp:+.1f}) @ {momio:.2f}",
-                        "detalle": f"Proy margen {margen_proy:+.1f} · Prob cubrir {prob_sp*100:.1f}% · EV +{ev*100:.1f}%",
-                        "prob": prob_sp,
-                        "ev": ev,
-                        "momio": momio,
-                        "score": (prob_sp * 100) + (ev * 80) + 4.0,
-                    })
-
-    if p["tiene_odds"] and not p["alerta_clima"]:
-        diff_tot = prom_simulado - p["linea"]
-        if 3.5 <= abs(diff_tot) <= 9.0:
-            es_over = diff_tot > 0
-            momio_t = p["over_odds"] if es_over else p["under_odds"]
-            prob_t = float(norm.cdf(diff_tot / std_t)) if es_over else float(norm.cdf(-diff_tot / std_t))
-            ev_t = (prob_t * momio_t) - 1.0
-            if prob_t >= 0.60 and 0.03 <= ev_t <= 0.18:
-                lado_txt = "Altas (Over)" if es_over else "Bajas (Under)"
-                candidatos.append({
-                    "tipo": f"Totales NFL ({lado_txt})",
-                    "texto": f"{lado_txt} {p['linea']} @ {momio_t:.2f}",
-                    "detalle": f"Proy {prom_simulado:.1f} vs Vegas {p['linea']} · Prob {prob_t*100:.1f}% · EV +{ev_t*100:.1f}%",
-                    "prob": prob_t,
-                    "ev": ev_t,
-                    "momio": momio_t,
-                    "score": (prob_t * 100) + (ev_t * 80) + 3.0,
+                    "score": (prob_ml * 100) + (6.0 if es_fav_vegas else 0.0),
                 })
 
     candidatos.sort(key=lambda x: x["score"], reverse=True)
@@ -882,9 +843,9 @@ def seleccionar_mejor_pick_nfl(p, margen_proy, prom_simulado, memoria, props_pat
     if mejor:
         lineas.append(f"🎯 <b>Mejor Opción ({mejor['tipo']}):</b> <b>{mejor['texto']}</b> [{mejor['detalle']}]")
     elif trampa_vegas:
-        lineas.append("🛑 <b>Veredicto (Filtro de Humildad):</b> Divergencia extrema contra Las Vegas. <i>NO APOSTAR.</i>")
+        lineas.append("🛑 <b>Veredicto (Filtro de Humildad):</b> Contradicción fuerte contra Las Vegas. <i>NO APOSTAR.</i>")
     else:
-        lineas.append("🛑 <b>Veredicto:</b> Ningún mercado cumple el patrón mínimo de probabilidad/valor. <i>NO APOSTAR.</i>")
+        lineas.append("🛑 <b>Veredicto:</b> Ningún mercado alcanza probabilidad segura. <i>NO APOSTAR.</i>")
 
     return "<br>".join(lineas), mejor
 
@@ -929,6 +890,7 @@ def simular_partido_nfl(p, memoria, df_jugadores=None):
             def_vis=p["def_vis"],
             media_liga=22.0,
             spread_abs=abs(p["spread_local"]),
+            spread_local=p["spread_local"],
         )
 
     recomendacion, mejor_pick = seleccionar_mejor_pick_nfl(
@@ -972,7 +934,7 @@ def simular_partido_nfl(p, memoria, df_jugadores=None):
 
 
 if __name__ == "__main__":
-    logging.info("🏈 Iniciando bot predictivo NFL (Standings Reales + The Odds API + Acarreos/Recepciones/TD/FG)...")
+    logging.info("🏈 Iniciando bot predictivo NFL (Modo Parlay Seguro + Detector de Descanso Aéreo)...")
     sincronizar_jugadores_nfl(dias_atras=35)
     actualizar_resultados_historicos_nfl()
     memoria_aprendida = aprender_de_errores_nfl()
@@ -1004,6 +966,6 @@ if __name__ == "__main__":
         else:
             df_new.to_csv(ARCHIVO_HISTORIAL, index=False)
 
-        logging.info("✨ Pronósticos NFL multimercado generados con éxito.")
+        logging.info("✨ Pronósticos NFL generados con éxito.")
     else:
         logging.warning("No se encontraron partidos NFL programados.")
