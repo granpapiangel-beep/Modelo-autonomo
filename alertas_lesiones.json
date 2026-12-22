@@ -1,6 +1,6 @@
 {
     "fecha": "2026-12-21",
-    "ultima_actualizacion": "21:16 UTC-6",
+    "ultima_actualizacion": "21:30 UTC-6",
     "mensaje_general": "🏥 Reporte médico y contexto NLP procesados (Hoy + Mañana).",
     "alertas_criticas": [
         {
@@ -613,70 +613,70 @@
         }
     ],
     "contexto_nlp": {
-        "Hornets vs 76ers (2026-12-21)": {
+        "Hornets vs 76ers": {
+            "ajuste_local": 0.5,
+            "ajuste_visita": -4.0,
+            "resumen_tactico": "Hornets en racha positiva reciben a unos 76ers sin Joel Embiid."
+        },
+        "Cavaliers vs Knicks": {
             "ajuste_local": 1.5,
-            "ajuste_visita": -4.0,
-            "resumen_tactico": "Hornets ganan con Grayson Allen, 76ers sin Joel Embiid."
-        },
-        "Cavaliers vs Knicks (2026-12-21)": {
-            "ajuste_local": 2.0,
             "ajuste_visita": -3.5,
-            "resumen_tactico": "Merrill brilla y Cavaliers aprovechan lesiones de los Knicks sin Brunson."
+            "resumen_tactico": "Knicks muy disminuidos por lesiones, Cavaliers aprovechan con buen momento de Merrill."
         },
-        "Magic vs Kings (2026-12-21)": {
-            "ajuste_local": 3.0,
-            "ajuste_visita": -3.0,
-            "resumen_tactico": "Bane anota 30 y lidera a Magic sobre Kings diezmados."
-        },
-        "Nets vs Trail Blazers (2026-12-21)": {
-            "ajuste_local": -1.5,
-            "ajuste_visita": -4.0,
-            "resumen_tactico": "Nets con descanso programado y Blazers sin Lillard ni Morant."
-        },
-        "Heat vs Bulls (2026-12-21)": {
-            "ajuste_local": 0.0,
+        "Magic vs Kings": {
+            "ajuste_local": 2.0,
             "ajuste_visita": -2.0,
-            "resumen_tactico": "Bulls sufren múltiples bajas por lesiones musculares."
+            "resumen_tactico": "Magic sólidos con Bane y Suggs, superando las bajas de Banchero y Wagner."
         },
-        "Timberwolves vs Suns (2026-12-21)": {
+        "Nets vs Trail Blazers": {
+            "ajuste_local": -1.0,
+            "ajuste_visita": -3.0,
+            "resumen_tactico": "Ambos equipos sufren ausencias importantes, afectando notablemente la profundidad de la plantilla."
+        },
+        "Heat vs Bulls": {
+            "ajuste_local": 1.0,
+            "ajuste_visita": -1.0,
+            "resumen_tactico": "Heat mantienen solidez con Adebayo y Antetokounmpo superando a los Bulls."
+        },
+        "Timberwolves vs Suns": {
             "ajuste_local": -3.5,
             "ajuste_visita": -2.5,
-            "resumen_tactico": "Timberwolves sin Anthony Edwards y Suns con ausencias clave."
+            "resumen_tactico": "Timberwolves sin Anthony Edwards y Suns con múltiples bajas por lesión."
         },
-        "Pelicans vs Grizzlies (2026-12-21)": {
-            "ajuste_local": -2.0,
-            "ajuste_visita": -2.5,
-            "resumen_tactico": "Cameron Boozer regresa para Grizzlies, Pelicans con bajas ofensivas."
+        "Pelicans vs Grizzlies": {
+            "ajuste_local": -1.5,
+            "ajuste_visita": -2.0,
+            "resumen_tactico": "Grizzlies recuperan a Cameron Boozer pero arrastran múltiples lesiones en la rotación."
         },
-        "Spurs vs Bucks (2026-12-21)": {
+        "Spurs vs Bucks": {
             "ajuste_local": -4.0,
-            "ajuste_visita": -3.5,
-            "resumen_tactico": "Spurs sin Wembanyama y Bucks con rotación afectada por lesiones."
+            "ajuste_visita": -3.0,
+            "resumen_tactico": "Spurs descansan a Wembanyama y pierden a Fox; Bucks con ausencias de peso."
         },
-        "Lakers vs Pacers (2026-12-21)": {
+        "Lakers vs Pacers": {
             "ajuste_local": 3.0,
             "ajuste_visita": -4.0,
-            "resumen_tactico": "Reaves en gran momento y Lakers reciben a unos Pacers sin Haliburton."
+            "resumen_tactico": "Austin Reaves lidera a unos Lakers en gran momento ante unos Pacers diezmados."
         },
-        "Clippers vs Nuggets (2026-12-21)": {
-            "ajuste_local": 2.5,
-            "ajuste_visita": 0.0,
-            "resumen_tactico": "Aaron Gordon debuta con los Clippers frente a los Nuggets."
+        "Clippers vs Nuggets": {
+            "ajuste_local": 1.0,
+            "ajuste_visita": -1.0,
+            "resumen_tactico": "Aaron Gordon debuta con los Clippers enfrentando a los Nuggets."
         },
-        "Wizards vs Raptors (2026-12-22)": {
+        "Wizards vs Raptors": {
             "ajuste_local": -1.0,
             "ajuste_visita": -3.5,
-            "resumen_tactico": "Raptors sin Scottie Barnes ni Kawhi Leonard; Wizards con dudas físicas."
+            "resumen_tactico": "Raptors sin Kawhi Leonard ni Scottie Barnes enfrentan a unos Wizards tocados."
         },
-        "Thunder vs Pistons (2026-12-22)": {
-            "ajuste_local": -3.0,
+        "Thunder vs Pistons": {
+            "ajuste_local": -2.5,
             "ajuste_visita": -3.5,
-            "resumen_tactico": "Thunder sin Jalen Williams y Pistons sin Cade Cunningham."
+            "resumen_tactico": "Thunder sin Jalen Williams y Pistons sin Cade Cunningham por lesiones de rodilla."
         },
-        "Warriors vs Mavericks (2026-12-22)": {
-            "ajuste_local": -1.5,
-            "ajuste_visita": 2.5,
-            "resumen_tactico": "Cooper Flagg lidera a Mavericks tras juego estelar contra Warriors disminuidos."
+        "Warriors vs Mavericks": {
+            "ajuste_local": -1.0,
+            "ajuste_visita": -3.0,
+            "resumen_tactico": "Mavericks sin Kyrie Irving y Warriors con dudas físicas en varias piezas clave."
         }
     }
 }
