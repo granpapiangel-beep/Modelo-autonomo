@@ -117,7 +117,7 @@ def _equipo_en_texto(equipo: str, texto_norm: str, texto_raw: str = "") -> bool:
 
 def construir_parley_seguro(
     matchups: pd.DataFrame,
-    max_picks: int = 3,
+    max_picks: int = 4,
     historico: pd.DataFrame | None = None,
 ) -> list[dict[str, Any]]:
     del historico
@@ -131,66 +131,43 @@ def construir_parley_seguro(
         partido = f"{local} vs {visitante}"
         semaforo = str(row.get("Semaforo_Ganador", "")).upper()
 
-        if "ROJO" not in semaforo:
-            pick = str(row.get("Parley_Pick", "")).strip()
-            prob = _numero(row.get("Parley_Prob"), 0.0)
-            ev = _numero(row.get("Parley_EV"), 0.0)
-            tipo = str(row.get("Parley_Tipo", "")).strip()
-            detalle = str(row.get("Parley_Detalle", "")).strip()
+        if "ROJO" in semaforo:
+            continue
 
-            if pick and prob >= 58.0 and ev >= 1.5:
-                tipo_low = tipo.lower()
-                if "moneyline" in tipo_low or "(ml)" in pick.lower():
-                    mercado = "ML"
-                elif "total" in tipo_low or "altas" in pick.lower() or "bajas" in pick.lower():
-                    mercado = "TOTAL"
-                else:
-                    mercado = "SPREAD"
+        pick = str(row.get("Parley_Pick", "")).strip()
+        prob = _numero(row.get("Parley_Prob"), 0.0)
+        tipo = str(row.get("Parley_Tipo", "")).strip()
+        detalle = str(row.get("Parley_Detalle", "")).strip()
 
-                candidatos.append({
-                    "partido": partido,
-                    "seleccion": f"{pick} ({tipo})" if tipo else pick,
-                    "confianza": round(prob, 1),
-                    "tipo": tipo or "Pick EV+",
-                    "mercado": mercado,
-                    "razon": detalle,
-                    "score": prob + (ev * 0.8) + (10.0 if mercado in ("ML", "SPREAD") else 4.0),
-                })
+        # Sin filtro de EV: solo alta probabilidad real
+        if pick and prob >= 68.0:
+            tipo_low = tipo.lower()
+            if "moneyline" in tipo_low or "(ml)" in pick.lower():
+                mercado = "ML"
+            elif "total" in tipo_low or "altas" in pick.lower() or "bajas" in pick.lower():
+                mercado = "TOTAL"
+            else:
+                mercado = "SPREAD"
 
-        rec = str(row.get("Recomendacion_Autonoma", "")).strip()
-        m_tot = re.search(
-            r"Alternativa Totales[^:]*:\s*<b>([^<]+)</b>\s*\[([^\]]+)\]",
-            rec,
-            flags=re.IGNORECASE,
-        )
-        if m_tot and not any(c["partido"] == partido and c["mercado"] == "TOTAL" for c in candidatos):
-            texto_tot = m_tot.group(1).strip()
-            det_tot = m_tot.group(2).strip()
-            m_prob = re.search(r"Prob\.\s*([0-9]+(?:\.[0-9]+)?)%", det_tot)
-            prob_tot = float(m_prob.group(1)) if m_prob else 63.0
-            if prob_tot >= 60.0:
-                candidatos.append({
-                    "partido": partido,
-                    "seleccion": f"{texto_tot} (Totales)",
-                    "confianza": round(prob_tot, 1),
-                    "tipo": "Totales",
-                    "mercado": "TOTAL",
-                    "razon": det_tot,
-                    "score": prob_tot + 6.0,
-                })
+            candidatos.append({
+                "partido": partido,
+                "seleccion": f"{pick} ({tipo})" if tipo else pick,
+                "confianza": round(prob, 1),
+                "tipo": tipo or "Alta Probabilidad",
+                "mercado": mercado,
+                "razon": detalle,
+                "score": prob + (3.0 if mercado == "ML" else 0.0),
+            })
 
     candidatos.sort(key=lambda item: item["score"], reverse=True)
     parley: list[dict[str, Any]] = []
-    mercados_por_partido: dict[str, set[str]] = {}
+    partidos_usados: set[str] = set()
 
     for item in candidatos:
-        p = item["partido"]
-        m = item["mercado"]
-        usados = mercados_por_partido.setdefault(p, set())
-        if m in usados or len(usados) >= 2:
+        if item["partido"] in partidos_usados:
             continue
         parley.append(item)
-        usados.add(m)
+        partidos_usados.add(item["partido"])
         if len(parley) >= max_picks:
             break
     return parley
@@ -327,7 +304,6 @@ def _analizar_bloque_apuesta(
 
     alerta_baja = f" · ⚠️ Bajas: {', '.join(bajas)}" if bajas else ""
 
-    # 1. PUNTOS TOTALES DE UN SOLO EQUIPO (Team Total: 75 a 155)
     if np.isfinite(valor_linea) and 75.0 <= abs(valor_linea) <= 155.0 and (es_mas or es_menos or "team total" in parte_tipo or "puntos totales" in bn):
         linea_eq = abs(valor_linea)
         eq_eval = equipo_objetivo or local
@@ -346,7 +322,6 @@ def _analizar_bloque_apuesta(
         else:
             return "QUITAR", f"{eq_eval} {direccion} {linea_eq:.1f} en contra del modelo (Proy: {proy_eq:.1f} pts, {margen:+.1f} pts){alerta_baja}"
 
-    # 2. TOTAL DE PUNTOS DEL PARTIDO (170 a 275)
     if np.isfinite(valor_linea) and 170.0 <= abs(valor_linea) <= 275.0:
         linea_p = abs(valor_linea)
         direccion = "Menos" if es_menos else "Más"
@@ -363,7 +338,6 @@ def _analizar_bloque_apuesta(
         else:
             return "QUITAR", f"Total {direccion} {linea_p:.1f} va contra proyección ({proy_p:.1f} pts){alerta_baja}"
 
-    # 3. HÁNDICAP / SPREAD (-35 a +35)
     if np.isfinite(valor_linea) and 0.5 <= abs(valor_linea) <= 35.0 and es_spread:
         eq_eval = equipo_objetivo or ganador
         proy_eq = proy_local if eq_eval == local else proy_visita
@@ -378,7 +352,6 @@ def _analizar_bloque_apuesta(
         else:
             return "QUITAR", f"Hándicap {eq_eval} ({valor_linea:+.1f}) sin margen (Modelo ve {margen_eq:+.1f} pts){alerta_baja}"
 
-    # 4. MONEYLINE
     eq_eval = equipo_objetivo or ganador
     es_fav_modelo = eq_eval == ganador
     if es_fav_modelo and np.isfinite(prob) and prob >= 64.0:
@@ -399,7 +372,6 @@ def auditar_parley_desde_texto(
     del historico
     texto_norm = _norm(texto_ocr)
 
-    # Reconstruir líneas estructuradas con "|" si Gemini Vision insertó saltos de línea en medio
     lineas_raw: list[str] = []
     for raw_l in texto_ocr.splitlines():
         l_clean = raw_l.strip()
@@ -422,7 +394,6 @@ def auditar_parley_desde_texto(
             if tag not in equipos_lesionados.setdefault(equipo, []):
                 equipos_lesionados[equipo].append(tag)
 
-    # Si Gemini Vision devolvió líneas estructuradas con "|", evaluar línea por línea
     lineas_estructuradas = [l for l in lineas_raw if "|" in l]
     if lineas_estructuradas:
         for linea_sel in lineas_estructuradas:
@@ -470,7 +441,6 @@ def auditar_parley_desde_texto(
         if diagnosticos:
             return diagnosticos
 
-    # Respaldo OCR local: segmentar por cada selección detectada en el boleto
     for _, row in matchups.iterrows():
         local = str(row.get("Local", "")).strip()
         visitante = str(row.get("Visitante", "")).strip()
