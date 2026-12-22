@@ -42,6 +42,12 @@ def _obtener_def_rival(equipo_jugador, local, visitante, def_loc, def_vis, media
     return float(media_liga)
 
 
+def _es_equipo_local(equipo_jugador, local):
+    eq_n = _norm(equipo_jugador)
+    loc_n = _norm(local)
+    return bool(loc_n and (eq_n in loc_n or loc_n in eq_n))
+
+
 def obtener_lineas_principales(sport_key="basketball_nba"):
     api_key = _obtener_api_key()
     if not api_key:
@@ -186,7 +192,7 @@ def obtener_player_props(sport_key, odds_event_id, mercados):
 
 
 # ==============================================================================
-# MOTOR DE PATRONES NBA: MINUTOS/PPM + PTS/REB/AST/PRA + PESO RIVAL + USO + B2B
+# MOTOR DE PATRONES NBA: ALTA PROBABILIDAD + DETECTOR DE DESCANSO DE ESTRELLAS
 # ==============================================================================
 def evaluar_patrones_props_nba(
     props_lista,
@@ -201,22 +207,22 @@ def evaluar_patrones_props_nba(
     es_torneo=False,
     equipos_b2b=None,
     total_vegas=224.0,
+    spread_local=0.0,
+    equipos_juegan_manana=None,
 ):
     """
-    Evalúa Player Props NBA (Puntos, Rebotes, Asistencias y PRA) usando:
-    1) Minutos reales (descarta juegos anómalos < 16 min) y producción por minuto.
-    2) Peso defensivo del rival + Ritmo implícito de Vegas (Total).
-    3) Regla de Gravedad de Estrella en duelos parejos vs defensas élite.
-    4) Redistribución de uso por baja de estrella compañera (>= 19 pts/j OUT).
-    5) Fatiga Back-to-Back.
+    Evalúa Player Props NBA priorizando alta probabilidad (sin piso de momio ni EV):
+    1) Minutos reales y producción por minuto.
+    2) Detector de descanso en estrellas: si su equipo es favorito por paliza (>= 8.5)
+       o juega mañana (lookahead / B2B), descuenta minutos, bloquea Over y favorece Under.
+    3) Peso defensivo rival, redistribución de uso por lesiones y fatiga B2B.
     """
     if not props_lista or df_jugadores_nba is None or df_jugadores_nba.empty:
         return []
-    if spread_abs >= 12.5:
-        return []  # Evitar props en partidos con riesgo alto de paliza (blowout)
 
     fuera_set = {_norm(j) for j in (jugadores_fuera or set())}
     b2b_set = {_norm(e) for e in (equipos_b2b or set())}
+    manana_set = {_norm(e) for e in (equipos_juegan_manana or set())}
     duelo_parejo = spread_abs <= 5.5
 
     # Detectar estrellas (>= 19 pts/j) que están OUT por equipo
@@ -236,7 +242,6 @@ def evaluar_patrones_props_nba(
         "player_points_rebounds_assists": ("PRA", "PRA", 2.2, 9.0),
     }
 
-    # Factor de ritmo según línea total de Las Vegas
     factor_ritmo = float(np.clip(total_vegas / max(media_liga * 2.0, 200.0), 0.94, 1.06))
 
     candidatos = []
@@ -255,7 +260,6 @@ def evaluar_patrones_props_nba(
             continue
 
         df_j = df_jugadores_nba[df_jugadores_nba["Jugador"].apply(lambda x: _norm(str(x)) == jug_n)]
-        # Filtrar juegos donde jugó al menos 16 min (elimina salidas tempranas por lesión/paliza)
         df_j = df_j[df_j["MIN"] >= 16].head(8)
         if len(df_j) < 4:
             continue
@@ -263,76 +267,88 @@ def evaluar_patrones_props_nba(
         equipo_jug = str(df_j.iloc[0].get("Equipo", ""))
         eq_jug_n = _norm(equipo_jug)
         def_rival = _obtener_def_rival(equipo_jug, local, visitante, def_loc, def_vis, media_liga)
-
         factor_rival = float(np.clip(def_rival / max(media_liga, 90.0), 0.90, 1.10))
 
-        # Ajuste de minutos esperados según presión del partido
+        # Determinar spread del equipo del jugador (negativo = favorito)
+        es_loc = _es_equipo_local(equipo_jug, local)
+        spread_equipo = spread_local if es_loc else -spread_local
+
+        # Detector de Estrella y Riesgo de Descanso (Paliza o Juego Mañana)
+        prom_pts_jug = float(df_j["PTS"].mean()) if "PTS" in df_j.columns else 0.0
+        linea = prop["linea"]
+        es_estrella = (prom_pts_jug >= 19.5) or (col_stat == "PTS" and linea >= 20.5) or (col_stat == "PRA" and linea >= 32.5)
+        fav_paliza = spread_equipo <= -8.5
+        juega_manana = any(eq_jug_n in m or m in eq_jug_n for m in manana_set) if eq_jug_n else False
+        riesgo_descanso_estrella = es_estrella and (fav_paliza or juega_manana)
+
+        # Ajuste de minutos esperados
         min_prom = float(df_j["MIN"].mean())
         min_esp = min_prom
-        if duelo_parejo:
+        if riesgo_descanso_estrella:
+            recorte_min = (3.5 if fav_paliza else 0.0) + (2.5 if juega_manana else 0.0)
+            min_esp = max(20.0, min_prom - recorte_min)
+        elif duelo_parejo:
             min_esp = min(40.0, min_prom + (2.0 if es_torneo else 1.0))
         elif spread_abs >= 9.5:
             min_esp = max(20.0, min_prom - 2.0)
 
-        # Producción por minuto (PPM / RPM / APM)
         rate_por_min = float((df_j[col_stat] / df_j["MIN"]).mean())
         proy_base_min = rate_por_min * min_esp
 
         # Efecto Baja de Compañero (Redistribución de Uso)
         estrellas_out = estrellas_fuera_por_equipo.get(eq_jug_n, [])
         factor_uso = 1.0
-        if estrellas_out and df_j["PTS"].mean() >= 10.0:
+        if estrellas_out and prom_pts_jug >= 10.0:
             impulso = 0.12 if col_stat in ("PTS", "PRA") else 0.08
             factor_uso = min(1.18, 1.0 + impulso * len(estrellas_out))
 
-        # Fatiga Back-to-Back
+        # Fatiga Back-to-Back (jugó ayer)
         es_b2b = any(eq_jug_n in b or b in eq_jug_n for b in b2b_set) if eq_jug_n else False
         es_visita = _norm(visitante) in eq_jug_n or eq_jug_n in _norm(visitante)
         factor_b2b = (0.94 if es_visita else 0.96) if es_b2b else 1.0
 
         recientes = df_j[col_stat].astype(float).tolist()
-        linea = prop["linea"]
         mediana_raw = float(np.median(recientes))
         std = float(np.std(recientes))
 
         factor_total = factor_rival * factor_ritmo * factor_uso * factor_b2b
         proy_adj = proy_base_min * factor_total
-        mediana_adj = mediana_raw * factor_total
+        mediana_adj = mediana_raw * (min_esp / max(min_prom, 1.0)) * factor_total
 
         defensa_elite = def_rival <= (media_liga - 2.0)
         es_estrella_pts = (col_stat == "PTS" and linea >= 22.5)
         es_rol_pts = (col_stat == "PTS" and 10.5 <= linea <= 17.5)
         gravedad_activa = duelo_parejo and defensa_elite
-        tag_info = f"{min_prom:.0f} min/j · Def rival {def_rival:.1f}"
+        tag_info = f"{min_prom:.0f}→{min_esp:.0f} min · Def rival {def_rival:.1f}"
 
-        # --- EVALUAR OVER ---
-        if prop["over_odds"] and 1.45 <= prop["over_odds"] <= 2.20:
+        # --- EVALUAR OVER (Bloqueado si hay riesgo de descanso de estrella) ---
+        if prop["over_odds"] and 1.10 <= prop["over_odds"] <= 2.10 and not riesgo_descanso_estrella and spread_abs < 12.5:
             hits_over = sum(1 for x in recientes if x > linea)
             hit_rate = hits_over / len(recientes)
 
             if factor_uso > 1.0 and not es_b2b:
-                cumple_over = hit_rate >= 0.55 and proy_adj >= linea + margen_min and std <= std_max * 1.1
+                cumple_over = hit_rate >= 0.60 and proy_adj >= linea + margen_min and std <= std_max * 1.1
             elif es_b2b:
                 cumple_over = hit_rate >= 0.85 and proy_adj >= linea + (margen_min * 1.5) and mediana_adj > linea and std <= std_max
             elif gravedad_activa and es_estrella_pts:
                 cumple_over = hit_rate >= 0.85 and proy_adj >= linea + 3.5 and mediana_adj > linea and std <= 6.5
             elif gravedad_activa and es_rol_pts:
-                cumple_over = hit_rate >= 0.70 and proy_adj >= linea + 1.0 and mediana_adj >= linea and std <= std_max
+                cumple_over = hit_rate >= 0.75 and proy_adj >= linea + 1.0 and mediana_adj >= linea and std <= std_max
             else:
                 cumple_over = hit_rate >= 0.75 and proy_adj >= linea + margen_min and mediana_adj > linea and std <= std_max
 
             if cumple_over:
-                base_prob = max(hit_rate, 0.72) if factor_uso > 1.0 else hit_rate
-                prob_est = min(0.82, base_prob * 0.90)
+                base_prob = max(hit_rate, 0.75) if factor_uso > 1.0 else hit_rate
+                prob_est = min(0.85, base_prob * 0.92)
                 ev = (prob_est * prop["over_odds"]) - 1.0
-                if ev >= 0.03:
+                if prob_est >= 0.72:
                     bonus = 2.0 if col_stat in ("REB", "AST", "PRA") else 0.0
                     notas = []
                     if factor_uso > 1.0:
-                        bonus += 9.0
+                        bonus += 7.0
                         notas.append(f"🔥 Uso extra (Sin {', '.join(estrellas_out[:2])})")
                     if gravedad_activa and es_rol_pts:
-                        bonus += 7.0
+                        bonus += 5.0
                         notas.append("🎯 Rol abierto")
                     extra_txt = (" · " + " · ".join(notas)) if notas else ""
                     candidatos.append({
@@ -342,31 +358,48 @@ def evaluar_patrones_props_nba(
                         "prob": prob_est,
                         "ev": ev,
                         "momio": prop["over_odds"],
-                        "score": (prob_est * 100) + (ev * 80) + (hit_rate * 15) + bonus,
+                        "score": (prob_est * 100) + (hit_rate * 10) + bonus,
                     })
 
-        # --- EVALUAR UNDER ---
-        if prop["under_odds"] and 1.45 <= prop["under_odds"] <= 2.20 and factor_uso == 1.0:
+        # --- EVALUAR UNDER (Priorizado si hay sospecha de descanso en estrella) ---
+        if prop["under_odds"] and 1.10 <= prop["under_odds"] <= 2.10 and factor_uso == 1.0:
             hits_under = sum(1 for x in recientes if x < linea)
             hit_rate = hits_under / len(recientes)
 
-            if (gravedad_activa and es_estrella_pts) or es_b2b:
+            if riesgo_descanso_estrella:
+                # Sospecha de descanso: basta que la proyección ajustada quede debajo de la línea y patrón >= 50%
+                cumple_under = hit_rate >= 0.50 and proy_adj <= linea - (margen_min * 0.6)
+            elif (gravedad_activa and es_estrella_pts) or es_b2b:
                 cumple_under = hit_rate >= 0.62 and proy_adj <= linea - (margen_min * 0.8) and std <= std_max * 1.1
             else:
                 cumple_under = hit_rate >= 0.75 and proy_adj <= linea - margen_min and mediana_adj < linea and std <= std_max
 
             if cumple_under:
-                base_prob = max(hit_rate, 0.68) if ((gravedad_activa and es_estrella_pts) or es_b2b) else hit_rate
-                prob_est = min(0.82, base_prob * 0.90)
+                if riesgo_descanso_estrella:
+                    base_prob = max(hit_rate, 0.78 if (fav_paliza and juega_manana) else 0.74)
+                elif (gravedad_activa and es_estrella_pts) or es_b2b:
+                    base_prob = max(hit_rate, 0.72)
+                else:
+                    base_prob = hit_rate
+
+                prob_est = min(0.85, base_prob * 0.94)
                 ev = (prob_est * prop["under_odds"]) - 1.0
-                if ev >= 0.03:
+                if prob_est >= 0.70:
                     bonus = 2.0 if col_stat in ("REB", "AST", "PRA") else 0.0
                     notas = []
+                    if riesgo_descanso_estrella:
+                        bonus += 9.0
+                        razones_desc = []
+                        if fav_paliza:
+                            razones_desc.append(f"ventaja equipo ({spread_equipo:+.1f})")
+                        if juega_manana:
+                            razones_desc.append("juego mañana")
+                        notas.append(f"⚠️ Sospecha descanso estrella ({' + '.join(razones_desc)})")
                     if gravedad_activa and es_estrella_pts:
-                        bonus += 8.0
-                        notas.append("🛡️ Gravedad defensiva vs estrella")
-                    if es_b2b:
                         bonus += 6.0
+                        notas.append("🛡️ Gravedad defensiva")
+                    if es_b2b:
+                        bonus += 5.0
                         notas.append("🔋 Fatiga Back-to-Back")
                     extra_txt = (" · " + " · ".join(notas)) if notas else ""
                     candidatos.append({
@@ -376,7 +409,7 @@ def evaluar_patrones_props_nba(
                         "prob": prob_est,
                         "ev": ev,
                         "momio": prop["under_odds"],
-                        "score": (prob_est * 100) + (ev * 80) + (hit_rate * 15) + bonus,
+                        "score": (prob_est * 100) + (hit_rate * 10) + bonus,
                     })
 
     candidatos.sort(key=lambda x: x["score"], reverse=True)
@@ -384,7 +417,7 @@ def evaluar_patrones_props_nba(
 
 
 # ==============================================================================
-# MOTOR DE PATRONES NFL: YARDAS, ACARREOS, RECEPCIONES, TD Y GOLES DE CAMPO
+# MOTOR DE PATRONES NFL: ALTA PROBABILIDAD + RIESGO DE PALIZA EN ESTRELLAS
 # ==============================================================================
 def evaluar_patrones_props_nfl(
     props_lista,
@@ -398,6 +431,7 @@ def evaluar_patrones_props_nfl(
     def_vis=22.0,
     media_liga=22.0,
     spread_abs=0.0,
+    spread_local=0.0,
 ):
     if not props_lista or df_jugadores is None or df_jugadores.empty:
         return []
@@ -446,7 +480,11 @@ def evaluar_patrones_props_nfl(
         defensa_elite = def_rival <= (media_liga - 2.5)
         tag_rival = f"Def rival {def_rival:.1f} pts/j"
 
-        if mercado == "player_anytime_td" and prop["over_odds"] and 1.50 <= prop["over_odds"] <= 2.60:
+        es_loc = _es_equipo_local(equipo_jug, local)
+        spread_equipo = spread_local if es_loc else -spread_local
+        fav_paliza_nfl = spread_equipo <= -9.5
+
+        if mercado == "player_anytime_td" and prop["over_odds"] and 1.10 <= prop["over_odds"] <= 2.40:
             if defensa_elite and duelo_parejo:
                 continue
             td_por_juego = df_j.groupby("Event_ID")["TD"].sum().tail(6).tolist()
@@ -455,9 +493,9 @@ def evaluar_patrones_props_nfl(
             hits = sum(1 for t in td_por_juego if t >= 1)
             hit_rate = hits / len(td_por_juego)
             if hit_rate >= 0.75:
-                prob_est = min(0.78, hit_rate * 0.90)
+                prob_est = min(0.82, hit_rate * 0.92)
                 ev = (prob_est * prop["over_odds"]) - 1.0
-                if ev >= 0.04:
+                if prob_est >= 0.72:
                     candidatos.append({
                         "tipo": "Player Prop NFL (Anytime TD)",
                         "texto": f"{jug} Anota TD @ {prop['over_odds']:.2f}",
@@ -465,7 +503,7 @@ def evaluar_patrones_props_nfl(
                         "prob": prob_est,
                         "ev": ev,
                         "momio": prop["over_odds"],
-                        "score": (prob_est * 100) + (ev * 80) + (hit_rate * 15),
+                        "score": (prob_est * 100) + (hit_rate * 10),
                     })
             continue
 
@@ -495,19 +533,23 @@ def evaluar_patrones_props_nfl(
         titulares_out = bajas_volumen_nfl.get((eq_jug_n, cat), [])
         factor_uso = 1.12 if titulares_out else 1.0
 
-        mult_ef = (1.05 if (cat == "kicking" and defensa_elite) else factor_rival) * factor_uso
+        # Si el equipo es favorito por paliza (>= 9.5), baja volumen aéreo en 4to cuarto y sube terrestre
+        riesgo_descanso_aereo = fav_paliza_nfl and cat in ("passing", "receiving")
+        factor_guion = 0.88 if riesgo_descanso_aereo else (1.08 if (fav_paliza_nfl and cat == "rushing") else 1.0)
+
+        mult_ef = (1.05 if (cat == "kicking" and defensa_elite) else factor_rival) * factor_uso * factor_guion
         prom_adj = prom_raw * mult_ef
         mediana_adj = mediana_raw * mult_ef
 
-        if prop["over_odds"] and 1.45 <= prop["over_odds"] <= 2.25:
+        if prop["over_odds"] and 1.10 <= prop["over_odds"] <= 2.10 and not riesgo_descanso_aereo:
             hits_over = sum(1 for v in valores if v > linea)
             hit_rate = hits_over / len(valores)
-            req_hit = 0.60 if titulares_out else 0.75
+            req_hit = 0.65 if titulares_out else 0.75
             if hit_rate >= req_hit and prom_adj > linea and mediana_adj >= linea:
-                base_prob = max(hit_rate, 0.72) if titulares_out else hit_rate
-                prob_est = min(0.80, base_prob * 0.90)
+                base_prob = max(hit_rate, 0.75) if titulares_out else hit_rate
+                prob_est = min(0.84, base_prob * 0.92)
                 ev = (prob_est * prop["over_odds"]) - 1.0
-                if ev >= 0.03:
+                if prob_est >= 0.72:
                     nota_uso = f" · 🔥 Volumen extra (Sin {titulares_out[0]})" if titulares_out else ""
                     candidatos.append({
                         "tipo": f"Player Prop NFL ({unidad})",
@@ -516,25 +558,33 @@ def evaluar_patrones_props_nfl(
                         "prob": prob_est,
                         "ev": ev,
                         "momio": prop["over_odds"],
-                        "score": (prob_est * 100) + (ev * 80) + (hit_rate * 15) + (8.0 if titulares_out else 0.0),
+                        "score": (prob_est * 100) + (hit_rate * 10) + (6.0 if titulares_out else 0.0),
                     })
 
-        if prop["under_odds"] and 1.45 <= prop["under_odds"] <= 2.25 and not titulares_out:
+        if prop["under_odds"] and 1.10 <= prop["under_odds"] <= 2.10 and not titulares_out:
             hits_under = sum(1 for v in valores if v < linea)
             hit_rate = hits_under / len(valores)
-            req_hit = 0.65 if (defensa_elite and duelo_parejo and cat in ("passing", "receiving")) else 0.75
-            if hit_rate >= req_hit and prom_adj < linea and mediana_adj < linea:
-                prob_est = min(0.80, max(hit_rate, 0.70 if defensa_elite else hit_rate) * 0.90)
+            if riesgo_descanso_aereo:
+                req_hit = 0.50
+            elif defensa_elite and duelo_parejo and cat in ("passing", "receiving"):
+                req_hit = 0.65
+            else:
+                req_hit = 0.75
+
+            if hit_rate >= req_hit and prom_adj < linea:
+                base_prob = max(hit_rate, 0.75 if riesgo_descanso_aereo else (0.72 if defensa_elite else hit_rate))
+                prob_est = min(0.84, base_prob * 0.92)
                 ev = (prob_est * prop["under_odds"]) - 1.0
-                if ev >= 0.03:
+                if prob_est >= 0.70:
+                    nota_guion = f" · ⚠️ Sospecha descanso aéreo (Fav {spread_equipo:+.1f})" if riesgo_descanso_aereo else ""
                     candidatos.append({
                         "tipo": f"Player Prop NFL ({unidad})",
                         "texto": f"{jug} Menos de {linea} {unidad} @ {prop['under_odds']:.2f}",
-                        "detalle": f"Patrón {hits_under}/{len(valores)} · Proy ajustada {prom_adj:.1f} ({tag_rival})",
+                        "detalle": f"Patrón {hits_under}/{len(valores)} · Proy ajustada {prom_adj:.1f} ({tag_rival}){nota_guion}",
                         "prob": prob_est,
                         "ev": ev,
                         "momio": prop["under_odds"],
-                        "score": (prob_est * 100) + (ev * 80) + (hit_rate * 15) + (6.0 if defensa_elite else 0.0),
+                        "score": (prob_est * 100) + (hit_rate * 10) + (8.0 if riesgo_descanso_aereo else (5.0 if defensa_elite else 0.0)),
                     })
 
     candidatos.sort(key=lambda x: x["score"], reverse=True)
