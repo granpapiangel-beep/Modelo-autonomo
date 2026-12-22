@@ -34,7 +34,6 @@ PLAYOFFS_MODE = False
 ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
 ESPN_STANDINGS_URL = "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings"
 
-# Respaldo de emergencia únicamente si falla la API de ESPN
 TIERS_BASE_EQUIPOS = {
     "Celtics": 113.0, "Thunder": 113.0, "Cavaliers": 113.0, "Nuggets": 113.0, "Mavericks": 113.0,
     "Spurs": 113.0, "Bucks": 113.0, "76ers": 113.0, "Timberwolves": 113.0, "Knicks": 113.0,
@@ -205,15 +204,11 @@ def traducir_motivo_lesion(motivo):
     return motivo if motivo else "No especificado"
 
 
-# ==============================================================================
-# 1. PESO REAL DE EQUIPOS NBA (60% FORMA RECIENTE + 40% TEMPORADA COMPLETA)
-# ==============================================================================
 def extrapolacion_richardson(q_h, q_h2, p=2, max_delta=4.0):
     return float(0.60 * q_h + 0.40 * q_h2)
 
 
 def obtener_standings_temporada_nba():
-    """Descarga PPG y Puntos Permitidos de toda la temporada desde ESPN Standings."""
     resp = pedido_espn(ESPN_STANDINGS_URL, timeout=10, max_retries=3)
     if not resp or resp.status_code != 200:
         return {}
@@ -316,7 +311,6 @@ def obtener_ventanas_richardson_espn(fuerzas_base, dias_atras=22):
             off_rec = temp["off"] if temp else base_fallback
             def_rec = temp["def"] if temp else 113.0
 
-        # Mezcla 60% forma reciente + 40% temporada completa
         if temp:
             off_final = round(0.60 * off_rec + 0.40 * temp["off"], 2)
             def_final = round(0.60 * def_rec + 0.40 * temp["def"], 2)
@@ -739,6 +733,7 @@ def obtener_cartelera_y_boxscore_avanzado(memoria_aprendizaje, df_titulares=None
         fecha_api = fecha_obj.strftime("%Y%m%d")
 
         equipos_b2b = obtener_equipos_jugaron_fecha(fecha_obj - timedelta(days=1))
+        equipos_juegan_manana = obtener_equipos_jugaron_fecha(fecha_obj + timedelta(days=1))
         url = f"{ESPN_BASE}/scoreboard?dates={fecha_api}"
 
         try:
@@ -894,6 +889,7 @@ def obtener_cartelera_y_boxscore_avanzado(memoria_aprendizaje, df_titulares=None
                     "under_odds": under_odds,
                     "jugadores_fuera": fuera_loc | fuera_vis,
                     "equipos_b2b": equipos_b2b,
+                    "equipos_juegan_manana": equipos_juegan_manana,
                 })
         except Exception as e:
             logging.error(f"Error procesando cartelera ({fecha_str_iso}): {e}")
@@ -943,8 +939,6 @@ def evaluar_oportunidades_financieras(
 ):
     std_margen = memoria_aprendizaje.get("std_margen", 12.0)
     std_total = memoria_aprendizaje.get("std_total", 14.0)
-    ev_minimo = memoria_aprendizaje.get("ev_minimo", 0.04)
-    ev_max_sano = 0.20
 
     if not tiene_spread_real or spread_local == 0.0:
         spread_local = -round(margen_proyectado * 2.0) / 2.0
@@ -959,117 +953,81 @@ def evaluar_oportunidades_financieras(
     if spread_local < 0:
         fav_casa, dog_casa = local, visitante
         spread_fav = spread_local
-        spread_dog = abs(spread_local)
-        momio_fav_spread = momio_spread_local
-        momio_dog_spread = momio_spread_visita
         momio_fav_ml = momio_ml_local
-        momio_dog_ml = momio_ml_visita
     else:
         fav_casa, dog_casa = visitante, local
         spread_fav = -spread_local
-        spread_dog = abs(spread_fav)
-        momio_fav_spread = momio_spread_visita
-        momio_dog_spread = momio_spread_local
         momio_fav_ml = momio_ml_visita
-        momio_dog_ml = momio_ml_local
 
     candidatos_lado = []
-    trampa_vegas = False
     margen_fav_casa = margen_proyectado if fav_casa == local else -margen_proyectado
     prob_ml_fav = float(norm.cdf(margen_fav_casa / std_margen))
     ev_ml_fav = (prob_ml_fav * momio_fav_ml) - 1.0
 
-    diferencia_masiva = abs(margen_fav_casa - abs(spread_fav))
-    if tiene_spread_real and diferencia_masiva >= 6.5:
-        trampa_vegas = True
+    # Solo es trampa si Modelo y Vegas apuntan a ganadores distintos con spread fuerte
+    trampa_vegas = tiene_spread_real and (margen_fav_casa < -1.5) and (abs(spread_fav) >= 4.5)
 
-    if tiene_spread_real and not trampa_vegas:
-        if 1.48 <= momio_fav_ml <= 2.10 and prob_ml_fav >= 0.62 and ev_minimo <= ev_ml_fav <= ev_max_sano:
+    # 1. MONEYLINE SEGURO (Sin piso de momio ni EV: prioriza consenso Modelo + Vegas)
+    if not trampa_vegas and margen_fav_casa >= 4.5:
+        consenso_vegas = tiene_spread_real and abs(spread_fav) >= 4.0
+        prob_min_ml = 0.68 if consenso_vegas else 0.74
+        if 1.04 <= momio_fav_ml <= 1.75 and prob_ml_fav >= prob_min_ml:
             candidatos_lado.append({
                 "tipo": "Moneyline Seguro",
                 "texto": f"{fav_casa} a Ganar (ML) @ {momio_fav_ml:.2f}",
-                "detalle": f"Cuota rentable sin arriesgar hándicap · Prob. {prob_ml_fav*100:.1f}% · EV +{ev_ml_fav*100:.1f}%",
+                "detalle": f"Consenso Modelo/Vegas · Prob. {prob_ml_fav*100:.1f}% (Proy +{margen_fav_casa:.1f} pts)",
                 "prob": prob_ml_fav,
                 "ev": ev_ml_fav,
                 "momio": momio_fav_ml,
-                "score": (prob_ml_fav * 100) + (ev_ml_fav * 80) + 10.0,
+                "score": (prob_ml_fav * 100) + (8.0 if consenso_vegas else 0.0),
             })
 
-        if margen_fav_casa >= 6.5:
-            linea_segura_ideal = -max(3.5, round((margen_fav_casa - 4.0) * 2.0) / 2.0)
-            for linea_eval in sorted({spread_fav, linea_segura_ideal, -4.5, -5.5}):
-                if linea_eval >= -2.5 or abs(linea_eval) > (margen_fav_casa - 3.0):
-                    continue
-                puntos_comprados = max(0.0, linea_eval - spread_fav)
-                momio_eval = estimar_momio_ajustado(momio_fav_spread, puntos_comprados)
-                if not (1.40 <= momio_eval <= 2.05):
-                    continue
-                prob_cov = float(norm.cdf((margen_fav_casa + linea_eval) / std_margen))
-                ev_cov = (prob_cov * momio_eval) - 1.0
-                if prob_cov >= 0.60 and ev_minimo <= ev_cov <= ev_max_sano:
-                    etiqueta = "Hándicap Alternativo Seguro (-)" if puntos_comprados > 0.5 else "Hándicap Favorito (-)"
-                    candidatos_lado.append({
-                        "tipo": etiqueta,
-                        "texto": f"{fav_casa} Hándicap ({linea_eval:+.1f}) @ ~{momio_eval:.2f}",
-                        "detalle": f"Prob. cubrir {prob_cov*100:.1f}% · EV +{ev_cov*100:.1f}% (Proy: {fav_casa} +{margen_fav_casa:.1f})",
-                        "prob": prob_cov,
-                        "ev": ev_cov,
-                        "momio": momio_eval,
-                        "score": (prob_cov * 100) + (ev_cov * 80) + 6.0,
-                    })
-
-        margen_dog_casa = -margen_fav_casa
-        for extra in [0.0, 3.0]:
-            linea_dog_eval = spread_dog + extra
-            momio_eval = estimar_momio_ajustado(momio_dog_spread, extra)
-            if not (1.45 <= momio_eval <= 2.00):
-                continue
-            prob_cov = float(norm.cdf((margen_dog_casa + linea_dog_eval) / std_margen))
-            ev_cov = (prob_cov * momio_eval) - 1.0
-            if prob_cov >= 0.62 and ev_minimo <= ev_cov <= ev_max_sano:
-                etiqueta = "Underdog Valor Casa (+)" if extra == 0 else "Underdog Protegido (+)"
-                candidatos_lado.append({
-                    "tipo": etiqueta,
-                    "texto": f"{dog_casa} Hándicap (+{linea_dog_eval:.1f}) @ {momio_eval:.2f}",
-                    "detalle": f"Prob. cubrir {prob_cov*100:.1f}% · EV +{ev_cov*100:.1f}% (Casa fav: {fav_casa} {spread_fav:+.1f})",
-                    "prob": prob_cov,
-                    "ev": ev_cov,
-                    "momio": momio_eval,
-                    "score": (prob_cov * 100) + (ev_cov * 80) + 4.0,
-                })
+    # 2. HÁNDICAP COLCHÓN (+) PARA FAVORITO EN DUELOS CERRADOS
+    if tiene_spread_real and not trampa_vegas and margen_fav_casa >= 3.0:
+        linea_colchon = 3.5
+        prob_colchon = float(norm.cdf((margen_fav_casa + linea_colchon) / std_margen))
+        momio_colchon = round(max(1.08, momio_fav_ml - 0.15), 2)
+        if prob_colchon >= 0.78 and momio_fav_ml > 1.35:
+            candidatos_lado.append({
+                "tipo": "Hándicap Colchón (+)",
+                "texto": f"{fav_casa} Hándicap (+{linea_colchon:.1f}) @ ~{momio_colchon:.2f}",
+                "detalle": f"Favorito protegido con colchón · Prob. cubrir {prob_colchon*100:.1f}%",
+                "prob": prob_colchon,
+                "ev": (prob_colchon * momio_colchon) - 1.0,
+                "momio": momio_colchon,
+                "score": (prob_colchon * 100) - 2.0,
+            })
 
     candidatos_lado.sort(key=lambda x: x["score"], reverse=True)
 
+    # 3. TOTALES SEGUROS (Con colchón amplio y sin exigencia de EV)
     mejor_total = None
     diferencia_ou = promedio_simulado - linea_apuesta
     if tiene_odds_reales and abs(spread_local) < 11.5:
         es_over = diferencia_ou > 0
         cumple_filtro_ou = (
-            (es_over and 4.5 <= diferencia_ou <= 13.0) or
-            (not es_over and -13.0 <= diferencia_ou <= -6.0 and estilo_dominante == "Defensivo")
+            (es_over and 6.0 <= diferencia_ou <= 15.0) or
+            (not es_over and -15.0 <= diferencia_ou <= -7.0 and estilo_dominante == "Defensivo")
         )
         if cumple_filtro_ou:
             tipo_ou = "Altas (Over)" if es_over else "Bajas (Under)"
-            linea_ou_segura = round(linea_apuesta - 2.5, 1) if es_over else round(linea_apuesta + 2.5, 1)
+            linea_ou_segura = round(linea_apuesta - 4.5, 1) if es_over else round(linea_apuesta + 4.5, 1)
             momio_base_ou = over_odds if es_over else under_odds
-            momio_ou_est = estimar_momio_ajustado(momio_base_ou, 2.5)
+            momio_ou_est = estimar_momio_ajustado(momio_base_ou, 4.5)
             prob_ou = (
                 float(norm.cdf((promedio_simulado - linea_ou_segura) / std_total))
                 if es_over else
                 float(norm.cdf((linea_ou_segura - promedio_simulado) / std_total))
             )
-            ev_ou = (prob_ou * momio_ou_est) - 1.0
-            prob_min_req = 0.62 if es_over else 0.66
-
-            if 1.45 <= momio_ou_est <= 2.00 and prob_ou >= prob_min_req and ev_minimo <= ev_ou <= ev_max_sano:
+            if prob_ou >= 0.74:
                 mejor_total = {
                     "tipo": f"Totales {tipo_ou}",
                     "texto": f"{tipo_ou} ({linea_ou_segura}) @ ~{momio_ou_est:.2f}",
-                    "detalle": f"Proyección: {promedio_simulado:.1f} vs Casa: {linea_apuesta} · Prob. {prob_ou*100:.1f}% · EV +{ev_ou*100:.1f}% · Ritmo {estilo_dominante}",
+                    "detalle": f"Proyección: {promedio_simulado:.1f} vs Casa: {linea_apuesta} · Prob. {prob_ou*100:.1f}%",
                     "prob": prob_ou,
-                    "ev": ev_ou,
+                    "ev": (prob_ou * momio_ou_est) - 1.0,
                     "momio": momio_ou_est,
-                    "score": (prob_ou * 100) + (ev_ou * 80) + 3.0,
+                    "score": (prob_ou * 100) - 4.0,
                 }
 
     mejor_prop = props_patron[0] if props_patron else None
@@ -1121,10 +1079,10 @@ def generar_recomendacion_corta(
         lineas.append(f"🎯 <b>Apuesta Recomendada ({top['tipo']}):</b> <b>{top['texto']}</b> ({top['detalle']})")
     elif trampa_vegas:
         lineas.append(
-            f"🛑 <b>Veredicto Lado (Filtro de Humildad):</b> Divergencia extrema contra Las Vegas ({fav_casa} {spread_fav:+.1f}). Posible trampa del mercado. <i>Evitar lado.</i>"
+            f"🛑 <b>Veredicto Lado (Filtro de Humildad):</b> Contradicción fuerte contra Las Vegas ({fav_casa} {spread_fav:+.1f}). <i>Evitar lado.</i>"
         )
     else:
-        lineas.append("🛑 <b>Veredicto Lado:</b> Sin ventaja matemática sana contra la casa. <i>Evitar lado.</i>")
+        lineas.append("🛑 <b>Veredicto Lado:</b> Probabilidad insuficiente para parlay seguro. <i>Evitar lado.</i>")
 
     if mejor_total:
         pool_parley.append(mejor_total)
@@ -1132,7 +1090,7 @@ def generar_recomendacion_corta(
 
     if mejor_prop:
         pool_parley.append(mejor_prop)
-        lineas.append(f"⭐ <b>Player Prop Patrón (Minutos / Peso Rival / Uso):</b> <b>{mejor_prop['texto']}</b> [{mejor_prop['detalle']}]")
+        lineas.append(f"⭐ <b>Player Prop Patrón (Minutos / Descanso / Uso):</b> <b>{mejor_prop['texto']}</b> [{mejor_prop['detalle']}]")
 
     if nlp_resumen:
         lineas.append(f"📰 <b>Contexto NLP:</b> <i>{nlp_resumen}</i>")
@@ -1194,7 +1152,6 @@ def simular_monte_carlo_con_rotacion(partido, pesos_optimos, memoria_aprendizaje
     prob_ganador_pct = max(prob_local, 1.0 - prob_local) * 100.0
     pred_ganador = local if prob_local >= 0.5 else visitante
 
-    # Consultar Player Props NBA (Puntos, Rebotes, Asistencias y PRA) desde The Odds API
     props_patron = []
     if partido.get("odds_event_id") and df_jugadores_nba is not None and not df_jugadores_nba.empty:
         props_raw = obtener_player_props(
@@ -1220,6 +1177,8 @@ def simular_monte_carlo_con_rotacion(partido, pesos_optimos, memoria_aprendizaje
             es_torneo=PLAYOFFS_MODE,
             equipos_b2b=partido.get("equipos_b2b"),
             total_vegas=linea_apuesta,
+            spread_local=spread_local,
+            equipos_juegan_manana=partido.get("equipos_juegan_manana"),
         )
 
     recomendacion_texto, mejor_pick_parley = generar_recomendacion_corta(
@@ -1246,12 +1205,12 @@ def simular_monte_carlo_con_rotacion(partido, pesos_optimos, memoria_aprendizaje
         bookmaker=bookmaker,
     )
 
-    if mejor_pick_parley and mejor_pick_parley["prob"] >= 0.65:
-        semaforo_ganador = "🟢 VERDE (Alta Confiabilidad)"
+    if mejor_pick_parley and mejor_pick_parley["prob"] >= 0.72:
+        semaforo_ganador = "🟢 VERDE (Alta Probabilidad)"
     elif mejor_pick_parley:
-        semaforo_ganador = "🟡 AMARILLO (Valor Moderado)"
+        semaforo_ganador = "🟡 AMARILLO (Probabilidad Media)"
     else:
-        semaforo_ganador = "🔴 ROJO (Sin Valor / Evitar)"
+        semaforo_ganador = "🔴 ROJO (Evitar)"
 
     distancia_linea = abs(promedio_simulado - linea_apuesta)
     if tiene_odds_reales and abs(spread_local) < 11.5 and 5.0 <= distancia_linea <= 13.0:
@@ -1286,7 +1245,7 @@ def simular_monte_carlo_con_rotacion(partido, pesos_optimos, memoria_aprendizaje
 
 
 if __name__ == "__main__":
-    logging.info("🤖 Iniciando ejecución autónoma NBA (Standings 60/40 + Minutos/PPM + PTS/REB/AST/PRA + Uso + B2B)...")
+    logging.info("🤖 Iniciando ejecución autónoma NBA (Modo Parlay Seguro + Detector de Descanso en Estrellas)...")
     sincronizar_titulares_y_puntajes()
     sincronizar_jugadores_nba(dias_atras=25)
     actualizar_resultados_historicos_desde_espn()
