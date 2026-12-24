@@ -1,4 +1,34 @@
 ﻿Event_ID,Fecha,Equipo,Jugador,Categoria,Yardas,TD,Acarreos,Recepciones,Targets,FG_Anotados,FG_Intentados,XP_Anotados
+401873139,2026-12-21,Chiefs,Justin Tucker,kicking,0,0,0,0,0,2,3,2
+401873139,2026-12-21,Chiefs,Patrick Mahomes,passing,109,0,0,0,0,0,0,0
+401873139,2026-12-21,Chiefs,Travis Kelce,receiving,62,0,0,5,8,0,0,0
+401873139,2026-12-21,Chiefs,Xavier Worthy,receiving,10,0,0,1,2,0,0,0
+401873139,2026-12-21,Chiefs,Noah Gray,receiving,10,0,0,2,3,0,0,0
+401873139,2026-12-21,Chiefs,Cyrus Allen,receiving,9,0,0,1,2,0,0,0
+401873139,2026-12-21,Chiefs,Rashee Rice,receiving,7,0,0,2,4,0,0,0
+401873139,2026-12-21,Chiefs,Josh Downs,receiving,6,0,0,1,2,0,0,0
+401873139,2026-12-21,Chiefs,Kenneth Walker III,receiving,5,0,0,1,3,0,0,0
+401873139,2026-12-21,Chiefs,Emmett Johnson,receiving,0,0,0,0,1,0,0,0
+401873139,2026-12-21,Chiefs,Kenneth Walker III,rushing,113,2,25,0,0,0,0,0
+401873139,2026-12-21,Chiefs,Patrick Mahomes,rushing,21,0,3,0,0,0,0,0
+401873139,2026-12-21,Chiefs,Emmett Johnson,rushing,19,0,4,0,0,0,0,0
+401873139,2026-12-21,Chiefs,Cyrus Allen,rushing,6,0,1,0,0,0,0,0
+401873139,2026-12-21,Chiefs,Xavier Worthy,rushing,2,0,1,0,0,0,0,0
+401873139,2026-12-21,Patriots,Andy Borregales,kicking,0,0,0,0,0,3,3,2
+401873139,2026-12-21,Patriots,Tommy DeVito,passing,255,2,0,0,0,0,0,0
+401873139,2026-12-21,Patriots,Eli Raridon,receiving,75,1,0,3,7,0,0,0
+401873139,2026-12-21,Patriots,Rhamondre Stevenson,receiving,43,0,0,4,7,0,0,0
+401873139,2026-12-21,Patriots,Hunter Henry,receiving,40,1,0,5,6,0,0,0
+401873139,2026-12-21,Patriots,Mack Hollins,receiving,33,0,0,5,7,0,0,0
+401873139,2026-12-21,Patriots,Romeo Doubs,receiving,27,0,0,3,3,0,0,0
+401873139,2026-12-21,Patriots,DeMario Douglas,receiving,25,0,0,2,2,0,0,0
+401873139,2026-12-21,Patriots,Kyle Williams,receiving,12,0,0,1,3,0,0,0
+401873139,2026-12-21,Patriots,Rhamondre Stevenson,rushing,81,0,23,0,0,0,0,0
+401873139,2026-12-21,Patriots,Corey Kiner,rushing,22,0,5,0,0,0,0,0
+401873139,2026-12-21,Patriots,Kyle Williams,rushing,11,0,1,0,0,0,0,0
+401873139,2026-12-21,Patriots,Lan Larison,rushing,2,0,1,0,0,0,0,0
+401873139,2026-12-21,Patriots,Tommy DeVito,rushing,2,0,2,0,0,0,0,0
+401873139,2026-12-21,Patriots,Mack Hollins,rushing,-1,0,1,0,0,0,0,0
 401873129,2026-12-20,Bengals,Evan McPherson,kicking,0,0,0,0,0,2,2,2
 401873129,2026-12-20,Bengals,Joe Burrow,passing,257,2,0,0,0,0,0,0
 401873129,2026-12-20,Bengals,Joe Flacco,passing,12,0,0,0,0,0,0,0
