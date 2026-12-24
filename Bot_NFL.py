@@ -139,7 +139,6 @@ def traducir_motivo_lesion(motivo):
 # 1. ESTADÍSTICAS REALES + RÉCORD W-L (DETECCIÓN DE ELIMINADOS / DRAFT 2027)
 # ==============================================================================
 def obtener_standings_temporada_nfl():
-    """Descarga PPG, Puntos Permitidos y récord W-L de toda la temporada desde ESPN Standings."""
     resp = pedido_espn(ESPN_STANDINGS_URL, timeout=10, max_retries=3)
     if not resp:
         return {}
@@ -438,6 +437,7 @@ def generar_picks_jugadores_nfl(
     props_patron=None,
     jugadores_fuera=None,
     jugadores_duda=None,
+    jugadores_con_linea=None,
 ):
     picks = []
     if props_patron:
@@ -450,6 +450,7 @@ def generar_picks_jugadores_nfl(
 
     fuera_set = jugadores_fuera or set()
     duda_set = jugadores_duda or set()
+    con_linea_set = jugadores_con_linea or set()
     mal_clima = (not es_techado) and (alerta_clima or viento_mph >= 15.0 or lluvia_mm >= 1.0 or nieve_cm >= 0.5)
 
     for eq in [equipo_local, equipo_visita]:
@@ -462,13 +463,34 @@ def generar_picks_jugadores_nfl(
         if df_eq.empty:
             continue
 
+        # 1) Si hay líneas abiertas en casas de apuestas hoy, priorizar solo jugadores con línea activa
+        if con_linea_set:
+            df_con_linea = df_eq[df_eq["jug_norm"].isin(con_linea_set)]
+            if not df_con_linea.empty:
+                df_eq = df_con_linea
+
+        # 2) Exigir que el jugador haya participado en el último juego disputado de su equipo
+        if "Fecha" in df_eq.columns and df_eq["Fecha"].notna().any():
+            ultima_fecha = df_eq["Fecha"].astype(str).max()
+            activos_ultimo = set(df_eq[df_eq["Fecha"].astype(str) == ultima_fecha]["jug_norm"].unique())
+            if activos_ultimo:
+                df_eq = df_eq[df_eq["jug_norm"].isin(activos_ultimo)]
+        elif "Event_ID" in df_eq.columns and df_eq["Event_ID"].notna().any():
+            ultimo_evento = df_eq["Event_ID"].iloc[-1]
+            activos_ultimo = set(df_eq[df_eq["Event_ID"] == ultimo_evento]["jug_norm"].unique())
+            if activos_ultimo:
+                df_eq = df_eq[df_eq["jug_norm"].isin(activos_ultimo)]
+
+        if df_eq.empty:
+            continue
+
         qbs_equipo = set(df_eq[df_eq["Categoria"] == "passing"]["jug_norm"].unique())
 
         df_rush = df_eq[(df_eq["Categoria"] == "rushing") & (~df_eq["jug_norm"].isin(qbs_equipo))]
         rb_info = None
         if not df_rush.empty:
             grp_rb = df_rush.groupby("Jugador").agg(yds=("Yardas", "mean"), td=("TD", "mean"), car=("Acarreos", "mean")).sort_values("yds", ascending=False)
-            if not grp_rb.empty and grp_rb.iloc[0]["yds"] >= 35:
+            if not grp_rb.empty and grp_rb.iloc[0]["yds"] >= 25:
                 rb_nom = grp_rb.index[0]
                 rb_row = grp_rb.iloc[0]
                 tag_q = " ⚠️ <i>(Cuestionable)</i>" if normalizar_texto(rb_nom) in duda_set else ""
@@ -539,7 +561,6 @@ def proyectar_gauss_legendre_nfl(off_loc, def_loc, off_vis, def_vis, memoria, lo
 
 
 def obtener_clima_open_meteo(local_team, event_date_iso):
-    """Consulta viento, rachas, lluvia (mm) y nieve (cm) en Open-Meteo para la hora del partido."""
     coords = COORDENADAS_ESTADIOS_NFL.get(local_team)
     if not coords or not event_date_iso:
         return None
@@ -732,7 +753,6 @@ def obtener_cartelera_nfl(stats_reales, dias_adelante=4):
                 qb_out_local=qb_out_loc, qb_out_visita=qb_out_vis
             )
 
-            # Ajuste adicional por lluvia o nieve fuerte al aire libre
             alerta_precip = (not es_techado) and (lluvia_mm >= 1.0 or nieve_cm >= 0.5)
             factor_precip = 0.94 if (not es_techado and nieve_cm >= 0.5) else (0.96 if (not es_techado and lluvia_mm >= 1.5) else 1.0)
 
@@ -888,7 +908,6 @@ def seleccionar_mejor_pick_nfl(p, margen_proy, prom_simulado, memoria, props_pat
         and not (p["home_qb_out"] or p["away_qb_out"])
     )
 
-    # Si ambos equipos están eliminados, exigimos más probabilidad en Moneyline por riesgo de suplentes/Draft
     ambos_eliminados = bool(p.get("eliminado_loc") and p.get("eliminado_vis"))
 
     if not trampa_vegas:
@@ -944,8 +963,11 @@ def simular_partido_nfl(p, memoria, df_jugadores=None):
     prob_loc = float(norm.cdf(margen_proyectado / memoria["std_margen"]))
     pred_ganador = p["local"] if prob_loc >= 0.5 else p["visitante"]
 
+    # Ahorro de créditos: consultar Player Props SOLO para partidos de HOY
+    hoy_mx = datetime.now(timezone(timedelta(hours=-6))).strftime("%Y-%m-%d")
     props_patron = []
-    if p.get("odds_event_id") and df_jugadores is not None and not df_jugadores.empty:
+    jugadores_con_linea = set()
+    if p.get("fecha") == hoy_mx and p.get("odds_event_id") and df_jugadores is not None and not df_jugadores.empty:
         props_raw = obtener_player_props(
             "americanfootball_nfl",
             p["odds_event_id"],
@@ -959,6 +981,11 @@ def simular_partido_nfl(p, memoria, df_jugadores=None):
                 "player_field_goals",
             ],
         )
+        jugadores_con_linea = {
+            normalizar_texto(pr.get("jugador", ""))
+            for pr in props_raw
+            if pr.get("jugador")
+        }
         props_patron = evaluar_patrones_props_nfl(
             props_raw,
             df_jugadores,
@@ -992,6 +1019,7 @@ def simular_partido_nfl(p, memoria, df_jugadores=None):
         props_patron=props_patron,
         jugadores_fuera=p.get("jugadores_fuera"),
         jugadores_duda=p.get("jugadores_duda"),
+        jugadores_con_linea=jugadores_con_linea,
     )
 
     return {
@@ -1019,7 +1047,7 @@ def simular_partido_nfl(p, memoria, df_jugadores=None):
 
 
 if __name__ == "__main__":
-    logging.info("🏈 Iniciando bot predictivo NFL (Clima Completo + Under Pases + Eliminados/Draft 2027)...")
+    logging.info("🏈 Iniciando bot predictivo NFL (Ahorro Créditos + Jugadores Activos + Clima Completo)...")
     sincronizar_jugadores_nfl(dias_atras=35)
     actualizar_resultados_historicos_nfl()
     memoria_aprendida = aprender_de_errores_nfl()
