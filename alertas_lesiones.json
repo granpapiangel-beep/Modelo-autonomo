@@ -1,6 +1,6 @@
 {
     "fecha": "2026-12-24",
-    "ultima_actualizacion": "11:49 UTC-6",
+    "ultima_actualizacion": "15:39 UTC-6",
     "mensaje_general": "🏥 Reporte médico y contexto NLP procesados (Hoy + Mañana).",
     "alertas_criticas": [
         {
@@ -32,7 +32,7 @@
             "equipo": "Knicks",
             "estatus": "OUT",
             "motivo": "Plantar Fasciitis",
-            "fecha_regreso": "2026-12-25",
+            "fecha_regreso": "2026-12-27",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -64,7 +64,7 @@
             "equipo": "Celtics",
             "estatus": "OUT",
             "motivo": "Cirugía / Recuperación",
-            "fecha_regreso": "2026-12-25",
+            "fecha_regreso": "2026-12-28",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -78,10 +78,10 @@
         {
             "jugador": "LeBron James",
             "equipo": "76ers",
-            "estatus": "OUT",
+            "estatus": "DAY-TO-DAY",
             "motivo": "Dolor de espalda",
             "fecha_regreso": "2026-12-25",
-            "impacto_simulador": "-4.0 pts"
+            "impacto_simulador": "-0.9 pts"
         },
         {
             "jugador": "Joel Embiid",
@@ -92,19 +92,19 @@
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
-            "jugador": "Terrence Shannon Jr.",
-            "equipo": "Timberwolves",
-            "estatus": "OUT",
-            "motivo": "Contusión / Golpe",
-            "fecha_regreso": "2026-12-25",
-            "impacto_simulador": "Ya descontada en promedio"
-        },
-        {
             "jugador": "Anthony Edwards",
             "equipo": "Timberwolves",
             "estatus": "OUT",
             "motivo": "Cirugía / Recuperación",
-            "fecha_regreso": "2026-12-28",
+            "fecha_regreso": "2027-01-18",
+            "impacto_simulador": "Ya descontada en promedio"
+        },
+        {
+            "jugador": "Terrence Shannon Jr.",
+            "equipo": "Timberwolves",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Contusión / Golpe",
+            "fecha_regreso": "2026-12-25",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -128,7 +128,7 @@
             "equipo": "Thunder",
             "estatus": "OUT",
             "motivo": "Esguince",
-            "fecha_regreso": "2026-12-25",
+            "fecha_regreso": "2026-12-27",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -166,29 +166,29 @@
     ],
     "contexto_nlp": {
         "Knicks vs Spurs": {
-            "ajuste_local": -2.5,
-            "ajuste_visita": -3.0,
-            "resumen_tactico": "Bajas de Fox y Johnson limitan a Spurs, mientras Knicks sufren por profundidad y mal momento."
+            "ajuste_local": -1.5,
+            "ajuste_visita": -2.0,
+            "resumen_tactico": "Malas vibraciones en los Knicks y múltiples bajas importantes en San Antonio limitan la ofensiva."
         },
         "Celtics vs Heat": {
-            "ajuste_local": 0.5,
+            "ajuste_local": 0.0,
             "ajuste_visita": 0.0,
-            "resumen_tactico": "Duelo élite del Este con planteles sanos; leve ventaja táctica y localía para Boston."
+            "resumen_tactico": "Enfrentamiento directo en la cima del Este sin reportes de lesiones estelares de última hora."
         },
         "Lakers vs 76ers": {
-            "ajuste_local": -1.5,
-            "ajuste_visita": -6.0,
-            "resumen_tactico": "Sin Embiid ni James, Philadelphia colapsa ofensivamente ante unos Lakers con Doncic golpeado."
+            "ajuste_local": -2.0,
+            "ajuste_visita": -4.0,
+            "resumen_tactico": "Luka Doncic tocado y unos 76ers sin Embiid y con dudas profundizan las bajas ofensivas."
         },
         "Timberwolves vs Thunder": {
-            "ajuste_local": -5.0,
-            "ajuste_visita": -4.5,
-            "resumen_tactico": "Ausencias estelares de Edwards y Jalen Williams diezman la producción ofensiva de ambos conjuntos."
+            "ajuste_local": 1.5,
+            "ajuste_visita": -3.5,
+            "resumen_tactico": "Minnesota recupera sorpresivamente a Donte DiVincenzo mientras Thunder sufre múltiples ausencias clave."
         },
         "Warriors vs Nuggets": {
-            "ajuste_local": -2.0,
-            "ajuste_visita": -1.0,
-            "resumen_tactico": "Curry compite mermado del codo; Denver lidia con la tensión interna de DeRozan."
+            "ajuste_local": -1.5,
+            "ajuste_visita": 0.0,
+            "resumen_tactico": "Stephen Curry juega limitado por una misteriosa lesión en el codo de tiro."
         }
     }
 }
