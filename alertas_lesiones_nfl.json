@@ -1,5 +1,5 @@
 {
-    "ultima_actualizacion": "2026-12-24 15:20 UTC-6",
+    "ultima_actualizacion": "2026-12-24 15:51 UTC-6",
     "mensaje_general": "🏥 Reporte médico NFL actualizado.",
     "alertas_criticas": [
         {
@@ -83,6 +83,30 @@
             "impacto_simulador": "En duda (monitorear)"
         },
         {
+            "jugador": "Zavier Scott",
+            "equipo": "Bears",
+            "posicion": "RB",
+            "estatus": "INJURED RESERVE",
+            "motivo": "No especificado",
+            "impacto_simulador": "ALTO (-4% Ofensiva)"
+        },
+        {
+            "jugador": "Elijah Hicks",
+            "equipo": "Bears",
+            "posicion": "S",
+            "estatus": "INJURED RESERVE",
+            "motivo": "No especificado",
+            "impacto_simulador": "Baja confirmada"
+        },
+        {
+            "jugador": "Coby Bryant",
+            "equipo": "Bears",
+            "posicion": "S",
+            "estatus": "INJURED RESERVE",
+            "motivo": "Surgery",
+            "impacto_simulador": "Baja confirmada"
+        },
+        {
             "jugador": "Buddy Johnson",
             "equipo": "Bears",
             "posicion": "LB",
@@ -96,30 +120,6 @@
             "posicion": "CB",
             "estatus": "OUT",
             "motivo": "No especificado",
-            "impacto_simulador": "Baja confirmada"
-        },
-        {
-            "jugador": "Coby Bryant",
-            "equipo": "Bears",
-            "posicion": "S",
-            "estatus": "INJURED RESERVE",
-            "motivo": "Surgery",
-            "impacto_simulador": "Baja confirmada"
-        },
-        {
-            "jugador": "Elijah Hicks",
-            "equipo": "Bears",
-            "posicion": "S",
-            "estatus": "OUT",
-            "motivo": "No especificado",
-            "impacto_simulador": "Baja confirmada"
-        },
-        {
-            "jugador": "Kyler Gordon",
-            "equipo": "Bears",
-            "posicion": "CB",
-            "estatus": "OUT",
-            "motivo": "Strain",
             "impacto_simulador": "Baja confirmada"
         },
         {
@@ -163,6 +163,14 @@
             "impacto_simulador": "Baja confirmada"
         },
         {
+            "jugador": "Jonathon Cooper",
+            "equipo": "Broncos",
+            "posicion": "LB",
+            "estatus": "OUT",
+            "motivo": "No especificado",
+            "impacto_simulador": "Baja confirmada"
+        },
+        {
             "jugador": "Alex Singleton",
             "equipo": "Broncos",
             "posicion": "LB",
@@ -171,23 +179,7 @@
             "impacto_simulador": "Baja confirmada"
         },
         {
-            "jugador": "Tyler Onyedim",
-            "equipo": "Broncos",
-            "posicion": "DT",
-            "estatus": "QUESTIONABLE",
-            "motivo": "No especificado",
-            "impacto_simulador": "En duda (monitorear)"
-        },
-        {
             "jugador": "Malcolm Roach",
-            "equipo": "Broncos",
-            "posicion": "DT",
-            "estatus": "QUESTIONABLE",
-            "motivo": "No especificado",
-            "impacto_simulador": "En duda (monitorear)"
-        },
-        {
-            "jugador": "D.J. Jones",
             "equipo": "Broncos",
             "posicion": "DT",
             "estatus": "QUESTIONABLE",
@@ -201,6 +193,38 @@
             "estatus": "QUESTIONABLE",
             "motivo": "Sprain",
             "impacto_simulador": "En duda (monitorear)"
+        },
+        {
+            "jugador": "Caleb Lohner",
+            "equipo": "Broncos",
+            "posicion": "TE",
+            "estatus": "INJURED RESERVE",
+            "motivo": "Surgery",
+            "impacto_simulador": "ALTO (-4% Ofensiva)"
+        },
+        {
+            "jugador": "Keleki Latu",
+            "equipo": "Bills",
+            "posicion": "TE",
+            "estatus": "OUT",
+            "motivo": "No especificado",
+            "impacto_simulador": "ALTO (-4% Ofensiva)"
+        },
+        {
+            "jugador": "Landon Jackson",
+            "equipo": "Bills",
+            "posicion": "DE",
+            "estatus": "OUT",
+            "motivo": "Protocolo de conmoción",
+            "impacto_simulador": "Baja confirmada"
+        },
+        {
+            "jugador": "Greg Gaines",
+            "equipo": "Bills",
+            "posicion": "DT",
+            "estatus": "INJURED RESERVE",
+            "motivo": "No especificado",
+            "impacto_simulador": "Baja confirmada"
         },
         {
             "jugador": "Greg Rousseau",
@@ -217,30 +241,6 @@
             "estatus": "INJURED RESERVE",
             "motivo": "No especificado",
             "impacto_simulador": "Baja confirmada"
-        },
-        {
-            "jugador": "Keleki Latu",
-            "equipo": "Bills",
-            "posicion": "TE",
-            "estatus": "QUESTIONABLE",
-            "motivo": "No especificado",
-            "impacto_simulador": "En duda (monitorear)"
-        },
-        {
-            "jugador": "Greg Gaines",
-            "equipo": "Bills",
-            "posicion": "DT",
-            "estatus": "QUESTIONABLE",
-            "motivo": "No especificado",
-            "impacto_simulador": "En duda (monitorear)"
-        },
-        {
-            "jugador": "Landon Jackson",
-            "equipo": "Bills",
-            "posicion": "DE",
-            "estatus": "QUESTIONABLE",
-            "motivo": "Protocolo de conmoción",
-            "impacto_simulador": "En duda (monitorear)"
         },
         {
             "jugador": "Zach Charbonnet",
@@ -403,28 +403,20 @@
             "impacto_simulador": "Baja confirmada"
         },
         {
+            "jugador": "Kyle Van Noy",
+            "equipo": "Vikings",
+            "posicion": "LB",
+            "estatus": "OUT",
+            "motivo": "No especificado",
+            "impacto_simulador": "Baja confirmada"
+        },
+        {
             "jugador": "Josh Oliver",
             "equipo": "Vikings",
             "posicion": "TE",
             "estatus": "INJURED RESERVE",
             "motivo": "Surgery",
             "impacto_simulador": "ALTO (-4% Ofensiva)"
-        },
-        {
-            "jugador": "Chaz Chambliss",
-            "equipo": "Vikings",
-            "posicion": "LB",
-            "estatus": "QUESTIONABLE",
-            "motivo": "No especificado",
-            "impacto_simulador": "En duda (monitorear)"
-        },
-        {
-            "jugador": "Kyle Van Noy",
-            "equipo": "Vikings",
-            "posicion": "LB",
-            "estatus": "DOUBTFUL",
-            "motivo": "No especificado",
-            "impacto_simulador": "Baja confirmada"
         },
         {
             "jugador": "James Pierre",
@@ -441,6 +433,14 @@
             "estatus": "INJURED RESERVE",
             "motivo": "Sprain",
             "impacto_simulador": "ALTO (-4% Ofensiva)"
+        },
+        {
+            "jugador": "Andrew Van Ginkel",
+            "equipo": "Vikings",
+            "posicion": "LB",
+            "estatus": "INJURED RESERVE",
+            "motivo": "Surgery",
+            "impacto_simulador": "Baja confirmada"
         },
         {
             "jugador": "Quan Martin",
@@ -467,17 +467,17 @@
             "impacto_simulador": "ALTO (-4% Ofensiva)"
         },
         {
-            "jugador": "Antonio Williams",
+            "jugador": "Deatrich Wise Jr.",
             "equipo": "Commanders",
-            "posicion": "WR",
+            "posicion": "DE",
             "estatus": "QUESTIONABLE",
             "motivo": "No especificado",
             "impacto_simulador": "En duda (monitorear)"
         },
         {
-            "jugador": "Deatrich Wise Jr.",
+            "jugador": "Jordan Magee",
             "equipo": "Commanders",
-            "posicion": "DE",
+            "posicion": "LB",
             "estatus": "QUESTIONABLE",
             "motivo": "No especificado",
             "impacto_simulador": "En duda (monitorear)"
@@ -627,19 +627,19 @@
             "impacto_simulador": "En duda (monitorear)"
         },
         {
-            "jugador": "David Njoku",
-            "equipo": "Chargers",
-            "posicion": "TE",
-            "estatus": "QUESTIONABLE",
-            "motivo": "No especificado",
-            "impacto_simulador": "En duda (monitorear)"
-        },
-        {
             "jugador": "Daiyan Henley",
             "equipo": "Chargers",
             "posicion": "LB",
             "estatus": "QUESTIONABLE",
             "motivo": "Soreness",
+            "impacto_simulador": "En duda (monitorear)"
+        },
+        {
+            "jugador": "RJ Mickens",
+            "equipo": "Chargers",
+            "posicion": "S",
+            "estatus": "QUESTIONABLE",
+            "motivo": "No especificado",
             "impacto_simulador": "En duda (monitorear)"
         },
         {
@@ -747,18 +747,18 @@
             "impacto_simulador": "En duda (monitorear)"
         },
         {
-            "jugador": "Harrison Phillips",
-            "equipo": "Jets",
-            "posicion": "DT",
-            "estatus": "QUESTIONABLE",
-            "motivo": "No especificado",
-            "impacto_simulador": "En duda (monitorear)"
-        },
-        {
             "jugador": "Tyler Baron",
             "equipo": "Jets",
             "posicion": "DE",
             "estatus": "OUT",
+            "motivo": "No especificado",
+            "impacto_simulador": "Baja confirmada"
+        },
+        {
+            "jugador": "Blake Freeland",
+            "equipo": "Jets",
+            "posicion": "OT",
+            "estatus": "INJURED RESERVE",
             "motivo": "No especificado",
             "impacto_simulador": "Baja confirmada"
         },
@@ -923,6 +923,14 @@
             "impacto_simulador": "En duda (monitorear)"
         },
         {
+            "jugador": "Quinshon Judkins",
+            "equipo": "Browns",
+            "posicion": "RB",
+            "estatus": "QUESTIONABLE",
+            "motivo": "Protocolo de conmoción",
+            "impacto_simulador": "En duda (monitorear)"
+        },
+        {
             "jugador": "Malachi Corley",
             "equipo": "Browns",
             "posicion": "WR",
@@ -950,14 +958,6 @@
             "jugador": "Mason Graham",
             "equipo": "Browns",
             "posicion": "DT",
-            "estatus": "QUESTIONABLE",
-            "motivo": "No especificado",
-            "impacto_simulador": "En duda (monitorear)"
-        },
-        {
-            "jugador": "Myles Harden",
-            "equipo": "Browns",
-            "posicion": "CB",
             "estatus": "QUESTIONABLE",
             "motivo": "No especificado",
             "impacto_simulador": "En duda (monitorear)"
@@ -1083,6 +1083,22 @@
             "impacto_simulador": "Baja confirmada"
         },
         {
+            "jugador": "Deebo Samuel Sr.",
+            "equipo": "49ers",
+            "posicion": "WR",
+            "estatus": "QUESTIONABLE",
+            "motivo": "No especificado",
+            "impacto_simulador": "En duda (monitorear)"
+        },
+        {
+            "jugador": "Mike Evans",
+            "equipo": "49ers",
+            "posicion": "WR",
+            "estatus": "QUESTIONABLE",
+            "motivo": "Tendinitis",
+            "impacto_simulador": "En duda (monitorear)"
+        },
+        {
             "jugador": "Dominick Puni",
             "equipo": "49ers",
             "posicion": "G",
@@ -1105,22 +1121,6 @@
             "estatus": "QUESTIONABLE",
             "motivo": "No especificado",
             "impacto_simulador": "En duda (monitorear)"
-        },
-        {
-            "jugador": "Isaac Guerendo",
-            "equipo": "49ers",
-            "posicion": "RB",
-            "estatus": "OUT",
-            "motivo": "Surgery",
-            "impacto_simulador": "ALTO (-4% Ofensiva)"
-        },
-        {
-            "jugador": "De'Zhaun Stribling",
-            "equipo": "49ers",
-            "posicion": "WR",
-            "estatus": "INJURED RESERVE",
-            "motivo": "Surgery",
-            "impacto_simulador": "ALTO (-4% Ofensiva)"
         },
         {
             "jugador": "Otito Ogbonnia",
@@ -1163,6 +1163,14 @@
             "impacto_simulador": "ALTO (-4% Ofensiva)"
         },
         {
+            "jugador": "Bhayshul Tuten",
+            "equipo": "Jaguars",
+            "posicion": "RB",
+            "estatus": "QUESTIONABLE",
+            "motivo": "No especificado",
+            "impacto_simulador": "En duda (monitorear)"
+        },
+        {
             "jugador": "Travis Hunter",
             "equipo": "Jaguars",
             "posicion": "WR",
@@ -1180,14 +1188,6 @@
         },
         {
             "jugador": "LeQuint Allen Jr.",
-            "equipo": "Jaguars",
-            "posicion": "RB",
-            "estatus": "QUESTIONABLE",
-            "motivo": "No especificado",
-            "impacto_simulador": "En duda (monitorear)"
-        },
-        {
-            "jugador": "Bhayshul Tuten",
             "equipo": "Jaguars",
             "posicion": "RB",
             "estatus": "QUESTIONABLE",
