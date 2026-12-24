@@ -135,12 +135,19 @@ def traducir_motivo_lesion(motivo):
     return motivo.strip()
 
 
+# ==============================================================================
+# 1. ESTADÍSTICAS REALES + RÉCORD W-L (DETECCIÓN DE ELIMINADOS / DRAFT 2027)
+# ==============================================================================
 def obtener_standings_temporada_nfl():
+    """Descarga PPG, Puntos Permitidos y récord W-L de toda la temporada desde ESPN Standings."""
     resp = pedido_espn(ESPN_STANDINGS_URL, timeout=10, max_retries=3)
     if not resp:
         return {}
 
     temporada = {}
+    mes_actual = datetime.now(timezone(timedelta(hours=-6))).month
+    recta_final = mes_actual in (12, 1)
+
     try:
         data = resp.json()
         for conf in data.get("children", []):
@@ -154,10 +161,11 @@ def obtener_standings_temporada_nfl():
                     for s in entry.get("stats", [])
                     if s.get("value") is not None
                 }
-                juegos = max(
-                    stats_map.get("gamesPlayed", 0.0),
-                    stats_map.get("wins", 0.0) + stats_map.get("losses", 0.0) + stats_map.get("ties", 0.0),
-                )
+                wins = int(stats_map.get("wins", 0))
+                losses = int(stats_map.get("losses", 0))
+                ties = int(stats_map.get("ties", 0))
+                juegos = max(stats_map.get("gamesPlayed", 0.0), float(wins + losses + ties))
+
                 ppg = stats_map.get("avgPointsFor")
                 papg = stats_map.get("avgPointsAgainst")
                 if ppg is None and juegos > 0 and "pointsFor" in stats_map:
@@ -165,12 +173,22 @@ def obtener_standings_temporada_nfl():
                 if papg is None and juegos > 0 and "pointsAgainst" in stats_map:
                     papg = stats_map["pointsAgainst"] / juegos
 
+                win_pct = (wins + 0.5 * ties) / max(juegos, 1.0)
+                eliminado = bool(recta_final and juegos >= 12 and (losses >= 9 or win_pct < 0.36))
+
                 if ppg and papg and ppg > 0 and papg > 0:
-                    temporada[nombre] = {"off": float(ppg), "def": float(papg)}
+                    temporada[nombre] = {
+                        "off": float(ppg),
+                        "def": float(papg),
+                        "wins": wins,
+                        "losses": losses,
+                        "record": f"{wins}-{losses}" + (f"-{ties}" if ties else ""),
+                        "eliminado": eliminado,
+                    }
     except Exception as e:
         logging.warning(f"No se pudieron leer standings NFL de temporada: {e}")
 
-    logging.info(f"🏆 Standings de temporada cargados para {len(temporada)} equipos NFL.")
+    logging.info(f"🏆 Standings de temporada y récords cargados para {len(temporada)} equipos NFL.")
     return temporada
 
 
@@ -220,6 +238,10 @@ def obtener_stats_reales_equipos_nfl(dias_atras=35):
     for eq in todos_equipos:
         rec = historial.get(eq, {})
         temp = stats_temporada.get(eq)
+        meta = {
+            "record": temp["record"] if temp else "N/D",
+            "eliminado": temp["eliminado"] if temp else False,
+        }
 
         if rec.get("anotados") and temp:
             rec_off = float(np.mean(rec["anotados"][:5]))
@@ -227,11 +249,13 @@ def obtener_stats_reales_equipos_nfl(dias_atras=35):
             stats_reales[eq] = {
                 "off": round(0.60 * rec_off + 0.40 * temp["off"], 2),
                 "def": round(0.60 * rec_def + 0.40 * temp["def"], 2),
+                **meta,
             }
         elif rec.get("anotados"):
             stats_reales[eq] = {
                 "off": float(np.mean(rec["anotados"][:5])),
                 "def": float(np.mean(rec["recibidos"][:5])),
+                **meta,
             }
         elif temp:
             stats_reales[eq] = temp
@@ -359,14 +383,20 @@ def analizar_contexto_gemini_nfl(partidos, alertas):
         logging.warning("⚠️ GEMINI_API_KEY vacía o sin partidos para analizar.")
         return {}
 
-    resumen_juegos = [
-        f"{p['local']} vs {p['visitante']} (Vegas spread local: {p['spread_local']:+.1f}, Total: {p['linea']}, Viento: {p['viento_efectivo']} mph, Techado: {p['es_techado']})"
-        for p in partidos
-    ]
+    resumen_juegos = []
+    for p in partidos:
+        tag_elim_l = " [ELIMINADO/DRAFT]" if p.get("eliminado_loc") else ""
+        tag_elim_v = " [ELIMINADO/DRAFT]" if p.get("eliminado_vis") else ""
+        resumen_juegos.append(
+            f"{p['local']} ({p.get('record_loc', 'N/D')}{tag_elim_l}) vs {p['visitante']} ({p.get('record_vis', 'N/D')}{tag_elim_v}) "
+            f"(Spread local: {p['spread_local']:+.1f}, Total: {p['linea']}, Viento: {p['viento_efectivo']} mph, "
+            f"Lluvia: {p.get('lluvia_mm', 0.0)} mm, Nieve: {p.get('nieve_cm', 0.0)} cm, Techado: {p['es_techado']})"
+        )
     alertas_clave = [a for a in alertas if a.get("posicion") in {"QB", "RB", "WR", "TE"}][:30]
 
     prompt = (
-        "Eres un analista cuantitativo de la NFL. Para cada partido listado, da un resumen táctico breve (máx 18 palabras) "
+        "Eres un analista cuantitativo de la NFL. Para cada partido listado, da un resumen táctico breve (máx 20 palabras) "
+        "considerando clima (viento/lluvia/nieve), lesiones y si algún equipo está eliminado (riesgo de suplentes o Draft 2027), "
         "y un ajuste ofensivo conservador entre -2.0 y +2.0 puntos si hay factor clave.\n"
         "Responde SOLO en JSON válido con la estructura:\n"
         '{"Local vs Visitante": {"ajuste_local": 0.0, "ajuste_visita": 0.0, "resumen": "texto"}}\n'
@@ -401,6 +431,8 @@ def generar_picks_jugadores_nfl(
     equipo_visita,
     es_techado,
     viento_mph,
+    lluvia_mm,
+    nieve_cm,
     alerta_clima,
     df_jugadores=None,
     props_patron=None,
@@ -418,7 +450,7 @@ def generar_picks_jugadores_nfl(
 
     fuera_set = jugadores_fuera or set()
     duda_set = jugadores_duda or set()
-    mal_clima = (not es_techado) and (alerta_clima or viento_mph >= 15.0)
+    mal_clima = (not es_techado) and (alerta_clima or viento_mph >= 15.0 or lluvia_mm >= 1.0 or nieve_cm >= 0.5)
 
     for eq in [equipo_local, equipo_visita]:
         df_eq = df_jugadores[df_jugadores["Equipo"].apply(lambda x: normalizar_texto(eq) in normalizar_texto(str(x)))].copy()
@@ -481,7 +513,14 @@ def generar_picks_jugadores_nfl(
                     picks.append(item)
 
     if mal_clima:
-        picks.insert(0, "🌬️ <b>Estrategia Climática:</b> Viento/clima adverso detectado -> Se prioriza <b>ataque terrestre (RB)</b> y se bloquean picks aéreos y de pateadores.")
+        det_clima = []
+        if viento_mph >= 15.0:
+            det_clima.append(f"Viento {viento_mph:.0f} mph")
+        if lluvia_mm >= 1.0:
+            det_clima.append(f"Lluvia {lluvia_mm:.1f} mm")
+        if nieve_cm >= 0.5:
+            det_clima.append(f"Nieve {nieve_cm:.1f} cm")
+        picks.insert(0, f"🌧️ <b>Estrategia Climática ({' / '.join(det_clima)}):</b> Se prioriza <b>ataque terrestre (RB)</b> y <b>Under en yardas de pase</b>.")
 
     return "<br>".join(picks) if picks else "Sin promedios suficientes de jugadores activos para este encuentro."
 
@@ -499,7 +538,8 @@ def proyectar_gauss_legendre_nfl(off_loc, def_loc, off_vis, def_vis, memoria, lo
     return float(np.clip(proy_loc, 10.0, 38.0)), float(np.clip(proy_vis, 10.0, 38.0))
 
 
-def obtener_viento_open_meteo(local_team, event_date_iso):
+def obtener_clima_open_meteo(local_team, event_date_iso):
+    """Consulta viento, rachas, lluvia (mm) y nieve (cm) en Open-Meteo para la hora del partido."""
     coords = COORDENADAS_ESTADIOS_NFL.get(local_team)
     if not coords or not event_date_iso:
         return None
@@ -513,7 +553,7 @@ def obtener_viento_open_meteo(local_team, event_date_iso):
         url = (
             f"https://api.open-meteo.com/v1/forecast"
             f"?latitude={lat}&longitude={lon}"
-            f"&hourly=wind_speed_10m,wind_gusts_10m"
+            f"&hourly=wind_speed_10m,wind_gusts_10m,precipitation,snowfall"
             f"&wind_speed_unit=mph&timezone=UTC"
             f"&start_date={fecha_dia}&end_date={fecha_dia}"
         )
@@ -525,12 +565,20 @@ def obtener_viento_open_meteo(local_team, event_date_iso):
         tiempos = hourly.get("time", [])
         vientos = hourly.get("wind_speed_10m", [])
         rachas = hourly.get("wind_gusts_10m", [])
+        lluvias = hourly.get("precipitation", [])
+        nieves = hourly.get("snowfall", [])
 
         if hora_objetivo in tiempos:
             idx = tiempos.index(hora_objetivo)
             v_sostenido = float(vientos[idx]) if idx < len(vientos) and vientos[idx] is not None else 0.0
             v_racha = float(rachas[idx]) if idx < len(rachas) and rachas[idx] is not None else 0.0
-            return round(max(v_sostenido, v_racha * 0.75), 1)
+            lluvia_mm = float(lluvias[idx]) if idx < len(lluvias) and lluvias[idx] is not None else 0.0
+            nieve_cm = float(nieves[idx]) if idx < len(nieves) and nieves[idx] is not None else 0.0
+            return {
+                "viento_mph": round(max(v_sostenido, v_racha * 0.75), 1),
+                "lluvia_mm": round(lluvia_mm, 1),
+                "nieve_cm": round(nieve_cm, 1),
+            }
     except Exception as e:
         logging.warning(f"Open-Meteo no disponible para {local_team}: {e}")
     return None
@@ -554,11 +602,11 @@ def extraer_clima_y_estadio_nfl(event, comp_data, summary_json, local_team):
     )
 
     if es_techado:
-        return True, 0.0
+        return True, 0.0, 0.0, 0.0
 
-    viento_om = obtener_viento_open_meteo(local_team, event.get("date"))
-    if viento_om is not None:
-        return False, viento_om
+    clima_om = obtener_clima_open_meteo(local_team, event.get("date"))
+    if clima_om is not None:
+        return False, clima_om["viento_mph"], clima_om["lluvia_mm"], clima_om["nieve_cm"]
 
     viento_mph = 0.0
     for fuente in (weather_sum, weather_ev):
@@ -575,7 +623,10 @@ def extraer_clima_y_estadio_nfl(event, comp_data, summary_json, local_team):
         if wind_match:
             viento_mph = float(wind_match.group(1))
 
-    return False, round(viento_mph, 1)
+    lluvia_mm = 2.0 if any(k in desc_clima for k in ("rain", "shower", "storm")) else 0.0
+    nieve_cm = 1.5 if any(k in desc_clima for k in ("snow", "flurr", "blizzard")) else 0.0
+
+    return False, round(viento_mph, 1), lluvia_mm, nieve_cm
 
 
 def detectar_lesiones_nfl(summary_json, equipo):
@@ -670,7 +721,7 @@ def obtener_cartelera_nfl(stats_reales, dias_adelante=4):
             sum_resp = pedido_espn(f"{ESPN_BASE}/summary?event={event_id}")
             summary_json = sum_resp.json() if sum_resp else {}
 
-            es_techado, viento_mph = extraer_clima_y_estadio_nfl(event, comp_data, summary_json, local_team)
+            es_techado, viento_mph, lluvia_mm, nieve_cm = extraer_clima_y_estadio_nfl(event, comp_data, summary_json, local_team)
             qb_out_loc, skill_loc, fuera_loc, duda_loc, al_loc = detectar_lesiones_nfl(summary_json, local_team)
             qb_out_vis, skill_vis, fuera_vis, duda_vis, al_vis = detectar_lesiones_nfl(summary_json, visitante_team)
             todas_las_alertas.extend(al_loc + al_vis)
@@ -681,14 +732,30 @@ def obtener_cartelera_nfl(stats_reales, dias_adelante=4):
                 qb_out_local=qb_out_loc, qb_out_visita=qb_out_vis
             )
 
+            # Ajuste adicional por lluvia o nieve fuerte al aire libre
+            alerta_precip = (not es_techado) and (lluvia_mm >= 1.0 or nieve_cm >= 0.5)
+            factor_precip = 0.94 if (not es_techado and nieve_cm >= 0.5) else (0.96 if (not es_techado and lluvia_mm >= 1.5) else 1.0)
+
             mult_skill_loc = max(0.92, 1.0 - (0.04 * min(skill_loc, 2)))
             mult_skill_vis = max(0.92, 1.0 - (0.04 * min(skill_vis, 2)))
 
-            base_loc = stats_reales.get(local_team, {"off": TIERS_BASE_EQUIPOS.get(local_team, 22.0), "def": 22.0})
-            base_vis = stats_reales.get(visitante_team, {"off": TIERS_BASE_EQUIPOS.get(visitante_team, 22.0), "def": 22.0})
+            base_loc = stats_reales.get(local_team, {"off": TIERS_BASE_EQUIPOS.get(local_team, 22.0), "def": 22.0, "record": "N/D", "eliminado": False})
+            base_vis = stats_reales.get(visitante_team, {"off": TIERS_BASE_EQUIPOS.get(visitante_team, 22.0), "def": 22.0, "record": "N/D", "eliminado": False})
 
-            off_loc = base_loc["off"] * ajustes["factor_local"] * mult_skill_loc
-            off_vis = base_vis["off"] * ajustes["factor_visita"] * mult_skill_vis
+            off_loc = base_loc["off"] * ajustes["factor_local"] * mult_skill_loc * factor_precip
+            off_vis = base_vis["off"] * ajustes["factor_visita"] * mult_skill_vis * factor_precip
+
+            notas_extra = [ajustes["nota_analitica"]] if ajustes.get("nota_analitica") else []
+            if not es_techado and lluvia_mm >= 1.0:
+                notas_extra.append(f"🌧️ Lluvia detectada ({lluvia_mm:.1f} mm/h); reduce eficiencia aérea.")
+            if not es_techado and nieve_cm >= 0.5:
+                notas_extra.append(f"❄️ Nieve detectada ({nieve_cm:.1f} cm/h); impacto alto en pases.")
+            if base_loc.get("eliminado") and base_vis.get("eliminado"):
+                notas_extra.append("⚠️ Ambos equipos eliminados (riesgo Draft 2027 / rotación de suplentes).")
+            elif base_loc.get("eliminado"):
+                notas_extra.append(f"⚠️ {local_team} ({base_loc.get('record')}) eliminado; posible enfoque Draft 2027.")
+            elif base_vis.get("eliminado"):
+                notas_extra.append(f"⚠️ {visitante_team} ({base_vis.get('record')}) eliminado; posible enfoque Draft 2027.")
 
             linea_apuesta, spread_local, tiene_odds = 44.5, 0.0, False
             ml_local, ml_visita = 1.90, 1.90
@@ -731,6 +798,10 @@ def obtener_cartelera_nfl(stats_reales, dias_adelante=4):
                 "fecha": fecha_obj.strftime("%Y-%m-%d"),
                 "local": local_team,
                 "visitante": visitante_team,
+                "record_loc": base_loc.get("record", "N/D"),
+                "record_vis": base_vis.get("record", "N/D"),
+                "eliminado_loc": base_loc.get("eliminado", False),
+                "eliminado_vis": base_vis.get("eliminado", False),
                 "off_loc": off_loc,
                 "def_loc": base_loc["def"],
                 "off_vis": off_vis,
@@ -747,13 +818,15 @@ def obtener_cartelera_nfl(stats_reales, dias_adelante=4):
                 "bookmaker": bookmaker,
                 "es_techado": es_techado,
                 "viento_efectivo": viento_mph,
+                "lluvia_mm": lluvia_mm,
+                "nieve_cm": nieve_cm,
                 "home_qb_out": 1 if qb_out_loc else 0,
                 "away_qb_out": 1 if qb_out_vis else 0,
                 "jugadores_fuera": fuera_loc | fuera_vis,
                 "jugadores_duda": duda_loc | duda_vis,
                 "tiene_odds": tiene_odds,
-                "nota_contexto": ajustes["nota_analitica"],
-                "alerta_clima": ajustes["clima_extremo"],
+                "nota_contexto": " | ".join(notas_extra),
+                "alerta_clima": bool(ajustes["clima_extremo"] or alerta_precip),
             })
 
     nlp_data = analizar_contexto_gemini_nfl(partidos, todas_las_alertas)
@@ -792,10 +865,15 @@ def seleccionar_mejor_pick_nfl(p, margen_proy, prom_simulado, memoria, props_pat
     if p["alerta_clima"] and p["tiene_odds"]:
         prob_u = float(norm.cdf((p["linea"] - prom_simulado + 2.5) / std_t))
         if prob_u >= 0.72:
+            clima_txt = f"Viento {p['viento_efectivo']} mph"
+            if p.get("lluvia_mm", 0.0) >= 1.0:
+                clima_txt += f" · Lluvia {p['lluvia_mm']} mm"
+            if p.get("nieve_cm", 0.0) >= 0.5:
+                clima_txt += f" · Nieve {p['nieve_cm']} cm"
             candidatos.append({
                 "tipo": "Totales Clima (Under)",
                 "texto": f"Bajas (Under) {p['linea']} @ {p['under_odds']:.2f}",
-                "detalle": f"Viento {p['viento_efectivo']} mph · Proy {prom_simulado:.1f} · Prob {prob_u*100:.1f}%",
+                "detalle": f"{clima_txt} · Proy {prom_simulado:.1f} · Prob {prob_u*100:.1f}%",
                 "prob": prob_u,
                 "ev": (prob_u * p["under_odds"]) - 1.0,
                 "momio": p["under_odds"],
@@ -810,6 +888,9 @@ def seleccionar_mejor_pick_nfl(p, margen_proy, prom_simulado, memoria, props_pat
         and not (p["home_qb_out"] or p["away_qb_out"])
     )
 
+    # Si ambos equipos están eliminados, exigimos más probabilidad en Moneyline por riesgo de suplentes/Draft
+    ambos_eliminados = bool(p.get("eliminado_loc") and p.get("eliminado_vis"))
+
     if not trampa_vegas:
         prob_ml_loc = float(norm.cdf(margen_proy / std_m))
         prob_ml_vis = 1.0 - prob_ml_loc
@@ -817,7 +898,7 @@ def seleccionar_mejor_pick_nfl(p, margen_proy, prom_simulado, memoria, props_pat
             (p["local"], prob_ml_loc, p["ml_local"], spread_loc < 0),
             (p["visitante"], prob_ml_vis, p["ml_visita"], spread_loc > 0),
         ]:
-            prob_req = 0.66 if (p["tiene_odds"] and es_fav_vegas) else 0.72
+            prob_req = 0.74 if ambos_eliminados else (0.66 if (p["tiene_odds"] and es_fav_vegas) else 0.72)
             if 1.04 <= momio <= 1.75 and prob_ml >= prob_req:
                 candidatos.append({
                     "tipo": "Moneyline Seguro NFL",
@@ -883,6 +964,8 @@ def simular_partido_nfl(p, memoria, df_jugadores=None):
             df_jugadores,
             es_techado=p["es_techado"],
             viento_mph=p["viento_efectivo"],
+            lluvia_mm=p.get("lluvia_mm", 0.0),
+            nieve_cm=p.get("nieve_cm", 0.0),
             jugadores_fuera=p.get("jugadores_fuera"),
             local=p["local"],
             visitante=p["visitante"],
@@ -902,6 +985,8 @@ def simular_partido_nfl(p, memoria, df_jugadores=None):
         p["visitante"],
         p["es_techado"],
         p["viento_efectivo"],
+        p.get("lluvia_mm", 0.0),
+        p.get("nieve_cm", 0.0),
         p["alerta_clima"],
         df_jugadores=df_jugadores,
         props_patron=props_patron,
@@ -934,7 +1019,7 @@ def simular_partido_nfl(p, memoria, df_jugadores=None):
 
 
 if __name__ == "__main__":
-    logging.info("🏈 Iniciando bot predictivo NFL (Modo Parlay Seguro + Detector de Descanso Aéreo)...")
+    logging.info("🏈 Iniciando bot predictivo NFL (Clima Completo + Under Pases + Eliminados/Draft 2027)...")
     sincronizar_jugadores_nfl(dias_atras=35)
     actualizar_resultados_historicos_nfl()
     memoria_aprendida = aprender_de_errores_nfl()
