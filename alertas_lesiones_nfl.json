@@ -1,5 +1,5 @@
 {
-    "ultima_actualizacion": "2026-12-24 11:48 UTC-6",
+    "ultima_actualizacion": "2026-12-24 12:15 UTC-6",
     "mensaje_general": "🏥 Reporte médico NFL actualizado.",
     "alertas_criticas": [
         {
@@ -323,6 +323,14 @@
             "impacto_simulador": "ALTO (-4% Ofensiva)"
         },
         {
+            "jugador": "Justin Walley",
+            "equipo": "Colts",
+            "posicion": "CB",
+            "estatus": "OUT",
+            "motivo": "Protocolo de conmoción",
+            "impacto_simulador": "Baja confirmada"
+        },
+        {
             "jugador": "Anthony Gould",
             "equipo": "Colts",
             "posicion": "WR",
@@ -355,12 +363,12 @@
             "impacto_simulador": "Baja confirmada"
         },
         {
-            "jugador": "Alec Pierce",
-            "equipo": "Colts",
-            "posicion": "WR",
-            "estatus": "INJURED RESERVE",
+            "jugador": "Kyle Dugger",
+            "equipo": "Bengals",
+            "posicion": "S",
+            "estatus": "OUT",
             "motivo": "No especificado",
-            "impacto_simulador": "ALTO (-4% Ofensiva)"
+            "impacto_simulador": "Baja confirmada"
         },
         {
             "jugador": "Chase Brown",
@@ -374,14 +382,6 @@
             "jugador": "Boye Mafe",
             "equipo": "Bengals",
             "posicion": "DE",
-            "estatus": "QUESTIONABLE",
-            "motivo": "No especificado",
-            "impacto_simulador": "En duda (monitorear)"
-        },
-        {
-            "jugador": "Kyle Dugger",
-            "equipo": "Bengals",
-            "posicion": "S",
             "estatus": "QUESTIONABLE",
             "motivo": "No especificado",
             "impacto_simulador": "En duda (monitorear)"
@@ -803,6 +803,14 @@
             "impacto_simulador": "Baja confirmada"
         },
         {
+            "jugador": "Pat Freiermuth",
+            "equipo": "Steelers",
+            "posicion": "TE",
+            "estatus": "QUESTIONABLE",
+            "motivo": "No especificado",
+            "impacto_simulador": "En duda (monitorear)"
+        },
+        {
             "jugador": "Mason McCormick",
             "equipo": "Steelers",
             "posicion": "G",
@@ -814,14 +822,6 @@
             "jugador": "Chris Boswell",
             "equipo": "Steelers",
             "posicion": "PK",
-            "estatus": "QUESTIONABLE",
-            "motivo": "No especificado",
-            "impacto_simulador": "En duda (monitorear)"
-        },
-        {
-            "jugador": "Pat Freiermuth",
-            "equipo": "Steelers",
-            "posicion": "TE",
             "estatus": "QUESTIONABLE",
             "motivo": "No especificado",
             "impacto_simulador": "En duda (monitorear)"
