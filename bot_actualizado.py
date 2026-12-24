@@ -3,19 +3,21 @@ import json
 import logging
 import os
 import re
+import time
 import unicodedata
 import numpy as np
 import pandas as pd
 import requests
+from scipy.optimize import minimize
 from scipy.stats import norm
 
-from context_factors_nfl import evaluar_factores_contextuales_nfl
-from sync_jugadores_nfl import sincronizar_jugadores_nfl, ARCHIVO_JUGADORES_NFL
+from nlp_context import analizar_contexto_nlp_jornada
+from sync_jugadores_nba import sincronizar_jugadores_nba, ARCHIVO_JUGADORES_NBA
 from odds_api import (
     obtener_lineas_principales,
     buscar_linea_partido,
     obtener_player_props,
-    evaluar_patrones_props_nfl,
+    evaluar_patrones_props_nba,
 )
 
 logging.basicConfig(
@@ -24,48 +26,56 @@ logging.basicConfig(
     handlers=[logging.StreamHandler()]
 )
 
-ARCHIVO_HISTORIAL = "historial_evaluaciones_nfl.csv"
-ARCHIVO_LESIONES = "alertas_lesiones_nfl.json"
-ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/football/nfl"
-ESPN_STANDINGS_URL = "https://site.api.espn.com/apis/v2/sports/football/nfl/standings"
+ARCHIVO_HISTORIAL = "historial_evaluaciones_nba.csv"
+ARCHIVO_TITULARES = "Titulares_NBA_Oficiales_30_Equipos(Puntajes Diarios).csv"
+ARCHIVO_LESIONES = "alertas_lesiones.json"
+PLAYOFFS_MODE = False
+
+ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
+ESPN_STANDINGS_URL = "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings"
 
 TIERS_BASE_EQUIPOS = {
-    "Ravens": 22.0, "49ers": 22.0, "Lions": 22.0, "Bills": 22.0, "Dolphins": 22.0,
-    "Cowboys": 22.0, "Eagles": 22.0, "Chiefs": 22.0, "Rams": 22.0, "Texans": 22.0,
-    "Packers": 22.0, "Bengals": 22.0, "Browns": 22.0, "Saints": 22.0, "Bears": 22.0,
-    "Colts": 22.0, "Jaguars": 22.0, "Buccaneers": 22.0, "Seahawks": 22.0, "Falcons": 22.0,
-    "Chargers": 22.0, "Vikings": 22.0, "Raiders": 22.0, "Broncos": 22.0, "Cardinals": 22.0,
-    "Commanders": 22.0, "Steelers": 22.0, "Titans": 22.0, "Giants": 22.0, "Jets": 22.0,
-    "Patriots": 22.0, "Panthers": 22.0
+    "Celtics": 113.0, "Thunder": 113.0, "Cavaliers": 113.0, "Nuggets": 113.0, "Mavericks": 113.0,
+    "Spurs": 113.0, "Bucks": 113.0, "76ers": 113.0, "Timberwolves": 113.0, "Knicks": 113.0,
+    "Suns": 113.0, "Rockets": 113.0, "Lakers": 113.0, "Warriors": 113.0, "Kings": 113.0,
+    "Magic": 113.0, "Pacers": 113.0, "Grizzlies": 113.0, "Pistons": 113.0, "Heat": 113.0,
+    "Clippers": 113.0, "Pelicans": 113.0, "Hawks": 113.0, "Bulls": 113.0, "Raptors": 113.0,
+    "Jazz": 113.0, "Hornets": 113.0, "Blazers": 113.0, "Trail Blazers": 113.0, "Wizards": 113.0,
+    "Nets": 113.0,
 }
 
-ESTADIOS_TECHADOS = {
-    "Falcons", "Saints", "Vikings", "Lions", "Cowboys",
-    "Texans", "Colts", "Cardinals", "Rams", "Chargers", "Raiders"
-}
-
-COORDENADAS_ESTADIOS_NFL = {
-    "Ravens": (39.2780, -76.6227),
-    "Bills": (42.7738, -78.7870),
-    "Bengals": (39.0955, -84.5161),
-    "Browns": (41.5061, -81.6995),
-    "Broncos": (39.7439, -105.0201),
-    "Jaguars": (30.3239, -81.6373),
-    "Chiefs": (39.0489, -94.4839),
-    "Dolphins": (25.9580, -80.2389),
-    "Patriots": (42.0909, -71.2643),
-    "Jets": (40.8128, -74.0742),
-    "Giants": (40.8128, -74.0742),
-    "Steelers": (40.4468, -80.0158),
-    "Titans": (36.1665, -86.7713),
-    "Bears": (41.8623, -87.6167),
-    "Packers": (44.5013, -88.0622),
-    "Panthers": (35.2258, -80.8528),
-    "Eagles": (39.9008, -75.1675),
-    "49ers": (37.4032, -121.9698),
-    "Seahawks": (47.5952, -122.3316),
-    "Buccaneers": (27.9759, -82.5033),
-    "Commanders": (38.9076, -76.8645),
+ALIAS_EQUIPOS = {
+    "boston celtics": "Celtics", "celtics": "Celtics",
+    "okc thunder": "Thunder", "thunder": "Thunder",
+    "cleveland cavaliers": "Cavaliers", "cavaliers": "Cavaliers",
+    "denver nuggets": "Nuggets", "nuggets": "Nuggets",
+    "dallas mavericks": "Mavericks", "mavericks": "Mavericks",
+    "san antonio spurs": "Spurs", "spurs": "Spurs",
+    "milwaukee bucks": "Bucks", "bucks": "Bucks",
+    "philadelphia 76ers": "76ers", "76ers": "76ers",
+    "minnesota timberwolves": "Timberwolves", "timberwolves": "Timberwolves",
+    "new york knicks": "Knicks", "knicks": "Knicks",
+    "phoenix suns": "Suns", "suns": "Suns",
+    "houston rockets": "Rockets", "rockets": "Rockets",
+    "los angeles lakers": "Lakers", "lakers": "Lakers",
+    "golden state warriors": "Warriors", "warriors": "Warriors",
+    "sacramento kings": "Kings", "kings": "Kings",
+    "orlando magic": "Magic", "magic": "Magic",
+    "indiana pacers": "Pacers", "pacers": "Pacers",
+    "memphis grizzlies": "Grizzlies", "grizzlies": "Grizzlies",
+    "detroit pistons": "Pistons", "pistons": "Pistons",
+    "miami heat": "Heat", "heat": "Heat",
+    "la clippers": "Clippers", "clippers": "Clippers",
+    "new orleans pelicans": "Pelicans", "pelicans": "Pelicans",
+    "atlanta hawks": "Hawks", "hawks": "Hawks",
+    "chicago bulls": "Bulls", "bulls": "Bulls",
+    "toronto raptors": "Raptors", "raptors": "Raptors",
+    "utah jazz": "Jazz", "jazz": "Jazz",
+    "charlotte hornets": "Hornets", "hornets": "Hornets",
+    "portland trail blazers": "Trail Blazers", "trail blazers": "Trail Blazers",
+    "blazers": "Blazers", "portland blazers": "Blazers",
+    "washington wizards": "Wizards", "wizards": "Wizards",
+    "brooklyn nets": "Nets", "nets": "Nets",
 }
 
 
@@ -77,15 +87,16 @@ def normalizar_texto(texto):
     ).lower().strip()
 
 
-def pedido_espn(url, timeout=10, max_retries=3):
-    for _ in range(max_retries):
-        try:
-            resp = requests.get(url, timeout=timeout)
-            if resp.status_code == 200:
-                return resp
-        except Exception:
-            pass
-    return None
+def resolver_nombre_equipo(nombre_equipo):
+    if not nombre_equipo:
+        return ""
+    clave = normalizar_texto(nombre_equipo)
+    if clave in ALIAS_EQUIPOS:
+        return ALIAS_EQUIPOS[clave]
+    for alias, nombre_canonico in ALIAS_EQUIPOS.items():
+        if alias in clave or clave in alias:
+            return nombre_canonico
+    return nombre_equipo
 
 
 def americano_a_decimal(price_american, default=1.90):
@@ -100,59 +111,115 @@ def americano_a_decimal(price_american, default=1.90):
     return default
 
 
+def estimar_momio_ajustado(momio_base, puntos_comprados):
+    if puntos_comprados <= 0:
+        return momio_base
+    momio_est = momio_base - (puntos_comprados * 0.085)
+    return round(max(1.08, momio_est), 2)
+
+
+def estimar_momios_desde_spread(spread_equipo):
+    if spread_equipo <= -13.5:
+        return 1.08
+    elif spread_equipo <= -10.5:
+        return 1.15
+    elif spread_equipo <= -8.0:
+        return 1.28
+    elif spread_equipo < 0:
+        return round(max(1.32, 1.90 - abs(spread_equipo) * 0.075), 2)
+    elif spread_equipo == 0:
+        return 1.90
+    else:
+        return round(min(6.50, 1.90 + spread_equipo * 0.25), 2)
+
+
+def _limpiar_url(url):
+    u = str(url).strip()
+    m = re.search(r"\((https?://[^)]+)\)", u)
+    if m:
+        return m.group(1)
+    return u.replace("[", "").replace("]", "")
+
+
+def pedido_espn(url, timeout=10, max_retries=3, backoff=1.0):
+    url_limpia = _limpiar_url(url)
+    last_error = None
+    for intento in range(max_retries):
+        try:
+            resp = requests.get(url_limpia, timeout=timeout)
+            if resp.status_code == 200:
+                return resp
+            if resp.status_code in (429, 500, 502, 503, 504):
+                last_error = RuntimeError(f"HTTP {resp.status_code} for {url_limpia}")
+                if intento < max_retries - 1:
+                    time.sleep(backoff * (2 ** intento))
+                    continue
+                return resp
+            return resp
+        except Exception as e:
+            last_error = e
+            if intento < max_retries - 1:
+                time.sleep(backoff * (2 ** intento))
+                continue
+            logging.warning(f"Fallo en solicitud a ESPN ({url_limpia}): {e}")
+            break
+    if last_error:
+        logging.warning(f"Último error de ESPN: {last_error}")
+    return None
+
+
 def traducir_motivo_lesion(motivo):
-    if not isinstance(motivo, str) or not motivo.strip():
+    if not isinstance(motivo, str):
         return "No especificado"
     m_lower = motivo.lower().strip()
     diccionario = {
+        "soreness": "Molestia muscular",
+        "strain": "Distensión muscular",
         "knee": "Lesión de rodilla",
         "ankle": "Lesión de tobillo",
-        "hamstring": "Isquiotibiales",
-        "shoulder": "Lesión de hombro",
-        "concussion": "Protocolo de conmoción",
+        "bruise": "Contusión / Golpe",
+        "illness": "Enfermedad / Indispuesto",
+        "hamstring": "Molestia en isquiotibiales",
         "back": "Dolor de espalda",
+        "shoulder": "Lesión de hombro",
+        "rest": "Descanso programado",
+        "concussion": "Protocolo de conmoción",
         "foot": "Lesión de pie",
+        "wrist": "Lesión de muñeca",
         "hip": "Molestia en cadera",
-        "groin": "Lesión en la ingle",
-        "calf": "Pantorrilla",
-        "quad": "Cuádriceps",
-        "rib": "Costillas",
-        "wrist": "Muñeca",
-        "hand": "Mano",
-        "elbow": "Codo",
-        "neck": "Cuello",
-        "achilles": "Talón de Aquiles",
-        "illness": "Enfermedad",
-        "rest": "Descanso",
-        "pectoral": "Pectoral",
-        "toe": "Dedo del pie",
-        "thumb": "Pulgar",
+        "inflammation": "Inflamación",
+        "toe": "Lesión en el dedo del pie",
+        "spasms": "Espasmos musculares",
+        "sprain": "Esguince",
+        "surgery": "Cirugía / Recuperación",
+        "achilles": "Lesión en el talón de Aquiles",
+        "elbow": "Lesión de codo",
+        "hand": "Lesión de mano",
+        "calf": "Molestia en pantorrilla",
         "not specified": "No especificado",
     }
     for eng, esp in diccionario.items():
         if eng in m_lower:
             return esp
-    return motivo.strip()
+    return motivo if motivo else "No especificado"
 
 
-# ==============================================================================
-# 1. ESTADÍSTICAS REALES + RÉCORD W-L (DETECCIÓN DE ELIMINADOS / DRAFT 2027)
-# ==============================================================================
-def obtener_standings_temporada_nfl():
+def extrapolacion_richardson(q_h, q_h2, p=2, max_delta=4.0):
+    return float(0.60 * q_h + 0.40 * q_h2)
+
+
+def obtener_standings_temporada_nba():
     resp = pedido_espn(ESPN_STANDINGS_URL, timeout=10, max_retries=3)
-    if not resp:
+    if not resp or resp.status_code != 200:
         return {}
 
     temporada = {}
-    mes_actual = datetime.now(timezone(timedelta(hours=-6))).month
-    recta_final = mes_actual in (12, 1)
-
     try:
         data = resp.json()
         for conf in data.get("children", []):
             entries = conf.get("standings", {}).get("entries", [])
             for entry in entries:
-                nombre = entry.get("team", {}).get("name", "")
+                nombre = resolver_nombre_equipo(entry.get("team", {}).get("name", ""))
                 if not nombre:
                     continue
                 stats_map = {
@@ -160,49 +227,35 @@ def obtener_standings_temporada_nfl():
                     for s in entry.get("stats", [])
                     if s.get("value") is not None
                 }
-                wins = int(stats_map.get("wins", 0))
-                losses = int(stats_map.get("losses", 0))
-                ties = int(stats_map.get("ties", 0))
-                juegos = max(stats_map.get("gamesPlayed", 0.0), float(wins + losses + ties))
-
                 ppg = stats_map.get("avgPointsFor")
                 papg = stats_map.get("avgPointsAgainst")
-                if ppg is None and juegos > 0 and "pointsFor" in stats_map:
-                    ppg = stats_map["pointsFor"] / juegos
-                if papg is None and juegos > 0 and "pointsAgainst" in stats_map:
-                    papg = stats_map["pointsAgainst"] / juegos
-
-                win_pct = (wins + 0.5 * ties) / max(juegos, 1.0)
-                eliminado = bool(recta_final and juegos >= 12 and (losses >= 9 or win_pct < 0.36))
-
-                if ppg and papg and ppg > 0 and papg > 0:
-                    temporada[nombre] = {
-                        "off": float(ppg),
-                        "def": float(papg),
-                        "wins": wins,
-                        "losses": losses,
-                        "record": f"{wins}-{losses}" + (f"-{ties}" if ties else ""),
-                        "eliminado": eliminado,
-                    }
+                if ppg and papg and ppg > 80.0 and papg > 80.0:
+                    temporada[nombre] = {"off": float(ppg), "def": float(papg)}
     except Exception as e:
-        logging.warning(f"No se pudieron leer standings NFL de temporada: {e}")
+        logging.warning(f"No se pudieron leer standings NBA de temporada: {e}")
 
-    logging.info(f"🏆 Standings de temporada y récords cargados para {len(temporada)} equipos NFL.")
+    logging.info(f"🏆 Standings de temporada cargados para {len(temporada)} equipos NBA.")
     return temporada
 
 
-def obtener_stats_reales_equipos_nfl(dias_atras=35):
-    logging.info("📐 Calculando peso real NFL (60% últimas 5 semanas + 40% temporada completa)...")
+def obtener_ventanas_richardson_espn(fuerzas_base, dias_atras=22):
+    logging.info("📐 Calculando peso real NBA (60% forma reciente + 40% temporada completa)...")
     tz_mexico = timezone(timedelta(hours=-6))
     hoy = datetime.now(tz_mexico).date()
 
-    stats_temporada = obtener_standings_temporada_nfl()
+    stats_temporada = obtener_standings_temporada_nba()
 
-    historial = {}
+    historial_equipos = {
+        eq: {"anotados": [], "recibidos": [], "totales": []}
+        for eq in TIERS_BASE_EQUIPOS.keys()
+    }
+
     for d in range(1, dias_atras + 1):
-        fecha_api = (hoy - timedelta(days=d)).strftime("%Y%m%d")
-        resp = pedido_espn(f"{ESPN_BASE}/scoreboard?dates={fecha_api}")
-        if not resp:
+        fecha_dt = hoy - timedelta(days=d)
+        fecha_api = fecha_dt.strftime("%Y%m%d")
+        url = f"{ESPN_BASE}/scoreboard?dates={fecha_api}"
+        resp = pedido_espn(url, timeout=8, max_retries=2)
+        if resp is None or resp.status_code != 200:
             continue
 
         for event in resp.json().get("events", []):
@@ -214,56 +267,195 @@ def obtener_stats_reales_equipos_nfl(dias_atras=35):
             if len(competitors) < 2:
                 continue
 
-            equipos = []
-            for c in competitors:
-                nombre = c.get("team", {}).get("name", "")
+            equipos_juego = []
+            for comp in competitors:
+                nombre = resolver_nombre_equipo(comp.get("team", {}).get("name", ""))
                 try:
-                    pts = float(c.get("score", 0))
+                    pts = float(comp.get("score", 0))
                 except ValueError:
                     pts = 0.0
-                equipos.append((nombre, pts))
+                equipos_juego.append((nombre, pts))
 
-            if len(equipos) == 2:
-                (eq_a, pts_a), (eq_b, pts_b) = equipos
-                historial.setdefault(eq_a, {"anotados": [], "recibidos": []})
-                historial.setdefault(eq_b, {"anotados": [], "recibidos": []})
-                historial[eq_a]["anotados"].append(pts_a)
-                historial[eq_a]["recibidos"].append(pts_b)
-                historial[eq_b]["anotados"].append(pts_b)
-                historial[eq_b]["recibidos"].append(pts_a)
+            if len(equipos_juego) == 2 and equipos_juego[0][1] > 0 and equipos_juego[1][1] > 0:
+                eq_a, pts_a = equipos_juego[0]
+                eq_b, pts_b = equipos_juego[1]
+                total_juego = pts_a + pts_b
+                if eq_a in historial_equipos:
+                    historial_equipos[eq_a]["anotados"].append(pts_a)
+                    historial_equipos[eq_a]["recibidos"].append(pts_b)
+                    historial_equipos[eq_a]["totales"].append(total_juego)
+                if eq_b in historial_equipos:
+                    historial_equipos[eq_b]["anotados"].append(pts_b)
+                    historial_equipos[eq_b]["recibidos"].append(pts_a)
+                    historial_equipos[eq_b]["totales"].append(total_juego)
 
-    todos_equipos = set(historial.keys()) | set(stats_temporada.keys())
-    stats_reales = {}
-    for eq in todos_equipos:
-        rec = historial.get(eq, {})
+    ventanas = {}
+    todos_los_puntajes = []
+
+    for eq, datos in historial_equipos.items():
+        anotados = datos["anotados"]
+        recibidos = datos["recibidos"]
+        totales = datos["totales"]
+        base_fallback = float(fuerzas_base.get(eq, 113.0))
         temp = stats_temporada.get(eq)
-        meta = {
-            "record": temp["record"] if temp else "N/D",
-            "eliminado": temp["eliminado"] if temp else False,
+
+        if len(anotados) >= 4:
+            off_rec = extrapolacion_richardson(float(np.mean(anotados[:8])), float(np.mean(anotados[:4])))
+            def_rec = extrapolacion_richardson(float(np.mean(recibidos[:8])), float(np.mean(recibidos[:4])))
+            todos_los_puntajes.extend(anotados[:8])
+        elif len(anotados) > 0:
+            off_rec = float(np.mean(anotados))
+            def_rec = float(np.mean(recibidos))
+            todos_los_puntajes.extend(anotados)
+        else:
+            off_rec = temp["off"] if temp else base_fallback
+            def_rec = temp["def"] if temp else 113.0
+
+        if temp:
+            off_final = round(0.60 * off_rec + 0.40 * temp["off"], 2)
+            def_final = round(0.60 * def_rec + 0.40 * temp["def"], 2)
+        else:
+            off_final = round(off_rec, 2)
+            def_final = round(def_rec, 2)
+
+        adaptabilidad_ritmo = float(np.std(totales[:8])) if len(totales) >= 3 else 10.0
+
+        ventanas[eq] = {
+            "off_R": off_final,
+            "def_R": def_final,
+            "ritmo_total_8": float(np.mean(totales[:8])) if totales else 226.0,
+            "adaptabilidad": adaptabilidad_ritmo,
         }
 
-        if rec.get("anotados") and temp:
-            rec_off = float(np.mean(rec["anotados"][:5]))
-            rec_def = float(np.mean(rec["recibidos"][:5]))
-            stats_reales[eq] = {
-                "off": round(0.60 * rec_off + 0.40 * temp["off"], 2),
-                "def": round(0.60 * rec_def + 0.40 * temp["def"], 2),
-                **meta,
-            }
-        elif rec.get("anotados"):
-            stats_reales[eq] = {
-                "off": float(np.mean(rec["anotados"][:5])),
-                "def": float(np.mean(rec["recibidos"][:5])),
-                **meta,
-            }
-        elif temp:
-            stats_reales[eq] = temp
-
-    logging.info(f"📊 Estadísticas reales combinadas cargadas para {len(stats_reales)} equipos NFL.")
-    return stats_reales
+    media_liga = float(np.mean(todos_los_puntajes)) if len(todos_los_puntajes) >= 20 else 113.5
+    logging.info(f"📊 Media ofensiva real de la liga calibrada en: {media_liga:.1f} pts/equipo")
+    return ventanas, media_liga
 
 
-def actualizar_resultados_historicos_nfl():
+def proyectar_gauss_legendre(off_loc, def_loc, off_vis, def_vis, media_liga=113.5, adapt_loc=10.0, adapt_vis=10.0):
+    off_l = 0.80 * off_loc + 0.20 * media_liga
+    def_l = 0.80 * def_loc + 0.20 * media_liga
+    off_v = 0.80 * off_vis + 0.20 * media_liga
+    def_v = 0.80 * def_vis + 0.20 * media_liga
+
+    proy_loc = (off_l + def_v) / 2.0
+    proy_vis = (off_v + def_l) / 2.0
+
+    empuje = ((off_l - media_liga) + (off_v - media_liga) + (def_l - media_liga) + (def_v - media_liga)) / 4.0
+    if empuje > 2.0:
+        estilo_dominante = "Ofensivo"
+    elif empuje < -2.0:
+        estilo_dominante = "Defensivo"
+    else:
+        estilo_dominante = "Equilibrado"
+
+    return float(proy_loc), float(proy_vis), estilo_dominante
+
+
+def sincronizar_titulares_y_puntajes():
+    logging.info("🔄 Sincronizando plantillas y puntajes desde ESPN...")
+    tz_mexico = timezone(timedelta(hours=-6))
+    hoy = datetime.now(tz_mexico).date()
+    meses_abreviados = {
+        1: "ene", 2: "feb", 3: "mar", 4: "abr", 5: "may", 6: "jun",
+        7: "jul", 8: "ago", 9: "sep", 10: "oct", 11: "nov", 12: "dic"
+    }
+
+    df_existente = pd.DataFrame()
+    if os.path.exists(ARCHIVO_TITULARES):
+        try:
+            df_existente = pd.read_csv(ARCHIVO_TITULARES, encoding="utf-8-sig")
+        except Exception:
+            pass
+
+    fechas_a_procesar = []
+    current = hoy - timedelta(days=20)
+    while current <= (hoy - timedelta(days=1)):
+        col_nombre = f"{current.day} {meses_abreviados[current.month]}"
+        fechas_a_procesar.append((current, col_nombre))
+        current += timedelta(days=1)
+
+    base_datos_jugadores = {}
+    if not df_existente.empty and "Equipo" in df_existente.columns:
+        for _, row in df_existente.iterrows():
+            clave = (row.get("Equipo"), row.get("Posicion"), row.get("Jugador"))
+            base_datos_jugadores[clave] = row.to_dict()
+
+    for fecha_dt, col_nombre in fechas_a_procesar:
+        fecha_str_api = fecha_dt.strftime("%Y%m%d")
+        url_scoreboard = f"{ESPN_BASE}/scoreboard?dates={fecha_str_api}"
+        try:
+            resp = pedido_espn(url_scoreboard, timeout=10, max_retries=3)
+            if resp is None or resp.status_code != 200:
+                continue
+            events = resp.json().get("events", [])
+            if not events:
+                continue
+
+            for event in events:
+                competitions = event.get("competitions", [])
+                if not competitions:
+                    continue
+                if not competitions[0].get("status", {}).get("type", {}).get("completed", False):
+                    continue
+
+                event_id = event.get("id")
+                url_summary = f"{ESPN_BASE}/summary?event={event_id}"
+                sum_resp = pedido_espn(url_summary, timeout=5, max_retries=3)
+                if sum_resp is None or sum_resp.status_code != 200:
+                    continue
+
+                boxscore = sum_resp.json().get("boxscore", {})
+                for team_block in boxscore.get("players", []):
+                    nombre_equipo = resolver_nombre_equipo(team_block.get("team", {}).get("displayName", "Equipo NBA"))
+                    statistics_list = team_block.get("statistics", [])
+                    if not statistics_list:
+                        continue
+
+                    labels = statistics_list[0].get("labels", [])
+                    pts_index = 0
+                    for idx, lbl in enumerate(labels):
+                        if lbl.upper() in ["PTS", "POINTS"]:
+                            pts_index = idx
+                            break
+
+                    for athlete_info in statistics_list[0].get("athletes", []):
+                        athlete = athlete_info.get("athlete", {})
+                        nombre_jugador = athlete.get("displayName", "")
+                        posicion = athlete.get("position", {}).get("abbreviation", "BENCH")
+                        stats_arr = athlete_info.get("stats", [])
+
+                        if stats_arr and len(stats_arr) > pts_index:
+                            try:
+                                valor = str(stats_arr[pts_index]).strip()
+                                if "-" in valor or valor == "":
+                                    continue
+                                pts = int(valor)
+                                if 0 <= pts <= 75:
+                                    clave = (nombre_equipo, posicion, nombre_jugador)
+                                    if clave not in base_datos_jugadores:
+                                        base_datos_jugadores[clave] = {
+                                            "Equipo": nombre_equipo,
+                                            "Posicion": posicion,
+                                            "Jugador": nombre_jugador,
+                                        }
+                                    base_datos_jugadores[clave][col_nombre] = f"{pts} pts"
+                            except ValueError:
+                                pass
+        except Exception as e:
+            logging.error(f"Error sincronizando titulares: {e}")
+
+    filas_finales = list(base_datos_jugadores.values())
+    if filas_finales:
+        df_nuevo = pd.DataFrame(filas_finales)
+        orden_posiciones = {"PG": 1, "SG": 2, "SF": 3, "PF": 4, "C": 5, "BENCH": 6}
+        if "Posicion" in df_nuevo.columns:
+            df_nuevo["Pos_Rank"] = df_nuevo["Posicion"].map(orden_posiciones).fillna(99)
+            df_nuevo = df_nuevo.sort_values(by=["Equipo", "Pos_Rank"]).drop(columns=["Pos_Rank"])
+        df_nuevo.to_csv(ARCHIVO_TITULARES, index=False, encoding="utf-8-sig")
+
+
+def actualizar_resultados_historicos_desde_espn():
     if not os.path.exists(ARCHIVO_HISTORIAL):
         return
     try:
@@ -274,74 +466,166 @@ def actualizar_resultados_historicos_nfl():
         if "Puntaje_Local_Real" not in df_hist.columns:
             df_hist["Puntaje_Local_Real"] = np.nan
             df_hist["Puntaje_Visita_Real"] = np.nan
-        if "Evaluado" not in df_hist.columns:
             df_hist["Evaluado"] = False
-        else:
-            df_hist["Evaluado"] = df_hist["Evaluado"].astype("boolean").fillna(False).astype(bool)
 
         for idx, row in df_hist.iterrows():
             if bool(row.get("Evaluado", False)) and pd.notna(row.get("Puntaje_Local_Real")):
                 continue
 
             fecha_str = str(row.get("Fecha", ""))
-            local = row.get("home_team", "")
+            local = row.get("Local", "")
+            visitante = row.get("Visitante", "")
             if not fecha_str or not local:
                 continue
 
             fecha_api = fecha_str.replace("-", "")
-            resp = pedido_espn(f"{ESPN_BASE}/scoreboard?dates={fecha_api}")
-            if not resp:
+            url = f"{ESPN_BASE}/scoreboard?dates={fecha_api}"
+            resp = pedido_espn(url, timeout=5, max_retries=3)
+            if resp is None or resp.status_code != 200:
                 continue
 
             for event in resp.json().get("events", []):
                 comps = event.get("competitions", [])
-                if not comps or not comps[0].get("status", {}).get("type", {}).get("completed", False):
+                if not comps:
+                    continue
+                if not comps[0].get("status", {}).get("type", {}).get("completed", False):
                     continue
 
-                loc_name, pts_l, pts_v = "", 0, 0
+                loc_name, vis_name, pts_l, pts_v = "", "", 0, 0
                 for comp in comps[0].get("competitors", []):
                     nombre = comp.get("team", {}).get("name", "")
                     score = int(comp.get("score", 0))
                     if comp.get("homeAway") == "home":
                         loc_name, pts_l = nombre, score
                     else:
-                        pts_v = score
+                        vis_name, pts_v = nombre, score
 
-                if normalizar_texto(local) in normalizar_texto(loc_name):
+                if normalizar_texto(local) in normalizar_texto(loc_name) and normalizar_texto(visitante) in normalizar_texto(vis_name):
                     df_hist.at[idx, "Puntaje_Local_Real"] = pts_l
                     df_hist.at[idx, "Puntaje_Visita_Real"] = pts_v
                     df_hist.at[idx, "Evaluado"] = True
                     break
 
         df_hist.to_csv(ARCHIVO_HISTORIAL, index=False)
-        logging.info("✅ Resultados reales de la NFL actualizados en el historial.")
     except Exception as e:
-        logging.warning(f"Error actualizando resultados históricos: {e}")
+        logging.error(f"Error actualizando resultados históricos: {e}")
 
 
-def aprender_de_errores_nfl():
+def detectar_lesiones_y_calcular_impacto(event_id, nombre_equipo, df_titulares=None):
+    penizacion_total = 0.0
+    alertas_equipo = []
+    jugadores_fuera = set()
+    jugadores_vistos = set()
+
+    url_summary = f"{ESPN_BASE}/summary?event={event_id}"
+    try:
+        resp = pedido_espn(url_summary, timeout=8, max_retries=3)
+        if resp is None or resp.status_code != 200:
+            return penizacion_total, alertas_equipo, jugadores_fuera
+
+        data = resp.json()
+        injuries = data.get("injuries", [])
+        if df_titulares is None:
+            df_titulares = pd.read_csv(ARCHIVO_TITULARES, encoding="utf-8-sig") if os.path.exists(ARCHIVO_TITULARES) else pd.DataFrame()
+
+        cols_fechas = [c for c in df_titulares.columns if c not in ("Equipo", "Posicion", "Jugador")] if not df_titulares.empty else []
+        ultimas_cols = cols_fechas[-6:]
+
+        for team_inj in injuries:
+            team_name = resolver_nombre_equipo(team_inj.get("team", {}).get("displayName", ""))
+            if normalizar_texto(nombre_equipo) in normalizar_texto(team_name) or normalizar_texto(team_name) in normalizar_texto(nombre_equipo):
+                for inj in team_inj.get("injuries", []):
+                    status = inj.get("status", "").upper()
+                    es_out = "OUT" in status or "DOUBTFUL" in status
+                    multiplicador = 0.22 if "OUT" in status else (
+                        0.05 if "QUESTIONABLE" in status or "DAY-TO-DAY" in status or "DOUBTFUL" in status else 0.0
+                    )
+                    if multiplicador == 0.0:
+                        continue
+
+                    jugador = inj.get("athlete", {}).get("displayName", "")
+                    if jugador in jugadores_vistos:
+                        continue
+                    jugadores_vistos.add(jugador)
+                    if es_out:
+                        jugadores_fuera.add(normalizar_texto(jugador))
+
+                    details = inj.get("details", {})
+                    motivo_raw = details.get("detail", details.get("type", "No especificado"))
+                    motivo_texto = traducir_motivo_lesion(motivo_raw)
+                    fecha_retorno = details.get("returnDate", "Por definir")
+
+                    if not df_titulares.empty:
+                        candidatos = df_titulares[
+                            df_titulares["Jugador"].apply(
+                                lambda x: isinstance(x, str) and (
+                                    normalizar_texto(x) in normalizar_texto(jugador) or normalizar_texto(jugador) in normalizar_texto(x)
+                                )
+                            )
+                        ]
+                        if not candidatos.empty:
+                            fila_jug = candidatos.iloc[0]
+                            puntos_lista = []
+                            jugo_reciente = False
+                            for col in cols_fechas:
+                                valor = str(fila_jug.get(col, ""))
+                                if "pts" in valor.lower():
+                                    try:
+                                        pts_v = float(valor.lower().replace("pts", "").strip())
+                                        puntos_lista.append(pts_v)
+                                        if col in ultimas_cols:
+                                            jugo_reciente = True
+                                    except ValueError:
+                                        continue
+
+                            if puntos_lista:
+                                prom = float(np.mean(puntos_lista))
+                                factor_rol = 1.15 if ("PG" in str(fila_jug.get("Posicion", "")).upper() or "SG" in str(fila_jug.get("Posicion", "")).upper()) else 1.0
+                                impacto_neto = (prom * multiplicador * factor_rol) if jugo_reciente else 0.0
+                                penizacion_total += impacto_neto
+                                alertas_equipo.append({
+                                    "jugador": jugador,
+                                    "equipo": nombre_equipo,
+                                    "estatus": status,
+                                    "motivo": motivo_texto,
+                                    "fecha_regreso": fecha_retorno,
+                                    "impacto_simulador": f"-{round(impacto_neto, 1)} pts" if impacto_neto > 0 else "Ya descontada en promedio",
+                                })
+
+        penizacion_total = min(penizacion_total, 8.5)
+
+    except Exception as e:
+        logging.error(f"Error consultando lesiones en ESPN para {nombre_equipo}: {e}")
+    return penizacion_total, alertas_equipo, jugadores_fuera
+
+
+def aprender_de_errores_historicos():
     memoria = {
         "sesgo_equipos": {},
-        "ventaja_local": 1.8,
-        "std_margen": 13.0,
-        "std_total": 10.5,
+        "ventaja_local": 2.3,
+        "std_margen": 12.0,
+        "std_total": 14.0,
+        "ev_minimo": 0.04,
     }
-
     if not os.path.exists(ARCHIVO_HISTORIAL):
         return memoria
 
     try:
         df = pd.read_csv(ARCHIVO_HISTORIAL)
-        eval_df = df[df.get("Puntaje_Local_Real").notna() & df.get("Puntaje_Visita_Real").notna()].copy()
+        if df.empty or "Puntaje_Local_Real" not in df.columns:
+            return memoria
+
+        eval_df = df[df["Puntaje_Local_Real"].notna() & df["Puntaje_Visita_Real"].notna()].copy()
         if len(eval_df) < 5:
             return memoria
 
+        eval_df = eval_df.tail(60)
         errores_total, errores_margen = [], []
         errores_por_equipo = {}
 
-        for _, row in eval_df.tail(60).iterrows():
-            loc = row.get("home_team", "")
-            vis = row.get("away_team", "")
+        for _, row in eval_df.iterrows():
+            loc = resolver_nombre_equipo(str(row.get("Local", "")))
+            vis = resolver_nombre_equipo(str(row.get("Visitante", "")))
             real_l = float(row["Puntaje_Local_Real"])
             real_v = float(row["Puntaje_Visita_Real"])
             real_total = real_l + real_v
@@ -350,727 +634,659 @@ def aprender_de_errores_nfl():
             sim_total = float(row.get("Promedio_Simulado", real_total))
             errores_total.append(real_total - sim_total)
 
-            if "Proy_Local" in row and pd.notna(row["Proy_Local"]):
+            if "Proy_Local" in row and pd.notna(row["Proy_Local"]) and pd.notna(row.get("Proy_Visita")):
                 proy_l = float(row["Proy_Local"])
                 proy_v = float(row["Proy_Visita"])
                 errores_margen.append(real_margen - (proy_l - proy_v))
                 errores_por_equipo.setdefault(loc, []).append(real_l - proy_l)
                 errores_por_equipo.setdefault(vis, []).append(real_v - proy_v)
 
-        if len(errores_total) >= 5:
-            memoria["std_total"] = float(np.clip(np.std(errores_total), 8.5, 14.0))
-        if len(errores_margen) >= 5:
-            memoria["ventaja_local"] = float(np.clip(np.mean(errores_margen), 1.0, 3.0))
-            memoria["std_margen"] = float(np.clip(np.std(errores_margen), 10.5, 15.5))
+        if len(errores_total) >= 8:
+            memoria["std_total"] = float(np.clip(np.std(errores_total), 12.0, 18.0))
+
+        if len(errores_margen) >= 8:
+            memoria["ventaja_local"] = float(np.clip(np.mean(errores_margen), 1.0, 4.0))
+            memoria["std_margen"] = float(np.clip(np.std(errores_margen), 11.0, 16.0))
 
         for eq, errs in errores_por_equipo.items():
-            if len(errs) >= 2:
-                memoria["sesgo_equipos"][eq] = float(np.clip(np.mean(errs) * 0.25, -3.5, 3.5))
+            ultimos = errs[-6:]
+            if len(ultimos) >= 2:
+                memoria["sesgo_equipos"][eq] = float(np.clip(np.mean(ultimos) * 0.25, -4.0, 4.0))
 
         logging.info(
-            f"🧠 Aprendizaje NFL aplicado: Localía={memoria['ventaja_local']:+.1f} | Sesgos={len(memoria['sesgo_equipos'])} equipos."
+            f"🧠 Aprendizaje NBA aplicado ({len(eval_df)} juegos): Localía={memoria['ventaja_local']:+.2f} pts | "
+            f"StdMargen={memoria['std_margen']:.1f} | StdTotal={memoria['std_total']:.1f}"
         )
     except Exception as e:
-        logging.warning(f"Error en módulo de aprendizaje NFL: {e}")
+        logging.warning(f"Error en módulo de aprendizaje: {e}")
 
     return memoria
 
 
-def analizar_contexto_gemini_nfl(partidos, alertas):
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key or not partidos:
-        logging.warning("⚠️ GEMINI_API_KEY vacía o sin partidos para analizar.")
-        return {}
-
-    resumen_juegos = []
-    for p in partidos:
-        tag_elim_l = " [ELIMINADO/DRAFT]" if p.get("eliminado_loc") else ""
-        tag_elim_v = " [ELIMINADO/DRAFT]" if p.get("eliminado_vis") else ""
-        resumen_juegos.append(
-            f"{p['local']} ({p.get('record_loc', 'N/D')}{tag_elim_l}) vs {p['visitante']} ({p.get('record_vis', 'N/D')}{tag_elim_v}) "
-            f"(Spread local: {p['spread_local']:+.1f}, Total: {p['linea']}, Viento: {p['viento_efectivo']} mph, "
-            f"Lluvia: {p.get('lluvia_mm', 0.0)} mm, Nieve: {p.get('nieve_cm', 0.0)} cm, Techado: {p['es_techado']})"
-        )
-    alertas_clave = [a for a in alertas if a.get("posicion") in {"QB", "RB", "WR", "TE"}][:30]
-
-    prompt = (
-        "Eres un analista cuantitativo de la NFL. Para cada partido listado, da un resumen táctico breve (máx 20 palabras) "
-        "considerando clima (viento/lluvia/nieve), lesiones y si algún equipo está eliminado (riesgo de suplentes o Draft 2027), "
-        "y un ajuste ofensivo conservador entre -2.0 y +2.0 puntos si hay factor clave.\n"
-        "Responde SOLO en JSON válido con la estructura:\n"
-        '{"Local vs Visitante": {"ajuste_local": 0.0, "ajuste_visita": 0.0, "resumen": "texto"}}\n'
-        f"Partidos:\n" + "\n".join(resumen_juegos) + "\n"
-        f"Lesiones ofensivas clave: {json.dumps(alertas_clave, ensure_ascii=False)}"
-    )
-
-    modelos = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"]
-    for modelo in modelos:
+def funcion_costo_historico(pesos, df_hist):
+    error_total = 0.0
+    validos = 0
+    for _, row in df_hist.iterrows():
         try:
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={api_key}"
-            resp = requests.post(
-                url,
-                json={"contents": [{"parts": [{"text": prompt}]}]},
-                timeout=25
-            )
-            if resp.status_code == 200:
-                texto = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
-                texto = re.sub(r"^```json\s*|\s*```$", "", texto.strip(), flags=re.IGNORECASE)
-                data = json.loads(texto)
-                logging.info(f"✅ Capa NLP NFL completada usando {modelo}.")
-                return data
+            prom_sim = float(row.get("Promedio_Simulado", 225.5))
+            pred_total = prom_sim * pesos[0] * pesos[2]
+            if pd.notna(row.get("Puntaje_Local_Real")) and pd.notna(row.get("Puntaje_Visita_Real")):
+                total_objetivo = float(row.get("Puntaje_Local_Real", 0.0)) + float(row.get("Puntaje_Visita_Real", 0.0))
             else:
-                logging.warning(f"⏳ {modelo} respondió HTTP {resp.status_code}. Probando siguiente modelo...")
-        except Exception as e:
-            logging.warning(f"Gemini NLP NFL ({modelo}) error: {e}")
-    return {}
-
-
-def generar_picks_jugadores_nfl(
-    equipo_local,
-    equipo_visita,
-    es_techado,
-    viento_mph,
-    lluvia_mm,
-    nieve_cm,
-    alerta_clima,
-    df_jugadores=None,
-    props_patron=None,
-    jugadores_fuera=None,
-    jugadores_duda=None,
-    jugadores_con_linea=None,
-):
-    picks = []
-    if props_patron:
-        picks.append("🔥 <b>Props de Alta Probabilidad vs Casa (Yardas, Acarreos, Recepciones, TD y FG):</b>")
-        for pr in props_patron[:4]:
-            picks.append(f"✅ <b>{pr['texto']}</b> — <i>{pr['detalle']}</i>")
-
-    if df_jugadores is None or df_jugadores.empty:
-        return "<br>".join(picks) if picks else "Sin base de jugadores aún (ejecuta sync_jugadores_nfl.py)."
-
-    fuera_set = jugadores_fuera or set()
-    duda_set = jugadores_duda or set()
-    con_linea_set = jugadores_con_linea or set()
-    mal_clima = (not es_techado) and (alerta_clima or viento_mph >= 15.0 or lluvia_mm >= 1.0 or nieve_cm >= 0.5)
-
-    for eq in [equipo_local, equipo_visita]:
-        df_eq = df_jugadores[df_jugadores["Equipo"].apply(lambda x: normalizar_texto(eq) in normalizar_texto(str(x)))].copy()
-        if df_eq.empty:
-            continue
-
-        df_eq["jug_norm"] = df_eq["Jugador"].apply(normalizar_texto)
-        df_eq = df_eq[~df_eq["jug_norm"].isin(fuera_set)]
-        if df_eq.empty:
-            continue
-
-        # 1) Si hay líneas abiertas en casas de apuestas hoy, priorizar solo jugadores con línea activa
-        if con_linea_set:
-            df_con_linea = df_eq[df_eq["jug_norm"].isin(con_linea_set)]
-            if not df_con_linea.empty:
-                df_eq = df_con_linea
-
-        # 2) Exigir que el jugador haya participado en el último juego disputado de su equipo
-        if "Fecha" in df_eq.columns and df_eq["Fecha"].notna().any():
-            ultima_fecha = df_eq["Fecha"].astype(str).max()
-            activos_ultimo = set(df_eq[df_eq["Fecha"].astype(str) == ultima_fecha]["jug_norm"].unique())
-            if activos_ultimo:
-                df_eq = df_eq[df_eq["jug_norm"].isin(activos_ultimo)]
-        elif "Event_ID" in df_eq.columns and df_eq["Event_ID"].notna().any():
-            ultimo_evento = df_eq["Event_ID"].iloc[-1]
-            activos_ultimo = set(df_eq[df_eq["Event_ID"] == ultimo_evento]["jug_norm"].unique())
-            if activos_ultimo:
-                df_eq = df_eq[df_eq["jug_norm"].isin(activos_ultimo)]
-
-        if df_eq.empty:
-            continue
-
-        qbs_equipo = set(df_eq[df_eq["Categoria"] == "passing"]["jug_norm"].unique())
-
-        df_rush = df_eq[(df_eq["Categoria"] == "rushing") & (~df_eq["jug_norm"].isin(qbs_equipo))]
-        rb_info = None
-        if not df_rush.empty:
-            grp_rb = df_rush.groupby("Jugador").agg(yds=("Yardas", "mean"), td=("TD", "mean"), car=("Acarreos", "mean")).sort_values("yds", ascending=False)
-            if not grp_rb.empty and grp_rb.iloc[0]["yds"] >= 25:
-                rb_nom = grp_rb.index[0]
-                rb_row = grp_rb.iloc[0]
-                tag_q = " ⚠️ <i>(Cuestionable)</i>" if normalizar_texto(rb_nom) in duda_set else ""
-                rb_info = f"🏃 <b>{eq} (RB1): {rb_nom}</b>{tag_q} — Prom. {rb_row['yds']:.0f} yds tierra | {rb_row['car']:.1f} acarreos | {rb_row['td']:.2f} TD/j"
-
-        df_pass = df_eq[df_eq["Categoria"] == "passing"]
-        qb_info = None
-        if not df_pass.empty:
-            grp_qb = df_pass.groupby("Jugador").agg(yds=("Yardas", "mean"), td=("TD", "mean")).sort_values("yds", ascending=False)
-            if not grp_qb.empty and grp_qb.iloc[0]["yds"] >= 140:
-                qb_nom = grp_qb.index[0]
-                qb_row = grp_qb.iloc[0]
-                tag_q = " ⚠️ <i>(Cuestionable)</i>" if normalizar_texto(qb_nom) in duda_set else ""
-                qb_info = f"🎯 <b>{eq} (QB1): {qb_nom}</b>{tag_q} — Prom. {qb_row['yds']:.0f} yds pase | {qb_row['td']:.2f} TD/j"
-
-        df_rec = df_eq[df_eq["Categoria"] == "receiving"]
-        wr_info = None
-        if not df_rec.empty:
-            grp_wr = df_rec.groupby("Jugador").agg(tgts=("Targets", "mean"), rec=("Recepciones", "mean"), yds=("Yardas", "mean"), td=("TD", "mean")).sort_values(["tgts", "yds"], ascending=False)
-            if not grp_wr.empty and grp_wr.iloc[0]["tgts"] >= 4:
-                wr_nom = grp_wr.index[0]
-                wr_row = grp_wr.iloc[0]
-                tag_q = " ⚠️ <i>(Cuestionable)</i>" if normalizar_texto(wr_nom) in duda_set else ""
-                wr_info = f"🙌 <b>{eq} (Obj. #1): {wr_nom}</b>{tag_q} — {wr_row['rec']:.1f} rec / {wr_row['tgts']:.1f} tgts | {wr_row['yds']:.0f} yds | {wr_row['td']:.2f} TD/j"
-
-        k_info = None
-        if "FG_Anotados" in df_eq.columns:
-            df_k = df_eq[df_eq["Categoria"] == "kicking"]
-            if not df_k.empty:
-                grp_k = df_k.groupby("Jugador").agg(fg=("FG_Anotados", "mean"), fga=("FG_Intentados", "mean")).sort_values("fga", ascending=False)
-                if not grp_k.empty and grp_k.iloc[0]["fga"] >= 1.5:
-                    k_nom = grp_k.index[0]
-                    k_row = grp_k.iloc[0]
-                    k_info = f"👟 <b>{eq} (K): {k_nom}</b> — Prom. {k_row['fg']:.1f} FG anotados / {k_row['fga']:.1f} intentos"
-
-        if mal_clima:
-            if rb_info:
-                picks.append(rb_info + " <i>[Prioridad por mal clima]</i>")
-        else:
-            for item in (qb_info, wr_info, rb_info, k_info):
-                if item:
-                    picks.append(item)
-
-    if mal_clima:
-        det_clima = []
-        if viento_mph >= 15.0:
-            det_clima.append(f"Viento {viento_mph:.0f} mph")
-        if lluvia_mm >= 1.0:
-            det_clima.append(f"Lluvia {lluvia_mm:.1f} mm")
-        if nieve_cm >= 0.5:
-            det_clima.append(f"Nieve {nieve_cm:.1f} cm")
-        picks.insert(0, f"🌧️ <b>Estrategia Climática ({' / '.join(det_clima)}):</b> Se prioriza <b>ataque terrestre (RB)</b> y <b>Under en yardas de pase</b>.")
-
-    return "<br>".join(picks) if picks else "Sin promedios suficientes de jugadores activos para este encuentro."
-
-
-def proyectar_gauss_legendre_nfl(off_loc, def_loc, off_vis, def_vis, memoria, local, visitante):
-    media_liga = 22.0
-    off_l = (0.75 * off_loc + 0.25 * media_liga) + memoria["sesgo_equipos"].get(local, 0.0)
-    def_l = 0.75 * def_loc + 0.25 * media_liga
-    off_v = (0.75 * off_vis + 0.25 * media_liga) + memoria["sesgo_equipos"].get(visitante, 0.0)
-    def_v = 0.75 * def_vis + 0.25 * media_liga
-
-    proy_loc = (off_l + def_v) / 2.0
-    proy_vis = (off_v + def_l) / 2.0
-
-    return float(np.clip(proy_loc, 10.0, 38.0)), float(np.clip(proy_vis, 10.0, 38.0))
-
-
-def obtener_clima_open_meteo(local_team, event_date_iso):
-    coords = COORDENADAS_ESTADIOS_NFL.get(local_team)
-    if not coords or not event_date_iso:
-        return None
-
-    lat, lon = coords
-    try:
-        dt_utc = datetime.fromisoformat(str(event_date_iso).replace("Z", "+00:00"))
-        fecha_dia = dt_utc.strftime("%Y-%m-%d")
-        hora_objetivo = dt_utc.strftime("%Y-%m-%dT%H:00")
-
-        url = (
-            f"https://api.open-meteo.com/v1/forecast"
-            f"?latitude={lat}&longitude={lon}"
-            f"&hourly=wind_speed_10m,wind_gusts_10m,precipitation,snowfall"
-            f"&wind_speed_unit=mph&timezone=UTC"
-            f"&start_date={fecha_dia}&end_date={fecha_dia}"
-        )
-        resp = requests.get(url, timeout=8)
-        if resp.status_code != 200:
-            return None
-
-        hourly = resp.json().get("hourly", {})
-        tiempos = hourly.get("time", [])
-        vientos = hourly.get("wind_speed_10m", [])
-        rachas = hourly.get("wind_gusts_10m", [])
-        lluvias = hourly.get("precipitation", [])
-        nieves = hourly.get("snowfall", [])
-
-        if hora_objetivo in tiempos:
-            idx = tiempos.index(hora_objetivo)
-            v_sostenido = float(vientos[idx]) if idx < len(vientos) and vientos[idx] is not None else 0.0
-            v_racha = float(rachas[idx]) if idx < len(rachas) and rachas[idx] is not None else 0.0
-            lluvia_mm = float(lluvias[idx]) if idx < len(lluvias) and lluvias[idx] is not None else 0.0
-            nieve_cm = float(nieves[idx]) if idx < len(nieves) and nieves[idx] is not None else 0.0
-            return {
-                "viento_mph": round(max(v_sostenido, v_racha * 0.75), 1),
-                "lluvia_mm": round(lluvia_mm, 1),
-                "nieve_cm": round(nieve_cm, 1),
-            }
-    except Exception as e:
-        logging.warning(f"Open-Meteo no disponible para {local_team}: {e}")
-    return None
-
-
-def extraer_clima_y_estadio_nfl(event, comp_data, summary_json, local_team):
-    venue_comp = comp_data.get("venue", {}) or {}
-    game_info = summary_json.get("gameInfo", {}) if isinstance(summary_json, dict) else {}
-    venue_sum = game_info.get("venue", {}) or {}
-
-    weather_ev = event.get("weather", {}) or {}
-    weather_sum = game_info.get("weather", {}) or {}
-    desc_clima = f"{weather_ev.get('displayValue', '')} {weather_sum.get('displayValue', '')}".lower()
-
-    es_techado = bool(
-        venue_comp.get("indoor", False)
-        or venue_sum.get("indoor", False)
-        or "indoor" in desc_clima
-        or "dome" in desc_clima
-        or local_team in ESTADIOS_TECHADOS
-    )
-
-    if es_techado:
-        return True, 0.0, 0.0, 0.0
-
-    clima_om = obtener_clima_open_meteo(local_team, event.get("date"))
-    if clima_om is not None:
-        return False, clima_om["viento_mph"], clima_om["lluvia_mm"], clima_om["nieve_cm"]
-
-    viento_mph = 0.0
-    for fuente in (weather_sum, weather_ev):
-        for clave in ("gust", "wind"):
-            val = fuente.get(clave)
-            if val is not None:
-                try:
-                    viento_mph = max(viento_mph, float(val))
-                except (TypeError, ValueError):
-                    pass
-
-    if viento_mph == 0.0:
-        wind_match = re.search(r"(\d+(?:\.\d+)?)\s*mph", desc_clima)
-        if wind_match:
-            viento_mph = float(wind_match.group(1))
-
-    lluvia_mm = 2.0 if any(k in desc_clima for k in ("rain", "shower", "storm")) else 0.0
-    nieve_cm = 1.5 if any(k in desc_clima for k in ("snow", "flurr", "blizzard")) else 0.0
-
-    return False, round(viento_mph, 1), lluvia_mm, nieve_cm
-
-
-def detectar_lesiones_nfl(summary_json, equipo):
-    qb_out = False
-    bajas_skill = 0
-    jugadores_fuera = set()
-    jugadores_duda = set()
-    alertas = []
-    vistos = set()
-
-    if isinstance(summary_json, dict):
-        for team_inj in summary_json.get("injuries", []):
-            team_name = team_inj.get("team", {}).get("displayName", "")
-            if normalizar_texto(equipo) not in normalizar_texto(team_name):
                 continue
-
-            for inj in team_inj.get("injuries", []):
-                status_raw = str(inj.get("status", "")).upper().strip()
-                es_fuera = any(k in status_raw for k in ("OUT", "DOUBTFUL", "INJURED RESERVE", "IR"))
-                es_duda = "QUESTIONABLE" in status_raw
-                if not (es_fuera or es_duda):
-                    continue
-
-                athlete = inj.get("athlete", {}) or {}
-                jugador = str(athlete.get("displayName", "")).strip()
-                if not jugador:
-                    continue
-                jug_norm = normalizar_texto(jugador)
-                if jug_norm in vistos:
-                    continue
-                vistos.add(jug_norm)
-
-                posicion = str(athlete.get("position", {}).get("abbreviation", "N/A")).upper()
-                details = inj.get("details", {}) or {}
-                motivo_raw = details.get("detail") or details.get("type") or inj.get("shortComment") or "No especificado"
-                motivo = traducir_motivo_lesion(str(motivo_raw))
-
-                if es_fuera:
-                    jugadores_fuera.add(jug_norm)
-                    if posicion == "QB":
-                        qb_out = True
-                        impacto = "CRÍTICO (-18% Ofensiva)"
-                    elif posicion in {"RB", "WR", "TE"}:
-                        bajas_skill += 1
-                        impacto = "ALTO (-4% Ofensiva)"
-                    else:
-                        impacto = "Baja confirmada"
-                else:
-                    jugadores_duda.add(jug_norm)
-                    impacto = "En duda (monitorear)"
-
-                alertas.append({
-                    "jugador": jugador,
-                    "equipo": equipo,
-                    "posicion": posicion,
-                    "estatus": status_raw,
-                    "motivo": motivo,
-                    "impacto_simulador": impacto,
-                })
-
-    return qb_out, bajas_skill, jugadores_fuera, jugadores_duda, alertas
+            error_total += (pred_total - total_objetivo) ** 2
+            validos += 1
+        except Exception:
+            continue
+    return error_total / max(validos, 1)
 
 
-def obtener_cartelera_nfl(stats_reales, dias_adelante=4):
+def optimizar_pesos_modelo():
+    if not os.path.exists(ARCHIVO_HISTORIAL):
+        return [1.0, 1.0, 1.0]
+    try:
+        df_hist = pd.read_csv(ARCHIVO_HISTORIAL)
+        eval_df = df_hist[df_hist["Puntaje_Local_Real"].notna()].tail(40) if "Puntaje_Local_Real" in df_hist.columns else pd.DataFrame()
+        if len(eval_df) < 10:
+            return [1.0, 1.0, 1.0]
+        resultado = minimize(
+            funcion_costo_historico,
+            [1.0, 1.0, 1.0],
+            args=(eval_df,),
+            method="SLSQP",
+            bounds=[(0.96, 1.04), (0.96, 1.04), (0.97, 1.03)],
+        )
+        if resultado.success:
+            return resultado.x
+    except Exception:
+        pass
+    return [1.0, 1.0, 1.0]
+
+
+def obtener_equipos_jugaron_fecha(fecha_dt):
+    jugaron = set()
+    url = f"{ESPN_BASE}/scoreboard?dates={fecha_dt.strftime('%Y%m%d')}"
+    resp = pedido_espn(url, timeout=8, max_retries=2)
+    if resp and resp.status_code == 200:
+        for ev in resp.json().get("events", []):
+            for comp in ev.get("competitions", [{}])[0].get("competitors", []):
+                eq = resolver_nombre_equipo(comp.get("team", {}).get("name", ""))
+                if eq:
+                    jugaron.add(eq)
+    return jugaron
+
+
+def obtener_cartelera_y_boxscore_avanzado(memoria_aprendizaje, df_titulares=None, dias_adelante=2):
     partidos = []
-    hoy_dt = datetime.now(timezone(timedelta(hours=-6))).date()
+    tz_mexico = timezone(timedelta(hours=-6))
+    hoy_dt = datetime.now(tz_mexico).date()
+
+    ventanas_richardson, media_liga = obtener_ventanas_richardson_espn(TIERS_BASE_EQUIPOS, dias_atras=22)
+    sesgos_eq = memoria_aprendizaje.get("sesgo_equipos", {})
+
+    mapa_odds = obtener_lineas_principales("basketball_nba")
+
     todas_las_alertas = []
-
-    mapa_odds = obtener_lineas_principales("americanfootball_nfl")
-
     for offset in range(dias_adelante):
         fecha_obj = hoy_dt + timedelta(days=offset)
-        resp = pedido_espn(f"{ESPN_BASE}/scoreboard?dates={fecha_obj.strftime('%Y%m%d')}")
-        if not resp:
-            continue
+        fecha_str_iso = fecha_obj.strftime("%Y-%m-%d")
+        fecha_api = fecha_obj.strftime("%Y%m%d")
 
-        for event in resp.json().get("events", []):
-            event_id = event.get("id")
-            comp_data = event.get("competitions", [{}])[0]
+        equipos_b2b = obtener_equipos_jugaron_fecha(fecha_obj - timedelta(days=1))
+        equipos_juegan_manana = obtener_equipos_jugaron_fecha(fecha_obj + timedelta(days=1))
+        url = f"{ESPN_BASE}/scoreboard?dates={fecha_api}"
 
-            local_team, visitante_team = None, None
-            for comp in comp_data.get("competitors", []):
-                nombre = comp.get("team", {}).get("name", "")
-                if comp.get("homeAway") == "home":
-                    local_team = nombre
-                else:
-                    visitante_team = nombre
-
-            if not local_team or not visitante_team:
+        try:
+            response = pedido_espn(url, timeout=10, max_retries=3)
+            if response is None or response.status_code != 200:
                 continue
 
-            sum_resp = pedido_espn(f"{ESPN_BASE}/summary?event={event_id}")
-            summary_json = sum_resp.json() if sum_resp else {}
+            for event in response.json().get("events", []):
+                event_id = event.get("id")
+                competitions = event.get("competitions", [])
+                if not competitions:
+                    continue
+                comp_data = competitions[0]
+                local_team, visitante_team = None, None
+                for comp in comp_data.get("competitors", []):
+                    nombre_equipo = resolver_nombre_equipo(comp.get("team", {}).get("name", ""))
+                    if comp.get("homeAway") == "home":
+                        local_team = nombre_equipo
+                    else:
+                        visitante_team = nombre_equipo
 
-            es_techado, viento_mph, lluvia_mm, nieve_cm = extraer_clima_y_estadio_nfl(event, comp_data, summary_json, local_team)
-            qb_out_loc, skill_loc, fuera_loc, duda_loc, al_loc = detectar_lesiones_nfl(summary_json, local_team)
-            qb_out_vis, skill_vis, fuera_vis, duda_vis, al_vis = detectar_lesiones_nfl(summary_json, visitante_team)
-            todas_las_alertas.extend(al_loc + al_vis)
+                if not local_team or not visitante_team:
+                    continue
 
-            ajustes = evaluar_factores_contextuales_nfl(
-                local_team, visitante_team,
-                es_techado=es_techado, viento_mph=viento_mph,
-                qb_out_local=qb_out_loc, qb_out_visita=qb_out_vis
-            )
+                r_loc = ventanas_richardson.get(local_team, {"off_R": TIERS_BASE_EQUIPOS.get(local_team, 113.0), "def_R": 113.0, "adaptabilidad": 10.0})
+                r_vis = ventanas_richardson.get(visitante_team, {"off_R": TIERS_BASE_EQUIPOS.get(visitante_team, 113.0), "def_R": 113.0, "adaptabilidad": 10.0})
 
-            alerta_precip = (not es_techado) and (lluvia_mm >= 1.0 or nieve_cm >= 0.5)
-            factor_precip = 0.94 if (not es_techado and nieve_cm >= 0.5) else (0.96 if (not es_techado and lluvia_mm >= 1.5) else 1.0)
+                pen_loc, alert_loc, fuera_loc = detectar_lesiones_y_calcular_impacto(event_id, local_team, df_titulares=df_titulares)
+                pen_vis, alert_vis, fuera_vis = detectar_lesiones_y_calcular_impacto(event_id, visitante_team, df_titulares=df_titulares)
+                todas_las_alertas.extend(alert_loc + alert_vis)
 
-            mult_skill_loc = max(0.92, 1.0 - (0.04 * min(skill_loc, 2)))
-            mult_skill_vis = max(0.92, 1.0 - (0.04 * min(skill_vis, 2)))
+                fatiga_loc = 1.0 if local_team in equipos_b2b else 0.0
+                fatiga_vis = 1.5 if visitante_team in equipos_b2b else 0.0
+                ajuste_aprendido_loc = sesgos_eq.get(local_team, 0.0)
+                ajuste_aprendido_vis = sesgos_eq.get(visitante_team, 0.0)
 
-            base_loc = stats_reales.get(local_team, {"off": TIERS_BASE_EQUIPOS.get(local_team, 22.0), "def": 22.0, "record": "N/D", "eliminado": False})
-            base_vis = stats_reales.get(visitante_team, {"off": TIERS_BASE_EQUIPOS.get(visitante_team, 22.0), "def": 22.0, "record": "N/D", "eliminado": False})
+                off_loc_ajustada = max(95.0, r_loc["off_R"] - pen_loc - fatiga_loc + ajuste_aprendido_loc)
+                off_vis_ajustada = max(95.0, r_vis["off_R"] - pen_vis - fatiga_vis + ajuste_aprendido_vis)
 
-            off_loc = base_loc["off"] * ajustes["factor_local"] * mult_skill_loc * factor_precip
-            off_vis = base_vis["off"] * ajustes["factor_visita"] * mult_skill_vis * factor_precip
+                stats_loc = {
+                    "PTS_OFENSIVA": off_loc_ajustada,
+                    "DEF_PROPIA": r_loc["def_R"],
+                    "DEF_R_RIVAL": r_vis["def_R"],
+                    "MEDIA_LIGA": media_liga,
+                    "ADAPTABILIDAD": r_loc.get("adaptabilidad", 10.0),
+                    "RITMO": 1.0,
+                    "FACTOR_FORMA": 1.0,
+                }
+                stats_vis = {
+                    "PTS_OFENSIVA": off_vis_ajustada,
+                    "DEF_PROPIA": r_vis["def_R"],
+                    "DEF_R_RIVAL": r_loc["def_R"],
+                    "MEDIA_LIGA": media_liga,
+                    "ADAPTABILIDAD": r_vis.get("adaptabilidad", 10.0),
+                    "RITMO": 1.0,
+                    "FACTOR_FORMA": 1.0,
+                }
 
-            notas_extra = [ajustes["nota_analitica"]] if ajustes.get("nota_analitica") else []
-            if not es_techado and lluvia_mm >= 1.0:
-                notas_extra.append(f"🌧️ Lluvia detectada ({lluvia_mm:.1f} mm/h); reduce eficiencia aérea.")
-            if not es_techado and nieve_cm >= 0.5:
-                notas_extra.append(f"❄️ Nieve detectada ({nieve_cm:.1f} cm/h); impacto alto en pases.")
-            if base_loc.get("eliminado") and base_vis.get("eliminado"):
-                notas_extra.append("⚠️ Ambos equipos eliminados (riesgo Draft 2027 / rotación de suplentes).")
-            elif base_loc.get("eliminado"):
-                notas_extra.append(f"⚠️ {local_team} ({base_loc.get('record')}) eliminado; posible enfoque Draft 2027.")
-            elif base_vis.get("eliminado"):
-                notas_extra.append(f"⚠️ {visitante_team} ({base_vis.get('record')}) eliminado; posible enfoque Draft 2027.")
+                linea_apuesta = None
+                spread_local = 0.0
+                tiene_spread_real = False
+                momio_ml_local = None
+                momio_ml_visita = None
+                momio_spread_local = 1.90
+                momio_spread_visita = 1.90
+                over_odds, under_odds = 1.90, 1.90
+                tiene_odds_reales = False
+                odds_event_id = ""
+                bookmaker = "ESPN"
 
-            linea_apuesta, spread_local, tiene_odds = 44.5, 0.0, False
-            ml_local, ml_visita = 1.90, 1.90
-            spread_loc_odds, spread_vis_odds = 1.90, 1.90
-            over_odds, under_odds = 1.90, 1.90
-            odds_event_id = ""
-            bookmaker = "ESPN"
+                odds_casa = buscar_linea_partido(mapa_odds, local_team, visitante_team)
+                if odds_casa:
+                    odds_event_id = odds_casa.get("odds_event_id", "")
+                    bookmaker = odds_casa.get("bookmaker", "Casa")
+                    if odds_casa.get("total_line"):
+                        linea_apuesta = float(odds_casa["total_line"])
+                        tiene_odds_reales = True
+                    if odds_casa.get("spread_home") is not None:
+                        spread_local = float(odds_casa["spread_home"])
+                        tiene_spread_real = True
+                    if odds_casa.get("ml_home"):
+                        momio_ml_local = float(odds_casa["ml_home"])
+                    if odds_casa.get("ml_away"):
+                        momio_ml_visita = float(odds_casa["ml_away"])
+                    momio_spread_local = float(odds_casa.get("spread_home_odds", 1.90))
+                    momio_spread_visita = float(odds_casa.get("spread_away_odds", 1.90))
+                    over_odds = float(odds_casa.get("over_odds", 1.90))
+                    under_odds = float(odds_casa.get("under_odds", 1.90))
+                else:
+                    odds_info = comp_data.get("odds", [])
+                    if odds_info:
+                        o0 = odds_info[0]
+                        if o0.get("overUnder") is not None:
+                            try:
+                                val_ou = float(o0.get("overUnder"))
+                                if 200.0 <= val_ou <= 265.0:
+                                    linea_apuesta = val_ou
+                                    tiene_odds_reales = True
+                            except Exception:
+                                pass
 
-            odds_casa = buscar_linea_partido(mapa_odds, local_team, visitante_team)
-            if odds_casa:
-                odds_event_id = odds_casa.get("odds_event_id", "")
-                bookmaker = odds_casa.get("bookmaker", "Casa")
-                if odds_casa.get("total_line"):
-                    linea_apuesta = float(odds_casa["total_line"])
-                    tiene_odds = True
-                if odds_casa.get("spread_home") is not None:
-                    spread_local = float(odds_casa["spread_home"])
-                    tiene_odds = True
-                if odds_casa.get("ml_home"):
-                    ml_local = float(odds_casa["ml_home"])
-                if odds_casa.get("ml_away"):
-                    ml_visita = float(odds_casa["ml_away"])
-                spread_loc_odds = float(odds_casa.get("spread_home_odds", 1.90))
-                spread_vis_odds = float(odds_casa.get("spread_away_odds", 1.90))
-                over_odds = float(odds_casa.get("over_odds", 1.90))
-                under_odds = float(odds_casa.get("under_odds", 1.90))
-            elif comp_data.get("odds"):
-                o0 = comp_data.get("odds")[0]
-                if o0.get("overUnder"):
-                    linea_apuesta = float(o0.get("overUnder"))
-                    tiene_odds = True
-                if o0.get("spread"):
-                    spread_local = float(o0.get("spread"))
-                    if o0.get("homeTeamOdds", {}).get("favorite") and spread_local > 0:
-                        spread_local = -spread_local
-                ml_local = americano_a_decimal(o0.get("homeTeamOdds", {}).get("moneyLine"), 1.90)
-                ml_visita = americano_a_decimal(o0.get("awayTeamOdds", {}).get("moneyLine"), 1.90)
+                        if o0.get("spread") is not None:
+                            try:
+                                val_sp = float(o0.get("spread"))
+                                if val_sp != 0.0:
+                                    spread_local = val_sp
+                                    tiene_spread_real = True
+                                    home_fav = o0.get("homeTeamOdds", {}).get("favorite")
+                                    away_fav = o0.get("awayTeamOdds", {}).get("favorite")
+                                    if home_fav is True and spread_local > 0:
+                                        spread_local = -spread_local
+                                    elif away_fav is True and spread_local < 0:
+                                        spread_local = abs(spread_local)
+                            except Exception:
+                                pass
 
-            partidos.append({
-                "fecha": fecha_obj.strftime("%Y-%m-%d"),
-                "local": local_team,
-                "visitante": visitante_team,
-                "record_loc": base_loc.get("record", "N/D"),
-                "record_vis": base_vis.get("record", "N/D"),
-                "eliminado_loc": base_loc.get("eliminado", False),
-                "eliminado_vis": base_vis.get("eliminado", False),
-                "off_loc": off_loc,
-                "def_loc": base_loc["def"],
-                "off_vis": off_vis,
-                "def_vis": base_vis["def"],
-                "linea": linea_apuesta,
-                "spread_local": spread_local,
-                "ml_local": ml_local,
-                "ml_visita": ml_visita,
-                "spread_loc_odds": spread_loc_odds,
-                "spread_vis_odds": spread_vis_odds,
-                "over_odds": over_odds,
-                "under_odds": under_odds,
-                "odds_event_id": odds_event_id,
-                "bookmaker": bookmaker,
-                "es_techado": es_techado,
-                "viento_efectivo": viento_mph,
-                "lluvia_mm": lluvia_mm,
-                "nieve_cm": nieve_cm,
-                "home_qb_out": 1 if qb_out_loc else 0,
-                "away_qb_out": 1 if qb_out_vis else 0,
-                "jugadores_fuera": fuera_loc | fuera_vis,
-                "jugadores_duda": duda_loc | duda_vis,
-                "tiene_odds": tiene_odds,
-                "nota_contexto": " | ".join(notas_extra),
-                "alerta_clima": bool(ajustes["clima_extremo"] or alerta_precip),
-            })
+                        home_odds = o0.get("homeTeamOdds", {})
+                        away_odds = o0.get("awayTeamOdds", {})
+                        if home_odds.get("moneyLine") is not None:
+                            momio_ml_local = americano_a_decimal(home_odds.get("moneyLine"), 1.85)
+                        elif tiene_spread_real:
+                            momio_ml_local = estimar_momios_desde_spread(spread_local)
 
-    nlp_data = analizar_contexto_gemini_nfl(partidos, todas_las_alertas)
+                        if away_odds.get("moneyLine") is not None:
+                            momio_ml_visita = americano_a_decimal(away_odds.get("moneyLine"), 1.95)
+                        elif tiene_spread_real:
+                            momio_ml_visita = estimar_momios_desde_spread(-spread_local)
+
+                        momio_spread_local = americano_a_decimal(home_odds.get("spreadOdds", home_odds.get("price", -110)), 1.90)
+                        momio_spread_visita = americano_a_decimal(away_odds.get("spreadOdds", away_odds.get("price", -110)), 1.90)
+
+                if linea_apuesta is None:
+                    linea_apuesta = round(max(210.0, min(245.0, (off_loc_ajustada + off_vis_ajustada + r_loc["def_R"] + r_vis["def_R"]) / 2.0)), 1)
+
+                partidos.append({
+                    "fecha": fecha_str_iso,
+                    "event_id": event_id,
+                    "odds_event_id": odds_event_id,
+                    "bookmaker": bookmaker,
+                    "local": local_team,
+                    "visitante": visitante_team,
+                    "stats_loc": stats_loc,
+                    "stats_vis": stats_vis,
+                    "linea": linea_apuesta,
+                    "tiene_odds_reales": tiene_odds_reales,
+                    "tiene_spread_real": tiene_spread_real,
+                    "spread_local": spread_local,
+                    "momio_ml_local": momio_ml_local,
+                    "momio_ml_visita": momio_ml_visita,
+                    "momio_spread_local": momio_spread_local,
+                    "momio_spread_visita": momio_spread_visita,
+                    "over_odds": over_odds,
+                    "under_odds": under_odds,
+                    "jugadores_fuera": fuera_loc | fuera_vis,
+                    "equipos_b2b": equipos_b2b,
+                    "equipos_juegan_manana": equipos_juegan_manana,
+                })
+        except Exception as e:
+            logging.error(f"Error procesando cartelera ({fecha_str_iso}): {e}")
+
+    contexto_nlp = analizar_contexto_nlp_jornada(partidos, todas_las_alertas)
     for p in partidos:
         llave = f"{p['local']} vs {p['visitante']}"
-        info = nlp_data.get(llave, {})
-        adj_l = float(np.clip(float(info.get("ajuste_local", 0.0)), -2.0, 2.0))
-        adj_v = float(np.clip(float(info.get("ajuste_visita", 0.0)), -2.0, 2.0))
-        p["off_loc"] = max(10.0, p["off_loc"] + adj_l)
-        p["off_vis"] = max(10.0, p["off_vis"] + adj_v)
-        p["nlp_resumen"] = info.get("resumen", "")
+        info_nlp = contexto_nlp.get(llave, {})
+        adj_l = float(np.clip(float(info_nlp.get("ajuste_local", 0.0)), -2.0, 2.0))
+        adj_v = float(np.clip(float(info_nlp.get("ajuste_visita", 0.0)), -2.0, 2.0))
+        p["stats_loc"]["PTS_OFENSIVA"] = max(92.0, p["stats_loc"]["PTS_OFENSIVA"] + adj_l)
+        p["stats_vis"]["PTS_OFENSIVA"] = max(92.0, p["stats_vis"]["PTS_OFENSIVA"] + adj_v)
+        p["nlp_resumen"] = info_nlp.get("resumen_tactico", "")
 
+    ahora = datetime.now(tz_mexico)
+    datos_json = {
+        "fecha": ahora.strftime("%Y-%m-%d"),
+        "ultima_actualizacion": ahora.strftime("%H:%M UTC-6"),
+        "mensaje_general": "🏥 Reporte médico y contexto NLP procesados (Hoy + Mañana).",
+        "alertas_criticas": todas_las_alertas,
+        "contexto_nlp": contexto_nlp,
+    }
     with open(ARCHIVO_LESIONES, "w", encoding="utf-8") as f:
-        json.dump(
-            {
-                "ultima_actualizacion": datetime.now(timezone(timedelta(hours=-6))).strftime("%Y-%m-%d %H:%M UTC-6"),
-                "mensaje_general": "🏥 Reporte médico NFL actualizado.",
-                "alertas_criticas": todas_las_alertas,
-            },
-            f,
-            ensure_ascii=False,
-            indent=4,
-        )
+        json.dump(datos_json, f, ensure_ascii=False, indent=4)
+
     return partidos
 
 
-def seleccionar_mejor_pick_nfl(p, margen_proy, prom_simulado, memoria, props_patron):
-    std_m = memoria["std_margen"]
-    std_t = memoria["std_total"]
-    candidatos = []
+def evaluar_oportunidades_financieras(
+    local,
+    visitante,
+    margen_proyectado,
+    promedio_simulado,
+    linea_apuesta,
+    tiene_odds_reales,
+    spread_local,
+    momio_ml_local,
+    momio_ml_visita,
+    momio_spread_local,
+    momio_spread_visita,
+    memoria_aprendizaje,
+    estilo_dominante="Equilibrado",
+    tiene_spread_real=False,
+    over_odds=1.90,
+    under_odds=1.90,
+    props_patron=None,
+):
+    std_margen = memoria_aprendizaje.get("std_margen", 12.0)
+    std_total = memoria_aprendizaje.get("std_total", 14.0)
 
-    for pr in props_patron[:4]:
-        if pr.get("prob", 0) >= 0.70:
-            candidatos.append(pr)
+    if not tiene_spread_real or spread_local == 0.0:
+        spread_local = -round(margen_proyectado * 2.0) / 2.0
+        if spread_local == 0.0:
+            spread_local = -1.5 if margen_proyectado >= 0 else 1.5
 
-    if p["alerta_clima"] and p["tiene_odds"]:
-        prob_u = float(norm.cdf((p["linea"] - prom_simulado + 2.5) / std_t))
-        if prob_u >= 0.72:
-            clima_txt = f"Viento {p['viento_efectivo']} mph"
-            if p.get("lluvia_mm", 0.0) >= 1.0:
-                clima_txt += f" · Lluvia {p['lluvia_mm']} mm"
-            if p.get("nieve_cm", 0.0) >= 0.5:
-                clima_txt += f" · Nieve {p['nieve_cm']} cm"
-            candidatos.append({
-                "tipo": "Totales Clima (Under)",
-                "texto": f"Bajas (Under) {p['linea']} @ {p['under_odds']:.2f}",
-                "detalle": f"{clima_txt} · Proy {prom_simulado:.1f} · Prob {prob_u*100:.1f}%",
-                "prob": prob_u,
-                "ev": (prob_u * p["under_odds"]) - 1.0,
-                "momio": p["under_odds"],
-                "score": (prob_u * 100) + 5.0,
+    if momio_ml_local is None:
+        momio_ml_local = estimar_momios_desde_spread(spread_local)
+    if momio_ml_visita is None:
+        momio_ml_visita = estimar_momios_desde_spread(-spread_local)
+
+    if spread_local < 0:
+        fav_casa, dog_casa = local, visitante
+        spread_fav = spread_local
+        momio_fav_ml = momio_ml_local
+    else:
+        fav_casa, dog_casa = visitante, local
+        spread_fav = -spread_local
+        momio_fav_ml = momio_ml_visita
+
+    candidatos_lado = []
+    margen_fav_casa = margen_proyectado if fav_casa == local else -margen_proyectado
+    prob_ml_fav = float(norm.cdf(margen_fav_casa / std_margen))
+    ev_ml_fav = (prob_ml_fav * momio_fav_ml) - 1.0
+
+    # Solo es trampa si Modelo y Vegas apuntan a ganadores distintos con spread fuerte
+    trampa_vegas = tiene_spread_real and (margen_fav_casa < -1.5) and (abs(spread_fav) >= 4.5)
+
+    # 1. MONEYLINE SEGURO (Sin piso de momio ni EV: prioriza consenso Modelo + Vegas)
+    if not trampa_vegas and margen_fav_casa >= 4.5:
+        consenso_vegas = tiene_spread_real and abs(spread_fav) >= 4.0
+        prob_min_ml = 0.68 if consenso_vegas else 0.74
+        if 1.04 <= momio_fav_ml <= 1.75 and prob_ml_fav >= prob_min_ml:
+            candidatos_lado.append({
+                "tipo": "Moneyline Seguro",
+                "texto": f"{fav_casa} a Ganar (ML) @ {momio_fav_ml:.2f}",
+                "detalle": f"Consenso Modelo/Vegas · Prob. {prob_ml_fav*100:.1f}% (Proy +{margen_fav_casa:.1f} pts)",
+                "prob": prob_ml_fav,
+                "ev": ev_ml_fav,
+                "momio": momio_fav_ml,
+                "score": (prob_ml_fav * 100) + (8.0 if consenso_vegas else 0.0),
             })
 
-    spread_loc = p["spread_local"]
-    trampa_vegas = (
-        p["tiene_odds"]
-        and abs(spread_loc) >= 4.0
-        and ((spread_loc < 0 and margen_proy < -1.5) or (spread_loc > 0 and margen_proy > 1.5))
-        and not (p["home_qb_out"] or p["away_qb_out"])
+    # 2. HÁNDICAP COLCHÓN (+) PARA FAVORITO EN DUELOS CERRADOS
+    if tiene_spread_real and not trampa_vegas and margen_fav_casa >= 3.0:
+        linea_colchon = 3.5
+        prob_colchon = float(norm.cdf((margen_fav_casa + linea_colchon) / std_margen))
+        momio_colchon = round(max(1.08, momio_fav_ml - 0.15), 2)
+        if prob_colchon >= 0.78 and momio_fav_ml > 1.35:
+            candidatos_lado.append({
+                "tipo": "Hándicap Colchón (+)",
+                "texto": f"{fav_casa} Hándicap (+{linea_colchon:.1f}) @ ~{momio_colchon:.2f}",
+                "detalle": f"Favorito protegido con colchón · Prob. cubrir {prob_colchon*100:.1f}%",
+                "prob": prob_colchon,
+                "ev": (prob_colchon * momio_colchon) - 1.0,
+                "momio": momio_colchon,
+                "score": (prob_colchon * 100) - 2.0,
+            })
+
+    candidatos_lado.sort(key=lambda x: x["score"], reverse=True)
+
+    # 3. TOTALES SEGUROS (Con colchón amplio y sin exigencia de EV)
+    mejor_total = None
+    diferencia_ou = promedio_simulado - linea_apuesta
+    if tiene_odds_reales and abs(spread_local) < 11.5:
+        es_over = diferencia_ou > 0
+        cumple_filtro_ou = (
+            (es_over and 6.0 <= diferencia_ou <= 15.0) or
+            (not es_over and -15.0 <= diferencia_ou <= -7.0 and estilo_dominante == "Defensivo")
+        )
+        if cumple_filtro_ou:
+            tipo_ou = "Altas (Over)" if es_over else "Bajas (Under)"
+            linea_ou_segura = round(linea_apuesta - 4.5, 1) if es_over else round(linea_apuesta + 4.5, 1)
+            momio_base_ou = over_odds if es_over else under_odds
+            momio_ou_est = estimar_momio_ajustado(momio_base_ou, 4.5)
+            prob_ou = (
+                float(norm.cdf((promedio_simulado - linea_ou_segura) / std_total))
+                if es_over else
+                float(norm.cdf((linea_ou_segura - promedio_simulado) / std_total))
+            )
+            if prob_ou >= 0.74:
+                mejor_total = {
+                    "tipo": f"Totales {tipo_ou}",
+                    "texto": f"{tipo_ou} ({linea_ou_segura}) @ ~{momio_ou_est:.2f}",
+                    "detalle": f"Proyección: {promedio_simulado:.1f} vs Casa: {linea_apuesta} · Prob. {prob_ou*100:.1f}%",
+                    "prob": prob_ou,
+                    "ev": (prob_ou * momio_ou_est) - 1.0,
+                    "momio": momio_ou_est,
+                    "score": (prob_ou * 100) - 4.0,
+                }
+
+    mejor_prop = props_patron[0] if props_patron else None
+
+    return candidatos_lado, mejor_total, mejor_prop, fav_casa, spread_fav, trampa_vegas
+
+
+def generar_recomendacion_corta(
+    local,
+    visitante,
+    pred_ganador,
+    prob_ganador_pct,
+    margen_proyectado,
+    promedio_simulado,
+    linea_apuesta,
+    tiene_odds_reales,
+    spread_local,
+    momio_ml_local,
+    momio_ml_visita,
+    momio_spread_local,
+    momio_spread_visita,
+    memoria_aprendizaje,
+    estilo_dominante="Equilibrado",
+    nlp_resumen="",
+    tiene_spread_real=False,
+    over_odds=1.90,
+    under_odds=1.90,
+    props_patron=None,
+    bookmaker="ESPN",
+):
+    candidatos_lado, mejor_total, mejor_prop, fav_casa, spread_fav, trampa_vegas = evaluar_oportunidades_financieras(
+        local, visitante, margen_proyectado, promedio_simulado, linea_apuesta,
+        tiene_odds_reales, spread_local, momio_ml_local, momio_ml_visita,
+        momio_spread_local, momio_spread_visita, memoria_aprendizaje,
+        estilo_dominante=estilo_dominante, tiene_spread_real=tiene_spread_real,
+        over_odds=over_odds, under_odds=under_odds, props_patron=props_patron,
     )
 
-    ambos_eliminados = bool(p.get("eliminado_loc") and p.get("eliminado_vis"))
-
-    if not trampa_vegas:
-        prob_ml_loc = float(norm.cdf(margen_proy / std_m))
-        prob_ml_vis = 1.0 - prob_ml_loc
-        for eq, prob_ml, momio, es_fav_vegas in [
-            (p["local"], prob_ml_loc, p["ml_local"], spread_loc < 0),
-            (p["visitante"], prob_ml_vis, p["ml_visita"], spread_loc > 0),
-        ]:
-            prob_req = 0.74 if ambos_eliminados else (0.66 if (p["tiene_odds"] and es_fav_vegas) else 0.72)
-            if 1.04 <= momio <= 1.75 and prob_ml >= prob_req:
-                candidatos.append({
-                    "tipo": "Moneyline Seguro NFL",
-                    "texto": f"{eq} a Ganar (ML) @ {momio:.2f}",
-                    "detalle": f"Prob {prob_ml*100:.1f}% · Consenso ({p['bookmaker']})",
-                    "prob": prob_ml,
-                    "ev": (prob_ml * momio) - 1.0,
-                    "momio": momio,
-                    "score": (prob_ml * 100) + (6.0 if es_fav_vegas else 0.0),
-                })
-
-    candidatos.sort(key=lambda x: x["score"], reverse=True)
-    mejor = candidatos[0] if candidatos else None
-
+    margen_abs = abs(margen_proyectado)
+    etiqueta_linea = f"Línea {bookmaker}: <b>{fav_casa} ({spread_fav:+.1f})</b>" if tiene_spread_real else f"Línea est. modelo: <b>{fav_casa} ({spread_fav:+.1f})</b>"
     lineas = [
-        f"• <b>Análisis ({p['bookmaker']}):</b> Modelo proyecta {p['local'] if margen_proy > 0 else p['visitante']} por {abs(margen_proy):.1f} pts | Total: {prom_simulado:.1f} vs {p['linea']}."
+        f"• <b>Análisis:</b> Modelo proyecta <b>{pred_ganador}</b> (+{margen_abs:.1f} pts) · {etiqueta_linea}."
     ]
-    if p["nota_contexto"]:
-        lineas.append(f"• <b>Contexto NFL:</b> {p['nota_contexto']}")
-    if p.get("nlp_resumen"):
-        lineas.append(f"📰 <b>Gemini NLP:</b> <i>{p['nlp_resumen']}</i>")
 
-    if mejor:
-        lineas.append(f"🎯 <b>Mejor Opción ({mejor['tipo']}):</b> <b>{mejor['texto']}</b> [{mejor['detalle']}]")
+    pool_parley = []
+    if candidatos_lado:
+        top = candidatos_lado[0]
+        pool_parley.append(top)
+        lineas.append(f"🎯 <b>Apuesta Recomendada ({top['tipo']}):</b> <b>{top['texto']}</b> ({top['detalle']})")
     elif trampa_vegas:
-        lineas.append("🛑 <b>Veredicto (Filtro de Humildad):</b> Contradicción fuerte contra Las Vegas. <i>NO APOSTAR.</i>")
+        lineas.append(
+            f"🛑 <b>Veredicto Lado (Filtro de Humildad):</b> Contradicción fuerte contra Las Vegas ({fav_casa} {spread_fav:+.1f}). <i>Evitar lado.</i>"
+        )
     else:
-        lineas.append("🛑 <b>Veredicto:</b> Ningún mercado alcanza probabilidad segura. <i>NO APOSTAR.</i>")
+        lineas.append("🛑 <b>Veredicto Lado:</b> Probabilidad insuficiente para parlay seguro. <i>Evitar lado.</i>")
 
-    return "<br>".join(lineas), mejor
+    if mejor_total:
+        pool_parley.append(mejor_total)
+        lineas.append(f"🎯 <b>Alternativa Totales (Alta Confianza):</b> <b>{mejor_total['texto']}</b> [{mejor_total['detalle']}]")
+
+    if mejor_prop:
+        pool_parley.append(mejor_prop)
+        lineas.append(f"⭐ <b>Player Prop Patrón (Minutos / Descanso / Uso):</b> <b>{mejor_prop['texto']}</b> [{mejor_prop['detalle']}]")
+
+    if nlp_resumen:
+        lineas.append(f"📰 <b>Contexto NLP:</b> <i>{nlp_resumen}</i>")
+
+    pool_parley.sort(key=lambda x: x["score"], reverse=True)
+    mejor_pick_parley = pool_parley[0] if pool_parley else None
+
+    return "<br>".join(lineas), mejor_pick_parley
 
 
-def simular_partido_nfl(p, memoria, df_jugadores=None):
-    proy_loc_base, proy_vis_base = proyectar_gauss_legendre_nfl(
-        p["off_loc"], p["def_loc"], p["off_vis"], p["def_vis"], memoria, p["local"], p["visitante"]
+def simular_monte_carlo_con_rotacion(partido, pesos_optimos, memoria_aprendizaje, df_jugadores_nba=None):
+    local = partido["local"]
+    visitante = partido["visitante"]
+    stats_loc = partido["stats_loc"]
+    stats_vis = partido["stats_vis"]
+    linea_apuesta = partido["linea"]
+    tiene_odds_reales = partido.get("tiene_odds_reales", False)
+    tiene_spread_real = partido.get("tiene_spread_real", False)
+    spread_local = partido.get("spread_local", 0.0)
+    momio_ml_local = partido.get("momio_ml_local")
+    momio_ml_visita = partido.get("momio_ml_visita")
+    momio_spread_local = partido.get("momio_spread_local", 1.90)
+    momio_spread_visita = partido.get("momio_spread_visita", 1.90)
+    over_odds = partido.get("over_odds", 1.90)
+    under_odds = partido.get("under_odds", 1.90)
+    nlp_resumen = partido.get("nlp_resumen", "")
+    bookmaker = partido.get("bookmaker", "ESPN")
+
+    off_loc = stats_loc["PTS_OFENSIVA"] * stats_loc["FACTOR_FORMA"]
+    off_vis = stats_vis["PTS_OFENSIVA"] * stats_vis["FACTOR_FORMA"]
+    def_loc = stats_loc.get("DEF_PROPIA", stats_vis.get("DEF_R_RIVAL", 113.5))
+    def_vis = stats_vis.get("DEF_PROPIA", stats_loc.get("DEF_R_RIVAL", 113.5))
+    media_liga = stats_loc.get("MEDIA_LIGA", 113.5)
+    adapt_loc = stats_loc.get("ADAPTABILIDAD", 10.0)
+    adapt_vis = stats_vis.get("ADAPTABILIDAD", 10.0)
+
+    proy_loc_gauss, proy_vis_gauss, estilo_dominante = proyectar_gauss_legendre(
+        off_loc, def_loc, off_vis, def_vis,
+        media_liga=media_liga, adapt_loc=adapt_loc, adapt_vis=adapt_vis,
     )
 
-    proy_loc_final = proy_loc_base + memoria["ventaja_local"]
-    proy_vis_final = proy_vis_base
-    promedio_simulado = proy_loc_final + proy_vis_final
-    margen_proyectado = proy_loc_final - proy_vis_final
+    proyeccion_loc_final = proy_loc_gauss * pesos_optimos[0] * pesos_optimos[2]
+    proyeccion_vis_final = proy_vis_gauss * pesos_optimos[1] * pesos_optimos[2]
 
-    prob_loc = float(norm.cdf(margen_proyectado / memoria["std_margen"]))
-    pred_ganador = p["local"] if prob_loc >= 0.5 else p["visitante"]
+    ventaja_local = memoria_aprendizaje.get("ventaja_local", 2.3)
+    std_margen = memoria_aprendizaje.get("std_margen", 12.0)
 
-    # Ahorro de créditos: consultar Player Props SOLO para partidos de HOY
-    hoy_mx = datetime.now(timezone(timedelta(hours=-6))).strftime("%Y-%m-%d")
+    n_sims = 2000
+    np.random.seed(int(datetime.now().timestamp()) % 1000000)
+    puntos_locales_sim = np.clip(np.random.normal(proyeccion_loc_final, 9.5, n_sims), 80, 155)
+    puntos_visitas_sim = np.clip(np.random.normal(proyeccion_vis_final, 9.5, n_sims), 80, 155)
+    total_puntos_sim = puntos_locales_sim + puntos_visitas_sim
+
+    promedio_simulado = float(np.mean(total_puntos_sim))
+    prob_over = float(np.sum(total_puntos_sim > linea_apuesta) / n_sims * 100)
+
+    margen_proyectado = (proyeccion_loc_final + ventaja_local) - proyeccion_vis_final
+    prob_local = float(norm.cdf(margen_proyectado / std_margen))
+    prob_ganador_pct = max(prob_local, 1.0 - prob_local) * 100.0
+    pred_ganador = local if prob_local >= 0.5 else visitante
+
     props_patron = []
-    jugadores_con_linea = set()
-    if p.get("fecha") == hoy_mx and p.get("odds_event_id") and df_jugadores is not None and not df_jugadores.empty:
+    hoy_mx = datetime.now(timezone(timedelta(hours=-6))).strftime("%Y-%m-%d")
+    if partido.get("fecha") == hoy_mx and partido.get("odds_event_id") and df_jugadores_nba is not None and not df_jugadores_nba.empty:
         props_raw = obtener_player_props(
-            "americanfootball_nfl",
-            p["odds_event_id"],
+            "basketball_nba",
+            partido["odds_event_id"],
             [
-                "player_pass_yds",
-                "player_rush_yds",
-                "player_reception_yds",
-                "player_receptions",
-                "player_rush_attempts",
-                "player_anytime_td",
-                "player_field_goals",
+                "player_points",
+                "player_rebounds",
+                "player_assists",
+                "player_points_rebounds_assists",
             ],
         )
-        jugadores_con_linea = {
-            normalizar_texto(pr.get("jugador", ""))
-            for pr in props_raw
-            if pr.get("jugador")
-        }
-        props_patron = evaluar_patrones_props_nfl(
+        props_patron = evaluar_patrones_props_nba(
             props_raw,
-            df_jugadores,
-            es_techado=p["es_techado"],
-            viento_mph=p["viento_efectivo"],
-            lluvia_mm=p.get("lluvia_mm", 0.0),
-            nieve_cm=p.get("nieve_cm", 0.0),
-            jugadores_fuera=p.get("jugadores_fuera"),
-            local=p["local"],
-            visitante=p["visitante"],
-            def_loc=p["def_loc"],
-            def_vis=p["def_vis"],
-            media_liga=22.0,
-            spread_abs=abs(p["spread_local"]),
-            spread_local=p["spread_local"],
+            df_jugadores_nba,
+            spread_abs=abs(spread_local),
+            jugadores_fuera=partido.get("jugadores_fuera"),
+            local=local,
+            visitante=visitante,
+            def_loc=def_loc,
+            def_vis=def_vis,
+            media_liga=media_liga,
+            es_torneo=PLAYOFFS_MODE,
+            equipos_b2b=partido.get("equipos_b2b"),
+            total_vegas=linea_apuesta,
+            spread_local=spread_local,
+            equipos_juegan_manana=partido.get("equipos_juegan_manana"),
         )
 
-    recomendacion, mejor_pick = seleccionar_mejor_pick_nfl(
-        p, margen_proyectado, promedio_simulado, memoria, props_patron
-    )
-
-    picks_jugadores = generar_picks_jugadores_nfl(
-        p["local"],
-        p["visitante"],
-        p["es_techado"],
-        p["viento_efectivo"],
-        p.get("lluvia_mm", 0.0),
-        p.get("nieve_cm", 0.0),
-        p["alerta_clima"],
-        df_jugadores=df_jugadores,
+    recomendacion_texto, mejor_pick_parley = generar_recomendacion_corta(
+        local,
+        visitante,
+        pred_ganador,
+        round(prob_ganador_pct, 1),
+        round(margen_proyectado, 1),
+        round(promedio_simulado, 1),
+        linea_apuesta,
+        tiene_odds_reales,
+        spread_local,
+        momio_ml_local,
+        momio_ml_visita,
+        momio_spread_local,
+        momio_spread_visita,
+        memoria_aprendizaje,
+        estilo_dominante=estilo_dominante,
+        nlp_resumen=nlp_resumen,
+        tiene_spread_real=tiene_spread_real,
+        over_odds=over_odds,
+        under_odds=under_odds,
         props_patron=props_patron,
-        jugadores_fuera=p.get("jugadores_fuera"),
-        jugadores_duda=p.get("jugadores_duda"),
-        jugadores_con_linea=jugadores_con_linea,
+        bookmaker=bookmaker,
     )
 
+    if mejor_pick_parley and mejor_pick_parley["prob"] >= 0.72:
+        semaforo_ganador = "🟢 VERDE (Alta Probabilidad)"
+    elif mejor_pick_parley:
+        semaforo_ganador = "🟡 AMARILLO (Probabilidad Media)"
+    else:
+        semaforo_ganador = "🔴 ROJO (Evitar)"
+
+    distancia_linea = abs(promedio_simulado - linea_apuesta)
+    if tiene_odds_reales and abs(spread_local) < 11.5 and 5.0 <= distancia_linea <= 13.0:
+        semaforo_puntos = "🟢 GRAN VALOR (Divergencia Fuerte vs Vegas)"
+    elif tiene_odds_reales and abs(spread_local) < 11.5 and distancia_linea >= 3.5:
+        semaforo_puntos = "🟡 VALOR MODERADO (Margen Aceptable)"
+    else:
+        semaforo_puntos = "⚪ NEUTRO (Línea Cerrada / Sin Ventaja)"
+
+    fecha_partido = partido.get("fecha") or datetime.now(timezone(timedelta(hours=-6))).strftime("%Y-%m-%d")
     return {
-        "Fecha": p["fecha"],
-        "home_team": p["local"],
-        "away_team": p["visitante"],
+        "Fecha": fecha_partido,
+        "Local": local,
+        "Visitante": visitante,
         "Pred_Ganador": pred_ganador,
-        "Prob_Ganador_Pct": round(max(prob_loc, 1.0 - prob_loc) * 100.0, 1),
-        "spread_line": p["spread_local"],
-        "total_line": p["linea"],
+        "Prob_Ganador_Pct": round(prob_ganador_pct, 1),
+        "Semaforo_Ganador": semaforo_ganador,
+        "Line_Apuesta": linea_apuesta,
+        "Pred_OU": "OVER" if prob_over > 50 else "DEBAJO",
         "Promedio_Simulado": round(promedio_simulado, 1),
-        "Proy_Local": round(proy_loc_final, 1),
-        "Proy_Visita": round(proy_vis_final, 1),
-        "es_techado": p["es_techado"],
-        "viento_efectivo": p["viento_efectivo"],
-        "home_qb_out": p["home_qb_out"],
-        "away_qb_out": p["away_qb_out"],
-        "Recomendacion_Autonoma": recomendacion,
-        "Picks_Jugadores": picks_jugadores,
-        "Parley_Pick": mejor_pick["texto"] if mejor_pick else "",
-        "Parley_Prob": round(mejor_pick["prob"] * 100, 1) if mejor_pick else 0.0,
-        "Parley_EV": round(mejor_pick["ev"] * 100, 1) if mejor_pick else 0.0,
-        "Parley_Tipo": mejor_pick["tipo"] if mejor_pick else "",
+        "Proy_Local": round(proyeccion_loc_final, 1),
+        "Proy_Visita": round(proyeccion_vis_final, 1),
+        "Semaforo_Puntos": semaforo_puntos,
+        "Modo_Playoffs": PLAYOFFS_MODE,
+        "Recomendacion_Autonoma": recomendacion_texto,
+        "Parley_Pick": mejor_pick_parley["texto"] if mejor_pick_parley else "",
+        "Parley_Prob": round(mejor_pick_parley["prob"] * 100, 1) if mejor_pick_parley else 0.0,
+        "Parley_EV": round(mejor_pick_parley["ev"] * 100, 1) if mejor_pick_parley else 0.0,
+        "Parley_Tipo": mejor_pick_parley["tipo"] if mejor_pick_parley else "",
+        "Parley_Detalle": mejor_pick_parley["detalle"] if mejor_pick_parley else "",
     }
 
 
 if __name__ == "__main__":
-    logging.info("🏈 Iniciando bot predictivo NFL (Ahorro Créditos + Jugadores Activos + Clima Completo)...")
-    sincronizar_jugadores_nfl(dias_atras=35)
-    actualizar_resultados_historicos_nfl()
-    memoria_aprendida = aprender_de_errores_nfl()
-    stats_reales = obtener_stats_reales_equipos_nfl(dias_atras=35)
+    logging.info("🤖 Iniciando ejecución autónoma NBA (Modo Parlay Seguro + Detector de Descanso en Estrellas)...")
+    sincronizar_titulares_y_puntajes()
+    sincronizar_jugadores_nba(dias_atras=25)
+    actualizar_resultados_historicos_desde_espn()
+    memoria_aprendida = aprender_de_errores_historicos()
+    pesos_calibrados = optimizar_pesos_modelo()
 
-    df_jugadores = pd.DataFrame()
-    if os.path.exists(ARCHIVO_JUGADORES_NFL):
+    df_titulares = pd.DataFrame()
+    if os.path.exists(ARCHIVO_TITULARES):
         try:
-            df_jugadores = pd.read_csv(ARCHIVO_JUGADORES_NFL, encoding="utf-8-sig")
+            df_titulares = pd.read_csv(ARCHIVO_TITULARES, encoding="utf-8-sig")
         except Exception:
             pass
 
-    partidos = obtener_cartelera_nfl(stats_reales, dias_adelante=4)
-    if partidos:
-        resultados = [simular_partido_nfl(p, memoria_aprendida, df_jugadores=df_jugadores) for p in partidos]
-        df_new = pd.DataFrame(resultados)
+    df_jugadores_nba = pd.DataFrame()
+    if os.path.exists(ARCHIVO_JUGADORES_NBA):
+        try:
+            df_jugadores_nba = pd.read_csv(ARCHIVO_JUGADORES_NBA, encoding="utf-8-sig")
+        except Exception:
+            pass
 
+    partidos_cartelera = obtener_cartelera_y_boxscore_avanzado(
+        memoria_aprendida, df_titulares=df_titulares, dias_adelante=2
+    )
+
+    if not partidos_cartelera:
+        logging.warning("No hubo partidos en cartelera o la API no respondió; no se registran predicciones artificiales.")
+    else:
+        nuevos_registros = [
+            simular_monte_carlo_con_rotacion(
+                p, pesos_calibrados, memoria_aprendida, df_jugadores_nba=df_jugadores_nba
+            )
+            for p in partidos_cartelera
+        ]
+        df_new = pd.DataFrame(nuevos_registros)
         if os.path.exists(ARCHIVO_HISTORIAL):
             try:
                 df_existing = pd.read_csv(ARCHIVO_HISTORIAL)
                 if not df_existing.empty:
                     df_merged = pd.concat([df_existing, df_new], ignore_index=True)
-                    df_merged = df_merged.drop_duplicates(subset=["Fecha", "home_team", "away_team"], keep="last")
+                    df_merged = df_merged.drop_duplicates(subset=["Fecha", "Local", "Visitante"], keep="last")
                     df_merged.to_csv(ARCHIVO_HISTORIAL, index=False)
                 else:
                     df_new.to_csv(ARCHIVO_HISTORIAL, index=False)
@@ -1079,6 +1295,4 @@ if __name__ == "__main__":
         else:
             df_new.to_csv(ARCHIVO_HISTORIAL, index=False)
 
-        logging.info("✨ Pronósticos NFL generados con éxito.")
-    else:
-        logging.warning("No se encontraron partidos NFL programados.")
+    logging.info("✨ ¡Proceso NBA completado con éxito!")
