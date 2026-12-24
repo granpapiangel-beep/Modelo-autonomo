@@ -1,3 +1,5 @@
+from datetime import datetime, timezone, timedelta
+import json
 import logging
 import os
 import unicodedata
@@ -7,6 +9,11 @@ import requests
 
 ODDS_API_BASE = "https://api.the-odds-api.com/v4/sports"
 BOOKMAKERS_PREFERIDOS = ["pinnacle", "draftkings", "fanduel", "betmgm", "betrivers"]
+CACHE_ODDS_FILE = "cache_odds_api.json"
+
+
+def _hoy_mx():
+    return datetime.now(timezone(timedelta(hours=-6))).strftime("%Y-%m-%d")
 
 
 def _norm(texto):
@@ -17,8 +24,65 @@ def _norm(texto):
     ).lower().strip()
 
 
-def _obtener_api_key():
-    return os.environ.get("ODDS_API_KEY", "").strip()
+def _obtener_api_keys():
+    """Devuelve lista de claves disponibles (Principal + Respaldo)."""
+    keys = []
+    for env_name in ("ODDS_API_KEY", "ODDS_API_KEY_2"):
+        k = os.environ.get(env_name, "").strip()
+        if k and k not in keys:
+            keys.append(k)
+    return keys
+
+
+def _cargar_cache():
+    hoy = _hoy_mx()
+    if os.path.exists(CACHE_ODDS_FILE):
+        try:
+            with open(CACHE_ODDS_FILE, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            if isinstance(data, dict) and data.get("fecha") == hoy:
+                data.setdefault("lineas", {})
+                data.setdefault("props", {})
+                return data
+        except Exception:
+            pass
+    return {"fecha": hoy, "lineas": {}, "props": {}}
+
+
+def _guardar_cache(cache):
+    try:
+        with open(CACHE_ODDS_FILE, "w", encoding="utf-8") as f:
+            json.dump(cache, f, ensure_ascii=False, indent=2)
+    except Exception as e:
+        logging.warning(f"⚠️ No se pudo guardar {CACHE_ODDS_FILE}: {e}")
+
+
+def _request_odds_api(url, params_base, timeout=15, etiqueta="The Odds API"):
+    """Consulta The Odds API probando primero ODDS_API_KEY y luego ODDS_API_KEY_2 si se acaban créditos."""
+    keys = _obtener_api_keys()
+    if not keys:
+        logging.info("ℹ️ Sin claves ODDS_API_KEY configuradas. Usando líneas de respaldo (ESPN).")
+        return None
+
+    for idx, api_key in enumerate(keys, start=1):
+        params = dict(params_base)
+        params["apiKey"] = api_key
+        try:
+            resp = requests.get(url, params=params, timeout=timeout)
+            if resp.status_code == 200:
+                if idx > 1:
+                    logging.info(f"🔄 {etiqueta}: usando cuenta de respaldo (ODDS_API_KEY_{idx}).")
+                return resp.json()
+            if resp.status_code in (401, 429):
+                logging.warning(
+                    f"⚠️ {etiqueta}: clave #{idx} sin créditos o rechazada (HTTP {resp.status_code}). Probando respaldo..."
+                )
+                continue
+            logging.warning(f"⚠️ {etiqueta} respondió HTTP {resp.status_code}.")
+            return None
+        except Exception as e:
+            logging.warning(f"⚠️ Error consultando {etiqueta} con clave #{idx}: {e}")
+    return None
 
 
 def _seleccionar_bookmaker(bookmakers):
@@ -60,30 +124,32 @@ def _pertenece_al_partido(equipo_jugador, local, visitante):
 
 
 def obtener_lineas_principales(sport_key="basketball_nba"):
-    api_key = _obtener_api_key()
-    if not api_key:
-        logging.info("ℹ️ ODDS_API_KEY no configurada. Usando líneas de respaldo (ESPN).")
-        return {}
+    # 1. Revisar caché diario (0 créditos gastados si ya se consultó hoy)
+    cache = _cargar_cache()
+    if sport_key in cache["lineas"] and cache["lineas"][sport_key]:
+        guardado = cache["lineas"][sport_key]
+        resultado_cache = {}
+        for k_str, info in guardado.items():
+            if "||" in k_str:
+                h_k, a_k = k_str.split("||", 1)
+                resultado_cache[(h_k, a_k)] = info
+        logging.info(f"♻️ Caché diario ({sport_key}): {len(resultado_cache)} partidos cargados (0 créditos gastados).")
+        return resultado_cache
 
+    # 2. Consultar API con respaldo automático de claves
     url = f"{ODDS_API_BASE}/{sport_key}/odds"
     params = {
-        "apiKey": api_key,
         "regions": "us",
         "markets": "h2h,spreads,totals",
         "oddsFormat": "decimal",
     }
 
-    try:
-        resp = requests.get(url, params=params, timeout=15)
-        if resp.status_code != 200:
-            logging.warning(f"⚠️ The Odds API ({sport_key}) respondió HTTP {resp.status_code}.")
-            return {}
-        eventos = resp.json()
-    except Exception as e:
-        logging.warning(f"⚠️ Error consultando The Odds API ({sport_key}): {e}")
+    eventos = _request_odds_api(url, params, timeout=15, etiqueta=f"The Odds API ({sport_key})")
+    if not eventos:
         return {}
 
     resultado = {}
+    para_cache = {}
     for ev in eventos:
         event_id = ev.get("id", "")
         home_raw = ev.get("home_team", "")
@@ -131,9 +197,15 @@ def obtener_lineas_principales(sport_key="basketball_nba"):
                     elif _norm(o.get("name")) == "under":
                         info["under_odds"] = float(o.get("price", 1.90))
 
-        resultado[(_norm(home_raw), _norm(away_raw))] = info
+        h_n, a_n = _norm(home_raw), _norm(away_raw)
+        resultado[(h_n, a_n)] = info
+        para_cache[f"{h_n}||{a_n}"] = info
 
-    logging.info(f"✅ The Odds API ({sport_key}): {len(resultado)} partidos con líneas reales cargadas.")
+    if para_cache:
+        cache["lineas"][sport_key] = para_cache
+        _guardar_cache(cache)
+
+    logging.info(f"✅ The Odds API ({sport_key}): {len(resultado)} partidos con líneas reales cargadas y guardadas en caché.")
     return resultado
 
 
@@ -146,28 +218,31 @@ def buscar_linea_partido(mapa_odds, local, visitante):
 
 
 def obtener_player_props(sport_key, odds_event_id, mercados):
-    api_key = _obtener_api_key()
-    if not api_key or not odds_event_id:
+    if not odds_event_id:
         return []
 
+    # 1. Revisar caché diario de props (0 créditos si ya se consultó este partido hoy)
+    cache = _cargar_cache()
+    llave_prop = f"{sport_key}_{odds_event_id}"
+    if llave_prop in cache["props"]:
+        return cache["props"][llave_prop]
+
+    # 2. Consultar API con respaldo automático
     url = f"{ODDS_API_BASE}/{sport_key}/events/{odds_event_id}/odds"
     params = {
-        "apiKey": api_key,
         "regions": "us",
         "markets": ",".join(mercados),
         "oddsFormat": "decimal",
     }
 
-    try:
-        resp = requests.get(url, params=params, timeout=12)
-        if resp.status_code != 200:
-            return []
-        data = resp.json()
-    except Exception:
+    data = _request_odds_api(url, params, timeout=12, etiqueta=f"Props ({sport_key})")
+    if not data:
         return []
 
     bm = _seleccionar_bookmaker(data.get("bookmakers", []))
     if not bm:
+        cache["props"][llave_prop] = []
+        _guardar_cache(cache)
         return []
 
     props_agrupados = {}
@@ -199,7 +274,10 @@ def obtener_player_props(sport_key, odds_event_id, mercados):
             elif lado in ("under", "no"):
                 entry["under_odds"] = precio
 
-    return list(props_agrupados.values())
+    lista_props = list(props_agrupados.values())
+    cache["props"][llave_prop] = lista_props
+    _guardar_cache(cache)
+    return lista_props
 
 
 # ==============================================================================
@@ -266,13 +344,10 @@ def evaluar_patrones_props_nba(
         if df_j_raw.empty:
             continue
 
-        # --- FILTRO ANTI-TRASPASOS NBA ---
         equipo_jug = str(df_j_raw.iloc[0].get("Equipo", ""))
         eq_jug_n = _norm(equipo_jug)
-        # 1) Si su último equipo registrado no juega este partido, acaba de ser traspasado (sin debut)
         if (local or visitante) and not _pertenece_al_partido(equipo_jug, local, visitante):
             continue
-        # 2) Solo usar juegos con su equipo actual (evita mezclar stats del equipo viejo tras un trade)
         df_j = df_j_raw[df_j_raw["Equipo"].apply(lambda x: _norm(str(x)) == eq_jug_n)]
         df_j = df_j[df_j["MIN"] >= 16].head(8)
         if len(df_j) < 4:
@@ -499,7 +574,6 @@ def evaluar_patrones_props_nfl(
         if df_j_raw.empty:
             continue
 
-        # --- FILTRO ANTI-TRASPASOS NFL ---
         equipo_jug = str(df_j_raw.iloc[0].get("Equipo", ""))
         eq_jug_n = _norm(equipo_jug)
         if (local or visitante) and not _pertenece_al_partido(equipo_jug, local, visitante):
