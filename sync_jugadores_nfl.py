@@ -13,6 +13,11 @@ logging.basicConfig(
 ARCHIVO_JUGADORES_NFL = "jugadores_nfl_stats.csv"
 ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/football/nfl"
 
+ESTADIOS_TECHADOS = {
+    "Falcons", "Saints", "Vikings", "Lions", "Cowboys",
+    "Texans", "Colts", "Cardinals", "Rams", "Chargers", "Raiders"
+}
+
 
 def pedido_espn(url, timeout=10, max_retries=3):
     for _ in range(max_retries):
@@ -45,7 +50,8 @@ def _parse_fraccion(valor):
 def sincronizar_jugadores_nfl(dias_atras=35):
     """
     Escanea partidos TERMINADOS de la NFL en los últimos `dias_atras`
-    y guarda/actualiza `jugadores_nfl_stats.csv` con yardas, TDs, acarreos, targets y goles de campo (FG).
+    y guarda/actualiza `jugadores_nfl_stats.csv` con yardas, TDs, acarreos,
+    targets, goles de campo (FG), Rival, Es_Techado y Clima.
     """
     logging.info(f"🏈 Sincronizando estadísticas reales de jugadores NFL (últimos {dias_atras} días)...")
     tz_mexico = timezone(timedelta(hours=-6))
@@ -60,9 +66,12 @@ def sincronizar_jugadores_nfl(dias_atras=35):
                 not df_existente.empty
                 and "Event_ID" in df_existente.columns
                 and "FG_Anotados" in df_existente.columns
+                and "Es_Techado" in df_existente.columns
+                and "Rival" in df_existente.columns
             ):
                 eventos_procesados = set(df_existente["Event_ID"].astype(str).unique())
             else:
+                # Si faltan las nuevas columnas, reconstruye los últimos 35 días automáticamente
                 df_existente = pd.DataFrame()
         except Exception as e:
             logging.warning(f"No se pudo leer {ARCHIVO_JUGADORES_NFL}: {e}")
@@ -87,16 +96,54 @@ def sincronizar_jugadores_nfl(dias_atras=35):
             if not comps:
                 continue
 
-            if not comps[0].get("status", {}).get("type", {}).get("completed", False):
+            comp0 = comps[0]
+            if not comp0.get("status", {}).get("type", {}).get("completed", False):
                 continue
+
+            # Identificar local y visitante para asignar Rival y estadio techado
+            local_team, visita_team = "", ""
+            for c in comp0.get("competitors", []):
+                nombre_eq = c.get("team", {}).get("name", "")
+                if c.get("homeAway") == "home":
+                    local_team = nombre_eq
+                else:
+                    visita_team = nombre_eq
 
             sum_resp = pedido_espn(f"{ESPN_BASE}/summary?event={event_id}")
             if not sum_resp:
                 continue
 
-            boxscore = sum_resp.json().get("boxscore", {})
+            sum_json = sum_resp.json()
+            game_info = sum_json.get("gameInfo", {}) or {}
+            venue_comp = comp0.get("venue", {}) or {}
+            venue_sum = game_info.get("venue", {}) or {}
+            weather_ev = event.get("weather", {}) or {}
+            weather_sum = game_info.get("weather", {}) or {}
+
+            clima_desc = str(
+                weather_sum.get("displayValue") or weather_ev.get("displayValue") or ""
+            ).strip()
+            clima_low = clima_desc.lower()
+
+            es_techado = bool(
+                venue_comp.get("indoor", False)
+                or venue_sum.get("indoor", False)
+                or "indoor" in clima_low
+                or "dome" in clima_low
+                or local_team in ESTADIOS_TECHADOS
+            )
+            if es_techado and not clima_desc:
+                clima_desc = "Domo / Techado"
+
+            boxscore = sum_json.get("boxscore", {})
             for team_block in boxscore.get("players", []):
                 equipo = team_block.get("team", {}).get("name", "NFL")
+                if equipo == local_team and visita_team:
+                    rival = visita_team
+                elif equipo == visita_team and local_team:
+                    rival = local_team
+                else:
+                    rival = "N/D"
 
                 for stat_group in team_block.get("statistics", []):
                     categoria = stat_group.get("name", "").lower()
@@ -134,6 +181,9 @@ def sincronizar_jugadores_nfl(dias_atras=35):
                             "Event_ID": event_id,
                             "Fecha": fecha_iso,
                             "Equipo": equipo,
+                            "Rival": rival,
+                            "Es_Techado": es_techado,
+                            "Clima": clima_desc,
                             "Jugador": jugador,
                             "Categoria": categoria,
                             "Yardas": yds,
