@@ -1153,7 +1153,8 @@ def simular_monte_carlo_con_rotacion(partido, pesos_optimos, memoria_aprendizaje
     pred_ganador = local if prob_local >= 0.5 else visitante
 
     props_patron = []
-    if partido.get("odds_event_id") and df_jugadores_nba is not None and not df_jugadores_nba.empty:
+    hoy_mx = datetime.now(timezone(timedelta(hours=-6))).strftime("%Y-%m-%d")
+    if partido.get("fecha") == hoy_mx and partido.get("odds_event_id") and df_jugadores_nba is not None and not df_jugadores_nba.empty:
         props_raw = obtener_player_props(
             "basketball_nba",
             partido["odds_event_id"],
