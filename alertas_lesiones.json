@@ -1,6 +1,6 @@
 {
     "fecha": "2026-12-24",
-    "ultima_actualizacion": "15:39 UTC-6",
+    "ultima_actualizacion": "20:24 UTC-6",
     "mensaje_general": "🏥 Reporte médico y contexto NLP procesados (Hoy + Mañana).",
     "alertas_criticas": [
         {
@@ -8,7 +8,7 @@
             "equipo": "Knicks",
             "estatus": "OUT",
             "motivo": "Groin",
-            "fecha_regreso": "2026-12-25",
+            "fecha_regreso": "2026-12-27",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -16,14 +16,6 @@
             "equipo": "Knicks",
             "estatus": "OUT",
             "motivo": "Molestia en pantorrilla",
-            "fecha_regreso": "2026-12-25",
-            "impacto_simulador": "Ya descontada en promedio"
-        },
-        {
-            "jugador": "Mohamed Diawara",
-            "equipo": "Knicks",
-            "estatus": "OUT",
-            "motivo": "Distensión muscular",
             "fecha_regreso": "2026-12-27",
             "impacto_simulador": "Ya descontada en promedio"
         },
@@ -32,6 +24,14 @@
             "equipo": "Knicks",
             "estatus": "OUT",
             "motivo": "Plantar Fasciitis",
+            "fecha_regreso": "2026-12-25",
+            "impacto_simulador": "Ya descontada en promedio"
+        },
+        {
+            "jugador": "Mohamed Diawara",
+            "equipo": "Knicks",
+            "estatus": "OUT",
+            "motivo": "Distensión muscular",
             "fecha_regreso": "2026-12-27",
             "impacto_simulador": "Ya descontada en promedio"
         },
@@ -70,10 +70,18 @@
         {
             "jugador": "Luka Doncic",
             "equipo": "Lakers",
+            "estatus": "OUT",
+            "motivo": "Quadriceps",
+            "fecha_regreso": "2026-12-27",
+            "impacto_simulador": "-8.0 pts"
+        },
+        {
+            "jugador": "Adem Bona",
+            "equipo": "76ers",
             "estatus": "DAY-TO-DAY",
-            "motivo": "Contusión / Golpe",
+            "motivo": "Molestia muscular",
             "fecha_regreso": "2026-12-25",
-            "impacto_simulador": "-1.8 pts"
+            "impacto_simulador": "-0.2 pts"
         },
         {
             "jugador": "LeBron James",
@@ -92,19 +100,19 @@
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
-            "jugador": "Anthony Edwards",
+            "jugador": "Terrence Shannon Jr.",
             "equipo": "Timberwolves",
             "estatus": "OUT",
-            "motivo": "Cirugía / Recuperación",
-            "fecha_regreso": "2027-01-18",
+            "motivo": "Contusión / Golpe",
+            "fecha_regreso": "2026-12-27",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
-            "jugador": "Terrence Shannon Jr.",
+            "jugador": "Bones Hyland",
             "equipo": "Timberwolves",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Contusión / Golpe",
-            "fecha_regreso": "2026-12-25",
+            "estatus": "OUT",
+            "motivo": "Esguince",
+            "fecha_regreso": "2026-12-27",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -116,18 +124,18 @@
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
-            "jugador": "Jaylin Williams",
-            "equipo": "Thunder",
-            "estatus": "OUT",
-            "motivo": "Enfermedad / Indispuesto",
+            "jugador": "Jonathan Kuminga",
+            "equipo": "Timberwolves",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Lesión de pie",
             "fecha_regreso": "2026-12-25",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
-            "jugador": "Alex Caruso",
+            "jugador": "Jaylin Williams",
             "equipo": "Thunder",
             "estatus": "OUT",
-            "motivo": "Esguince",
+            "motivo": "Enfermedad / Indispuesto",
             "fecha_regreso": "2026-12-27",
             "impacto_simulador": "Ya descontada en promedio"
         },
@@ -148,11 +156,43 @@
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
+            "jugador": "Cason Wallace",
+            "equipo": "Thunder",
+            "estatus": "OUT",
+            "motivo": "Cirugía / Recuperación",
+            "fecha_regreso": "2027-03-02",
+            "impacto_simulador": "Ya descontada en promedio"
+        },
+        {
             "jugador": "De'Anthony Melton",
             "equipo": "Warriors",
             "estatus": "OUT",
             "motivo": "Molestia muscular",
+            "fecha_regreso": "2026-12-27",
+            "impacto_simulador": "Ya descontada en promedio"
+        },
+        {
+            "jugador": "Draymond Green",
+            "equipo": "Warriors",
+            "estatus": "OUT",
+            "motivo": "Abdomen",
             "fecha_regreso": "2026-12-25",
+            "impacto_simulador": "Ya descontada en promedio"
+        },
+        {
+            "jugador": "Stephen Curry",
+            "equipo": "Warriors",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Lesión de codo",
+            "fecha_regreso": "2026-12-25",
+            "impacto_simulador": "Ya descontada en promedio"
+        },
+        {
+            "jugador": "Spencer Jones",
+            "equipo": "Nuggets",
+            "estatus": "OUT",
+            "motivo": "Esguince",
+            "fecha_regreso": "2026-12-27",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -160,35 +200,43 @@
             "equipo": "Nuggets",
             "estatus": "OUT",
             "motivo": "Esguince",
-            "fecha_regreso": "2026-12-25",
+            "fecha_regreso": "2026-12-27",
+            "impacto_simulador": "Ya descontada en promedio"
+        },
+        {
+            "jugador": "DeMar DeRozan",
+            "equipo": "Nuggets",
+            "estatus": "OUT",
+            "motivo": "Personal",
+            "fecha_regreso": "2027-01-02",
             "impacto_simulador": "Ya descontada en promedio"
         }
     ],
     "contexto_nlp": {
         "Knicks vs Spurs": {
-            "ajuste_local": -1.5,
-            "ajuste_visita": -2.0,
-            "resumen_tactico": "Malas vibraciones en los Knicks y múltiples bajas importantes en San Antonio limitan la ofensiva."
+            "ajuste_local": 0.0,
+            "ajuste_visita": -3.5,
+            "resumen_tactico": "Knicks con extensión de Towns, Spurs sin De'Aaron Fox y Keldon Johnson por distensión muscular."
         },
         "Celtics vs Heat": {
             "ajuste_local": 0.0,
             "ajuste_visita": 0.0,
-            "resumen_tactico": "Enfrentamiento directo en la cima del Este sin reportes de lesiones estelares de última hora."
+            "resumen_tactico": "Sin bajas estelares reportadas de última hora; planteles estables para el duelo navideño."
         },
         "Lakers vs 76ers": {
-            "ajuste_local": -2.0,
-            "ajuste_visita": -4.0,
-            "resumen_tactico": "Luka Doncic tocado y unos 76ers sin Embiid y con dudas profundizan las bajas ofensivas."
+            "ajuste_local": -4.0,
+            "ajuste_visita": -5.0,
+            "resumen_tactico": "Lakers sin Luka Doncic (cuádriceps); 76ers sin Joel Embiid y con LeBron James en duda."
         },
         "Timberwolves vs Thunder": {
-            "ajuste_local": 1.5,
-            "ajuste_visita": -3.5,
-            "resumen_tactico": "Minnesota recupera sorpresivamente a Donte DiVincenzo mientras Thunder sufre múltiples ausencias clave."
+            "ajuste_local": 2.5,
+            "ajuste_visita": -4.5,
+            "resumen_tactico": "Timberwolves recupera sorpresivamente a Donte DiVincenzo; Thunder sin Jalen Williams por fractura."
         },
         "Warriors vs Nuggets": {
-            "ajuste_local": -1.5,
-            "ajuste_visita": 0.0,
-            "resumen_tactico": "Stephen Curry juega limitado por una misteriosa lesión en el codo de tiro."
+            "ajuste_local": -2.0,
+            "ajuste_visita": -4.0,
+            "resumen_tactico": "Warriors con Curry tocado del codo y sin Draymond; Nuggets sin DeMar DeRozan por posible salida."
         }
     }
 }
