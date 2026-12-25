@@ -1,6 +1,6 @@
 {
     "fecha": "2026-12-25",
-    "ultima_actualizacion": "10:29 UTC-6",
+    "ultima_actualizacion": "15:28 UTC-6",
     "mensaje_general": "🏥 Reporte médico y contexto NLP procesados (Hoy + Mañana).",
     "alertas_criticas": [
         {
@@ -76,20 +76,20 @@
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
-            "jugador": "Adem Bona",
-            "equipo": "76ers",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Molestia muscular",
-            "fecha_regreso": "2026-12-25",
-            "impacto_simulador": "-0.2 pts"
-        },
-        {
             "jugador": "LeBron James",
             "equipo": "76ers",
             "estatus": "DAY-TO-DAY",
             "motivo": "Dolor de espalda",
             "fecha_regreso": "2026-12-25",
             "impacto_simulador": "-0.9 pts"
+        },
+        {
+            "jugador": "Jonathan Kuminga",
+            "equipo": "Timberwolves",
+            "estatus": "OUT",
+            "motivo": "Lesión de pie",
+            "fecha_regreso": "2026-12-27",
+            "impacto_simulador": "Ya descontada en promedio"
         },
         {
             "jugador": "Terrence Shannon Jr.",
@@ -113,14 +113,6 @@
             "estatus": "OUT",
             "motivo": "Esguince",
             "fecha_regreso": "2026-12-27",
-            "impacto_simulador": "Ya descontada en promedio"
-        },
-        {
-            "jugador": "Jonathan Kuminga",
-            "equipo": "Timberwolves",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Lesión de pie",
-            "fecha_regreso": "2026-12-25",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -177,6 +169,14 @@
             "estatus": "DAY-TO-DAY",
             "motivo": "Lesión de codo",
             "fecha_regreso": "2026-12-25",
+            "impacto_simulador": "Ya descontada en promedio"
+        },
+        {
+            "jugador": "Rui Hachimura",
+            "equipo": "Nuggets",
+            "estatus": "OUT",
+            "motivo": "Enfermedad / Indispuesto",
+            "fecha_regreso": "2026-12-27",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -638,69 +638,69 @@
     ],
     "contexto_nlp": {
         "Knicks vs Spurs": {
-            "ajuste_local": 1.0,
+            "ajuste_local": 2.0,
             "ajuste_visita": -3.0,
-            "resumen_tactico": "Knicks aseguran a Towns con extensión; Spurs sin Fox ni Keldon Johnson."
+            "resumen_tactico": "Wembanyama lideró con 41 puntos; Spurs sin De'Aaron Fox y Keldon Johnson."
         },
         "Celtics vs Heat": {
             "ajuste_local": 0.0,
             "ajuste_visita": 0.0,
-            "resumen_tactico": "Sin bajas de última hora reportadas, duelo táctico estándar."
+            "resumen_tactico": "Sin bajas estelares reportadas recientemente; rotaciones habituales para el duelo navideño."
         },
         "Lakers vs 76ers": {
             "ajuste_local": -4.0,
-            "ajuste_visita": -2.0,
-            "resumen_tactico": "Lakers sin Luka Doncic por contusión; 76ers con dudas físicas."
+            "ajuste_visita": -3.0,
+            "resumen_tactico": "Lakers sin Luka Doncic por contusión; 76ers sin Joel Embiid y LeBron en duda."
         },
         "Timberwolves vs Thunder": {
             "ajuste_local": 1.0,
             "ajuste_visita": -4.0,
-            "resumen_tactico": "DiVincenzo regresa en Navidad; Thunder con múltiples bajas sensibles."
+            "resumen_tactico": "Minnesota recupera a DiVincenzo; Thunder sufre múltiples bajas incluyendo a Jalen Williams."
         },
         "Warriors vs Nuggets": {
             "ajuste_local": -2.0,
             "ajuste_visita": -3.0,
-            "resumen_tactico": "Curry con duda en el codo; DeRozan fuera buscando salida en Denver."
+            "resumen_tactico": "Warriors con duda en Curry; Nuggets sin DeMar DeRozan por separación del equipo."
         },
         "Wizards vs Trail Blazers": {
-            "ajuste_local": -2.0,
-            "ajuste_visita": -2.0,
-            "resumen_tactico": "Anthony Davis con dolencias de espalda; Blazers sin Damian Lillard."
+            "ajuste_local": -1.5,
+            "ajuste_visita": -3.0,
+            "resumen_tactico": "Wizards con molestia en Anthony Davis; Blazers sin Damian Lillard y Ja Morant en duda."
         },
         "Hawks vs Hornets": {
             "ajuste_local": -3.0,
-            "ajuste_visita": -1.5,
-            "resumen_tactico": "Hawks sin Jalen Johnson ni McCollum; Hornets con rotación limitada."
+            "ajuste_visita": -1.0,
+            "resumen_tactico": "Hawks sin Jalen Johnson y CJ McCollum; Hornets con varias piezas en duda."
         },
         "Jazz vs Pacers": {
             "ajuste_local": -1.0,
-            "ajuste_visita": -3.0,
-            "resumen_tactico": "Jazz con ausencias menores; Pacers sin Tyrese Haliburton."
+            "ajuste_visita": -3.5,
+            "resumen_tactico": "Pacers sin Tyrese Haliburton por distensión; Jazz sin Josh Green."
         },
         "Nets vs Pelicans": {
-            "ajuste_local": -1.0,
+            "ajuste_local": 0.0,
             "ajuste_visita": -2.0,
-            "resumen_tactico": "Duelo de sotaneros del este; Pelicans con Zion en duda."
+            "resumen_tactico": "Pelicans buscando cortar mala racha sin Bennedict Mathurin y Zion en duda."
         },
         "Magic vs Raptors": {
             "ajuste_local": -4.0,
             "ajuste_visita": -4.0,
-            "resumen_tactico": "Magic sin Banchero y Wagner; Raptors con plantilla muy mermada."
+            "resumen_tactico": "Magic sin Banchero y Franz Wagner; Raptors sin Scottie Barnes y Jakob Poeltl."
         },
         "Bulls vs Pistons": {
-            "ajuste_local": -2.0,
-            "ajuste_visita": -3.0,
-            "resumen_tactico": "Bulls cortan a Peterson; Pistons sin Cunningham ni Duren."
+            "ajuste_local": -1.5,
+            "ajuste_visita": -4.0,
+            "resumen_tactico": "Pistons sin Cade Cunningham y Jalen Duren; Bulls con ligeras molestias en plantilla."
         },
         "Mavericks vs Suns": {
             "ajuste_local": -3.0,
             "ajuste_visita": -2.5,
-            "resumen_tactico": "Mavericks sin Kyrie Irving; Suns sin Dillon Brooks."
+            "resumen_tactico": "Mavericks sin Kyrie Irving; Suns sin Dillon Brooks por distensión muscular."
         },
         "Clippers vs Grizzlies": {
             "ajuste_local": 0.0,
             "ajuste_visita": -3.0,
-            "resumen_tactico": "Clippers con dudas menores; Grizzlies sin Ty Jerome y GG Jackson."
+            "resumen_tactico": "Grizzlies visitan Los Ángeles lidiando con ausencias prolongadas como GG Jackson."
         }
     }
 }
