@@ -1,22 +1,22 @@
 {
     "fecha": "2026-12-26",
-    "ultima_actualizacion": "11:11 UTC-6",
+    "ultima_actualizacion": "14:18 UTC-6",
     "mensaje_general": "🏥 Reporte médico y contexto NLP procesados (Hoy + Mañana).",
     "alertas_criticas": [
         {
-            "jugador": "Anthony Davis",
+            "jugador": "Kyshawn George",
             "equipo": "Wizards",
-            "estatus": "DAY-TO-DAY",
+            "estatus": "OUT",
             "motivo": "Molestia muscular",
-            "fecha_regreso": "2026-12-26",
+            "fecha_regreso": "2026-12-27",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
-            "jugador": "Kyshawn George",
+            "jugador": "Anthony Davis",
             "equipo": "Wizards",
-            "estatus": "DAY-TO-DAY",
+            "estatus": "OUT",
             "motivo": "Molestia muscular",
-            "fecha_regreso": "2026-12-26",
+            "fecha_regreso": "2026-12-27",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -79,7 +79,15 @@
             "jugador": "Coby White",
             "equipo": "Hornets",
             "estatus": "OUT",
-            "motivo": "Groin",
+            "motivo": "Distensión muscular",
+            "fecha_regreso": "2026-12-29",
+            "impacto_simulador": "Ya descontada en promedio"
+        },
+        {
+            "jugador": "Grayson Allen",
+            "equipo": "Hornets",
+            "estatus": "OUT",
+            "motivo": "Inflamación",
             "fecha_regreso": "2026-12-27",
             "impacto_simulador": "Ya descontada en promedio"
         },
@@ -89,14 +97,6 @@
             "estatus": "OUT",
             "motivo": "Protocolo de conmoción",
             "fecha_regreso": "2026-12-27",
-            "impacto_simulador": "Ya descontada en promedio"
-        },
-        {
-            "jugador": "Grayson Allen",
-            "equipo": "Hornets",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Inflamación",
-            "fecha_regreso": "2026-12-26",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -136,7 +136,7 @@
             "equipo": "Jazz",
             "estatus": "OUT",
             "motivo": "Distensión muscular",
-            "fecha_regreso": "2026-12-30",
+            "fecha_regreso": "2027-01-04",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -169,22 +169,6 @@
             "estatus": "OUT",
             "motivo": "Distensión muscular",
             "fecha_regreso": "2027-01-27",
-            "impacto_simulador": "Ya descontada en promedio"
-        },
-        {
-            "jugador": "Karlo Matkovic",
-            "equipo": "Pelicans",
-            "estatus": "OUT",
-            "motivo": "Molestia muscular",
-            "fecha_regreso": "2026-12-26",
-            "impacto_simulador": "Ya descontada en promedio"
-        },
-        {
-            "jugador": "Bennedict Mathurin",
-            "equipo": "Pelicans",
-            "estatus": "OUT",
-            "motivo": "Plantar Fasciitis",
-            "fecha_regreso": "2026-12-26",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -260,6 +244,22 @@
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
+            "jugador": "Noa Essengue",
+            "equipo": "Bulls",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Contusión / Golpe",
+            "fecha_regreso": "2026-12-26",
+            "impacto_simulador": "-0.3 pts"
+        },
+        {
+            "jugador": "Patrick Williams",
+            "equipo": "Bulls",
+            "estatus": "OUT",
+            "motivo": "Molestia muscular",
+            "fecha_regreso": "2026-12-29",
+            "impacto_simulador": "-1.4 pts"
+        },
+        {
             "jugador": "Caleb Wilson",
             "equipo": "Bulls",
             "estatus": "OUT",
@@ -268,28 +268,12 @@
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
-            "jugador": "Patrick Williams",
-            "equipo": "Bulls",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Molestia muscular",
-            "fecha_regreso": "2026-12-26",
-            "impacto_simulador": "-0.3 pts"
-        },
-        {
             "jugador": "Jalen Smith",
             "equipo": "Bulls",
             "estatus": "OUT",
             "motivo": "Distensión muscular",
             "fecha_regreso": "2026-12-29",
             "impacto_simulador": "Ya descontada en promedio"
-        },
-        {
-            "jugador": "Noa Essengue",
-            "equipo": "Bulls",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Contusión / Golpe",
-            "fecha_regreso": "2026-12-26",
-            "impacto_simulador": "-0.3 pts"
         },
         {
             "jugador": "Jalen Duren",
@@ -319,7 +303,7 @@
             "jugador": "Tobi Lawal",
             "equipo": "Mavericks",
             "estatus": "DAY-TO-DAY",
-            "motivo": "Lesión de tobillo",
+            "motivo": "Pinched Nerve",
             "fecha_regreso": "2026-12-26",
             "impacto_simulador": "Ya descontada en promedio"
         },
@@ -476,19 +460,19 @@
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
-            "jugador": "Anthony Davis",
+            "jugador": "Kyshawn George",
             "equipo": "Wizards",
-            "estatus": "DAY-TO-DAY",
+            "estatus": "OUT",
             "motivo": "Molestia muscular",
-            "fecha_regreso": "2026-12-26",
+            "fecha_regreso": "2026-12-27",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
-            "jugador": "Kyshawn George",
+            "jugador": "Anthony Davis",
             "equipo": "Wizards",
-            "estatus": "DAY-TO-DAY",
+            "estatus": "OUT",
             "motivo": "Molestia muscular",
-            "fecha_regreso": "2026-12-26",
+            "fecha_regreso": "2026-12-27",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -503,7 +487,15 @@
             "jugador": "Coby White",
             "equipo": "Hornets",
             "estatus": "OUT",
-            "motivo": "Groin",
+            "motivo": "Distensión muscular",
+            "fecha_regreso": "2026-12-29",
+            "impacto_simulador": "Ya descontada en promedio"
+        },
+        {
+            "jugador": "Grayson Allen",
+            "equipo": "Hornets",
+            "estatus": "OUT",
+            "motivo": "Inflamación",
             "fecha_regreso": "2026-12-27",
             "impacto_simulador": "Ya descontada en promedio"
         },
@@ -513,14 +505,6 @@
             "estatus": "OUT",
             "motivo": "Protocolo de conmoción",
             "fecha_regreso": "2026-12-27",
-            "impacto_simulador": "Ya descontada en promedio"
-        },
-        {
-            "jugador": "Grayson Allen",
-            "equipo": "Hornets",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Inflamación",
-            "fecha_regreso": "2026-12-26",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -680,7 +664,7 @@
             "equipo": "Jazz",
             "estatus": "OUT",
             "motivo": "Distensión muscular",
-            "fecha_regreso": "2026-12-30",
+            "fecha_regreso": "2027-01-04",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -957,105 +941,105 @@
         }
     ],
     "contexto_nlp": {
-        "Wizards vs Trail Blazers": {
-            "ajuste_local": -2.0,
+        "Wizards vs Trail Blazers (2026-12-26)": {
+            "ajuste_local": -2.5,
+            "ajuste_visita": -1.5,
+            "resumen_tactico": "Wizards sin Anthony Davis y Blazers sin Lillard, debut de Gary Trent Jr."
+        },
+        "Hawks vs Hornets (2026-12-26)": {
+            "ajuste_local": -3.0,
             "ajuste_visita": -3.0,
-            "resumen_tactico": "Ausencias importantes en ambos equipos, especialmente Lillard en Portland y dudas en Anthony Davis."
+            "resumen_tactico": "Hawks diezmados sin McCollum ni Jalen Johnson; Hornets sin Coby White."
         },
-        "Hawks vs Hornets": {
-            "ajuste_local": -4.0,
+        "Jazz vs Pacers (2026-12-26)": {
+            "ajuste_local": -1.5,
             "ajuste_visita": -3.0,
-            "resumen_tactico": "Atlanta diezmado sin Jalen Johnson ni McCollum; Charlotte con múltiples bajas por lesión."
+            "resumen_tactico": "Jazz con dudas en Markkanen y Nurkic; Pacers sin Haliburton."
         },
-        "Jazz vs Pacers": {
-            "ajuste_local": -2.0,
-            "ajuste_visita": -4.0,
-            "resumen_tactico": "Pacers sin Haliburton y Jazz con dudas físicas en Markkanen y Nurkic."
-        },
-        "Nets vs Pelicans": {
+        "Nets vs Pelicans (2026-12-26)": {
             "ajuste_local": -1.0,
-            "ajuste_visita": -2.0,
-            "resumen_tactico": "Pelicans sin Mathurin y rotación limitada por lesiones musculares."
+            "ajuste_visita": 0.0,
+            "resumen_tactico": "Nets con bajas menores por distensión; Pelicans con plantilla estable."
         },
-        "Magic vs Raptors": {
-            "ajuste_local": -5.0,
-            "ajuste_visita": -5.0,
-            "resumen_tactico": "Magic sin Banchero y Wagner; Raptors sin Barnes, Poeltl ni Leonard."
+        "Magic vs Raptors (2026-12-26)": {
+            "ajuste_local": -4.0,
+            "ajuste_visita": -4.5,
+            "resumen_tactico": "Magic sin Banchero y Franz Wagner; Raptors sin Barnes y Poeltl."
         },
-        "Bulls vs Pistons": {
+        "Bulls vs Pistons (2026-12-26)": {
             "ajuste_local": -2.0,
-            "ajuste_visita": -4.0,
-            "resumen_tactico": "Pistons sin Cunningham ni Duren; Bulls afectados en su profundidad por lesiones."
+            "ajuste_visita": -3.5,
+            "resumen_tactico": "Bulls sin Jalen Smith; Pistons sin Cunningham y Duren."
         },
-        "Mavericks vs Suns": {
-            "ajuste_local": -3.0,
+        "Mavericks vs Suns (2026-12-26)": {
+            "ajuste_local": -2.5,
             "ajuste_visita": -2.0,
-            "resumen_tactico": "Mavericks sin Kyrie Irving y Suns con ausencias de peso como Dillon Brooks."
+            "resumen_tactico": "Mavericks sin Kyrie Irving; Suns sin Dillon Brooks."
         },
-        "Clippers vs Grizzlies": {
-            "ajuste_local": -3.0,
-            "ajuste_visita": -4.0,
+        "Clippers vs Grizzlies (2026-12-26)": {
+            "ajuste_local": -2.0,
+            "ajuste_visita": -2.5,
             "resumen_tactico": "Clippers sin Garland; Grizzlies sin GG Jackson y Ty Jerome."
         },
-        "Rockets vs Thunder": {
+        "Rockets vs Thunder (2026-12-27)": {
             "ajuste_local": -1.0,
-            "ajuste_visita": -3.0,
-            "resumen_tactico": "Thunder sin Jalen Williams; Rockets sólidos pero atentos a la condición de Jabari Smith Jr."
+            "ajuste_visita": -2.5,
+            "resumen_tactico": "Rockets con duda de Jabari Smith; Thunder sin Jalen Williams."
         },
-        "Cavaliers vs Wizards": {
+        "Cavaliers vs Wizards (2026-12-27)": {
             "ajuste_local": -1.0,
-            "ajuste_visita": -2.0,
-            "resumen_tactico": "Cavaliers con plantilla estable ante unos Wizards mermados por molestias físicas."
+            "ajuste_visita": -2.5,
+            "resumen_tactico": "Cavaliers con baja menor; Wizards cansados y sin Anthony Davis."
         },
-        "Heat vs Hornets": {
+        "Heat vs Hornets (2026-12-27)": {
             "ajuste_local": -2.0,
             "ajuste_visita": -3.0,
-            "resumen_tactico": "Heat tras dura derrota ante Boston y Hornets con múltiples bajas sensibles."
+            "resumen_tactico": "Heat tras dura derrota ante Boston; Hornets sin Coby White."
         },
-        "Knicks vs Nets": {
-            "ajuste_local": 1.0,
-            "ajuste_visita": -2.0,
-            "resumen_tactico": "Knicks motivados tras la extensión millonaria de Towns; Nets limitados por lesiones."
-        },
-        "Magic vs Bucks": {
-            "ajuste_local": -5.0,
-            "ajuste_visita": -4.0,
-            "resumen_tactico": "Magic sin estrellas ofensivas y Bucks lidiando con las bajas de Herro y Turner."
-        },
-        "Kings vs Jazz": {
-            "ajuste_local": -2.0,
-            "ajuste_visita": -2.0,
-            "resumen_tactico": "Kings sin Keegan Murray; Jazz con fatiga y dudas en su pintura."
-        },
-        "Pistons vs Trail Blazers": {
-            "ajuste_local": -4.0,
-            "ajuste_visita": -3.0,
-            "resumen_tactico": "Duelo de equipos muy castigados por lesiones en la rotación titular."
-        },
-        "Spurs vs Hawks": {
-            "ajuste_local": 1.0,
-            "ajuste_visita": -4.0,
-            "resumen_tactico": "Spurs impulsados por gran nivel competitivo reciente ante unos Hawks muy disminuidos."
-        },
-        "Nuggets vs Pacers": {
-            "ajuste_local": 0.0,
-            "ajuste_visita": -4.0,
-            "resumen_tactico": "Nuggets con la baja de DeRozan pero Jokic en gran momento; Pacers sin Haliburton."
-        },
-        "Warriors vs Timberwolves": {
-            "ajuste_local": -2.0,
+        "Knicks vs Nets (2026-12-27)": {
+            "ajuste_local": -1.5,
             "ajuste_visita": -1.0,
-            "resumen_tactico": "Timberwolves sólidos de visita pese a la ausencia prolongada de Anthony Edwards."
+            "resumen_tactico": "Knicks celebrando extensión de KAT pero sin McBride; Nets con bajas."
         },
-        "Clippers vs 76ers": {
-            "ajuste_local": -3.0,
-            "ajuste_visita": 1.0,
-            "resumen_tactico": "76ers con LeBron James en excelente nivel y Clippers mermados sin Garland."
+        "Magic vs Bucks (2026-12-27)": {
+            "ajuste_local": -4.0,
+            "ajuste_visita": -3.5,
+            "resumen_tactico": "Magic sin Banchero y Wagner; Bucks sin Herro y Myles Turner."
         },
-        "Lakers vs Grizzlies": {
+        "Kings vs Jazz (2026-12-27)": {
+            "ajuste_local": -2.0,
+            "ajuste_visita": -2.0,
+            "resumen_tactico": "Kings sin Keegan Murray; Jazz con Markkanen y Nurkic en duda."
+        },
+        "Pistons vs Trail Blazers (2026-12-27)": {
+            "ajuste_local": -3.5,
+            "ajuste_visita": -1.5,
+            "resumen_tactico": "Pistons sin Cade Cunningham; Blazers integrando a Gary Trent Jr."
+        },
+        "Spurs vs Hawks (2026-12-27)": {
+            "ajuste_local": -2.5,
+            "ajuste_visita": -3.0,
+            "resumen_tactico": "Spurs tras gran juego de Wembanyama; Hawks sin Jalen Johnson."
+        },
+        "Nuggets vs Pacers (2026-12-27)": {
             "ajuste_local": -2.0,
             "ajuste_visita": -3.0,
-            "resumen_tactico": "Lakers pendientes de la evolución de Doncic; Grizzlies con plantel muy limitado."
+            "resumen_tactico": "Nuggets sin DeRozan (separado del equipo); Pacers sin Haliburton."
+        },
+        "Warriors vs Timberwolves (2026-12-27)": {
+            "ajuste_local": -1.0,
+            "ajuste_visita": -2.5,
+            "resumen_tactico": "Warriors tras caer en Navidad; Wolves sin Anthony Edwards."
+        },
+        "Clippers vs 76ers (2026-12-27)": {
+            "ajuste_local": -2.0,
+            "ajuste_visita": -2.5,
+            "resumen_tactico": "Clippers sin Garland; 76ers con LeBron motivado pero sin Embiid."
+        },
+        "Lakers vs Grizzlies (2026-12-27)": {
+            "ajuste_local": -1.5,
+            "ajuste_visita": -2.5,
+            "resumen_tactico": "Lakers esperando estado de Doncic; Grizzlies con múltiples bajas."
         }
     }
 }
