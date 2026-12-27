@@ -1,4 +1,68 @@
 ﻿Event_ID,Fecha,Equipo,Rival,Es_Techado,Clima,Jugador,Categoria,Yardas,TD,Acarreos,Recepciones,Targets,FG_Anotados,FG_Intentados,XP_Anotados
+401873145,2026-12-26,Bengals,Colts,True,Domo / Techado,Evan McPherson,kicking,0,0,0,0,0,2,2,5
+401873145,2026-12-26,Bengals,Colts,True,Domo / Techado,Joe Burrow,passing,117,4,0,0,0,0,0,0
+401873145,2026-12-26,Bengals,Colts,True,Domo / Techado,Joe Flacco,passing,7,0,0,0,0,0,0,0
+401873145,2026-12-26,Bengals,Colts,True,Domo / Techado,Ja'Marr Chase,receiving,30,1,0,5,5,0,0,0
+401873145,2026-12-26,Bengals,Colts,True,Domo / Techado,Samaje Perine,receiving,29,1,0,3,4,0,0,0
+401873145,2026-12-26,Bengals,Colts,True,Domo / Techado,Drew Sample,receiving,20,0,0,2,2,0,0,0
+401873145,2026-12-26,Bengals,Colts,True,Domo / Techado,Jack Endries,receiving,12,0,0,2,2,0,0,0
+401873145,2026-12-26,Bengals,Colts,True,Domo / Techado,Mike Gesicki,receiving,11,1,0,1,3,0,0,0
+401873145,2026-12-26,Bengals,Colts,True,Domo / Techado,Kendall Milton,receiving,7,0,0,1,1,0,0,0
+401873145,2026-12-26,Bengals,Colts,True,Domo / Techado,Tahj Brooks,receiving,6,0,0,1,1,0,0,0
+401873145,2026-12-26,Bengals,Colts,True,Domo / Techado,Mitchell Tinsley,receiving,4,0,0,1,1,0,0,0
+401873145,2026-12-26,Bengals,Colts,True,Domo / Techado,Tee Higgins,receiving,3,1,0,1,2,0,0,0
+401873145,2026-12-26,Bengals,Colts,True,Domo / Techado,Dohnte Meyers,receiving,2,0,0,1,1,0,0,0
+401873145,2026-12-26,Bengals,Colts,True,Domo / Techado,Samaje Perine,rushing,137,1,20,0,0,0,0,0
+401873145,2026-12-26,Bengals,Colts,True,Domo / Techado,Tahj Brooks,rushing,19,0,4,0,0,0,0,0
+401873145,2026-12-26,Bengals,Colts,True,Domo / Techado,Kendall Milton,rushing,17,0,4,0,0,0,0,0
+401873145,2026-12-26,Bengals,Colts,True,Domo / Techado,Joe Burrow,rushing,8,0,1,0,0,0,0,0
+401873145,2026-12-26,Bengals,Colts,True,Domo / Techado,Joe Flacco,rushing,4,0,2,0,0,0,0,0
+401873145,2026-12-26,Bengals,Colts,True,Domo / Techado,Dohnte Meyers,rushing,3,0,1,0,0,0,0,0
+401873145,2026-12-26,Bengals,Colts,True,Domo / Techado,Cam Grandy,rushing,1,0,1,0,0,0,0,0
+401873145,2026-12-26,Colts,Bengals,True,Domo / Techado,Spencer Shrader,kicking,0,0,0,0,0,1,1,2
+401873145,2026-12-26,Colts,Bengals,True,Domo / Techado,Anthony Richardson Sr.,passing,203,1,0,0,0,0,0,0
+401873145,2026-12-26,Colts,Bengals,True,Domo / Techado,Riley Leonard,passing,12,0,0,0,0,0,0,0
+401873145,2026-12-26,Colts,Bengals,True,Domo / Techado,Tyler Warren,receiving,83,1,0,7,10,0,0,0
+401873145,2026-12-26,Colts,Bengals,True,Domo / Techado,Anthony Gould,receiving,53,0,0,5,7,0,0,0
+401873145,2026-12-26,Colts,Bengals,True,Domo / Techado,Laquon Treadwell,receiving,33,0,0,2,3,0,0,0
+401873145,2026-12-26,Colts,Bengals,True,Domo / Techado,Ashton Dulin,receiving,23,0,0,2,5,0,0,0
+401873145,2026-12-26,Colts,Bengals,True,Domo / Techado,Deion Burks,receiving,10,0,0,1,1,0,0,0
+401873145,2026-12-26,Colts,Bengals,True,Domo / Techado,Seth McGowan,receiving,10,0,0,1,1,0,0,0
+401873145,2026-12-26,Colts,Bengals,True,Domo / Techado,Jonathan Taylor,receiving,3,0,0,1,2,0,0,0
+401873145,2026-12-26,Colts,Bengals,True,Domo / Techado,Quez Watkins,receiving,0,0,0,0,2,0,0,0
+401873145,2026-12-26,Colts,Bengals,True,Domo / Techado,Drew Ogletree,receiving,0,0,0,0,1,0,0,0
+401873145,2026-12-26,Colts,Bengals,True,Domo / Techado,Anthony Richardson Sr.,rushing,83,1,10,0,0,0,0,0
+401873145,2026-12-26,Colts,Bengals,True,Domo / Techado,Jonathan Taylor,rushing,62,1,13,0,0,0,0,0
+401873145,2026-12-26,Colts,Bengals,True,Domo / Techado,Seth McGowan,rushing,21,0,5,0,0,0,0,0
+401873145,2026-12-26,Colts,Bengals,True,Domo / Techado,Ashton Dulin,rushing,7,0,1,0,0,0,0,0
+401873147,2026-12-26,Commanders,Vikings,True,Domo / Techado,Riley Patterson,kicking,0,0,0,0,0,1,2,2
+401873147,2026-12-26,Commanders,Vikings,True,Domo / Techado,Jayden Daniels,passing,218,1,0,0,0,0,0,0
+401873147,2026-12-26,Commanders,Vikings,True,Domo / Techado,Antonio Williams,receiving,103,1,0,5,6,0,0,0
+401873147,2026-12-26,Commanders,Vikings,True,Domo / Techado,Ben Sinnott,receiving,30,0,0,2,3,0,0,0
+401873147,2026-12-26,Commanders,Vikings,True,Domo / Techado,Chig Okonkwo,receiving,26,0,0,2,2,0,0,0
+401873147,2026-12-26,Commanders,Vikings,True,Domo / Techado,Rachaad White,receiving,22,0,0,1,2,0,0,0
+401873147,2026-12-26,Commanders,Vikings,True,Domo / Techado,Austin Ekeler,receiving,16,0,0,1,3,0,0,0
+401873147,2026-12-26,Commanders,Vikings,True,Domo / Techado,Jacory Croskey-Merritt,receiving,14,0,0,1,1,0,0,0
+401873147,2026-12-26,Commanders,Vikings,True,Domo / Techado,Stefon Diggs,receiving,7,0,0,1,1,0,0,0
+401873147,2026-12-26,Commanders,Vikings,True,Domo / Techado,Jacory Croskey-Merritt,rushing,128,1,23,0,0,0,0,0
+401873147,2026-12-26,Commanders,Vikings,True,Domo / Techado,Austin Ekeler,rushing,9,0,6,0,0,0,0,0
+401873147,2026-12-26,Commanders,Vikings,True,Domo / Techado,Jayden Daniels,rushing,7,0,4,0,0,0,0,0
+401873147,2026-12-26,Vikings,Commanders,True,Domo / Techado,Will Reichard,kicking,0,0,0,0,0,1,1,1
+401873147,2026-12-26,Vikings,Commanders,True,Domo / Techado,Kirk Cousins,passing,231,0,0,0,0,0,0,0
+401873147,2026-12-26,Vikings,Commanders,True,Domo / Techado,Justin Jefferson,receiving,59,0,0,6,10,0,0,0
+401873147,2026-12-26,Vikings,Commanders,True,Domo / Techado,T.J. Hockenson,receiving,54,0,0,6,9,0,0,0
+401873147,2026-12-26,Vikings,Commanders,True,Domo / Techado,Aaron Jones Sr.,receiving,24,0,0,3,3,0,0,0
+401873147,2026-12-26,Vikings,Commanders,True,Domo / Techado,Jordan Addison,receiving,24,0,0,5,7,0,0,0
+401873147,2026-12-26,Vikings,Commanders,True,Domo / Techado,Myles Price,receiving,23,0,0,1,1,0,0,0
+401873147,2026-12-26,Vikings,Commanders,True,Domo / Techado,Cody White,receiving,23,0,0,2,2,0,0,0
+401873147,2026-12-26,Vikings,Commanders,True,Domo / Techado,Jordan Mason,receiving,13,0,0,2,2,0,0,0
+401873147,2026-12-26,Vikings,Commanders,True,Domo / Techado,DeeJay Dallas,receiving,9,0,0,1,1,0,0,0
+401873147,2026-12-26,Vikings,Commanders,True,Domo / Techado,Tai Felton,receiving,2,0,0,1,1,0,0,0
+401873147,2026-12-26,Vikings,Commanders,True,Domo / Techado,Aaron Jones Sr.,rushing,71,0,13,0,0,0,0,0
+401873147,2026-12-26,Vikings,Commanders,True,Domo / Techado,Jordan Mason,rushing,52,0,10,0,0,0,0,0
+401873147,2026-12-26,Vikings,Commanders,True,Domo / Techado,Myles Price,rushing,2,0,1,0,0,0,0,0
+401873147,2026-12-26,Vikings,Commanders,True,Domo / Techado,Kirk Cousins,rushing,1,1,1,0,0,0,0,0
+401873147,2026-12-26,Vikings,Commanders,True,Domo / Techado,Jordan Addison,rushing,-2,0,1,0,0,0,0,0
 401873141,2026-12-25,Bears,Packers,False,,Cairo Santos,kicking,0,0,0,0,0,0,0,3
 401873141,2026-12-25,Bears,Packers,False,,Caleb Williams,passing,120,1,0,0,0,0,0,0
 401873141,2026-12-25,Bears,Packers,False,,Luther Burden III,receiving,22,0,0,3,4,0,0,0
