@@ -10,6 +10,8 @@ import requests
 ODDS_API_BASE = "https://api.the-odds-api.com/v4/sports"
 BOOKMAKERS_PREFERIDOS = ["pinnacle", "draftkings", "fanduel", "betmgm", "betrivers"]
 CACHE_ODDS_FILE = "cache_odds_api.json"
+ARCHIVO_AUDITORIA_PROPS = "historial_props.csv"
+MAX_MOMIO_SEGURO = 1.80
 
 ESTADIOS_TECHADOS_NFL = {
     "falcons", "saints", "vikings", "lions", "cowboys",
@@ -30,7 +32,6 @@ def _norm(texto):
 
 
 def _obtener_api_keys():
-    """Devuelve lista de claves disponibles (Principal + Respaldo)."""
     keys = []
     for env_name in ("ODDS_API_KEY", "ODDS_API_KEY_2"):
         k = os.environ.get(env_name, "").strip()
@@ -63,7 +64,6 @@ def _guardar_cache(cache):
 
 
 def _request_odds_api(url, params_base, timeout=15, etiqueta="The Odds API"):
-    """Consulta The Odds API probando primero ODDS_API_KEY y luego ODDS_API_KEY_2 si se acaban créditos."""
     keys = _obtener_api_keys()
     if not keys:
         logging.info("ℹ️ Sin claves ODDS_API_KEY configuradas. Usando líneas de respaldo (ESPN).")
@@ -111,6 +111,17 @@ def _obtener_def_rival(equipo_jugador, local, visitante, def_loc, def_vis, media
     return float(media_liga)
 
 
+def _obtener_nombre_rival(equipo_jugador, local, visitante):
+    eq_n = _norm(equipo_jugador)
+    loc_n = _norm(local)
+    vis_n = _norm(visitante)
+    if loc_n and (eq_n in loc_n or loc_n in eq_n):
+        return visitante
+    if vis_n and (eq_n in vis_n or vis_n in eq_n):
+        return local
+    return ""
+
+
 def _es_equipo_local(equipo_jugador, local):
     eq_n = _norm(equipo_jugador)
     loc_n = _norm(local)
@@ -128,8 +139,95 @@ def _pertenece_al_partido(equipo_jugador, local, visitante):
     return en_loc or en_vis
 
 
+# ==============================================================================
+# 1. PROMEDIO RECORTADO + PONDERACIÓN POR RECENCIA (ELIMINA PICOS ATÍPICOS)
+# ==============================================================================
+def _proyeccion_robusta(valores):
+    """
+    `valores` debe venir ordenado del juego más reciente al más antiguo.
+    Quita el máximo y el mínimo (trimmed mean) y pondera 50% últimos 3 juegos + 50% base limpia.
+    """
+    arr = [float(v) for v in valores]
+    if not arr:
+        return 0.0
+    if len(arr) <= 3:
+        return float(np.mean(arr))
+
+    ordenados = sorted(arr)
+    trim_mean = float(np.mean(ordenados[1:-1])) if len(ordenados) >= 5 else float(np.mean(ordenados))
+
+    # En los últimos 3 juegos, topar un pico extremo al segundo valor más alto para evitar falsos positivos
+    tope_pico = ordenados[-2] if len(ordenados) >= 4 else ordenados[-1]
+    recientes_cap = [min(v, tope_pico) for v in arr[:3]]
+    rec_mean = float(np.mean(recientes_cap))
+
+    return float(0.50 * rec_mean + 0.50 * trim_mean)
+
+
+# ==============================================================================
+# 2. DEFENSA POR CATEGORÍA REAL EN NFL (DvP USANDO COLUMNA 'Rival')
+# ==============================================================================
+def _calcular_factor_dvp_nfl(df_jugadores, rival_nombre, categoria, col_stat):
+    """Calcula cuánto permite el rival en una categoría exacta vs el promedio de la liga."""
+    if (
+        df_jugadores is None
+        or df_jugadores.empty
+        or "Rival" not in df_jugadores.columns
+        or not rival_nombre
+        or col_stat not in df_jugadores.columns
+    ):
+        return None, None
+
+    df_cat = df_jugadores[df_jugadores["Categoria"] == categoria]
+    if df_cat.empty:
+        return None, None
+
+    por_juego = df_cat.groupby(["Event_ID", "Rival"])[col_stat].sum().reset_index()
+    if len(por_juego) < 10:
+        return None, None
+
+    media_liga_cat = float(por_juego[col_stat].mean())
+    if media_liga_cat <= 0:
+        return None, None
+
+    riv_n = _norm(rival_nombre)
+    df_riv = por_juego[por_juego["Rival"].apply(lambda x: riv_n in _norm(str(x)) or _norm(str(x)) in riv_n)]
+    if len(df_riv) < 2:
+        return None, None
+
+    prom_rival_cat = float(df_riv[col_stat].mean())
+    factor_dvp = float(np.clip(prom_rival_cat / media_liga_cat, 0.72, 1.22))
+    return factor_dvp, prom_rival_cat
+
+
+def _detectar_especialidad_nfl(df_j):
+    if df_j is None or df_j.empty:
+        return None
+
+    df_pass = df_j[df_j["Categoria"] == "passing"].head(6)
+    if not df_pass.empty and df_pass["Yardas"].mean() >= 100.0:
+        return "passing"
+
+    df_kick = df_j[df_j["Categoria"] == "kicking"].head(6)
+    if not df_kick.empty and "FG_Intentados" in df_kick.columns and df_kick["FG_Intentados"].mean() >= 1.0:
+        return "kicking"
+
+    df_rush = df_j[df_j["Categoria"] == "rushing"].head(6)
+    df_rec = df_j[df_j["Categoria"] == "receiving"].head(6)
+
+    prom_car = float(df_rush["Acarreos"].mean()) if not df_rush.empty else 0.0
+    prom_rush_yds = float(df_rush["Yardas"].mean()) if not df_rush.empty else 0.0
+    prom_tgts = float(df_rec["Targets"].mean()) if not df_rec.empty else 0.0
+    prom_rec_yds = float(df_rec["Yardas"].mean()) if not df_rec.empty else 0.0
+
+    if prom_car >= 8.0 or (prom_car >= 5.0 and prom_rush_yds > prom_rec_yds):
+        return "rushing"
+    if prom_tgts >= 4.0 and prom_car < 5.0:
+        return "receiving"
+    return None
+
+
 def obtener_lineas_principales(sport_key="basketball_nba"):
-    # 1. Revisar caché diario (0 créditos gastados si ya se consultó hoy)
     cache = _cargar_cache()
     if sport_key in cache["lineas"] and cache["lineas"][sport_key]:
         guardado = cache["lineas"][sport_key]
@@ -141,7 +239,6 @@ def obtener_lineas_principales(sport_key="basketball_nba"):
         logging.info(f"♻️ Caché diario ({sport_key}): {len(resultado_cache)} partidos cargados (0 créditos gastados).")
         return resultado_cache
 
-    # 2. Consultar API con respaldo automático de claves
     url = f"{ODDS_API_BASE}/{sport_key}/odds"
     params = {
         "regions": "us",
@@ -226,13 +323,11 @@ def obtener_player_props(sport_key, odds_event_id, mercados):
     if not odds_event_id:
         return []
 
-    # 1. Revisar caché diario de props (0 créditos si ya se consultó este partido hoy)
     cache = _cargar_cache()
     llave_prop = f"{sport_key}_{odds_event_id}"
     if llave_prop in cache["props"]:
         return cache["props"][llave_prop]
 
-    # 2. Consultar API con respaldo automático
     url = f"{ODDS_API_BASE}/{sport_key}/events/{odds_event_id}/odds"
     params = {
         "regions": "us",
@@ -286,7 +381,7 @@ def obtener_player_props(sport_key, odds_event_id, mercados):
 
 
 # ==============================================================================
-# MOTOR DE PATRONES NBA: BLINDADO (SIN UNDERS A SUPERESTRELLAS + FILTRO DEF ÉLITE)
+# MOTOR DE PATRONES NBA (TRIMMED MEAN + RECENCIA + MAX MOMIO 1.80)
 # ==============================================================================
 def evaluar_patrones_props_nba(
     props_lista,
@@ -321,7 +416,6 @@ def evaluar_patrones_props_nba(
             if len(grp_ok) >= 3 and grp_ok["PTS"].mean() >= 19.0:
                 estrellas_fuera_por_equipo.setdefault(_norm(str(eq_g)), []).append(str(jug_g))
 
-    # Menor tolerancia a volatilidad en PRA (7.2 en vez de 9.0) y PTS (6.5)
     mapa_mercado = {
         "player_points": ("PTS", "pts", 1.5, 6.5),
         "player_rebounds": ("REB", "reb", 0.8, 3.0),
@@ -359,7 +453,6 @@ def evaluar_patrones_props_nba(
         if len(df_j) < 4:
             continue
 
-        # Piso defensivo real hasta 0.84 para castigar defensas cerradas (ej. 102.5 pts/j)
         def_rival = _obtener_def_rival(equipo_jug, local, visitante, def_loc, def_vis, media_liga)
         factor_rival = float(np.clip(def_rival / max(media_liga, 90.0), 0.84, 1.12))
 
@@ -380,7 +473,7 @@ def evaluar_patrones_props_nba(
         juega_manana = any(eq_jug_n in m or m in eq_jug_n for m in manana_set) if eq_jug_n else False
         riesgo_descanso_estrella = es_estrella and (fav_paliza and juega_manana)
 
-        min_prom = float(df_j["MIN"].mean())
+        min_prom = _proyeccion_robusta(df_j["MIN"].astype(float).tolist())
         min_esp = min_prom
         if riesgo_descanso_estrella:
             min_esp = max(22.0, min_prom - 4.0)
@@ -389,8 +482,9 @@ def evaluar_patrones_props_nba(
         elif spread_abs >= 10.5:
             min_esp = max(22.0, min_prom - 2.0)
 
-        rate_por_min = float((df_j[col_stat] / df_j["MIN"]).mean())
-        proy_base_min = rate_por_min * min_esp
+        rates = (df_j[col_stat].astype(float) / df_j["MIN"].astype(float)).tolist()
+        rate_robusto = _proyeccion_robusta(rates)
+        proy_base_min = rate_robusto * min_esp
 
         estrellas_out = estrellas_fuera_por_equipo.get(eq_jug_n, [])
         factor_uso = 1.0
@@ -415,11 +509,10 @@ def evaluar_patrones_props_nba(
         tag_info = f"{min_prom:.0f}→{min_esp:.0f} min · Def rival {def_rival:.1f}"
 
         # --- EVALUAR OVER ---
-        # Bloquear Overs de jugadores de rol/volátiles contra defensas muro (ej. Spurs 102.5)
         bloquear_rol_muro = defensa_muro and es_jugador_rol and col_stat in ("PTS", "PRA")
         if (
             prop["over_odds"]
-            and 1.10 <= prop["over_odds"] <= 2.10
+            and 1.10 <= prop["over_odds"] <= MAX_MOMIO_SEGURO
             and not riesgo_descanso_estrella
             and not bloquear_rol_muro
             and spread_abs < 12.5
@@ -452,6 +545,10 @@ def evaluar_patrones_props_nba(
                     extra_txt = (" · " + " · ".join(notas)) if notas else ""
                     candidatos.append({
                         "tipo": f"Player Prop NBA ({unidad} Over)",
+                        "jugador": jug,
+                        "mercado": col_stat,
+                        "lado": "OVER",
+                        "linea": linea,
                         "texto": f"{jug} Más de {linea} {unidad} @ {prop['over_odds']:.2f}",
                         "detalle": f"Patrón {hits_over}/{len(recientes)} · Proy {proy_adj:.1f} ({tag_info}){extra_txt}",
                         "prob": prob_est,
@@ -461,11 +558,10 @@ def evaluar_patrones_props_nba(
                     })
 
         # --- EVALUAR UNDER ---
-        if prop["under_odds"] and 1.10 <= prop["under_odds"] <= 2.10 and factor_uso == 1.0:
+        if prop["under_odds"] and 1.10 <= prop["under_odds"] <= MAX_MOMIO_SEGURO and factor_uso == 1.0:
             hits_under = sum(1 for x in recientes if x < linea)
             hit_rate = hits_under / len(recientes)
 
-            # CANDADO ANTI-SUPERESTRELLAS: Nunca regalar Unders a Jokic/SGA/etc. por "sospecha"
             if es_superestrella and col_stat in ("PTS", "PRA"):
                 cumple_under = (
                     hit_rate >= 0.80
@@ -498,6 +594,10 @@ def evaluar_patrones_props_nba(
                     extra_txt = (" · " + " · ".join(notas)) if notas else ""
                     candidatos.append({
                         "tipo": f"Player Prop NBA ({unidad} Under)",
+                        "jugador": jug,
+                        "mercado": col_stat,
+                        "lado": "UNDER",
+                        "linea": linea,
                         "texto": f"{jug} Menos de {linea} {unidad} @ {prop['under_odds']:.2f}",
                         "detalle": f"Patrón {hits_under}/{len(recientes)} · Proy {proy_adj:.1f} ({tag_info}){extra_txt}",
                         "prob": prob_est,
@@ -511,7 +611,7 @@ def evaluar_patrones_props_nba(
 
 
 # ==============================================================================
-# MOTOR DE PATRONES NFL: CALIBRADO (SIN ANYTIME TD + DEF ÉLITE + UNDERDOG RB)
+# MOTOR DE PATRONES NFL (DvP + ESPECIALIDAD + TRIMMED MEAN + MAX MOMIO 1.80)
 # ==============================================================================
 def evaluar_patrones_props_nfl(
     props_lista,
@@ -577,7 +677,6 @@ def evaluar_patrones_props_nfl(
 
     for prop in props_lista:
         mercado = prop["mercado"]
-        # CANDADO NFL: Excluir Anytime TD por alta varianza en parlays seguros
         if mercado == "player_anytime_td" or mercado not in mapa_mercado:
             continue
 
@@ -593,7 +692,6 @@ def evaluar_patrones_props_nfl(
         if df_j_raw.empty:
             continue
 
-        # Filtro anti-traspasos NFL
         equipo_jug = str(df_j_raw.iloc[0].get("Equipo", ""))
         eq_jug_n = _norm(equipo_jug)
         if (local or visitante) and not _pertenece_al_partido(equipo_jug, local, visitante):
@@ -602,11 +700,28 @@ def evaluar_patrones_props_nfl(
         if df_j.empty:
             continue
 
-        # 1) Recorte defensivo real (hasta 0.72 contra defensas élite)
+        cat, col_stat, unidad = mapa_mercado[mercado]
+        if col_stat not in df_j.columns:
+            continue
+
+        especialidad = _detectar_especialidad_nfl(df_j)
+        if especialidad is None or cat != especialidad:
+            continue
+
+        # Combinar defensa general (pts/j) con DvP real de la categoría
         def_rival = _obtener_def_rival(equipo_jug, local, visitante, def_loc, def_vis, media_liga)
-        factor_rival = float(np.clip(def_rival / max(media_liga, 14.0), 0.72, 1.18))
-        defensa_elite = def_rival <= (media_liga - 2.5)
-        tag_rival = f"Def rival {def_rival:.1f} pts/j"
+        factor_pts = float(np.clip(def_rival / max(media_liga, 14.0), 0.72, 1.18))
+        rival_nombre = _obtener_nombre_rival(equipo_jug, local, visitante)
+        factor_dvp, prom_dvp = _calcular_factor_dvp_nfl(df_jugadores, rival_nombre, cat, col_stat)
+
+        if factor_dvp is not None:
+            factor_rival = float(np.clip(0.65 * factor_dvp + 0.35 * factor_pts, 0.72, 1.20))
+            defensa_elite = (factor_dvp <= 0.86) or (def_rival <= media_liga - 2.5)
+            tag_rival = f"DvP {prom_dvp:.0f} {unidad}/j · Def {def_rival:.1f} pts/j"
+        else:
+            factor_rival = factor_pts
+            defensa_elite = def_rival <= (media_liga - 2.5)
+            tag_rival = f"Def rival {def_rival:.1f} pts/j"
 
         es_loc = _es_equipo_local(equipo_jug, local)
         spread_equipo = spread_local if es_loc else -spread_local
@@ -616,7 +731,6 @@ def evaluar_patrones_props_nfl(
         rb1_yds = rb1_yds_por_equipo.get(eq_jug_n, 60.0)
         ataque_terrestre_debil = rb1_yds < 50.0
 
-        # Detectar transición Domo → Exterior con mal clima
         viene_de_domo = False
         if "Es_Techado" in df_j.columns:
             viene_de_domo = bool(df_j["Es_Techado"].head(5).mean() >= 0.6)
@@ -624,15 +738,11 @@ def evaluar_patrones_props_nfl(
             viene_de_domo = any(t in eq_jug_n for t in ESTADIOS_TECHADOS_NFL)
         transicion_domo_exterior = viene_de_domo and (not es_techado) and mal_clima
 
-        cat, col_stat, unidad = mapa_mercado[mercado]
-        if col_stat not in df_j.columns:
-            continue
-
         df_cat = df_j[df_j["Categoria"] == cat].head(6)
         if len(df_cat) < 4:
             continue
 
-        if cat == "receiving" and df_cat["Targets"].mean() < 4.5:
+        if cat == "receiving" and df_cat["Targets"].mean() < 5.5:
             continue
         if cat == "rushing" and df_cat["Acarreos"].mean() < 10.0:
             continue
@@ -641,13 +751,12 @@ def evaluar_patrones_props_nfl(
 
         valores = df_cat[col_stat].astype(float).tolist()
         linea = prop["linea"]
-        prom_raw = float(np.mean(valores))
+        prom_robusto = _proyeccion_robusta(valores)
         mediana_raw = float(np.median(valores))
 
         titulares_out = bajas_volumen_nfl.get((eq_jug_n, cat), [])
         factor_uso = 1.12 if titulares_out else 1.0
 
-        # 2) Guion de partido: penalizar RB si su equipo es Underdog (+3.0 o más)
         riesgo_descanso_aereo = fav_paliza_nfl and cat in ("passing", "receiving")
         if riesgo_descanso_aereo:
             factor_guion = 0.88
@@ -658,7 +767,6 @@ def evaluar_patrones_props_nfl(
         else:
             factor_guion = 1.0
 
-        # 3) Clima + transición Domo → Exterior
         factor_clima = 1.0
         if mal_clima:
             if mercado in ("player_pass_yds", "player_reception_yds"):
@@ -672,12 +780,12 @@ def evaluar_patrones_props_nfl(
             factor_clima *= 0.95
 
         mult_ef = (1.05 if (cat == "kicking" and defensa_elite) else factor_rival) * factor_uso * factor_guion * factor_clima
-        prom_adj = prom_raw * mult_ef
+        prom_adj = prom_robusto * mult_ef
         mediana_adj = mediana_raw * mult_ef
 
         # --- EVALUAR OVER ---
         bloquear_over_clima = mal_clima and mercado in ("player_pass_yds", "player_reception_yds", "player_receptions")
-        if prop["over_odds"] and 1.10 <= prop["over_odds"] <= 2.10 and not riesgo_descanso_aereo and not bloquear_over_clima:
+        if prop["over_odds"] and 1.10 <= prop["over_odds"] <= MAX_MOMIO_SEGURO and not riesgo_descanso_aereo and not bloquear_over_clima:
             hits_over = sum(1 for v in valores if v > linea)
             hit_rate = hits_over / len(valores)
             req_hit = 0.65 if (titulares_out or (mal_clima and cat == "rushing" and not defensa_elite)) else 0.75
@@ -711,6 +819,11 @@ def evaluar_patrones_props_nfl(
                     extra = (" · " + " · ".join(notas)) if notas else ""
                     candidatos.append({
                         "tipo": f"Player Prop NFL ({unidad})",
+                        "jugador": jug,
+                        "categoria": cat,
+                        "mercado": col_stat,
+                        "lado": "OVER",
+                        "linea": linea,
                         "texto": f"{jug} Más de {linea} {unidad} @ {prop['over_odds']:.2f}",
                         "detalle": f"Patrón {hits_over}/{len(valores)} · Proy ajustada {prom_adj:.1f} ({tag_rival}){extra}",
                         "prob": prob_est,
@@ -721,7 +834,7 @@ def evaluar_patrones_props_nfl(
 
         # --- EVALUAR UNDER ---
         evitar_under_checkdowns = mal_clima and mercado == "player_receptions" and ataque_terrestre_debil
-        if prop["under_odds"] and 1.10 <= prop["under_odds"] <= 2.10 and not titulares_out and not evitar_under_checkdowns:
+        if prop["under_odds"] and 1.10 <= prop["under_odds"] <= MAX_MOMIO_SEGURO and not titulares_out and not evitar_under_checkdowns:
             hits_under = sum(1 for v in valores if v < linea)
             hit_rate = hits_under / len(valores)
             es_under_clima_aereo = mal_clima and mercado in ("player_pass_yds", "player_reception_yds")
@@ -758,6 +871,11 @@ def evaluar_patrones_props_nfl(
                     extra = (" · " + " · ".join(notas)) if notas else ""
                     candidatos.append({
                         "tipo": f"Player Prop NFL ({unidad})",
+                        "jugador": jug,
+                        "categoria": cat,
+                        "mercado": col_stat,
+                        "lado": "UNDER",
+                        "linea": linea,
                         "texto": f"{jug} Menos de {linea} {unidad} @ {prop['under_odds']:.2f}",
                         "detalle": f"Patrón {hits_under}/{len(valores)} · Proy ajustada {prom_adj:.1f} ({tag_rival}){extra}",
                         "prob": prob_est,
@@ -768,3 +886,174 @@ def evaluar_patrones_props_nfl(
 
     candidatos.sort(key=lambda x: x["score"], reverse=True)
     return candidatos
+
+
+# ==============================================================================
+# 3. AUDITORÍA AUTOMÁTICA DE PLAYER PROPS (historial_props.csv)
+# ==============================================================================
+def registrar_props_auditoria(props_lista, liga, fecha, local, visitante, max_guardar=3):
+    """Guarda los mejores props recomendados del día para auditarlos al día siguiente."""
+    if not props_lista:
+        return
+
+    filas = []
+    for pr in props_lista[:max_guardar]:
+        if not pr.get("jugador") or not pr.get("mercado"):
+            continue
+        filas.append({
+            "Fecha": str(fecha),
+            "Liga": liga.upper(),
+            "Partido": f"{local} vs {visitante}",
+            "Jugador": pr["jugador"],
+            "Categoria": pr.get("categoria", ""),
+            "Mercado": pr["mercado"],
+            "Lado": pr.get("lado", "OVER"),
+            "Linea": float(pr.get("linea", 0.0)),
+            "Momio": float(pr.get("momio", 1.0)),
+            "Prob_Est": round(float(pr.get("prob", 0.0)) * 100.0, 1),
+            "Resultado_Real": np.nan,
+            "Acierto": np.nan,
+        })
+
+    if not filas:
+        return
+
+    df_new = pd.DataFrame(filas)
+    if os.path.exists(ARCHIVO_AUDITORIA_PROPS):
+        try:
+            df_old = pd.read_csv(ARCHIVO_AUDITORIA_PROPS, encoding="utf-8-sig")
+            df_all = pd.concat([df_old, df_new], ignore_index=True)
+            df_all = df_all.drop_duplicates(
+                subset=["Fecha", "Liga", "Jugador", "Mercado", "Lado"], keep="first"
+            )
+            df_all.to_csv(ARCHIVO_AUDITORIA_PROPS, index=False, encoding="utf-8-sig")
+            return
+        except Exception:
+            pass
+    df_new.to_csv(ARCHIVO_AUDITORIA_PROPS, index=False, encoding="utf-8-sig")
+
+
+def auditar_props_historicos(
+    archivo_nba="jugadores_nba_stats.csv",
+    archivo_nfl="jugadores_nfl_stats.csv",
+):
+    """Califica automáticamente los props guardados en historial_props.csv usando los boxscores reales."""
+    if not os.path.exists(ARCHIVO_AUDITORIA_PROPS):
+        return
+
+    try:
+        df_aud = pd.read_csv(ARCHIVO_AUDITORIA_PROPS, encoding="utf-8-sig")
+        if df_aud.empty:
+            return
+
+        df_nba = pd.read_csv(archivo_nba, encoding="utf-8-sig") if os.path.exists(archivo_nba) else pd.DataFrame()
+        df_nfl = pd.read_csv(archivo_nfl, encoding="utf-8-sig") if os.path.exists(archivo_nfl) else pd.DataFrame()
+
+        actualizados = 0
+        for idx, row in df_aud.iterrows():
+            if pd.notna(row.get("Acierto")):
+                continue
+
+            liga = str(row.get("Liga", "")).upper()
+            fecha = str(row.get("Fecha", ""))
+            jug_n = _norm(str(row.get("Jugador", "")))
+            mercado = str(row.get("Mercado", ""))
+            lado = str(row.get("Lado", "OVER")).upper()
+            linea = float(row.get("Linea", 0.0))
+
+            df_src = df_nba if liga == "NBA" else df_nfl
+            if df_src.empty or "Fecha" not in df_src.columns or mercado not in df_src.columns:
+                continue
+
+            mask = (df_src["Fecha"].astype(str) == fecha) & (
+                df_src["Jugador"].apply(lambda x: _norm(str(x)) == jug_n)
+            )
+            if liga == "NFL" and pd.notna(row.get("Categoria")) and str(row.get("Categoria")).strip():
+                mask = mask & (df_src["Categoria"].astype(str) == str(row.get("Categoria")))
+
+            match = df_src[mask]
+            if match.empty:
+                continue
+
+            val_real = float(match.iloc[0][mercado])
+            acierto = (val_real > linea) if lado == "OVER" else (val_real < linea)
+            df_aud.at[idx, "Resultado_Real"] = val_real
+            df_aud.at[idx, "Acierto"] = bool(acierto)
+            actualizados += 1
+
+        if actualizados > 0:
+            df_aud.to_csv(ARCHIVO_AUDITORIA_PROPS, index=False, encoding="utf-8-sig")
+            eval_df = df_aud[df_aud["Acierto"].notna()]
+            tasa = eval_df["Acierto"].astype(bool).mean() * 100.0
+            logging.info(f"📈 Auditoría Props actualizada: {actualizados} calificados | Acierto global: {tasa:.1f}% ({len(eval_df)} props).")
+    except Exception as e:
+        logging.warning(f"⚠️ Error auditando historial_props.csv: {e}")
+
+
+# ==============================================================================
+# 4. FILTRO DE CORRELACIÓN PARA PARLAYS (EVITA PICKS CONTRADICTORIOS)
+# ==============================================================================
+def filtrar_correlacion_parlay(picks_lista):
+    """
+    Filtra una lista de picks candidatos para parlay evitando:
+    - Repetir jugador.
+    - Contradicciones en el mismo partido (ej. QB Under pase + WR Over recepciones, o Under total + Over puntos).
+    """
+    seleccionados = []
+    jugadores_usados = set()
+    estado_partido = {}
+
+    for pk in picks_lista:
+        partido = _norm(str(pk.get("partido", pk.get("Partido", ""))))
+        texto_n = _norm(str(pk.get("texto", pk.get("Parley_Pick", ""))))
+        tipo_n = _norm(str(pk.get("tipo", pk.get("Parley_Tipo", ""))))
+        jug_n = _norm(str(pk.get("jugador", "")))
+
+        if jug_n and jug_n in jugadores_usados:
+            continue
+
+        es_over = ("mas de" in texto_n) or ("altas" in texto_n) or ("over" in texto_n)
+        es_under = ("menos de" in texto_n) or ("bajas" in texto_n) or ("under" in texto_n)
+        es_pase = ("yds pase" in texto_n) or ("pase" in tipo_n)
+        es_rec = ("yds rec" in texto_n) or ("recepciones" in texto_n)
+        es_total_under = ("bajas" in texto_n) and ("totales" in tipo_n)
+        es_pts_over = es_over and (("pts" in texto_n) or ("pra" in texto_n))
+
+        prev = estado_partido.get(partido, set())
+        contradiccion = False
+        if partido:
+            if es_pase and es_under and "rec_over" in prev:
+                contradiccion = True
+            if es_rec and es_over and "pase_under" in prev:
+                contradiccion = True
+            if es_pase and es_over and "rec_under" in prev:
+                contradiccion = True
+            if es_rec and es_under and "pase_over" in prev:
+                contradiccion = True
+            if es_total_under and "pts_over" in prev:
+                contradiccion = True
+            if es_pts_over and "total_under" in prev:
+                contradiccion = True
+
+        if contradiccion:
+            continue
+
+        seleccionados.append(pk)
+        if jug_n:
+            jugadores_usados.add(jug_n)
+        if partido:
+            tags = estado_partido.setdefault(partido, set())
+            if es_pase and es_under:
+                tags.add("pase_under")
+            if es_pase and es_over:
+                tags.add("pase_over")
+            if es_rec and es_over:
+                tags.add("rec_over")
+            if es_rec and es_under:
+                tags.add("rec_under")
+            if es_total_under:
+                tags.add("total_under")
+            if es_pts_over:
+                tags.add("pts_over")
+
+    return seleccionados
