@@ -16,6 +16,8 @@ from odds_api import (
     buscar_linea_partido,
     obtener_player_props,
     evaluar_patrones_props_nfl,
+    registrar_props_auditoria,
+    auditar_props_historicos,
 )
 
 logging.basicConfig(
@@ -441,7 +443,7 @@ def generar_picks_jugadores_nfl(
 ):
     picks = []
     if props_patron:
-        picks.append("🔥 <b>Props de Alta Probabilidad vs Casa (Yardas, Acarreos, Recepciones, TD y FG):</b>")
+        picks.append("🔥 <b>Props de Alta Probabilidad vs Casa (Yardas, Acarreos, Recepciones y FG):</b>")
         for pr in props_patron[:4]:
             picks.append(f"✅ <b>{pr['texto']}</b> — <i>{pr['detalle']}</i>")
 
@@ -463,13 +465,11 @@ def generar_picks_jugadores_nfl(
         if df_eq.empty:
             continue
 
-        # 1) Si hay líneas abiertas en casas de apuestas hoy, priorizar solo jugadores con línea activa
         if con_linea_set:
             df_con_linea = df_eq[df_eq["jug_norm"].isin(con_linea_set)]
             if not df_con_linea.empty:
                 df_eq = df_con_linea
 
-        # 2) Exigir que el jugador haya participado en el último juego disputado de su equipo
         if "Fecha" in df_eq.columns and df_eq["Fecha"].notna().any():
             ultima_fecha = df_eq["Fecha"].astype(str).max()
             activos_ultimo = set(df_eq[df_eq["Fecha"].astype(str) == ultima_fecha]["jug_norm"].unique())
@@ -963,7 +963,6 @@ def simular_partido_nfl(p, memoria, df_jugadores=None):
     prob_loc = float(norm.cdf(margen_proyectado / memoria["std_margen"]))
     pred_ganador = p["local"] if prob_loc >= 0.5 else p["visitante"]
 
-    # Ahorro de créditos: consultar Player Props SOLO para partidos de HOY
     hoy_mx = datetime.now(timezone(timedelta(hours=-6))).strftime("%Y-%m-%d")
     props_patron = []
     jugadores_con_linea = set()
@@ -977,7 +976,6 @@ def simular_partido_nfl(p, memoria, df_jugadores=None):
                 "player_reception_yds",
                 "player_receptions",
                 "player_rush_attempts",
-                "player_anytime_td",
                 "player_field_goals",
             ],
         )
@@ -1002,6 +1000,7 @@ def simular_partido_nfl(p, memoria, df_jugadores=None):
             spread_abs=abs(p["spread_local"]),
             spread_local=p["spread_local"],
         )
+        registrar_props_auditoria(props_patron, "NFL", p["fecha"], p["local"], p["visitante"])
 
     recomendacion, mejor_pick = seleccionar_mejor_pick_nfl(
         p, margen_proyectado, promedio_simulado, memoria, props_patron
@@ -1047,8 +1046,9 @@ def simular_partido_nfl(p, memoria, df_jugadores=None):
 
 
 if __name__ == "__main__":
-    logging.info("🏈 Iniciando bot predictivo NFL (Ahorro Créditos + Jugadores Activos + Clima Completo)...")
+    logging.info("🏈 Iniciando bot predictivo NFL (DvP + Auditoría Props + Ahorro Créditos)...")
     sincronizar_jugadores_nfl(dias_atras=35)
+    auditar_props_historicos()
     actualizar_resultados_historicos_nfl()
     memoria_aprendida = aprender_de_errores_nfl()
     stats_reales = obtener_stats_reales_equipos_nfl(dias_atras=35)
