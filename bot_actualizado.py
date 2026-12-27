@@ -18,6 +18,8 @@ from odds_api import (
     buscar_linea_partido,
     obtener_player_props,
     evaluar_patrones_props_nba,
+    registrar_props_auditoria,
+    auditar_props_historicos,
 )
 
 logging.basicConfig(
@@ -964,10 +966,8 @@ def evaluar_oportunidades_financieras(
     prob_ml_fav = float(norm.cdf(margen_fav_casa / std_margen))
     ev_ml_fav = (prob_ml_fav * momio_fav_ml) - 1.0
 
-    # Solo es trampa si Modelo y Vegas apuntan a ganadores distintos con spread fuerte
     trampa_vegas = tiene_spread_real and (margen_fav_casa < -1.5) and (abs(spread_fav) >= 4.5)
 
-    # 1. MONEYLINE SEGURO (Sin piso de momio ni EV: prioriza consenso Modelo + Vegas)
     if not trampa_vegas and margen_fav_casa >= 4.5:
         consenso_vegas = tiene_spread_real and abs(spread_fav) >= 4.0
         prob_min_ml = 0.68 if consenso_vegas else 0.74
@@ -982,7 +982,6 @@ def evaluar_oportunidades_financieras(
                 "score": (prob_ml_fav * 100) + (8.0 if consenso_vegas else 0.0),
             })
 
-    # 2. HÁNDICAP COLCHÓN (+) PARA FAVORITO EN DUELOS CERRADOS
     if tiene_spread_real and not trampa_vegas and margen_fav_casa >= 3.0:
         linea_colchon = 3.5
         prob_colchon = float(norm.cdf((margen_fav_casa + linea_colchon) / std_margen))
@@ -1000,7 +999,6 @@ def evaluar_oportunidades_financieras(
 
     candidatos_lado.sort(key=lambda x: x["score"], reverse=True)
 
-    # 3. TOTALES SEGUROS (Con colchón amplio y sin exigencia de EV)
     mejor_total = None
     diferencia_ou = promedio_simulado - linea_apuesta
     if tiene_odds_reales and abs(spread_local) < 11.5:
@@ -1181,6 +1179,7 @@ def simular_monte_carlo_con_rotacion(partido, pesos_optimos, memoria_aprendizaje
             spread_local=spread_local,
             equipos_juegan_manana=partido.get("equipos_juegan_manana"),
         )
+        registrar_props_auditoria(props_patron, "NBA", partido.get("fecha", hoy_mx), local, visitante)
 
     recomendacion_texto, mejor_pick_parley = generar_recomendacion_corta(
         local,
@@ -1246,9 +1245,10 @@ def simular_monte_carlo_con_rotacion(partido, pesos_optimos, memoria_aprendizaje
 
 
 if __name__ == "__main__":
-    logging.info("🤖 Iniciando ejecución autónoma NBA (Modo Parlay Seguro + Detector de Descanso en Estrellas)...")
+    logging.info("🤖 Iniciando ejecución autónoma NBA (Trimmed Mean + Auditoría Props + Ahorro Créditos)...")
     sincronizar_titulares_y_puntajes()
     sincronizar_jugadores_nba(dias_atras=25)
+    auditar_props_historicos()
     actualizar_resultados_historicos_desde_espn()
     memoria_aprendida = aprender_de_errores_historicos()
     pesos_calibrados = optimizar_pesos_modelo()
