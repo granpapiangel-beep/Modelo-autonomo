@@ -1,12 +1,12 @@
 {
     "fecha": "2026-12-26",
-    "ultima_actualizacion": "14:18 UTC-6",
+    "ultima_actualizacion": "19:23 UTC-6",
     "mensaje_general": "🏥 Reporte médico y contexto NLP procesados (Hoy + Mañana).",
     "alertas_criticas": [
         {
             "jugador": "Kyshawn George",
             "equipo": "Wizards",
-            "estatus": "OUT",
+            "estatus": "DAY-TO-DAY",
             "motivo": "Molestia muscular",
             "fecha_regreso": "2026-12-27",
             "impacto_simulador": "Ya descontada en promedio"
@@ -14,7 +14,7 @@
         {
             "jugador": "Anthony Davis",
             "equipo": "Wizards",
-            "estatus": "OUT",
+            "estatus": "DAY-TO-DAY",
             "motivo": "Molestia muscular",
             "fecha_regreso": "2026-12-27",
             "impacto_simulador": "Ya descontada en promedio"
@@ -76,27 +76,27 @@
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
-            "jugador": "Coby White",
+            "jugador": "Moussa Diabate",
             "equipo": "Hornets",
-            "estatus": "OUT",
-            "motivo": "Distensión muscular",
-            "fecha_regreso": "2026-12-29",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Protocolo de conmoción",
+            "fecha_regreso": "2026-12-27",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
             "jugador": "Grayson Allen",
             "equipo": "Hornets",
-            "estatus": "OUT",
+            "estatus": "DAY-TO-DAY",
             "motivo": "Inflamación",
             "fecha_regreso": "2026-12-27",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
-            "jugador": "Moussa Diabate",
+            "jugador": "Coby White",
             "equipo": "Hornets",
-            "estatus": "OUT",
-            "motivo": "Protocolo de conmoción",
-            "fecha_regreso": "2026-12-27",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Distensión muscular",
+            "fecha_regreso": "2026-12-29",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -108,20 +108,12 @@
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
-            "jugador": "Lauri Markkanen",
-            "equipo": "Jazz",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Contusión / Golpe",
-            "fecha_regreso": "2026-12-26",
-            "impacto_simulador": "-0.9 pts"
-        },
-        {
             "jugador": "Jusuf Nurkic",
             "equipo": "Jazz",
-            "estatus": "DAY-TO-DAY",
+            "estatus": "OUT",
             "motivo": "Lesión de pie",
-            "fecha_regreso": "2026-12-26",
-            "impacto_simulador": "-0.4 pts"
+            "fecha_regreso": "2026-12-27",
+            "impacto_simulador": "-1.6 pts"
         },
         {
             "jugador": "Josh Green",
@@ -172,6 +164,14 @@
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
+            "jugador": "Kevin Porter Jr.",
+            "equipo": "Magic",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Molestia muscular",
+            "fecha_regreso": "2026-12-26",
+            "impacto_simulador": "-0.5 pts"
+        },
+        {
             "jugador": "Jase Richardson",
             "equipo": "Magic",
             "estatus": "OUT",
@@ -206,18 +206,10 @@
         {
             "jugador": "Jamison Battle",
             "equipo": "Raptors",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Lesión de tobillo",
-            "fecha_regreso": "2026-12-26",
-            "impacto_simulador": "-0.5 pts"
-        },
-        {
-            "jugador": "Jakob Poeltl",
-            "equipo": "Raptors",
             "estatus": "OUT",
-            "motivo": "Distensión muscular",
-            "fecha_regreso": "2026-12-26",
-            "impacto_simulador": "Ya descontada en promedio"
+            "motivo": "Lesión de tobillo",
+            "fecha_regreso": "2026-12-28",
+            "impacto_simulador": "-2.3 pts"
         },
         {
             "jugador": "Trayce Jackson-Davis",
@@ -244,12 +236,12 @@
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
-            "jugador": "Noa Essengue",
+            "jugador": "Jalen Smith",
             "equipo": "Bulls",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Contusión / Golpe",
-            "fecha_regreso": "2026-12-26",
-            "impacto_simulador": "-0.3 pts"
+            "estatus": "OUT",
+            "motivo": "Distensión muscular",
+            "fecha_regreso": "2027-01-04",
+            "impacto_simulador": "Ya descontada en promedio"
         },
         {
             "jugador": "Patrick Williams",
@@ -260,19 +252,11 @@
             "impacto_simulador": "-1.4 pts"
         },
         {
-            "jugador": "Caleb Wilson",
-            "equipo": "Bulls",
+            "jugador": "Cade Cunningham",
+            "equipo": "Pistons",
             "estatus": "OUT",
-            "motivo": "Lesión de mano",
-            "fecha_regreso": "2026-12-26",
-            "impacto_simulador": "Ya descontada en promedio"
-        },
-        {
-            "jugador": "Jalen Smith",
-            "equipo": "Bulls",
-            "estatus": "OUT",
-            "motivo": "Distensión muscular",
-            "fecha_regreso": "2026-12-29",
+            "motivo": "Lesión de rodilla",
+            "fecha_regreso": "2027-01-10",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -280,14 +264,6 @@
             "equipo": "Pistons",
             "estatus": "OUT",
             "motivo": "Molestia en isquiotibiales",
-            "fecha_regreso": "2026-12-27",
-            "impacto_simulador": "Ya descontada en promedio"
-        },
-        {
-            "jugador": "Cade Cunningham",
-            "equipo": "Pistons",
-            "estatus": "OUT",
-            "motivo": "Lesión de rodilla",
             "fecha_regreso": "2026-12-27",
             "impacto_simulador": "Ya descontada en promedio"
         },
@@ -302,17 +278,9 @@
         {
             "jugador": "Tobi Lawal",
             "equipo": "Mavericks",
-            "estatus": "DAY-TO-DAY",
+            "estatus": "OUT",
             "motivo": "Pinched Nerve",
-            "fecha_regreso": "2026-12-26",
-            "impacto_simulador": "Ya descontada en promedio"
-        },
-        {
-            "jugador": "Naji Marshall",
-            "equipo": "Mavericks",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Stinger",
-            "fecha_regreso": "2026-12-26",
+            "fecha_regreso": "2026-12-29",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -332,11 +300,11 @@
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
-            "jugador": "Collin Gillespie",
-            "equipo": "Suns",
+            "jugador": "P.J. Washington",
+            "equipo": "Mavericks",
             "estatus": "OUT",
             "motivo": "Esguince",
-            "fecha_regreso": "2026-12-26",
+            "fecha_regreso": "2026-12-29",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -420,11 +388,35 @@
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
+            "jugador": "Isaiah Hartenstein",
+            "equipo": "Thunder",
+            "estatus": "OUT",
+            "motivo": "Molestia muscular",
+            "fecha_regreso": "2026-12-29",
+            "impacto_simulador": "Ya descontada en promedio"
+        },
+        {
             "jugador": "Jaylin Williams",
             "equipo": "Thunder",
             "estatus": "OUT",
             "motivo": "Enfermedad / Indispuesto",
-            "fecha_regreso": "2026-12-27",
+            "fecha_regreso": "2026-12-29",
+            "impacto_simulador": "Ya descontada en promedio"
+        },
+        {
+            "jugador": "Alex Caruso",
+            "equipo": "Thunder",
+            "estatus": "OUT",
+            "motivo": "Molestia muscular",
+            "fecha_regreso": "2026-12-29",
+            "impacto_simulador": "Ya descontada en promedio"
+        },
+        {
+            "jugador": "Shai Gilgeous-Alexander",
+            "equipo": "Thunder",
+            "estatus": "OUT",
+            "motivo": "Esguince",
+            "fecha_regreso": "2026-12-29",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -433,22 +425,6 @@
             "estatus": "OUT",
             "motivo": "Lesión de rodilla",
             "fecha_regreso": "2027-10-01",
-            "impacto_simulador": "Ya descontada en promedio"
-        },
-        {
-            "jugador": "Jalen Williams",
-            "equipo": "Thunder",
-            "estatus": "OUT",
-            "motivo": "Fracture",
-            "fecha_regreso": "2027-03-02",
-            "impacto_simulador": "Ya descontada en promedio"
-        },
-        {
-            "jugador": "Cason Wallace",
-            "equipo": "Thunder",
-            "estatus": "OUT",
-            "motivo": "Cirugía / Recuperación",
-            "fecha_regreso": "2027-03-02",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -462,7 +438,7 @@
         {
             "jugador": "Kyshawn George",
             "equipo": "Wizards",
-            "estatus": "OUT",
+            "estatus": "DAY-TO-DAY",
             "motivo": "Molestia muscular",
             "fecha_regreso": "2026-12-27",
             "impacto_simulador": "Ya descontada en promedio"
@@ -470,7 +446,7 @@
         {
             "jugador": "Anthony Davis",
             "equipo": "Wizards",
-            "estatus": "OUT",
+            "estatus": "DAY-TO-DAY",
             "motivo": "Molestia muscular",
             "fecha_regreso": "2026-12-27",
             "impacto_simulador": "Ya descontada en promedio"
@@ -484,27 +460,27 @@
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
-            "jugador": "Coby White",
+            "jugador": "Moussa Diabate",
             "equipo": "Hornets",
-            "estatus": "OUT",
-            "motivo": "Distensión muscular",
-            "fecha_regreso": "2026-12-29",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Protocolo de conmoción",
+            "fecha_regreso": "2026-12-27",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
             "jugador": "Grayson Allen",
             "equipo": "Hornets",
-            "estatus": "OUT",
+            "estatus": "DAY-TO-DAY",
             "motivo": "Inflamación",
             "fecha_regreso": "2026-12-27",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
-            "jugador": "Moussa Diabate",
+            "jugador": "Coby White",
             "equipo": "Hornets",
-            "estatus": "OUT",
-            "motivo": "Protocolo de conmoción",
-            "fecha_regreso": "2026-12-27",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Distensión muscular",
+            "fecha_regreso": "2026-12-29",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -516,27 +492,27 @@
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
-            "jugador": "Miles McBride",
+            "jugador": "Mohamed Diawara",
             "equipo": "Knicks",
             "estatus": "OUT",
-            "motivo": "Groin",
-            "fecha_regreso": "2026-12-27",
+            "motivo": "Distensión muscular",
+            "fecha_regreso": "2026-12-30",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
             "jugador": "Landry Shamet",
             "equipo": "Knicks",
             "estatus": "OUT",
-            "motivo": "Molestia en pantorrilla",
+            "motivo": "Distensión muscular",
             "fecha_regreso": "2026-12-27",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
-            "jugador": "Mohamed Diawara",
+            "jugador": "Miles McBride",
             "equipo": "Knicks",
             "estatus": "OUT",
-            "motivo": "Distensión muscular",
-            "fecha_regreso": "2026-12-27",
+            "motivo": "Groin",
+            "fecha_regreso": "2026-12-30",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -546,6 +522,14 @@
             "motivo": "Distensión muscular",
             "fecha_regreso": "2027-01-27",
             "impacto_simulador": "Ya descontada en promedio"
+        },
+        {
+            "jugador": "Kevin Porter Jr.",
+            "equipo": "Magic",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Molestia muscular",
+            "fecha_regreso": "2026-12-26",
+            "impacto_simulador": "-0.5 pts"
         },
         {
             "jugador": "Jase Richardson",
@@ -580,20 +564,12 @@
             "impacto_simulador": "-1.3 pts"
         },
         {
-            "jugador": "Nate Ament",
-            "equipo": "Bucks",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Dolor de espalda",
-            "fecha_regreso": "2026-12-27",
-            "impacto_simulador": "-0.4 pts"
-        },
-        {
-            "jugador": "Tyler Herro",
+            "jugador": "Kyle Kuzma",
             "equipo": "Bucks",
             "estatus": "OUT",
-            "motivo": "Espasmos musculares",
-            "fecha_regreso": "2026-12-27",
-            "impacto_simulador": "Ya descontada en promedio"
+            "motivo": "Molestia muscular",
+            "fecha_regreso": "2026-12-29",
+            "impacto_simulador": "-2.9 pts"
         },
         {
             "jugador": "Caris LeVert",
@@ -604,28 +580,36 @@
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
+            "jugador": "Ousmane Dieng",
+            "equipo": "Bucks",
+            "estatus": "OUT",
+            "motivo": "Fracture",
+            "fecha_regreso": "2026-12-29",
+            "impacto_simulador": "-1.4 pts"
+        },
+        {
+            "jugador": "Kel'el Ware",
+            "equipo": "Bucks",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Molestia muscular",
+            "fecha_regreso": "2026-12-27",
+            "impacto_simulador": "-0.6 pts"
+        },
+        {
             "jugador": "Jaime Jaquez Jr.",
             "equipo": "Bucks",
             "estatus": "OUT",
             "motivo": "Inflamación",
-            "fecha_regreso": "2026-12-27",
-            "impacto_simulador": "Ya descontada en promedio"
-        },
-        {
-            "jugador": "Myles Turner",
-            "equipo": "Bucks",
-            "estatus": "OUT",
-            "motivo": "Esguince",
-            "fecha_regreso": "2027-01-12",
+            "fecha_regreso": "2026-12-29",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
             "jugador": "Leaky Black",
             "equipo": "Kings",
-            "estatus": "DAY-TO-DAY",
+            "estatus": "OUT",
             "motivo": "Molestia muscular",
-            "fecha_regreso": "2026-12-27",
-            "impacto_simulador": "-0.2 pts"
+            "fecha_regreso": "2026-12-29",
+            "impacto_simulador": "-0.8 pts"
         },
         {
             "jugador": "Keegan Murray",
@@ -636,20 +620,12 @@
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
-            "jugador": "Lauri Markkanen",
-            "equipo": "Jazz",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Contusión / Golpe",
-            "fecha_regreso": "2026-12-26",
-            "impacto_simulador": "-0.9 pts"
-        },
-        {
             "jugador": "Jusuf Nurkic",
             "equipo": "Jazz",
-            "estatus": "DAY-TO-DAY",
+            "estatus": "OUT",
             "motivo": "Lesión de pie",
-            "fecha_regreso": "2026-12-26",
-            "impacto_simulador": "-0.4 pts"
+            "fecha_regreso": "2026-12-27",
+            "impacto_simulador": "-1.6 pts"
         },
         {
             "jugador": "Josh Green",
@@ -668,18 +644,18 @@
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
-            "jugador": "Jalen Duren",
-            "equipo": "Pistons",
-            "estatus": "OUT",
-            "motivo": "Molestia en isquiotibiales",
-            "fecha_regreso": "2026-12-27",
-            "impacto_simulador": "Ya descontada en promedio"
-        },
-        {
             "jugador": "Cade Cunningham",
             "equipo": "Pistons",
             "estatus": "OUT",
             "motivo": "Lesión de rodilla",
+            "fecha_regreso": "2027-01-10",
+            "impacto_simulador": "Ya descontada en promedio"
+        },
+        {
+            "jugador": "Jalen Duren",
+            "equipo": "Pistons",
+            "estatus": "OUT",
+            "motivo": "Molestia en isquiotibiales",
             "fecha_regreso": "2026-12-27",
             "impacto_simulador": "Ya descontada en promedio"
         },
@@ -705,6 +681,14 @@
             "estatus": "OUT",
             "motivo": "Lesión de tobillo",
             "fecha_regreso": "2027-01-12",
+            "impacto_simulador": "Ya descontada en promedio"
+        },
+        {
+            "jugador": "Victor Wembanyama",
+            "equipo": "Spurs",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Esguince",
+            "fecha_regreso": "2026-12-27",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -764,6 +748,14 @@
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
+            "jugador": "Trevon Brazile",
+            "equipo": "Nuggets",
+            "estatus": "OUT",
+            "motivo": "Esguince",
+            "fecha_regreso": "2026-12-28",
+            "impacto_simulador": "Ya descontada en promedio"
+        },
+        {
             "jugador": "Rui Hachimura",
             "equipo": "Nuggets",
             "estatus": "DAY-TO-DAY",
@@ -773,14 +765,6 @@
         },
         {
             "jugador": "Spencer Jones",
-            "equipo": "Nuggets",
-            "estatus": "OUT",
-            "motivo": "Esguince",
-            "fecha_regreso": "2026-12-27",
-            "impacto_simulador": "Ya descontada en promedio"
-        },
-        {
-            "jugador": "Trevon Brazile",
             "equipo": "Nuggets",
             "estatus": "OUT",
             "motivo": "Esguince",
@@ -824,7 +808,23 @@
             "equipo": "Warriors",
             "estatus": "OUT",
             "motivo": "Molestia muscular",
+            "fecha_regreso": "2026-12-28",
+            "impacto_simulador": "Ya descontada en promedio"
+        },
+        {
+            "jugador": "Stephen Curry",
+            "equipo": "Warriors",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Lesión de codo",
             "fecha_regreso": "2026-12-27",
+            "impacto_simulador": "Ya descontada en promedio"
+        },
+        {
+            "jugador": "Jaylen Clark",
+            "equipo": "Timberwolves",
+            "estatus": "OUT",
+            "motivo": "Molestia muscular",
+            "fecha_regreso": "2026-12-28",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -832,14 +832,6 @@
             "equipo": "Timberwolves",
             "estatus": "DAY-TO-DAY",
             "motivo": "Lesión de pie",
-            "fecha_regreso": "2026-12-27",
-            "impacto_simulador": "Ya descontada en promedio"
-        },
-        {
-            "jugador": "Jaylen Clark",
-            "equipo": "Timberwolves",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Molestia muscular",
             "fecha_regreso": "2026-12-27",
             "impacto_simulador": "Ya descontada en promedio"
         },
@@ -892,6 +884,14 @@
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
+            "jugador": "Cameron Carr",
+            "equipo": "Lakers",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Contusión / Golpe",
+            "fecha_regreso": "2026-12-27",
+            "impacto_simulador": "-0.2 pts"
+        },
+        {
             "jugador": "Luka Doncic",
             "equipo": "Lakers",
             "estatus": "DAY-TO-DAY",
@@ -942,104 +942,104 @@
     ],
     "contexto_nlp": {
         "Wizards vs Trail Blazers (2026-12-26)": {
-            "ajuste_local": -2.5,
-            "ajuste_visita": -1.5,
-            "resumen_tactico": "Wizards sin Anthony Davis y Blazers sin Lillard, debut de Gary Trent Jr."
+            "ajuste_local": 1.5,
+            "ajuste_visita": -2.0,
+            "resumen_tactico": "Wizards gana sin Davis. Blazers suman a Trent Jr. sin puntos en su debut."
         },
         "Hawks vs Hornets (2026-12-26)": {
-            "ajuste_local": -3.0,
-            "ajuste_visita": -3.0,
-            "resumen_tactico": "Hawks diezmados sin McCollum ni Jalen Johnson; Hornets sin Coby White."
+            "ajuste_local": -2.0,
+            "ajuste_visita": 2.5,
+            "resumen_tactico": "Hornets vencen a Hawks liderados por Naz Reid con 31 puntos clave."
         },
         "Jazz vs Pacers (2026-12-26)": {
             "ajuste_local": -1.5,
-            "ajuste_visita": -3.0,
-            "resumen_tactico": "Jazz con dudas en Markkanen y Nurkic; Pacers sin Haliburton."
+            "ajuste_visita": 2.0,
+            "resumen_tactico": "Pacers resisten la remontada de Jazz con 20 puntos de Pascal Siakam."
         },
         "Nets vs Pelicans (2026-12-26)": {
-            "ajuste_local": -1.0,
+            "ajuste_local": 0.0,
             "ajuste_visita": 0.0,
-            "resumen_tactico": "Nets con bajas menores por distensión; Pelicans con plantilla estable."
+            "resumen_tactico": "Sin reportes críticos recientes; ajustes neutrales basados en rotación estándar actual."
         },
         "Magic vs Raptors (2026-12-26)": {
-            "ajuste_local": -4.0,
-            "ajuste_visita": -4.5,
-            "resumen_tactico": "Magic sin Banchero y Franz Wagner; Raptors sin Barnes y Poeltl."
+            "ajuste_local": -3.5,
+            "ajuste_visita": -3.0,
+            "resumen_tactico": "Bajas múltiples clave en ambos equipos limitan fuertemente el potencial ofensivo."
         },
         "Bulls vs Pistons (2026-12-26)": {
-            "ajuste_local": -2.0,
-            "ajuste_visita": -3.5,
-            "resumen_tactico": "Bulls sin Jalen Smith; Pistons sin Cunningham y Duren."
+            "ajuste_local": 1.0,
+            "ajuste_visita": -4.0,
+            "resumen_tactico": "Cade Cunningham fuera dos semanas más. Bulls recuperan a Caleb Wilson."
         },
         "Mavericks vs Suns (2026-12-26)": {
-            "ajuste_local": -2.5,
+            "ajuste_local": -3.0,
             "ajuste_visita": -2.0,
-            "resumen_tactico": "Mavericks sin Kyrie Irving; Suns sin Dillon Brooks."
+            "resumen_tactico": "Graves ausencias por lesiones en ambas plantillas disminuyen la proyección colectiva."
         },
         "Clippers vs Grizzlies (2026-12-26)": {
             "ajuste_local": -2.0,
             "ajuste_visita": -2.5,
-            "resumen_tactico": "Clippers sin Garland; Grizzlies sin GG Jackson y Ty Jerome."
+            "resumen_tactico": "Ambos equipos sufren bajas sensibles por lesiones y protocolo médico vigente."
         },
         "Rockets vs Thunder (2026-12-27)": {
-            "ajuste_local": -1.0,
-            "ajuste_visita": -2.5,
-            "resumen_tactico": "Rockets con duda de Jabari Smith; Thunder sin Jalen Williams."
+            "ajuste_local": 1.0,
+            "ajuste_visita": -3.5,
+            "resumen_tactico": "Thunder sin Shai Gilgeous-Alexander; Rockets mantienen solidez en casa."
         },
         "Cavaliers vs Wizards (2026-12-27)": {
-            "ajuste_local": -1.0,
-            "ajuste_visita": -2.5,
-            "resumen_tactico": "Cavaliers con baja menor; Wizards cansados y sin Anthony Davis."
+            "ajuste_local": 0.5,
+            "ajuste_visita": 1.0,
+            "resumen_tactico": "Wizards buscan mantener el buen momento tras vencer a Portland."
         },
         "Heat vs Hornets (2026-12-27)": {
-            "ajuste_local": -2.0,
-            "ajuste_visita": -3.0,
-            "resumen_tactico": "Heat tras dura derrota ante Boston; Hornets sin Coby White."
+            "ajuste_local": 0.0,
+            "ajuste_visita": 2.0,
+            "resumen_tactico": "Hornets llegan en racha positiva de siete triunfos en ocho partidos."
         },
         "Knicks vs Nets (2026-12-27)": {
-            "ajuste_local": -1.5,
+            "ajuste_local": 2.0,
             "ajuste_visita": -1.0,
-            "resumen_tactico": "Knicks celebrando extensión de KAT pero sin McBride; Nets con bajas."
+            "resumen_tactico": "Knicks motivados tras la millonaria extensión de contrato de Karl-Anthony Towns."
         },
         "Magic vs Bucks (2026-12-27)": {
-            "ajuste_local": -4.0,
-            "ajuste_visita": -3.5,
-            "resumen_tactico": "Magic sin Banchero y Wagner; Bucks sin Herro y Myles Turner."
+            "ajuste_local": -3.5,
+            "ajuste_visita": -2.0,
+            "resumen_tactico": "Magic con múltiples ausencias estelares; Bucks sin rotación completa."
         },
         "Kings vs Jazz (2026-12-27)": {
             "ajuste_local": -2.0,
-            "ajuste_visita": -2.0,
-            "resumen_tactico": "Kings sin Keegan Murray; Jazz con Markkanen y Nurkic en duda."
+            "ajuste_visita": -1.5,
+            "resumen_tactico": "Kings sin Keegan Murray y Jazz lidiando con múltiples lesiones de peso."
         },
         "Pistons vs Trail Blazers (2026-12-27)": {
-            "ajuste_local": -3.5,
-            "ajuste_visita": -1.5,
-            "resumen_tactico": "Pistons sin Cade Cunningham; Blazers integrando a Gary Trent Jr."
+            "ajuste_local": -4.0,
+            "ajuste_visita": -2.0,
+            "resumen_tactico": "Pistons sin Cade Cunningham por tendinopatía; Blazers integran nuevos jugadores."
         },
         "Spurs vs Hawks (2026-12-27)": {
-            "ajuste_local": -2.5,
+            "ajuste_local": -1.0,
             "ajuste_visita": -3.0,
-            "resumen_tactico": "Spurs tras gran juego de Wembanyama; Hawks sin Jalen Johnson."
+            "resumen_tactico": "Spurs con molestias en Wembanyama; Hawks diezmados por lesiones prolongadas."
         },
         "Nuggets vs Pacers (2026-12-27)": {
-            "ajuste_local": -2.0,
-            "ajuste_visita": -3.0,
-            "resumen_tactico": "Nuggets sin DeRozan (separado del equipo); Pacers sin Haliburton."
+            "ajuste_local": 1.5,
+            "ajuste_visita": 1.0,
+            "resumen_tactico": "Nuggets con buen accionar colectivo y Jokic en nivel estelar reciente."
         },
         "Warriors vs Timberwolves (2026-12-27)": {
-            "ajuste_local": -1.0,
-            "ajuste_visita": -2.5,
-            "resumen_tactico": "Warriors tras caer en Navidad; Wolves sin Anthony Edwards."
+            "ajuste_local": -1.5,
+            "ajuste_visita": 1.5,
+            "resumen_tactico": "Warriors con duda en Curry; Timberwolves sólidos fuera de casa."
         },
         "Clippers vs 76ers (2026-12-27)": {
             "ajuste_local": -2.0,
-            "ajuste_visita": -2.5,
-            "resumen_tactico": "Clippers sin Garland; 76ers con LeBron motivado pero sin Embiid."
+            "ajuste_visita": 1.5,
+            "resumen_tactico": "76ers con el impulso emocional tras la llegada e impacto reciente de LeBron."
         },
         "Lakers vs Grizzlies (2026-12-27)": {
             "ajuste_local": -1.5,
             "ajuste_visita": -2.5,
-            "resumen_tactico": "Lakers esperando estado de Doncic; Grizzlies con múltiples bajas."
+            "resumen_tactico": "Lakers evalúan la contusión de Luka Doncic; Grizzlies con plantel limitado."
         }
     }
 }
