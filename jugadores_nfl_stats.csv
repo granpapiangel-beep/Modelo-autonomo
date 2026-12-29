@@ -1,4 +1,252 @@
 ﻿Event_ID,Fecha,Equipo,Rival,Es_Techado,Clima,Jugador,Categoria,Yardas,TD,Acarreos,Recepciones,Targets,FG_Anotados,FG_Intentados,XP_Anotados
+401873153,2026-12-27,49ers,Chiefs,False,,Eddy Pineiro,kicking,0,0,0,0,0,3,3,0
+401873153,2026-12-27,49ers,Chiefs,False,,Brock Purdy,passing,206,0,0,0,0,0,0,0
+401873153,2026-12-27,49ers,Chiefs,False,,Keenan Allen,receiving,79,0,0,7,8,0,0,0
+401873153,2026-12-27,49ers,Chiefs,False,,Demarcus Robinson,receiving,74,0,0,5,9,0,0,0
+401873153,2026-12-27,49ers,Chiefs,False,,George Kittle,receiving,27,0,0,2,4,0,0,0
+401873153,2026-12-27,49ers,Chiefs,False,,Christian McCaffrey,receiving,27,0,0,5,7,0,0,0
+401873153,2026-12-27,49ers,Chiefs,False,,Jordan Watkins,receiving,0,0,0,0,1,0,0,0
+401873153,2026-12-27,49ers,Chiefs,False,,Kyle Juszczyk,receiving,-1,0,0,1,2,0,0,0
+401873153,2026-12-27,49ers,Chiefs,False,,Christian McCaffrey,rushing,20,0,10,0,0,0,0,0
+401873153,2026-12-27,49ers,Chiefs,False,,Kaelon Black,rushing,10,0,3,0,0,0,0,0
+401873153,2026-12-27,49ers,Chiefs,False,,Brock Purdy,rushing,4,0,2,0,0,0,0,0
+401873153,2026-12-27,49ers,Chiefs,False,,Jacob Cowing,rushing,3,0,1,0,0,0,0,0
+401873149,2026-12-27,Browns,Ravens,False,,Andre Szmyt,kicking,0,0,0,0,0,2,2,2
+401873149,2026-12-27,Browns,Ravens,False,,Shedeur Sanders,passing,232,1,0,0,0,0,0,0
+401873149,2026-12-27,Browns,Ravens,False,,Denzel Boston,receiving,79,1,0,5,6,0,0,0
+401873149,2026-12-27,Browns,Ravens,False,,Harold Fannin Jr.,receiving,59,0,0,5,8,0,0,0
+401873149,2026-12-27,Browns,Ravens,False,,KC Concepcion,receiving,25,0,0,3,7,0,0,0
+401873149,2026-12-27,Browns,Ravens,False,,Dylan Sampson,receiving,18,0,0,4,5,0,0,0
+401873149,2026-12-27,Browns,Ravens,False,,Malachi Corley,receiving,17,0,0,1,2,0,0,0
+401873149,2026-12-27,Browns,Ravens,False,,Jerry Jeudy,receiving,12,0,0,1,1,0,0,0
+401873149,2026-12-27,Browns,Ravens,False,,Carsen Ryan,receiving,12,0,0,1,1,0,0,0
+401873149,2026-12-27,Browns,Ravens,False,,Blake Whiteheart,receiving,5,0,0,1,1,0,0,0
+401873149,2026-12-27,Browns,Ravens,False,,Quinshon Judkins,receiving,4,0,0,1,1,0,0,0
+401873149,2026-12-27,Browns,Ravens,False,,Raheim Sanders,receiving,1,0,0,1,1,0,0,0
+401873149,2026-12-27,Browns,Ravens,False,,Tylan Wallace,receiving,0,0,0,0,2,0,0,0
+401873149,2026-12-27,Browns,Ravens,False,,Quinshon Judkins,rushing,36,0,9,0,0,0,0,0
+401873149,2026-12-27,Browns,Ravens,False,,Dylan Sampson,rushing,28,0,8,0,0,0,0,0
+401873149,2026-12-27,Browns,Ravens,False,,Shedeur Sanders,rushing,14,0,4,0,0,0,0,0
+401873149,2026-12-27,Browns,Ravens,False,,Raheim Sanders,rushing,3,0,1,0,0,0,0,0
+401873146,2026-12-27,Buccaneers,Falcons,True,Domo / Techado,Chase McLaughlin,kicking,0,0,0,0,0,4,4,2
+401873146,2026-12-27,Buccaneers,Falcons,True,Domo / Techado,Baker Mayfield,passing,212,1,0,0,0,0,0,0
+401873146,2026-12-27,Buccaneers,Falcons,True,Domo / Techado,Emeka Egbuka,receiving,89,1,0,8,9,0,0,0
+401873146,2026-12-27,Buccaneers,Falcons,True,Domo / Techado,Ted Hurst III,receiving,51,0,0,5,8,0,0,0
+401873146,2026-12-27,Buccaneers,Falcons,True,Domo / Techado,Chris Godwin Jr.,receiving,46,0,0,3,5,0,0,0
+401873146,2026-12-27,Buccaneers,Falcons,True,Domo / Techado,Cade Otton,receiving,26,0,0,2,2,0,0,0
+401873146,2026-12-27,Buccaneers,Falcons,True,Domo / Techado,Sean Tucker,receiving,4,0,0,3,4,0,0,0
+401873146,2026-12-27,Buccaneers,Falcons,True,Domo / Techado,Bauer Sharp,receiving,0,0,0,1,1,0,0,0
+401873146,2026-12-27,Buccaneers,Falcons,True,Domo / Techado,Tez Johnson,receiving,-4,0,0,1,1,0,0,0
+401873146,2026-12-27,Buccaneers,Falcons,True,Domo / Techado,Sean Tucker,rushing,125,1,30,0,0,0,0,0
+401873146,2026-12-27,Buccaneers,Falcons,True,Domo / Techado,Baker Mayfield,rushing,16,0,3,0,0,0,0,0
+401873146,2026-12-27,Buccaneers,Falcons,True,Domo / Techado,Chris Godwin Jr.,rushing,12,0,1,0,0,0,0,0
+401873146,2026-12-27,Buccaneers,Falcons,True,Domo / Techado,Josh Williams,rushing,5,0,4,0,0,0,0,0
+401873148,2026-12-27,Cardinals,Saints,True,Domo / Techado,Chad Ryland,kicking,0,0,0,0,0,3,3,1
+401873148,2026-12-27,Cardinals,Saints,True,Domo / Techado,Carson Beck,passing,146,0,0,0,0,0,0,0
+401873148,2026-12-27,Cardinals,Saints,True,Domo / Techado,Jeremiyah Love,receiving,42,0,0,3,3,0,0,0
+401873148,2026-12-27,Cardinals,Saints,True,Domo / Techado,Harrison Wallace III,receiving,42,0,0,4,7,0,0,0
+401873148,2026-12-27,Cardinals,Saints,True,Domo / Techado,Reggie Virgil,receiving,25,0,0,2,7,0,0,0
+401873148,2026-12-27,Cardinals,Saints,True,Domo / Techado,Trey McBride,receiving,22,0,0,2,9,0,0,0
+401873148,2026-12-27,Cardinals,Saints,True,Domo / Techado,Simi Fehoko,receiving,11,0,0,2,3,0,0,0
+401873148,2026-12-27,Cardinals,Saints,True,Domo / Techado,Tyler Allgeier,receiving,4,0,0,2,2,0,0,0
+401873148,2026-12-27,Cardinals,Saints,True,Domo / Techado,Tyler Allgeier,rushing,71,1,10,0,0,0,0,0
+401873148,2026-12-27,Cardinals,Saints,True,Domo / Techado,Jeremiyah Love,rushing,66,0,13,0,0,0,0,0
+401873148,2026-12-27,Cardinals,Saints,True,Domo / Techado,Carson Beck,rushing,22,0,4,0,0,0,0,0
+401873148,2026-12-27,Cardinals,Saints,True,Domo / Techado,Harrison Wallace III,rushing,8,0,1,0,0,0,0,0
+401873150,2026-12-27,Chargers,Dolphins,False,,Cameron Dicker,kicking,0,0,0,0,0,3,4,1
+401873150,2026-12-27,Chargers,Dolphins,False,,Justin Herbert,passing,213,1,0,0,0,0,0,0
+401873150,2026-12-27,Chargers,Dolphins,False,,Ladd McConkey,receiving,52,0,0,5,6,0,0,0
+401873150,2026-12-27,Chargers,Dolphins,False,,Charlie Kolar,receiving,44,0,0,3,4,0,0,0
+401873150,2026-12-27,Chargers,Dolphins,False,,Oronde Gadsden,receiving,38,0,0,1,1,0,0,0
+401873150,2026-12-27,Chargers,Dolphins,False,,Quentin Johnston,receiving,34,1,0,6,7,0,0,0
+401873150,2026-12-27,Chargers,Dolphins,False,,David Njoku,receiving,21,0,0,2,5,0,0,0
+401873150,2026-12-27,Chargers,Dolphins,False,,Omarion Hampton,receiving,15,0,0,2,2,0,0,0
+401873150,2026-12-27,Chargers,Dolphins,False,,KeAndre Lambert-Smith,receiving,5,0,0,1,1,0,0,0
+401873150,2026-12-27,Chargers,Dolphins,False,,Scott Matlock,receiving,4,0,0,1,1,0,0,0
+401873150,2026-12-27,Chargers,Dolphins,False,,Derius Davis,receiving,0,0,0,0,2,0,0,0
+401873150,2026-12-27,Chargers,Dolphins,False,,Keaton Mitchell,receiving,0,0,0,0,1,0,0,0
+401873150,2026-12-27,Chargers,Dolphins,False,,Omarion Hampton,rushing,73,0,23,0,0,0,0,0
+401873150,2026-12-27,Chargers,Dolphins,False,,Justin Herbert,rushing,14,1,3,0,0,0,0,0
+401873150,2026-12-27,Chargers,Dolphins,False,,Keaton Mitchell,rushing,7,0,4,0,0,0,0,0
+401873153,2026-12-27,Chiefs,49ers,False,,Justin Tucker,kicking,0,0,0,0,0,2,3,2
+401873153,2026-12-27,Chiefs,49ers,False,,Patrick Mahomes,passing,196,2,0,0,0,0,0,0
+401873153,2026-12-27,Chiefs,49ers,False,,Travis Kelce,receiving,60,0,0,6,10,0,0,0
+401873153,2026-12-27,Chiefs,49ers,False,,Rashee Rice,receiving,56,1,0,8,9,0,0,0
+401873153,2026-12-27,Chiefs,49ers,False,,Josh Downs,receiving,42,0,0,2,3,0,0,0
+401873153,2026-12-27,Chiefs,49ers,False,,Kenneth Walker III,receiving,16,1,0,3,4,0,0,0
+401873153,2026-12-27,Chiefs,49ers,False,,Emmett Johnson,receiving,9,0,0,2,2,0,0,0
+401873153,2026-12-27,Chiefs,49ers,False,,Cyrus Allen,receiving,7,0,0,1,2,0,0,0
+401873153,2026-12-27,Chiefs,49ers,False,,Noah Gray,receiving,6,0,0,1,1,0,0,0
+401873153,2026-12-27,Chiefs,49ers,False,,Xavier Worthy,receiving,0,0,0,0,2,0,0,0
+401873153,2026-12-27,Chiefs,49ers,False,,Kenneth Walker III,rushing,65,0,20,0,0,0,0,0
+401873153,2026-12-27,Chiefs,49ers,False,,Emmett Johnson,rushing,24,0,4,0,0,0,0,0
+401873153,2026-12-27,Chiefs,49ers,False,,Cyrus Allen,rushing,13,0,1,0,0,0,0,0
+401873153,2026-12-27,Chiefs,49ers,False,,Xavier Worthy,rushing,2,0,1,0,0,0,0,0
+401873153,2026-12-27,Chiefs,49ers,False,,Patrick Mahomes,rushing,0,0,5,0,0,0,0,0
+401873154,2026-12-27,Cowboys,Jaguars,True,Domo / Techado,Brandon Aubrey,kicking,0,0,0,0,0,1,1,3
+401873154,2026-12-27,Cowboys,Jaguars,True,Domo / Techado,Dak Prescott,passing,287,3,0,0,0,0,0,0
+401873154,2026-12-27,Cowboys,Jaguars,True,Domo / Techado,George Pickens,receiving,93,2,0,10,15,0,0,0
+401873154,2026-12-27,Cowboys,Jaguars,True,Domo / Techado,Brevyn Spann-Ford,receiving,93,1,0,6,6,0,0,0
+401873154,2026-12-27,Cowboys,Jaguars,True,Domo / Techado,CeeDee Lamb,receiving,72,0,0,4,8,0,0,0
+401873154,2026-12-27,Cowboys,Jaguars,True,Domo / Techado,KaVontae Turpin,receiving,8,0,0,1,2,0,0,0
+401873154,2026-12-27,Cowboys,Jaguars,True,Domo / Techado,Javonte Williams,receiving,7,0,0,1,2,0,0,0
+401873154,2026-12-27,Cowboys,Jaguars,True,Domo / Techado,Luke Schoonmaker,receiving,6,0,0,2,2,0,0,0
+401873154,2026-12-27,Cowboys,Jaguars,True,Domo / Techado,Tyler Goodson,receiving,5,0,0,1,1,0,0,0
+401873154,2026-12-27,Cowboys,Jaguars,True,Domo / Techado,James Mitchell,receiving,3,0,0,1,1,0,0,0
+401873154,2026-12-27,Cowboys,Jaguars,True,Domo / Techado,Jonathan Mingo,receiving,0,0,0,0,1,0,0,0
+401873154,2026-12-27,Cowboys,Jaguars,True,Domo / Techado,Ryan Flournoy,receiving,0,0,0,0,2,0,0,0
+401873154,2026-12-27,Cowboys,Jaguars,True,Domo / Techado,Javonte Williams,rushing,42,0,11,0,0,0,0,0
+401873154,2026-12-27,Cowboys,Jaguars,True,Domo / Techado,Tyler Goodson,rushing,21,0,7,0,0,0,0,0
+401873154,2026-12-27,Cowboys,Jaguars,True,Domo / Techado,Hunter Luepke,rushing,11,0,1,0,0,0,0,0
+401873154,2026-12-27,Cowboys,Jaguars,True,Domo / Techado,Dak Prescott,rushing,4,0,1,0,0,0,0,0
+401873154,2026-12-27,Cowboys,Jaguars,True,Domo / Techado,KaVontae Turpin,rushing,0,0,1,0,0,0,0,0
+401873150,2026-12-27,Dolphins,Chargers,False,,Daniel Carlson,kicking,0,0,0,0,0,2,3,2
+401873150,2026-12-27,Dolphins,Chargers,False,,Malik Willis,passing,233,0,0,0,0,0,0,0
+401873150,2026-12-27,Dolphins,Chargers,False,,Caleb Douglas,receiving,180,0,0,8,13,0,0,0
+401873150,2026-12-27,Dolphins,Chargers,False,,Chris Bell,receiving,32,0,0,4,5,0,0,0
+401873150,2026-12-27,Dolphins,Chargers,False,,Kevin Coleman Jr.,receiving,9,0,0,1,3,0,0,0
+401873150,2026-12-27,Dolphins,Chargers,False,,Greg Dulcich,receiving,6,0,0,1,5,0,0,0
+401873150,2026-12-27,Dolphins,Chargers,False,,Ollie Gordon II,receiving,6,0,0,3,4,0,0,0
+401873150,2026-12-27,Dolphins,Chargers,False,,Ollie Gordon II,rushing,62,1,16,0,0,0,0,0
+401873150,2026-12-27,Dolphins,Chargers,False,,Chris Bell,rushing,34,0,1,0,0,0,0,0
+401873150,2026-12-27,Dolphins,Chargers,False,,Kaytron Allen,rushing,25,1,7,0,0,0,0,0
+401873150,2026-12-27,Dolphins,Chargers,False,,Jaylen Wright,rushing,13,0,1,0,0,0,0,0
+401873150,2026-12-27,Dolphins,Chargers,False,,Kevin Coleman Jr.,rushing,7,0,1,0,0,0,0,0
+401873146,2026-12-27,Falcons,Buccaneers,True,Domo / Techado,Jake Moody,kicking,0,0,0,0,0,3,3,0
+401873146,2026-12-27,Falcons,Buccaneers,True,Domo / Techado,Daniel Jones,passing,196,0,0,0,0,0,0,0
+401873146,2026-12-27,Falcons,Buccaneers,True,Domo / Techado,Jahan Dotson,receiving,77,0,0,5,7,0,0,0
+401873146,2026-12-27,Falcons,Buccaneers,True,Domo / Techado,Zachariah Branch,receiving,39,0,0,4,5,0,0,0
+401873146,2026-12-27,Falcons,Buccaneers,True,Domo / Techado,Kyle Pitts Sr.,receiving,36,0,0,3,6,0,0,0
+401873146,2026-12-27,Falcons,Buccaneers,True,Domo / Techado,Olamide Zaccheaus,receiving,19,0,0,2,3,0,0,0
+401873146,2026-12-27,Falcons,Buccaneers,True,Domo / Techado,Khalil Herbert,receiving,12,0,0,2,3,0,0,0
+401873146,2026-12-27,Falcons,Buccaneers,True,Domo / Techado,Chris Blair,receiving,10,0,0,2,2,0,0,0
+401873146,2026-12-27,Falcons,Buccaneers,True,Domo / Techado,Brian Robinson Jr.,receiving,3,0,0,2,2,0,0,0
+401873146,2026-12-27,Falcons,Buccaneers,True,Domo / Techado,Charlie Woerner,receiving,0,0,0,0,1,0,0,0
+401873146,2026-12-27,Falcons,Buccaneers,True,Domo / Techado,Antwane Wells Jr.,receiving,0,0,0,0,1,0,0,0
+401873146,2026-12-27,Falcons,Buccaneers,True,Domo / Techado,Brian Robinson Jr.,rushing,29,0,8,0,0,0,0,0
+401873146,2026-12-27,Falcons,Buccaneers,True,Domo / Techado,Jam Miller,rushing,4,0,2,0,0,0,0,0
+401873154,2026-12-27,Jaguars,Cowboys,True,Domo / Techado,Cam Little,kicking,0,0,0,0,0,3,3,3
+401873154,2026-12-27,Jaguars,Cowboys,True,Domo / Techado,Trevor Lawrence,passing,141,2,0,0,0,0,0,0
+401873154,2026-12-27,Jaguars,Cowboys,True,Domo / Techado,Jakobi Meyers,receiving,41,1,0,4,4,0,0,0
+401873154,2026-12-27,Jaguars,Cowboys,True,Domo / Techado,Brenton Strange,receiving,40,0,0,3,5,0,0,0
+401873154,2026-12-27,Jaguars,Cowboys,True,Domo / Techado,Brian Thomas Jr.,receiving,25,0,0,1,4,0,0,0
+401873154,2026-12-27,Jaguars,Cowboys,True,Domo / Techado,Nate Boerkircher,receiving,14,0,0,1,1,0,0,0
+401873154,2026-12-27,Jaguars,Cowboys,True,Domo / Techado,J.K. Dobbins,receiving,10,0,0,1,1,0,0,0
+401873154,2026-12-27,Jaguars,Cowboys,True,Domo / Techado,Ameer Abdullah,receiving,7,1,0,1,1,0,0,0
+401873154,2026-12-27,Jaguars,Cowboys,True,Domo / Techado,Parker Washington,receiving,4,0,0,1,7,0,0,0
+401873154,2026-12-27,Jaguars,Cowboys,True,Domo / Techado,Chris Rodriguez Jr.,receiving,0,0,0,0,1,0,0,0
+401873154,2026-12-27,Jaguars,Cowboys,True,Domo / Techado,J.K. Dobbins,rushing,79,0,13,0,0,0,0,0
+401873154,2026-12-27,Jaguars,Cowboys,True,Domo / Techado,Bhayshul Tuten,rushing,55,1,15,0,0,0,0,0
+401873154,2026-12-27,Jaguars,Cowboys,True,Domo / Techado,Trevor Lawrence,rushing,20,0,4,0,0,0,0,0
+401873154,2026-12-27,Jaguars,Cowboys,True,Domo / Techado,Jakobi Meyers,rushing,15,0,1,0,0,0,0,0
+401873154,2026-12-27,Jaguars,Cowboys,True,Domo / Techado,Brenton Strange,rushing,5,0,1,0,0,0,0,0
+401873154,2026-12-27,Jaguars,Cowboys,True,Domo / Techado,Chris Rodriguez Jr.,rushing,3,0,1,0,0,0,0,0
+401873151,2026-12-27,Jets,Patriots,False,,Jason Sanders,kicking,0,0,0,0,0,2,2,4
+401873151,2026-12-27,Jets,Patriots,False,,Cade Klubnik,passing,260,2,0,0,0,0,0,0
+401873151,2026-12-27,Jets,Patriots,False,,Geno Smith,passing,35,1,0,0,0,0,0,0
+401873151,2026-12-27,Jets,Patriots,False,,Garrett Wilson,receiving,126,1,0,7,8,0,0,0
+401873151,2026-12-27,Jets,Patriots,False,,Omar Cooper Jr.,receiving,62,1,0,4,4,0,0,0
+401873151,2026-12-27,Jets,Patriots,False,,Kenyon Sadiq,receiving,30,0,0,4,5,0,0,0
+401873151,2026-12-27,Jets,Patriots,False,,Braelon Allen,receiving,25,0,0,1,1,0,0,0
+401873151,2026-12-27,Jets,Patriots,False,,Isaiah Williams,receiving,22,1,0,1,1,0,0,0
+401873151,2026-12-27,Jets,Patriots,False,,Breece Hall,receiving,15,0,0,2,3,0,0,0
+401873151,2026-12-27,Jets,Patriots,False,,Mason Taylor,receiving,15,0,0,2,3,0,0,0
+401873151,2026-12-27,Jets,Patriots,False,,Braelon Allen,rushing,105,1,20,0,0,0,0,0
+401873151,2026-12-27,Jets,Patriots,False,,Breece Hall,rushing,65,0,21,0,0,0,0,0
+401873151,2026-12-27,Jets,Patriots,False,,Cade Klubnik,rushing,7,0,1,0,0,0,0,0
+401873151,2026-12-27,Jets,Patriots,False,,Andrew Beck,rushing,2,0,1,0,0,0,0,0
+401873151,2026-12-27,Jets,Patriots,False,,Malachi Moore,rushing,2,0,1,0,0,0,0,0
+401873144,2026-12-27,Panthers,Steelers,False,,Ryan Fitzgerald,kicking,0,0,0,0,0,1,1,1
+401873144,2026-12-27,Panthers,Steelers,False,,Bryce Young,passing,172,1,0,0,0,0,0,0
+401873144,2026-12-27,Panthers,Steelers,False,,Tetairoa McMillan,receiving,117,0,0,10,15,0,0,0
+401873144,2026-12-27,Panthers,Steelers,False,,Jalen Coker,receiving,38,1,0,5,9,0,0,0
+401873144,2026-12-27,Panthers,Steelers,False,,Chuba Hubbard,receiving,13,0,0,2,4,0,0,0
+401873144,2026-12-27,Panthers,Steelers,False,,Brycen Tremayne,receiving,4,0,0,1,1,0,0,0
+401873144,2026-12-27,Panthers,Steelers,False,,Tommy Tremble,receiving,0,0,0,0,3,0,0,0
+401873144,2026-12-27,Panthers,Steelers,False,,John Metchie III,receiving,0,0,0,0,1,0,0,0
+401873144,2026-12-27,Panthers,Steelers,False,,Jonathon Brooks,receiving,0,0,0,0,1,0,0,0
+401873144,2026-12-27,Panthers,Steelers,False,,Chuba Hubbard,rushing,124,1,27,0,0,0,0,0
+401873144,2026-12-27,Panthers,Steelers,False,,Jonathon Brooks,rushing,25,0,6,0,0,0,0,0
+401873144,2026-12-27,Panthers,Steelers,False,,Bryce Young,rushing,24,0,5,0,0,0,0,0
+401873144,2026-12-27,Panthers,Steelers,False,,Tommy Tremble,rushing,-1,0,1,0,0,0,0,0
+401873151,2026-12-27,Patriots,Jets,False,,Tommy DeVito,passing,49,0,0,0,0,0,0,0
+401873151,2026-12-27,Patriots,Jets,False,,Rhamondre Stevenson,receiving,19,0,0,4,4,0,0,0
+401873151,2026-12-27,Patriots,Jets,False,,Hunter Henry,receiving,17,0,0,2,3,0,0,0
+401873151,2026-12-27,Patriots,Jets,False,,Romeo Doubs,receiving,7,0,0,1,2,0,0,0
+401873151,2026-12-27,Patriots,Jets,False,,DeMario Douglas,receiving,3,0,0,1,3,0,0,0
+401873151,2026-12-27,Patriots,Jets,False,,Efton Chism III,receiving,3,0,0,1,1,0,0,0
+401873151,2026-12-27,Patriots,Jets,False,,Rhamondre Stevenson,rushing,25,0,6,0,0,0,0,0
+401873151,2026-12-27,Patriots,Jets,False,,Corey Kiner,rushing,24,0,9,0,0,0,0,0
+401873151,2026-12-27,Patriots,Jets,False,,Lan Larison,rushing,22,0,2,0,0,0,0,0
+401873152,2026-12-27,Raiders,Titans,True,Domo / Techado,Matt Gay,kicking,0,0,0,0,0,3,4,1
+401873152,2026-12-27,Raiders,Titans,True,Domo / Techado,Fernando Mendoza,passing,241,0,0,0,0,0,0,0
+401873152,2026-12-27,Raiders,Titans,True,Domo / Techado,Brock Bowers,receiving,99,0,0,9,9,0,0,0
+401873152,2026-12-27,Raiders,Titans,True,Domo / Techado,Ian Thomas,receiving,65,0,0,8,8,0,0,0
+401873152,2026-12-27,Raiders,Titans,True,Domo / Techado,Ashton Jeanty,receiving,56,0,0,6,7,0,0,0
+401873152,2026-12-27,Raiders,Titans,True,Domo / Techado,Dylan Laube,receiving,9,0,0,1,1,0,0,0
+401873152,2026-12-27,Raiders,Titans,True,Domo / Techado,Tre Tucker,receiving,8,0,0,1,2,0,0,0
+401873152,2026-12-27,Raiders,Titans,True,Domo / Techado,Jalen Nailor,receiving,5,0,0,1,2,0,0,0
+401873152,2026-12-27,Raiders,Titans,True,Domo / Techado,Carter Runyon,receiving,3,0,0,1,1,0,0,0
+401873152,2026-12-27,Raiders,Titans,True,Domo / Techado,Mike Washington Jr.,receiving,-1,0,0,1,1,0,0,0
+401873152,2026-12-27,Raiders,Titans,True,Domo / Techado,Connor Heyward,receiving,-3,0,0,1,1,0,0,0
+401873152,2026-12-27,Raiders,Titans,True,Domo / Techado,Ashton Jeanty,rushing,101,1,19,0,0,0,0,0
+401873152,2026-12-27,Raiders,Titans,True,Domo / Techado,Mike Washington Jr.,rushing,28,0,7,0,0,0,0,0
+401873152,2026-12-27,Raiders,Titans,True,Domo / Techado,Fernando Mendoza,rushing,16,0,6,0,0,0,0,0
+401873152,2026-12-27,Raiders,Titans,True,Domo / Techado,Brock Bowers,rushing,1,0,1,0,0,0,0,0
+401873149,2026-12-27,Ravens,Browns,False,,Tyler Loop,kicking,0,0,0,0,0,3,3,2
+401873149,2026-12-27,Ravens,Browns,False,,Jacoby Brissett,passing,217,1,0,0,0,0,0,0
+401873149,2026-12-27,Ravens,Browns,False,,Ja'Kobi Lane,receiving,78,0,0,5,7,0,0,0
+401873149,2026-12-27,Ravens,Browns,False,,Zay Flowers,receiving,59,0,0,5,10,0,0,0
+401873149,2026-12-27,Ravens,Browns,False,,Mark Andrews,receiving,39,0,0,5,6,0,0,0
+401873149,2026-12-27,Ravens,Browns,False,,Matt Hibner,receiving,18,0,0,4,4,0,0,0
+401873149,2026-12-27,Ravens,Browns,False,,Elijah Sarratt,receiving,16,1,0,1,1,0,0,0
+401873149,2026-12-27,Ravens,Browns,False,,Gage Larvadain,receiving,6,0,0,1,1,0,0,0
+401873149,2026-12-27,Ravens,Browns,False,,Justice Hill,receiving,1,0,0,1,2,0,0,0
+401873149,2026-12-27,Ravens,Browns,False,,Justice Hill,rushing,102,1,16,0,0,0,0,0
+401873149,2026-12-27,Ravens,Browns,False,,Derrick Henry,rushing,24,0,17,0,0,0,0,0
+401873149,2026-12-27,Ravens,Browns,False,,Jacoby Brissett,rushing,13,0,4,0,0,0,0,0
+401873148,2026-12-27,Saints,Cardinals,True,Domo / Techado,Charlie Smyth,kicking,0,0,0,0,0,2,2,5
+401873148,2026-12-27,Saints,Cardinals,True,Domo / Techado,Spencer Rattler,passing,293,3,0,0,0,0,0,0
+401873148,2026-12-27,Saints,Cardinals,True,Domo / Techado,Jordyn Tyson,receiving,86,0,0,6,10,0,0,0
+401873148,2026-12-27,Saints,Cardinals,True,Domo / Techado,Chris Olave,receiving,79,1,0,3,5,0,0,0
+401873148,2026-12-27,Saints,Cardinals,True,Domo / Techado,Juwan Johnson,receiving,42,1,0,1,1,0,0,0
+401873148,2026-12-27,Saints,Cardinals,True,Domo / Techado,Noah Fant,receiving,36,0,0,1,1,0,0,0
+401873148,2026-12-27,Saints,Cardinals,True,Domo / Techado,Alvin Kamara,receiving,24,1,0,1,1,0,0,0
+401873148,2026-12-27,Saints,Cardinals,True,Domo / Techado,Devaughn Vele,receiving,16,0,0,2,2,0,0,0
+401873148,2026-12-27,Saints,Cardinals,True,Domo / Techado,Audric Estime,receiving,8,0,0,3,3,0,0,0
+401873148,2026-12-27,Saints,Cardinals,True,Domo / Techado,Travis Etienne Jr.,receiving,2,0,0,1,1,0,0,0
+401873148,2026-12-27,Saints,Cardinals,True,Domo / Techado,Oscar Delp,receiving,0,0,0,0,1,0,0,0
+401873148,2026-12-27,Saints,Cardinals,True,Domo / Techado,Audric Estime,rushing,79,2,15,0,0,0,0,0
+401873148,2026-12-27,Saints,Cardinals,True,Domo / Techado,Travis Etienne Jr.,rushing,55,0,14,0,0,0,0,0
+401873148,2026-12-27,Saints,Cardinals,True,Domo / Techado,Alvin Kamara,rushing,9,0,2,0,0,0,0,0
+401873148,2026-12-27,Saints,Cardinals,True,Domo / Techado,Spencer Rattler,rushing,8,0,1,0,0,0,0,0
+401873144,2026-12-27,Steelers,Panthers,False,,Chris Boswell,kicking,0,0,0,0,0,0,1,0
+401873144,2026-12-27,Steelers,Panthers,False,,Will Howard,passing,116,0,0,0,0,0,0,0
+401873144,2026-12-27,Steelers,Panthers,False,,Drew Allar,passing,62,0,0,0,0,0,0,0
+401873144,2026-12-27,Steelers,Panthers,False,,Germie Bernard,receiving,53,0,0,3,6,0,0,0
+401873144,2026-12-27,Steelers,Panthers,False,,DK Metcalf,receiving,47,0,0,4,11,0,0,0
+401873144,2026-12-27,Steelers,Panthers,False,,Darnell Washington,receiving,29,0,0,3,3,0,0,0
+401873144,2026-12-27,Steelers,Panthers,False,,Roman Wilson,receiving,18,0,0,2,3,0,0,0
+401873144,2026-12-27,Steelers,Panthers,False,,Rico Dowdle,receiving,11,0,0,1,4,0,0,0
+401873144,2026-12-27,Steelers,Panthers,False,,Jaylen Warren,receiving,8,0,0,1,1,0,0,0
+401873144,2026-12-27,Steelers,Panthers,False,,Max Hurleman,receiving,8,0,0,1,2,0,0,0
+401873144,2026-12-27,Steelers,Panthers,False,,Michael Pittman Jr.,receiving,4,0,0,1,1,0,0,0
+401873144,2026-12-27,Steelers,Panthers,False,,Robert Tonyan,receiving,0,0,0,0,2,0,0,0
+401873144,2026-12-27,Steelers,Panthers,False,,Jaylen Warren,rushing,23,0,13,0,0,0,0,0
+401873144,2026-12-27,Steelers,Panthers,False,,Rico Dowdle,rushing,20,0,7,0,0,0,0,0
+401873144,2026-12-27,Steelers,Panthers,False,,Lew Nichols,rushing,4,0,1,0,0,0,0,0
+401873144,2026-12-27,Steelers,Panthers,False,,Drew Allar,rushing,3,1,1,0,0,0,0,0
+401873144,2026-12-27,Steelers,Panthers,False,,Will Howard,rushing,0,0,2,0,0,0,0,0
+401873152,2026-12-27,Titans,Raiders,True,Domo / Techado,Joey Slye,kicking,0,0,0,0,0,1,1,1
+401873152,2026-12-27,Titans,Raiders,True,Domo / Techado,Cam Ward,passing,225,0,0,0,0,0,0,0
+401873152,2026-12-27,Titans,Raiders,True,Domo / Techado,Calvin Ridley,receiving,101,0,0,6,9,0,0,0
+401873152,2026-12-27,Titans,Raiders,True,Domo / Techado,Tony Pollard,receiving,44,0,0,5,5,0,0,0
+401873152,2026-12-27,Titans,Raiders,True,Domo / Techado,Elic Ayomanor,receiving,42,0,0,3,6,0,0,0
+401873152,2026-12-27,Titans,Raiders,True,Domo / Techado,Xavier Restrepo,receiving,30,0,0,4,9,0,0,0
+401873152,2026-12-27,Titans,Raiders,True,Domo / Techado,Gunnar Helm,receiving,7,0,0,1,4,0,0,0
+401873152,2026-12-27,Titans,Raiders,True,Domo / Techado,Daniel Bellinger,receiving,1,0,0,1,1,0,0,0
+401873152,2026-12-27,Titans,Raiders,True,Domo / Techado,Tony Pollard,rushing,51,1,19,0,0,0,0,0
+401873152,2026-12-27,Titans,Raiders,True,Domo / Techado,Cam Ward,rushing,15,0,3,0,0,0,0,0
 401873145,2026-12-26,Bengals,Colts,True,Domo / Techado,Evan McPherson,kicking,0,0,0,0,0,2,2,5
 401873145,2026-12-26,Bengals,Colts,True,Domo / Techado,Joe Burrow,passing,117,4,0,0,0,0,0,0
 401873145,2026-12-26,Bengals,Colts,True,Domo / Techado,Joe Flacco,passing,7,0,0,0,0,0,0,0
