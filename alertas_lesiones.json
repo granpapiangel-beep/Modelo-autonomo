@@ -1,6 +1,6 @@
 {
     "fecha": "2026-12-28",
-    "ultima_actualizacion": "18:44 UTC-6",
+    "ultima_actualizacion": "22:12 UTC-6",
     "mensaje_general": "🏥 Reporte médico y contexto NLP procesados (Hoy + Mañana).",
     "alertas_criticas": [
         {
@@ -52,6 +52,14 @@
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
+            "jugador": "Will Richard",
+            "equipo": "Warriors",
+            "estatus": "OUT",
+            "motivo": "Dolor de espalda",
+            "fecha_regreso": "2026-12-30",
+            "impacto_simulador": "Ya descontada en promedio"
+        },
+        {
             "jugador": "Stephen Curry",
             "equipo": "Warriors",
             "estatus": "OUT",
@@ -84,6 +92,14 @@
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
+            "jugador": "Rui Hachimura",
+            "equipo": "Nuggets",
+            "estatus": "OUT",
+            "motivo": "Enfermedad / Indispuesto",
+            "fecha_regreso": "2026-12-31",
+            "impacto_simulador": "Ya descontada en promedio"
+        },
+        {
             "jugador": "Trevon Brazile",
             "equipo": "Nuggets",
             "estatus": "OUT",
@@ -97,14 +113,6 @@
             "estatus": "OUT",
             "motivo": "Esguince",
             "fecha_regreso": "2027-01-05",
-            "impacto_simulador": "Ya descontada en promedio"
-        },
-        {
-            "jugador": "Rui Hachimura",
-            "equipo": "Nuggets",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Enfermedad / Indispuesto",
-            "fecha_regreso": "2026-12-28",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -484,18 +492,10 @@
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
-            "jugador": "Robert Williams III",
-            "equipo": "Trail Blazers",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Descanso programado",
-            "fecha_regreso": "2026-12-29",
-            "impacto_simulador": "Ya descontada en promedio"
-        },
-        {
             "jugador": "Donovan Clingan",
             "equipo": "Trail Blazers",
             "estatus": "DAY-TO-DAY",
-            "motivo": "Lesión de tobillo",
+            "motivo": "Esguince",
             "fecha_regreso": "2026-12-29",
             "impacto_simulador": "Ya descontada en promedio"
         },
@@ -504,7 +504,7 @@
             "equipo": "Trail Blazers",
             "estatus": "OUT",
             "motivo": "Molestia muscular",
-            "fecha_regreso": "2027-01-02",
+            "fecha_regreso": "2026-12-29",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -526,10 +526,10 @@
         {
             "jugador": "Leaky Black",
             "equipo": "Kings",
-            "estatus": "DAY-TO-DAY",
+            "estatus": "OUT",
             "motivo": "Molestia muscular",
-            "fecha_regreso": "2026-12-29",
-            "impacto_simulador": "-0.2 pts"
+            "fecha_regreso": "2026-12-31",
+            "impacto_simulador": "-0.8 pts"
         },
         {
             "jugador": "Keegan Murray",
@@ -540,6 +540,14 @@
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
+            "jugador": "Joel Embiid",
+            "equipo": "76ers",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Esguince",
+            "fecha_regreso": "2026-12-29",
+            "impacto_simulador": "-1.0 pts"
+        },
+        {
             "jugador": "LeBron James",
             "equipo": "76ers",
             "estatus": "DAY-TO-DAY",
@@ -548,87 +556,87 @@
             "impacto_simulador": "-0.9 pts"
         },
         {
-            "jugador": "Cameron Carr",
-            "equipo": "Lakers",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Contusión / Golpe",
-            "fecha_regreso": "2026-12-29",
-            "impacto_simulador": "-0.2 pts"
-        },
-        {
             "jugador": "Luka Doncic",
             "equipo": "Lakers",
             "estatus": "DAY-TO-DAY",
             "motivo": "Contusión / Golpe",
             "fecha_regreso": "2026-12-29",
             "impacto_simulador": "-1.8 pts"
+        },
+        {
+            "jugador": "Cameron Carr",
+            "equipo": "Lakers",
+            "estatus": "OUT",
+            "motivo": "Contusión / Golpe",
+            "fecha_regreso": "2026-12-31",
+            "impacto_simulador": "-0.7 pts"
         }
     ],
     "contexto_nlp": {
         "Raptors vs Pelicans": {
-            "ajuste_local": -3.5,
-            "ajuste_visita": 0.0,
-            "resumen_tactico": "Bajas clave de Barnes y Leonard debilitan severamente el ataque local."
+            "ajuste_local": 0.0,
+            "ajuste_visita": -3.5,
+            "resumen_tactico": "Pelicans acumulan 11 derrotas en 12 partidos mientras Raptors vienen de vencerles."
         },
         "Celtics vs Cavaliers": {
-            "ajuste_local": 0.0,
-            "ajuste_visita": -1.0,
-            "resumen_tactico": "Celtics sólidos en casa ante unos Cavaliers mermados por ausencias menores."
+            "ajuste_local": 3.0,
+            "ajuste_visita": -2.0,
+            "resumen_tactico": "Celtics extienden racha ganadora a 12 partidos liderados por un gran Pritchard."
         },
         "Suns vs Warriors": {
-            "ajuste_local": -1.5,
-            "ajuste_visita": -5.5,
-            "resumen_tactico": "Warriors sin Stephen Curry por lesión y rotación limitada por descansos."
+            "ajuste_local": 0.0,
+            "ajuste_visita": -4.0,
+            "resumen_tactico": "Warriors sufren la baja indefinida de Stephen Curry por contusión en la rodilla."
         },
         "Nuggets vs Timberwolves": {
-            "ajuste_local": 0.0,
-            "ajuste_visita": -4.5,
-            "resumen_tactico": "Minnesota pierde a Kuminga varias semanas y acumula múltiples bajas."
+            "ajuste_local": -1.0,
+            "ajuste_visita": -3.5,
+            "resumen_tactico": "Timberwolves pierden a Kuminga por 3-4 semanas; Nuggets liberaron recientemente a DeRozan."
         },
         "Hawks vs Bulls": {
-            "ajuste_local": -3.0,
+            "ajuste_local": -2.0,
             "ajuste_visita": 0.0,
-            "resumen_tactico": "Atlanta sufre importantes ausencias en rotación, incluyendo a Jalen Johnson."
+            "resumen_tactico": "Hawks lidian con múltiples bajas importantes por lesión y molestias físicas."
         },
         "Hornets vs Magic": {
-            "ajuste_local": 1.5,
-            "ajuste_visita": -5.0,
-            "resumen_tactico": "Magic muy diezmados sin Banchero y Franz Wagner; Hornets en buena racha."
+            "ajuste_local": 2.0,
+            "ajuste_visita": -4.0,
+            "resumen_tactico": "Hornets buscan su quinta victoria seguida ante unos Magic diezmados sin Banchero ni Wagner."
         },
         "Pacers vs Clippers": {
-            "ajuste_local": -3.5,
-            "ajuste_visita": 0.0,
-            "resumen_tactico": "Indiana sin Tyrese Haliburton enfrenta problemas serios de profundidad interior."
+            "ajuste_local": -2.5,
+            "ajuste_visita": -1.5,
+            "resumen_tactico": "Pacers sin Haliburton buscan profundidad interior mientras Clippers arrastran mala racha visitante."
         },
         "Mavericks vs Heat": {
-            "ajuste_local": -4.0,
-            "ajuste_visita": 2.5,
-            "resumen_tactico": "Dallas sin Irving y Washington; Heat impulsados por el gran momento de Flagg."
+            "ajuste_local": 3.0,
+            "ajuste_visita": 2.0,
+            "resumen_tactico": "Cooper Flagg brilla con gran momento ofensivo para liderar a Dallas."
         },
         "Grizzlies vs Spurs": {
-            "ajuste_local": -2.0,
-            "ajuste_visita": -2.5,
-            "resumen_tactico": "Ambos equipos con ausencias notables en rotación y dudas físicas importantes."
+            "ajuste_local": -1.5,
+            "ajuste_visita": -2.0,
+            "resumen_tactico": "Spurs sin De'Aaron Fox y Grizzlies con múltiples jugadores en duda por molestias."
         },
         "Thunder vs Bucks": {
-            "ajuste_local": 0.0,
-            "ajuste_visita": -4.5,
-            "resumen_tactico": "Bucks en racha negativa y sin piezas clave como Turner y Kuzma."
+            "ajuste_local": 1.5,
+            "ajuste_visita": -4.0,
+            "resumen_tactico": "Bucks arrastran racha negativa de 10 derrotas visitando a un sólido Thunder."
         },
         "Trail Blazers vs Nets": {
-            "ajuste_local": -3.0,
-            "ajuste_visita": 0.0,
-            "resumen_tactico": "Portland sin Damian Lillard busca cortar su mala racha como local."
+            "ajuste_local": -2.0,
+            "ajuste_visita": -1.0,
+            "resumen_tactico": "Trail Blazers buscan cortar su mala racha en casa sin Damian Lillard."
         },
         "Kings vs 76ers": {
-            "ajuste_local": -3.5,
+            "ajuste_local": -3.0,
             "ajuste_visita": 3.0,
-            "resumen_tactico": "Kings con plantel muy débil ante unos 76ers liderados por un estelar Maxey."
+            "resumen_tactico": "Tyrese Maxey recupera su mejor nivel anotador para respaldar a los 76ers."
         },
         "Lakers vs Rockets": {
-            "ajuste_local": 2.0,
+            "ajuste_local": -1.0,
             "ajuste_visita": 0.0,
-            "resumen_tactico": "Lakers llegan motivados tras grandes actuaciones ofensivas recientes de Reaves."
+            "resumen_tactico": "Lakers condicionados por la duda física de Luka Doncic tras recibir un golpe."
         }
     }
 }
