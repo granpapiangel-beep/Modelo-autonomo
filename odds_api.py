@@ -7,6 +7,8 @@ import numpy as np
 import pandas as pd
 import requests
 
+from memoria_equipos_nba import obtener_perfil_jugador_memoria
+
 ODDS_API_BASE = "https://api.the-odds-api.com/v4/sports"
 BOOKMAKERS_PREFERIDOS = ["pinnacle", "draftkings", "fanduel", "betmgm", "betrivers"]
 CACHE_ODDS_FILE = "cache_odds_api.json"
@@ -156,7 +158,6 @@ def _proyeccion_robusta(valores):
     ordenados = sorted(arr)
     trim_mean = float(np.mean(ordenados[1:-1])) if len(ordenados) >= 5 else float(np.mean(ordenados))
 
-    # En los últimos 3 juegos, topar un pico extremo al segundo valor más alto para evitar falsos positivos
     tope_pico = ordenados[-2] if len(ordenados) >= 4 else ordenados[-1]
     recientes_cap = [min(v, tope_pico) for v in arr[:3]]
     rec_mean = float(np.mean(recientes_cap))
@@ -381,7 +382,7 @@ def obtener_player_props(sport_key, odds_event_id, mercados):
 
 
 # ==============================================================================
-# MOTOR DE PATRONES NBA (TRIMMED MEAN + RECENCIA + MAX MOMIO 1.80)
+# MOTOR DE PATRONES NBA (TRIMMED MEAN + RECENCIA + MEMORIA DE EQUIPOS)
 # ==============================================================================
 def evaluar_patrones_props_nba(
     props_lista,
@@ -398,6 +399,7 @@ def evaluar_patrones_props_nba(
     total_vegas=224.0,
     spread_local=0.0,
     equipos_juegan_manana=None,
+    memoria_equipos=None,
 ):
     if not props_lista or df_jugadores_nba is None or df_jugadores_nba.empty:
         return []
@@ -473,6 +475,26 @@ def evaluar_patrones_props_nba(
         juega_manana = any(eq_jug_n in m or m in eq_jug_n for m in manana_set) if eq_jug_n else False
         riesgo_descanso_estrella = es_estrella and (fav_paliza and juega_manana)
 
+        # --- FILTRO Y BONIFICACION DESDE LA MEMORIA DE EQUIPOS ---
+        perfil_mem = obtener_perfil_jugador_memoria(memoria_equipos, equipo_jug, jug)
+        ajuste_score_mem = 0.0
+        nota_mem_prop = ""
+
+        if perfil_mem:
+            tasa_hist = perfil_mem.get("tasa_acierto_prop")
+            muestra_hist = perfil_mem.get("muestra_props", 0)
+            if tasa_hist is not None and muestra_hist >= 3:
+                if tasa_hist < 0.55:
+                    continue
+                elif tasa_hist >= 0.75:
+                    ajuste_score_mem += 6.0
+                    nota_mem_prop = f"🧠 Hist {tasa_hist*100:.0f}% ({muestra_hist})"
+
+        if memoria_equipos and es_estrella and spread_equipo <= -8.5:
+            ficha_eq = memoria_equipos.get("equipos", {}).get(equipo_jug, {})
+            if ficha_eq.get("identidad", {}).get("riesgo_banca_rival_debil"):
+                riesgo_descanso_estrella = True
+
         min_prom = _proyeccion_robusta(df_j["MIN"].astype(float).tolist())
         min_esp = min_prom
         if riesgo_descanso_estrella:
@@ -542,6 +564,8 @@ def evaluar_patrones_props_nba(
                     if factor_uso > 1.0:
                         bonus += 6.0
                         notas.append(f"🔥 Uso extra (Sin {', '.join(estrellas_out[:2])})")
+                    if nota_mem_prop:
+                        notas.append(nota_mem_prop)
                     extra_txt = (" · " + " · ".join(notas)) if notas else ""
                     candidatos.append({
                         "tipo": f"Player Prop NBA ({unidad} Over)",
@@ -554,7 +578,7 @@ def evaluar_patrones_props_nba(
                         "prob": prob_est,
                         "ev": ev,
                         "momio": prop["over_odds"],
-                        "score": (prob_est * 100) + (hit_rate * 8) + bonus,
+                        "score": round((prob_est * 100) + (hit_rate * 8) + bonus + ajuste_score_mem, 1),
                     })
 
         # --- EVALUAR UNDER ---
@@ -587,10 +611,12 @@ def evaluar_patrones_props_nba(
                     bonus = 2.0 if col_stat in ("REB", "AST", "PRA") else 0.0
                     notas = []
                     if riesgo_descanso_estrella:
-                        notas.append(f"⚠️ Descanso (Fav {spread_equipo:+.1f} + juego mañana)")
+                        notas.append(f"⚠️ Descanso (Fav {spread_equipo:+.1f} + juego mañana/dependencia)")
                     if es_b2b:
                         bonus += 4.0
                         notas.append("🔋 Fatiga Back-to-Back")
+                    if nota_mem_prop:
+                        notas.append(nota_mem_prop)
                     extra_txt = (" · " + " · ".join(notas)) if notas else ""
                     candidatos.append({
                         "tipo": f"Player Prop NBA ({unidad} Under)",
@@ -603,7 +629,7 @@ def evaluar_patrones_props_nba(
                         "prob": prob_est,
                         "ev": ev,
                         "momio": prop["under_odds"],
-                        "score": (prob_est * 100) + (hit_rate * 8) + bonus,
+                        "score": round((prob_est * 100) + (hit_rate * 8) + bonus + ajuste_score_mem, 1),
                     })
 
     candidatos.sort(key=lambda x: x["score"], reverse=True)
@@ -708,7 +734,6 @@ def evaluar_patrones_props_nfl(
         if especialidad is None or cat != especialidad:
             continue
 
-        # Combinar defensa general (pts/j) con DvP real de la categoría
         def_rival = _obtener_def_rival(equipo_jug, local, visitante, def_loc, def_vis, media_liga)
         factor_pts = float(np.clip(def_rival / max(media_liga, 14.0), 0.72, 1.18))
         rival_nombre = _obtener_nombre_rival(equipo_jug, local, visitante)
