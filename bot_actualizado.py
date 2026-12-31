@@ -13,6 +13,10 @@ from scipy.stats import norm
 
 from nlp_context import analizar_contexto_nlp_jornada
 from sync_jugadores_nba import sincronizar_jugadores_nba, ARCHIVO_JUGADORES_NBA
+from memoria_equipos_nba import (
+    sincronizar_memoria_nba,
+    obtener_ajuste_memoria_partido,
+)
 from odds_api import (
     obtener_lineas_principales,
     buscar_linea_partido,
@@ -34,7 +38,7 @@ ARCHIVO_LESIONES = "alertas_lesiones.json"
 PLAYOFFS_MODE = False
 
 ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
-ESPN_STANDINGS_URL = "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings"
+ESPN_STANDINGS_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/standings"
 
 TIERS_BASE_EQUIPOS = {
     "Celtics": 113.0, "Thunder": 113.0, "Cavaliers": 113.0, "Nuggets": 113.0, "Mavericks": 113.0,
@@ -335,10 +339,10 @@ def obtener_ventanas_richardson_espn(fuerzas_base, dias_atras=22):
 
 
 def proyectar_gauss_legendre(off_loc, def_loc, off_vis, def_vis, media_liga=113.5, adapt_loc=10.0, adapt_vis=10.0):
-    off_l = 0.80 * off_loc + 0.20 * media_liga
-    def_l = 0.80 * def_loc + 0.20 * media_liga
-    off_v = 0.80 * off_vis + 0.20 * media_liga
-    def_v = 0.80 * def_vis + 0.20 * media_liga
+    off_l = 0.90 * off_loc + 0.10 * media_liga
+    def_l = 0.90 * def_loc + 0.10 * media_liga
+    off_v = 0.90 * off_vis + 0.10 * media_liga
+    def_v = 0.90 * def_vis + 0.10 * media_liga
 
     proy_loc = (off_l + def_v) / 2.0
     proy_vis = (off_v + def_l) / 2.0
@@ -938,6 +942,7 @@ def evaluar_oportunidades_financieras(
     over_odds=1.90,
     under_odds=1.90,
     props_patron=None,
+    memoria_equipos=None,
 ):
     std_margen = memoria_aprendizaje.get("std_margen", 12.0)
     std_total = memoria_aprendizaje.get("std_total", 14.0)
@@ -968,33 +973,40 @@ def evaluar_oportunidades_financieras(
 
     trampa_vegas = tiene_spread_real and (margen_fav_casa < -1.5) and (abs(spread_fav) >= 4.5)
 
-    if not trampa_vegas and margen_fav_casa >= 4.5:
-        consenso_vegas = tiene_spread_real and abs(spread_fav) >= 4.0
-        prob_min_ml = 0.68 if consenso_vegas else 0.74
-        if 1.04 <= momio_fav_ml <= 1.75 and prob_ml_fav >= prob_min_ml:
+    ajuste_mem, nota_mem = obtener_ajuste_memoria_partido(
+        memoria_equipos, fav_casa, margen_fav_casa
+    )
+    extra_mem = f" · 🧠 {nota_mem}" if nota_mem else ""
+
+    if not trampa_vegas and margen_fav_casa >= 3.5:
+        consenso_vegas = tiene_spread_real and abs(spread_fav) >= 3.5
+        prob_min_ml = 0.64 if consenso_vegas else 0.70
+        score_ml = (prob_ml_fav * 100) + (6.0 if consenso_vegas else 0.0) + ajuste_mem
+        if 1.04 <= momio_fav_ml <= 1.80 and prob_ml_fav >= prob_min_ml and score_ml >= 68.0:
             candidatos_lado.append({
                 "tipo": "Moneyline Seguro",
                 "texto": f"{fav_casa} a Ganar (ML) @ {momio_fav_ml:.2f}",
-                "detalle": f"Consenso Modelo/Vegas · Prob. {prob_ml_fav*100:.1f}% (Proy +{margen_fav_casa:.1f} pts)",
+                "detalle": f"Consenso Modelo/Vegas · Prob. {prob_ml_fav*100:.1f}% (Proy +{margen_fav_casa:.1f} pts){extra_mem}",
                 "prob": prob_ml_fav,
                 "ev": ev_ml_fav,
                 "momio": momio_fav_ml,
-                "score": (prob_ml_fav * 100) + (8.0 if consenso_vegas else 0.0),
+                "score": round(score_ml, 1),
             })
 
     if tiene_spread_real and not trampa_vegas and margen_fav_casa >= 3.0:
         linea_colchon = 3.5
         prob_colchon = float(norm.cdf((margen_fav_casa + linea_colchon) / std_margen))
         momio_colchon = round(max(1.08, momio_fav_ml - 0.15), 2)
-        if prob_colchon >= 0.78 and momio_fav_ml > 1.35:
+        score_colchon = (prob_colchon * 100) - 2.0 + ajuste_mem
+        if prob_colchon >= 0.76 and momio_fav_ml > 1.35 and score_colchon >= 70.0:
             candidatos_lado.append({
                 "tipo": "Hándicap Colchón (+)",
                 "texto": f"{fav_casa} Hándicap (+{linea_colchon:.1f}) @ ~{momio_colchon:.2f}",
-                "detalle": f"Favorito protegido con colchón · Prob. cubrir {prob_colchon*100:.1f}%",
+                "detalle": f"Favorito protegido con colchón · Prob. cubrir {prob_colchon*100:.1f}%{extra_mem}",
                 "prob": prob_colchon,
                 "ev": (prob_colchon * momio_colchon) - 1.0,
                 "momio": momio_colchon,
-                "score": (prob_colchon * 100) - 2.0,
+                "score": round(score_colchon, 1),
             })
 
     candidatos_lado.sort(key=lambda x: x["score"], reverse=True)
@@ -1025,7 +1037,7 @@ def evaluar_oportunidades_financieras(
                     "prob": prob_ou,
                     "ev": (prob_ou * momio_ou_est) - 1.0,
                     "momio": momio_ou_est,
-                    "score": (prob_ou * 100) - 4.0,
+                    "score": round((prob_ou * 100) - 4.0, 1),
                 }
 
     mejor_prop = props_patron[0] if props_patron else None
@@ -1055,6 +1067,7 @@ def generar_recomendacion_corta(
     under_odds=1.90,
     props_patron=None,
     bookmaker="ESPN",
+    memoria_equipos=None,
 ):
     candidatos_lado, mejor_total, mejor_prop, fav_casa, spread_fav, trampa_vegas = evaluar_oportunidades_financieras(
         local, visitante, margen_proyectado, promedio_simulado, linea_apuesta,
@@ -1062,6 +1075,7 @@ def generar_recomendacion_corta(
         momio_spread_local, momio_spread_visita, memoria_aprendizaje,
         estilo_dominante=estilo_dominante, tiene_spread_real=tiene_spread_real,
         over_odds=over_odds, under_odds=under_odds, props_patron=props_patron,
+        memoria_equipos=memoria_equipos,
     )
 
     margen_abs = abs(margen_proyectado)
@@ -1099,7 +1113,13 @@ def generar_recomendacion_corta(
     return "<br>".join(lineas), mejor_pick_parley
 
 
-def simular_monte_carlo_con_rotacion(partido, pesos_optimos, memoria_aprendizaje, df_jugadores_nba=None):
+def simular_monte_carlo_con_rotacion(
+    partido,
+    pesos_optimos,
+    memoria_aprendizaje,
+    df_jugadores_nba=None,
+    memoria_equipos=None,
+):
     local = partido["local"]
     visitante = partido["visitante"]
     stats_loc = partido["stats_loc"]
@@ -1178,6 +1198,7 @@ def simular_monte_carlo_con_rotacion(partido, pesos_optimos, memoria_aprendizaje
             total_vegas=linea_apuesta,
             spread_local=spread_local,
             equipos_juegan_manana=partido.get("equipos_juegan_manana"),
+            memoria_equipos=memoria_equipos,
         )
         registrar_props_auditoria(props_patron, "NBA", partido.get("fecha", hoy_mx), local, visitante)
 
@@ -1203,12 +1224,13 @@ def simular_monte_carlo_con_rotacion(partido, pesos_optimos, memoria_aprendizaje
         under_odds=under_odds,
         props_patron=props_patron,
         bookmaker=bookmaker,
+        memoria_equipos=memoria_equipos,
     )
 
-    if mejor_pick_parley and mejor_pick_parley["prob"] >= 0.72:
-        semaforo_ganador = "🟢 VERDE (Alta Probabilidad)"
-    elif mejor_pick_parley:
-        semaforo_ganador = "🟡 AMARILLO (Probabilidad Media)"
+    if mejor_pick_parley and mejor_pick_parley["score"] >= 80.0:
+        semaforo_ganador = "🟢 VERDE (Tier A - Alta Confianza)"
+    elif mejor_pick_parley and mejor_pick_parley["score"] >= 70.0:
+        semaforo_ganador = "🟡 AMARILLO (Tier B - Confianza Media)"
     else:
         semaforo_ganador = "🔴 ROJO (Evitar)"
 
@@ -1238,6 +1260,7 @@ def simular_monte_carlo_con_rotacion(partido, pesos_optimos, memoria_aprendizaje
         "Recomendacion_Autonoma": recomendacion_texto,
         "Parley_Pick": mejor_pick_parley["texto"] if mejor_pick_parley else "",
         "Parley_Prob": round(mejor_pick_parley["prob"] * 100, 1) if mejor_pick_parley else 0.0,
+        "Parley_Score": round(mejor_pick_parley["score"], 1) if mejor_pick_parley else 0.0,
         "Parley_EV": round(mejor_pick_parley["ev"] * 100, 1) if mejor_pick_parley else 0.0,
         "Parley_Tipo": mejor_pick_parley["tipo"] if mejor_pick_parley else "",
         "Parley_Detalle": mejor_pick_parley["detalle"] if mejor_pick_parley else "",
@@ -1245,12 +1268,13 @@ def simular_monte_carlo_con_rotacion(partido, pesos_optimos, memoria_aprendizaje
 
 
 if __name__ == "__main__":
-    logging.info("🤖 Iniciando ejecución autónoma NBA (Trimmed Mean + Auditoría Props + Ahorro Créditos)...")
+    logging.info("🤖 Iniciando ejecución autónoma NBA (Memoria por Escenarios + Auditoría Props)...")
     sincronizar_titulares_y_puntajes()
     sincronizar_jugadores_nba(dias_atras=25)
     auditar_props_historicos()
     actualizar_resultados_historicos_desde_espn()
     memoria_aprendida = aprender_de_errores_historicos()
+    memoria_equipos = sincronizar_memoria_nba()
     pesos_calibrados = optimizar_pesos_modelo()
 
     df_titulares = pd.DataFrame()
@@ -1276,7 +1300,11 @@ if __name__ == "__main__":
     else:
         nuevos_registros = [
             simular_monte_carlo_con_rotacion(
-                p, pesos_calibrados, memoria_aprendida, df_jugadores_nba=df_jugadores_nba
+                p,
+                pesos_calibrados,
+                memoria_aprendida,
+                df_jugadores_nba=df_jugadores_nba,
+                memoria_equipos=memoria_equipos,
             )
             for p in partidos_cartelera
         ]
