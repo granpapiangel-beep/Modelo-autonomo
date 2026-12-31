@@ -11,6 +11,10 @@ from scipy.stats import norm
 
 from context_factors_nfl import evaluar_factores_contextuales_nfl
 from sync_jugadores_nfl import sincronizar_jugadores_nfl, ARCHIVO_JUGADORES_NFL
+from memoria_equipos_nfl import (
+    sincronizar_memoria_nfl,
+    obtener_ajuste_memoria_partido_nfl,
+)
 from odds_api import (
     obtener_lineas_principales,
     buscar_linea_partido,
@@ -549,10 +553,10 @@ def generar_picks_jugadores_nfl(
 
 def proyectar_gauss_legendre_nfl(off_loc, def_loc, off_vis, def_vis, memoria, local, visitante):
     media_liga = 22.0
-    off_l = (0.75 * off_loc + 0.25 * media_liga) + memoria["sesgo_equipos"].get(local, 0.0)
-    def_l = 0.75 * def_loc + 0.25 * media_liga
-    off_v = (0.75 * off_vis + 0.25 * media_liga) + memoria["sesgo_equipos"].get(visitante, 0.0)
-    def_v = 0.75 * def_vis + 0.25 * media_liga
+    off_l = (0.85 * off_loc + 0.15 * media_liga) + memoria["sesgo_equipos"].get(local, 0.0)
+    def_l = 0.85 * def_loc + 0.15 * media_liga
+    off_v = (0.85 * off_vis + 0.15 * media_liga) + memoria["sesgo_equipos"].get(visitante, 0.0)
+    def_v = 0.85 * def_vis + 0.15 * media_liga
 
     proy_loc = (off_l + def_v) / 2.0
     proy_vis = (off_v + def_l) / 2.0
@@ -873,7 +877,7 @@ def obtener_cartelera_nfl(stats_reales, dias_adelante=4):
     return partidos
 
 
-def seleccionar_mejor_pick_nfl(p, margen_proy, prom_simulado, memoria, props_patron):
+def seleccionar_mejor_pick_nfl(p, margen_proy, prom_simulado, memoria, props_patron, memoria_equipos=None):
     std_m = memoria["std_margen"]
     std_t = memoria["std_total"]
     candidatos = []
@@ -897,7 +901,7 @@ def seleccionar_mejor_pick_nfl(p, margen_proy, prom_simulado, memoria, props_pat
                 "prob": prob_u,
                 "ev": (prob_u * p["under_odds"]) - 1.0,
                 "momio": p["under_odds"],
-                "score": (prob_u * 100) + 5.0,
+                "score": round((prob_u * 100) + 5.0, 1),
             })
 
     spread_loc = p["spread_local"]
@@ -913,20 +917,25 @@ def seleccionar_mejor_pick_nfl(p, margen_proy, prom_simulado, memoria, props_pat
     if not trampa_vegas:
         prob_ml_loc = float(norm.cdf(margen_proy / std_m))
         prob_ml_vis = 1.0 - prob_ml_loc
-        for eq, prob_ml, momio, es_fav_vegas in [
-            (p["local"], prob_ml_loc, p["ml_local"], spread_loc < 0),
-            (p["visitante"], prob_ml_vis, p["ml_visita"], spread_loc > 0),
+        for eq, prob_ml, momio, es_fav_vegas, margen_eq in [
+            (p["local"], prob_ml_loc, p["ml_local"], spread_loc < 0, margen_proy),
+            (p["visitante"], prob_ml_vis, p["ml_visita"], spread_loc > 0, -margen_proy),
         ]:
-            prob_req = 0.74 if ambos_eliminados else (0.66 if (p["tiene_odds"] and es_fav_vegas) else 0.72)
-            if 1.04 <= momio <= 1.75 and prob_ml >= prob_req:
+            ajuste_mem, nota_mem = obtener_ajuste_memoria_partido_nfl(
+                memoria_equipos, eq, margen_eq
+            )
+            extra_mem = f" · 🧠 {nota_mem}" if nota_mem else ""
+            prob_req = 0.74 if ambos_eliminados else (0.63 if (p["tiene_odds"] and es_fav_vegas) else 0.69)
+            score_ml = (prob_ml * 100) + (6.0 if es_fav_vegas else 0.0) + ajuste_mem
+            if 1.04 <= momio <= 1.80 and prob_ml >= prob_req and score_ml >= 68.0:
                 candidatos.append({
                     "tipo": "Moneyline Seguro NFL",
                     "texto": f"{eq} a Ganar (ML) @ {momio:.2f}",
-                    "detalle": f"Prob {prob_ml*100:.1f}% · Consenso ({p['bookmaker']})",
+                    "detalle": f"Prob {prob_ml*100:.1f}% · Consenso ({p['bookmaker']}){extra_mem}",
                     "prob": prob_ml,
                     "ev": (prob_ml * momio) - 1.0,
                     "momio": momio,
-                    "score": (prob_ml * 100) + (6.0 if es_fav_vegas else 0.0),
+                    "score": round(score_ml, 1),
                 })
 
     candidatos.sort(key=lambda x: x["score"], reverse=True)
@@ -950,7 +959,7 @@ def seleccionar_mejor_pick_nfl(p, margen_proy, prom_simulado, memoria, props_pat
     return "<br>".join(lineas), mejor
 
 
-def simular_partido_nfl(p, memoria, df_jugadores=None):
+def simular_partido_nfl(p, memoria, df_jugadores=None, memoria_equipos=None):
     proy_loc_base, proy_vis_base = proyectar_gauss_legendre_nfl(
         p["off_loc"], p["def_loc"], p["off_vis"], p["def_vis"], memoria, p["local"], p["visitante"]
     )
@@ -1003,8 +1012,15 @@ def simular_partido_nfl(p, memoria, df_jugadores=None):
         registrar_props_auditoria(props_patron, "NFL", p["fecha"], p["local"], p["visitante"])
 
     recomendacion, mejor_pick = seleccionar_mejor_pick_nfl(
-        p, margen_proyectado, promedio_simulado, memoria, props_patron
+        p, margen_proyectado, promedio_simulado, memoria, props_patron, memoria_equipos=memoria_equipos
     )
+
+    if mejor_pick and mejor_pick["score"] >= 80.0:
+        semaforo_ganador = "🟢 VERDE (Tier A - Alta Confianza)"
+    elif mejor_pick and mejor_pick["score"] >= 70.0:
+        semaforo_ganador = "🟡 AMARILLO (Tier B - Confianza Media)"
+    else:
+        semaforo_ganador = "🔴 ROJO (Evitar)"
 
     picks_jugadores = generar_picks_jugadores_nfl(
         p["local"],
@@ -1027,6 +1043,7 @@ def simular_partido_nfl(p, memoria, df_jugadores=None):
         "away_team": p["visitante"],
         "Pred_Ganador": pred_ganador,
         "Prob_Ganador_Pct": round(max(prob_loc, 1.0 - prob_loc) * 100.0, 1),
+        "Semaforo_Ganador": semaforo_ganador,
         "spread_line": p["spread_local"],
         "total_line": p["linea"],
         "Promedio_Simulado": round(promedio_simulado, 1),
@@ -1040,17 +1057,19 @@ def simular_partido_nfl(p, memoria, df_jugadores=None):
         "Picks_Jugadores": picks_jugadores,
         "Parley_Pick": mejor_pick["texto"] if mejor_pick else "",
         "Parley_Prob": round(mejor_pick["prob"] * 100, 1) if mejor_pick else 0.0,
+        "Parley_Score": round(mejor_pick["score"], 1) if mejor_pick else 0.0,
         "Parley_EV": round(mejor_pick["ev"] * 100, 1) if mejor_pick else 0.0,
         "Parley_Tipo": mejor_pick["tipo"] if mejor_pick else "",
     }
 
 
 if __name__ == "__main__":
-    logging.info("🏈 Iniciando bot predictivo NFL (DvP + Auditoría Props + Ahorro Créditos)...")
+    logging.info("🏈 Iniciando bot predictivo NFL (Memoria por Escenarios + DvP + Auditoría Props)...")
     sincronizar_jugadores_nfl(dias_atras=35)
     auditar_props_historicos()
     actualizar_resultados_historicos_nfl()
     memoria_aprendida = aprender_de_errores_nfl()
+    memoria_equipos = sincronizar_memoria_nfl()
     stats_reales = obtener_stats_reales_equipos_nfl(dias_atras=35)
 
     df_jugadores = pd.DataFrame()
@@ -1062,7 +1081,12 @@ if __name__ == "__main__":
 
     partidos = obtener_cartelera_nfl(stats_reales, dias_adelante=4)
     if partidos:
-        resultados = [simular_partido_nfl(p, memoria_aprendida, df_jugadores=df_jugadores) for p in partidos]
+        resultados = [
+            simular_partido_nfl(
+                p, memoria_aprendida, df_jugadores=df_jugadores, memoria_equipos=memoria_equipos
+            )
+            for p in partidos
+        ]
         df_new = pd.DataFrame(resultados)
 
         if os.path.exists(ARCHIVO_HISTORIAL):
