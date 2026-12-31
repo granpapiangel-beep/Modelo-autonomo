@@ -117,14 +117,16 @@ def _equipo_en_texto(equipo: str, texto_norm: str, texto_raw: str = "") -> bool:
 
 def construir_parley_seguro(
     matchups: pd.DataFrame,
-    max_picks: int = 4,
+    max_picks: int = 3,
     historico: pd.DataFrame | None = None,
 ) -> list[dict[str, Any]]:
     del historico
     if max_picks <= 0 or matchups.empty:
         return []
 
-    candidatos: list[dict[str, Any]] = []
+    candidatos_tier_a: list[dict[str, Any]] = []
+    candidatos_tier_b: list[dict[str, Any]] = []
+
     for _, row in matchups.iterrows():
         local = str(row.get("Local", "")).strip()
         visitante = str(row.get("Visitante", "")).strip()
@@ -136,40 +138,69 @@ def construir_parley_seguro(
 
         pick = str(row.get("Parley_Pick", "")).strip()
         prob = _numero(row.get("Parley_Prob"), 0.0)
+        score_raw = _numero(row.get("Parley_Score"), float("nan"))
+        score_efectivo = score_raw if np.isfinite(score_raw) and score_raw > 0 else prob
         tipo = str(row.get("Parley_Tipo", "")).strip()
         detalle = str(row.get("Parley_Detalle", "")).strip()
 
-        # Sin filtro de EV: solo alta probabilidad real
-        if pick and prob >= 68.0:
-            tipo_low = tipo.lower()
-            if "moneyline" in tipo_low or "(ml)" in pick.lower():
-                mercado = "ML"
-            elif "total" in tipo_low or "altas" in pick.lower() or "bajas" in pick.lower():
-                mercado = "TOTAL"
-            else:
-                mercado = "SPREAD"
+        if not pick or score_efectivo < 74.0:
+            continue
 
-            candidatos.append({
-                "partido": partido,
-                "seleccion": f"{pick} ({tipo})" if tipo else pick,
-                "confianza": round(prob, 1),
-                "tipo": tipo or "Alta Probabilidad",
-                "mercado": mercado,
-                "razon": detalle,
-                "score": prob + (3.0 if mercado == "ML" else 0.0),
-            })
+        tipo_low = tipo.lower()
+        if "moneyline" in tipo_low or "(ml)" in pick.lower():
+            mercado = "ML"
+        elif "prop" in tipo_low:
+            mercado = "PROP"
+        elif "total" in tipo_low or "altas" in pick.lower() or "bajas" in pick.lower():
+            mercado = "TOTAL"
+        else:
+            mercado = "SPREAD"
 
-    candidatos.sort(key=lambda item: item["score"], reverse=True)
+        es_tier_a = score_efectivo >= 80.0 or "VERDE" in semaforo
+        etiqueta_tier = "Tier A" if es_tier_a else "Tier B"
+
+        item = {
+            "partido": partido,
+            "seleccion": f"{pick} ({tipo})" if tipo else pick,
+            "confianza": round(prob, 1),
+            "score_memoria": round(score_efectivo, 1),
+            "tier": etiqueta_tier,
+            "tipo": f"{etiqueta_tier} · {tipo}" if tipo else etiqueta_tier,
+            "mercado": mercado,
+            "razon": detalle,
+            "score": score_efectivo + (2.0 if mercado == "ML" else 0.0),
+        }
+
+        if es_tier_a:
+            candidatos_tier_a.append(item)
+        else:
+            candidatos_tier_b.append(item)
+
+    candidatos_tier_a.sort(key=lambda item: item["score"], reverse=True)
+    candidatos_tier_b.sort(key=lambda item: item["score"], reverse=True)
+
     parley: list[dict[str, Any]] = []
     partidos_usados: set[str] = set()
 
-    for item in candidatos:
+    # 1) Llenar primero con picks Tier A (Score >= 80)
+    for item in candidatos_tier_a:
         if item["partido"] in partidos_usados:
             continue
         parley.append(item)
         partidos_usados.add(item["partido"])
         if len(parley) >= max_picks:
-            break
+            return parley
+
+    # 2) Si hay menos de 2 picks Tier A, completar maximo hasta 2 con Tier B fuerte (>= 74)
+    if len(parley) < min(2, max_picks):
+        for item in candidatos_tier_b:
+            if item["partido"] in partidos_usados:
+                continue
+            parley.append(item)
+            partidos_usados.add(item["partido"])
+            if len(parley) >= min(2, max_picks):
+                break
+
     return parley
 
 
