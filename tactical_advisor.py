@@ -15,8 +15,10 @@ import requests
 import streamlit as st
 from PIL import Image
 
+from memoria_equipos_nba import cargar_memoria_equipos, obtener_perfil_jugador_memoria
 
 _HISTORIAL_FILE = Path(__file__).resolve().with_name("historial_evaluaciones_nba.csv")
+_JUGADORES_NBA_FILE = Path(__file__).resolve().with_name("jugadores_nba_stats.csv")
 
 _GEMINI_VISION_MODELOS = (
     "gemini-3.5-flash-lite",
@@ -103,7 +105,7 @@ def _equipo_en_texto(equipo: str, texto_norm: str, texto_raw: str = "") -> bool:
             return True
     if texto_raw:
         raw_limpio = re.sub(
-            r"\b(BALANCE|DISPONIBLE|MONTO|MOMIO|GANANCIA|RECOMPENSA|ASCENSO|SELECCIONES|VER|TODOS|ACEPTAR|SIEMPRE|CAMBIO|TICKET|DESLIZA|JUGAR|SPREAD|PUNTOS|TOTALES|MAS|MENOS|OVER|UNDER|HOY|SGP)\b",
+            r"\b(BALANCE|DISPONIBLE|MONTO|MOMIO|GANANCIA|RECOMPENSA|ASCENSO|SELECCIONES|VER|TODOS|ACEPTAR|SIEMPRE|CAMBIO|TICKET|DESLIZA|JUGAR|SPREAD|PUNTOS|TOTALES|MAS|MENOS|OVER|UNDER|HOY|SGP|PRA|PTS|REB|AST|PLAYER|PROP)\b",
             "",
             texto_raw,
         )
@@ -182,7 +184,6 @@ def construir_parley_seguro(
     parley: list[dict[str, Any]] = []
     partidos_usados: set[str] = set()
 
-    # 1) Llenar primero con picks Tier A (Score >= 80)
     for item in candidatos_tier_a:
         if item["partido"] in partidos_usados:
             continue
@@ -191,7 +192,6 @@ def construir_parley_seguro(
         if len(parley) >= max_picks:
             return parley
 
-    # 2) Si hay menos de 2 picks Tier A, completar maximo hasta 2 con Tier B fuerte (>= 74)
     if len(parley) < min(2, max_picks):
         for item in candidatos_tier_b:
             if item["partido"] in partidos_usados:
@@ -211,22 +211,26 @@ def _cargar_lector_ocr():
 
 
 def _extraer_con_gemini_vision(img: Image.Image, api_key: str) -> str:
-    """Lee la captura del boleto usando Gemini Vision con reintentos y modelos de respaldo."""
+    """Lee la captura del boleto (incluyendo Player Props con flechas ↑/↓) usando Gemini Vision."""
     buf = io.BytesIO()
     img.save(buf, format="JPEG", quality=85)
     img_b64 = base64.b64encode(buf.getvalue()).decode("utf-8")
 
     prompt = (
         "Extrae TODAS Y CADA UNA de las selecciones de apuestas de esta captura de parley NBA "
-        "(si un mismo partido tiene 2 selecciones como Total y Spread o Total y Moneyline, escribe 2 líneas separadas). "
-        "Por cada selección escribe una sola línea sin saltos de línea internos con este formato exacto:\n"
-        "EQUIPO_O_PARTIDO | TIPO (SPREAD / TEAM_TOTAL / TOTAL_PARTIDO / MONEYLINE) | SELECCION_Y_LINEA\n"
+        "(incluyendo Player Props de jugadores, Totales, Spreads y Moneylines). "
+        "Si ves una flecha hacia arriba (↑) es 'Más'; si ves una flecha hacia abajo (↓) es 'Menos'.\n"
+        "Usa EXACTAMENTE uno de estos dos formatos por línea (sin encabezados ni texto extra):\n"
+        "1) Si es apuesta de JUGADOR (Player Prop):\n"
+        "PARTIDO | PLAYER_PROP | NOMBRE_JUGADOR | MERCADO (PTS/REB/AST/PRA) | Más/Menos LINEA\n"
+        "Ejemplo:\n"
+        "MIA vs OKC | PLAYER_PROP | Shai Gilgeous-Alexander | PRA | Más 42.5\n"
+        "MIA vs OKC | PLAYER_PROP | Giannis Antetokounmpo | PRA | Menos 43.5\n"
+        "2) Si es apuesta de EQUIPO o PARTIDO:\n"
+        "PARTIDO | TIPO (SPREAD / TEAM_TOTAL / TOTAL_PARTIDO / MONEYLINE) | SELECCION_Y_LINEA\n"
         "Ejemplo:\n"
         "BOS vs DET | TOTAL_PARTIDO | Menos 209.5\n"
-        "BOS vs DET | SPREAD | Boston Celtics +1.5\n"
-        "MEM vs POR | TOTAL_PARTIDO | Menos 236.5\n"
-        "MEM vs POR | SPREAD | Portland Trail Blazers +1.5\n"
-        "No agregues encabezados, explicaciones ni texto extra."
+        "BOS vs DET | SPREAD | Boston Celtics +1.5"
     )
 
     payload = {
@@ -286,6 +290,87 @@ def extraer_texto_captura(imagen_file) -> str:
     return "\n".join(lineas)
 
 
+def _cargar_df_jugadores_nba() -> pd.DataFrame:
+    if _JUGADORES_NBA_FILE.is_file():
+        try:
+            return pd.read_csv(_JUGADORES_NBA_FILE, encoding="utf-8-sig")
+        except Exception:
+            pass
+    return pd.DataFrame()
+
+
+def _evaluar_player_prop_captura(
+    jugador_raw: str,
+    mercado_raw: str,
+    seleccion_raw: str,
+    df_jugadores: pd.DataFrame,
+    memoria_equipos: dict[str, Any] | None,
+    bajas: list[str],
+) -> tuple[str, str]:
+    sel_n = _norm(seleccion_raw)
+    es_menos = bool(re.search(r"\b(menos|under)\b", sel_n)) or ("↓" in seleccion_raw)
+    direccion = "Menos" if es_menos else "Más"
+
+    m_num = re.search(r"(\d+(?:[.,]\d+)?)", seleccion_raw)
+    linea = _numero(m_num.group(1)) if m_num else float("nan")
+
+    merc_u = mercado_raw.upper().strip()
+    if "PRA" in merc_u or ("PUNTO" in merc_u and "REBOTE" in merc_u):
+        col_stat = "PRA"
+    elif "REB" in merc_u:
+        col_stat = "REB"
+    elif "AST" in merc_u or "ASIST" in merc_u:
+        col_stat = "AST"
+    else:
+        col_stat = "PTS"
+
+    if not np.isfinite(linea):
+        return "AJUSTAR LÍNEA", f"Prop {jugador_raw} ({col_stat}) · No se detectó la línea numérica."
+
+    jug_n = _norm(jugador_raw)
+    for b in bajas:
+        if jug_n and jug_n in _norm(b) and "OUT" in b.upper():
+            return "QUITAR", f"{jugador_raw} {direccion} {linea} {col_stat} · ⚠️ Reportado OUT en lesiones."
+
+    if df_jugadores.empty or col_stat not in df_jugadores.columns:
+        return "AJUSTAR LÍNEA", f"{jugador_raw} {direccion} {linea} {col_stat} · Sin base de jugadores disponible."
+
+    df_j = df_jugadores[
+        df_jugadores["Jugador"].apply(lambda x: jug_n in _norm(str(x)) or _norm(str(x)) in jug_n)
+    ]
+    if "MIN" in df_j.columns:
+        df_j = df_j[df_j["MIN"] >= 16]
+    df_j = df_j.head(8)
+
+    if len(df_j) < 3:
+        return "AJUSTAR LÍNEA", f"{jugador_raw} {direccion} {linea} {col_stat} · Pocos juegos recientes ({len(df_j)}) para validar patrón."
+
+    vals = df_j[col_stat].astype(float).tolist()
+    prom = float(np.mean(vals))
+    mediana = float(np.median(vals))
+    hits = sum(1 for v in vals if (v < linea if es_menos else v > linea))
+    hit_rate = hits / len(vals)
+    margen = (linea - prom) if es_menos else (prom - linea)
+
+    equipo_jug = str(df_j.iloc[0].get("Equipo", ""))
+    nota_mem = ""
+    perfil = obtener_perfil_jugador_memoria(memoria_equipos, equipo_jug, jugador_raw)
+    if perfil and perfil.get("tasa_acierto_prop") is not None and perfil.get("muestra_props", 0) >= 3:
+        nota_mem = f" · 🧠 Hist {perfil['tasa_acierto_prop']*100:.0f}% ({perfil['muestra_props']})"
+
+    resumen = (
+        f"Prop {jugador_raw} {direccion} {linea:.1f} {col_stat} · "
+        f"Patrón {hits}/{len(vals)} ({hit_rate*100:.0f}%) · Prom {prom:.1f} / Med {mediana:.1f}{nota_mem}"
+    )
+
+    if hit_rate >= 0.75 and margen >= 1.5:
+        return "CONSERVAR", resumen
+    if hit_rate >= 0.60 and margen >= -0.5:
+        sugerida = round(mediana - 1.5, 1) if not es_menos else round(mediana + 1.5, 1)
+        return "AJUSTAR LÍNEA", f"{resumen} · Línea justa, mejor {direccion} {sugerida:.1f}"
+    return "QUITAR", f"{resumen} · En contra de la tendencia reciente ({margen:+.1f} vs línea)"
+
+
 def _analizar_bloque_apuesta(
     bloque_lineas: list[str],
     local: str,
@@ -297,12 +382,26 @@ def _analizar_bloque_apuesta(
     proy_local: float,
     proy_visita: float,
     bajas: list[str],
+    df_jugadores: pd.DataFrame | None = None,
+    memoria_equipos: dict[str, Any] | None = None,
 ) -> tuple[str, str]:
     texto_bloque = " | ".join(bloque_lineas)
     bn = _norm(texto_bloque)
 
     partes = [p.strip() for p in texto_bloque.split("|") if p.strip()]
     parte_tipo = _norm(partes[1]) if len(partes) >= 3 else bn
+
+    # 1) PLAYER PROP ESTRUCTURADO (PARTIDO | PLAYER_PROP | JUGADOR | MERCADO | Más/Menos LINEA)
+    if "player prop" in parte_tipo and len(partes) >= 5:
+        return _evaluar_player_prop_captura(
+            jugador_raw=partes[2],
+            mercado_raw=partes[3],
+            seleccion_raw=partes[4],
+            df_jugadores=df_jugadores if df_jugadores is not None else pd.DataFrame(),
+            memoria_equipos=memoria_equipos,
+            bajas=bajas,
+        )
+
     parte_eval = partes[-1] if partes else texto_bloque
     pn = _norm(parte_eval)
 
@@ -399,9 +498,11 @@ def auditar_parley_desde_texto(
     alertas_lesiones: list[dict[str, Any]],
     historico: pd.DataFrame | None = None,
 ) -> list[dict[str, str]]:
-    """Audita CADA selección del boleto por separado (incluyendo múltiples picks SGP en el mismo partido)."""
+    """Audita CADA selección del boleto por separado (incluyendo Player Props y múltiples picks SGP)."""
     del historico
     texto_norm = _norm(texto_ocr)
+    df_jugadores = _cargar_df_jugadores_nba()
+    memoria_equipos = cargar_memoria_equipos()
 
     lineas_raw: list[str] = []
     for raw_l in texto_ocr.splitlines():
@@ -428,7 +529,10 @@ def auditar_parley_desde_texto(
     lineas_estructuradas = [l for l in lineas_raw if "|" in l]
     if lineas_estructuradas:
         for linea_sel in lineas_estructuradas:
+            partes_sel = [p.strip() for p in linea_sel.split("|") if p.strip()]
             ln = _norm(linea_sel)
+            encontro_matchup = False
+
             for _, row in matchups.iterrows():
                 local = str(row.get("Local", "")).strip()
                 visitante = str(row.get("Visitante", "")).strip()
@@ -436,6 +540,7 @@ def auditar_parley_desde_texto(
                 if not (_equipo_en_texto(local, ln, linea_sel) or _equipo_en_texto(visitante, ln, linea_sel)):
                     continue
 
+                encontro_matchup = True
                 ganador = str(row.get("Pred_Ganador", "N/A"))
                 prob = _numero(row.get("Prob_Ganador_Pct"), float("nan"))
                 linea_total = _numero(row.get("Line_Apuesta"))
@@ -461,6 +566,8 @@ def auditar_parley_desde_texto(
                     proy_local,
                     proy_visita,
                     bajas,
+                    df_jugadores=df_jugadores,
+                    memoria_equipos=memoria_equipos,
                 )
                 diagnosticos.append({
                     "partido": f"{local} vs {visitante}",
@@ -468,6 +575,22 @@ def auditar_parley_desde_texto(
                     "detalle": detalle,
                 })
                 break
+
+            # Si es Player Prop de un partido fuera de la cartelera actual, igual evaluarlo
+            if not encontro_matchup and len(partes_sel) >= 5 and "player prop" in _norm(partes_sel[1]):
+                accion, detalle = _evaluar_player_prop_captura(
+                    jugador_raw=partes_sel[2],
+                    mercado_raw=partes_sel[3],
+                    seleccion_raw=partes_sel[4],
+                    df_jugadores=df_jugadores,
+                    memoria_equipos=memoria_equipos,
+                    bajas=[],
+                )
+                diagnosticos.append({
+                    "partido": partes_sel[0],
+                    "accion": accion,
+                    "detalle": detalle,
+                })
 
         if diagnosticos:
             return diagnosticos
@@ -531,6 +654,8 @@ def auditar_parley_desde_texto(
                 proy_local,
                 proy_visita,
                 bajas,
+                df_jugadores=df_jugadores,
+                memoria_equipos=memoria_equipos,
             )
             if detalle not in vistos_detalle:
                 vistos_detalle.add(detalle)
