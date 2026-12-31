@@ -33,6 +33,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          ODDS_API_KEY_2: ${{ secrets.ODDS_API_KEY_2 }}
         run: python Bot_NFL.py
 
       - name: Sincronizar y subir cambios al repositorio
@@ -40,12 +41,17 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
 
-          for f in historial_evaluaciones_nfl.csv alertas_lesiones_nfl.json jugadores_nfl_stats.csv; do
+          for f in \
+            historial_evaluaciones_nfl.csv \
+            alertas_lesiones_nfl.json \
+            jugadores_nfl_stats.csv \
+            historial_props.csv \
+            memoria_equipos_nfl.json; do
             [ -f "$f" ] && git add "$f"
           done
 
           if ! git diff --staged --quiet; then
-            git commit -m "🏈 Sincronización automática NFL - Proyecciones, Jugadores, Clima y Lesiones [skip ci]"
-            git pull origin main --rebase
+            git commit -m "🏈 Sincronización automática NFL - Proyecciones, Jugadores, Memoria, Clima y Lesiones [skip ci]"
+            git pull origin main --rebase --autostash
             git push origin main
           fi
