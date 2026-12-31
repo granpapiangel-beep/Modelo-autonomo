@@ -1,4 +1,32 @@
 ﻿Event_ID,Fecha,Equipo,Rival,Es_Techado,Clima,Jugador,Categoria,Yardas,TD,Acarreos,Recepciones,Targets,FG_Anotados,FG_Intentados,XP_Anotados
+401873155,2026-12-28,Giants,Lions,True,Domo / Techado,Ben Sauls,kicking,0,0,0,0,0,1,2,1
+401873155,2026-12-28,Giants,Lions,True,Domo / Techado,J.J. McCarthy,passing,182,1,0,0,0,0,0,0
+401873155,2026-12-28,Giants,Lions,True,Domo / Techado,Jameis Winston,passing,26,0,0,0,0,0,0,0
+401873155,2026-12-28,Giants,Lions,True,Domo / Techado,Isaiah Likely,receiving,96,1,0,7,11,0,0,0
+401873155,2026-12-28,Giants,Lions,True,Domo / Techado,Jalin Hyatt,receiving,45,0,0,2,2,0,0,0
+401873155,2026-12-28,Giants,Lions,True,Domo / Techado,Malik Nabers,receiving,34,0,0,3,8,0,0,0
+401873155,2026-12-28,Giants,Lions,True,Domo / Techado,Tyrone Tracy Jr.,receiving,14,0,0,2,3,0,0,0
+401873155,2026-12-28,Giants,Lions,True,Domo / Techado,Malachi Fields,receiving,9,0,0,1,4,0,0,0
+401873155,2026-12-28,Giants,Lions,True,Domo / Techado,Cam Skattebo,receiving,7,0,0,2,2,0,0,0
+401873155,2026-12-28,Giants,Lions,True,Domo / Techado,Xavier Gipson,receiving,3,0,0,1,1,0,0,0
+401873155,2026-12-28,Giants,Lions,True,Domo / Techado,Tyrone Tracy Jr.,rushing,34,0,10,0,0,0,0,0
+401873155,2026-12-28,Giants,Lions,True,Domo / Techado,Cam Skattebo,rushing,16,0,5,0,0,0,0,0
+401873155,2026-12-28,Giants,Lions,True,Domo / Techado,Devin Singletary,rushing,10,0,2,0,0,0,0,0
+401873155,2026-12-28,Giants,Lions,True,Domo / Techado,J.J. McCarthy,rushing,5,0,2,0,0,0,0,0
+401873155,2026-12-28,Giants,Lions,True,Domo / Techado,Malik Nabers,rushing,2,0,1,0,0,0,0,0
+401873155,2026-12-28,Lions,Giants,True,Domo / Techado,Jake Bates,kicking,0,0,0,0,0,1,2,2
+401873155,2026-12-28,Lions,Giants,True,Domo / Techado,Jared Goff,passing,275,1,0,0,0,0,0,0
+401873155,2026-12-28,Lions,Giants,True,Domo / Techado,Amon-Ra St. Brown,receiving,104,0,0,5,9,0,0,0
+401873155,2026-12-28,Lions,Giants,True,Domo / Techado,Jameson Williams,receiving,94,0,0,6,6,0,0,0
+401873155,2026-12-28,Lions,Giants,True,Domo / Techado,Sam LaPorta,receiving,25,0,0,3,4,0,0,0
+401873155,2026-12-28,Lions,Giants,True,Domo / Techado,Cedrick Wilson Jr.,receiving,22,0,0,2,2,0,0,0
+401873155,2026-12-28,Lions,Giants,True,Domo / Techado,Sione Vaki,receiving,17,0,0,3,4,0,0,0
+401873155,2026-12-28,Lions,Giants,True,Domo / Techado,Jahmyr Gibbs,receiving,10,1,0,4,6,0,0,0
+401873155,2026-12-28,Lions,Giants,True,Domo / Techado,Brock Wright,receiving,3,0,0,1,1,0,0,0
+401873155,2026-12-28,Lions,Giants,True,Domo / Techado,Jahmyr Gibbs,rushing,94,1,25,0,0,0,0,0
+401873155,2026-12-28,Lions,Giants,True,Domo / Techado,Sione Vaki,rushing,10,0,3,0,0,0,0,0
+401873155,2026-12-28,Lions,Giants,True,Domo / Techado,Jameson Williams,rushing,6,0,1,0,0,0,0,0
+401873155,2026-12-28,Lions,Giants,True,Domo / Techado,Jacob Saylors,rushing,3,0,1,0,0,0,0,0
 401873153,2026-12-27,49ers,Chiefs,False,,Eddy Pineiro,kicking,0,0,0,0,0,3,3,0
 401873153,2026-12-27,49ers,Chiefs,False,,Brock Purdy,passing,206,0,0,0,0,0,0,0
 401873153,2026-12-27,49ers,Chiefs,False,,Keenan Allen,receiving,79,0,0,7,8,0,0,0
