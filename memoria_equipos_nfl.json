@@ -1,1 +1,3283 @@
-
+{
+  "ultima_actualizacion": "2026-12-31 17:31 UTC-6",
+  "juegos_auditados": [
+    "2026-12-10|Patriots|Vikings",
+    "2026-12-13|49ers|Rams",
+    "2026-12-13|Bengals|Chiefs",
+    "2026-12-13|Browns|Falcons",
+    "2026-12-13|Commanders|Texans",
+    "2026-12-13|Dolphins|Bears",
+    "2026-12-13|Eagles|Colts",
+    "2026-12-13|Jets|Broncos",
+    "2026-12-13|Lions|Titans",
+    "2026-12-13|Packers|Bills",
+    "2026-12-13|Panthers|Saints",
+    "2026-12-13|Raiders|Chargers",
+    "2026-12-13|Ravens|Buccaneers",
+    "2026-12-13|Seahawks|Giants",
+    "2026-12-14|Jaguars|Steelers",
+    "2026-12-17|Chargers|49ers",
+    "2026-12-19|Bills|Bears",
+    "2026-12-19|Eagles|Seahawks",
+    "2026-12-20|Buccaneers|Saints",
+    "2026-12-20|Cardinals|Jets",
+    "2026-12-20|Commanders|Falcons",
+    "2026-12-20|Giants|Browns",
+    "2026-12-20|Packers|Dolphins",
+    "2026-12-20|Panthers|Bengals",
+    "2026-12-20|Raiders|Broncos",
+    "2026-12-20|Rams|Cowboys",
+    "2026-12-20|Steelers|Ravens",
+    "2026-12-20|Texans|Jaguars",
+    "2026-12-20|Titans|Colts",
+    "2026-12-20|Vikings|Lions",
+    "2026-12-21|Chiefs|Patriots",
+    "2026-12-24|Eagles|Texans",
+    "2026-12-25|Bears|Packers",
+    "2026-12-25|Broncos|Bills",
+    "2026-12-25|Seahawks|Rams",
+    "2026-12-26|Colts|Bengals",
+    "2026-12-26|Vikings|Commanders",
+    "2026-12-27|Chiefs|49ers",
+    "2026-12-27|Cowboys|Jaguars",
+    "2026-12-27|Dolphins|Chargers",
+    "2026-12-27|Falcons|Buccaneers",
+    "2026-12-27|Jets|Patriots",
+    "2026-12-27|Raiders|Titans",
+    "2026-12-27|Ravens|Browns",
+    "2026-12-27|Saints|Cardinals",
+    "2026-12-27|Steelers|Panthers",
+    "2026-12-28|Lions|Giants"
+  ],
+  "equipos": {
+    "49ers": {
+      "identidad": {
+        "qb_principal": "Brock Purdy",
+        "rb_principal": "Christian McCaffrey",
+        "wr_principal": "Mike Evans",
+        "estilo_ofensivo": "AEREO",
+        "pct_yardas_pase": 70.7
+      },
+      "plantilla_clave": [
+        {
+          "jugador": "Brock Purdy",
+          "rol": "QB",
+          "categoria": "passing",
+          "stat_prom": 262.6,
+          "unidad": "yds",
+          "volumen_prom": 2.4,
+          "consistencia_std": 48.1,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Christian McCaffrey",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 54.5,
+          "unidad": "yds",
+          "volumen_prom": 13.5,
+          "consistencia_std": 23.5,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Mike Evans",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 65.2,
+          "unidad": "yds",
+          "volumen_prom": 6.2,
+          "consistencia_std": 36.4,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Deebo Samuel Sr.",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 59.5,
+          "unidad": "yds",
+          "volumen_prom": 6.2,
+          "consistencia_std": 26.5,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Eddy Pineiro",
+          "rol": "K",
+          "categoria": "kicking",
+          "stat_prom": 1.67,
+          "unidad": "FG",
+          "volumen_prom": 2.3,
+          "consistencia_std": 0.94,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        }
+      ],
+      "memoria_escenarios": {
+        "FAV_ALTO_VS_DEBIL": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "FAV_MODERADO": {
+          "aciertos": 1,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-17: Cumplio en FAV_MODERADO (Proy +3.8 vs Real +10.0)."
+        },
+        "DUELO_PAREJO": {
+          "aciertos": 1,
+          "fallos": 1,
+          "ajuste_confianza": -1.4,
+          "ultima_nota": "2026-12-27: Fallo en DUELO_PAREJO (Proy +0.9 vs Real -11.0)."
+        },
+        "UNDERDOG": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        }
+      },
+      "observaciones_manuales": []
+    },
+    "Bears": {
+      "identidad": {
+        "qb_principal": "Caleb Williams",
+        "rb_principal": "D'Andre Swift",
+        "wr_principal": "Rome Odunze",
+        "estilo_ofensivo": "EQUILIBRADO",
+        "pct_yardas_pase": 67.0
+      },
+      "plantilla_clave": [
+        {
+          "jugador": "Caleb Williams",
+          "rol": "QB",
+          "categoria": "passing",
+          "stat_prom": 248.8,
+          "unidad": "yds",
+          "volumen_prom": 1.8,
+          "consistencia_std": 92.7,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "D'Andre Swift",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 47.8,
+          "unidad": "yds",
+          "volumen_prom": 12.4,
+          "consistencia_std": 15.6,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Kyle Monangai",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 44.3,
+          "unidad": "yds",
+          "volumen_prom": 11.8,
+          "consistencia_std": 23.0,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Rome Odunze",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 73.7,
+          "unidad": "yds",
+          "volumen_prom": 5.7,
+          "consistencia_std": 37.2,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Luther Burden III",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 44.0,
+          "unidad": "yds",
+          "volumen_prom": 5.5,
+          "consistencia_std": 26.8,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Cairo Santos",
+          "rol": "K",
+          "categoria": "kicking",
+          "stat_prom": 1.33,
+          "unidad": "FG",
+          "volumen_prom": 1.7,
+          "consistencia_std": 1.11,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        }
+      ],
+      "memoria_escenarios": {
+        "FAV_ALTO_VS_DEBIL": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "FAV_MODERADO": {
+          "aciertos": 1,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-13: Cumplio en FAV_MODERADO (Proy +4.8 vs Real +6.0)."
+        },
+        "DUELO_PAREJO": {
+          "aciertos": 1,
+          "fallos": 1,
+          "ajuste_confianza": -1.4,
+          "ultima_nota": "2026-12-25: Cumplio en DUELO_PAREJO (Proy -0.6 vs Real +2.0)."
+        },
+        "UNDERDOG": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        }
+      },
+      "observaciones_manuales": []
+    },
+    "Bengals": {
+      "identidad": {
+        "qb_principal": "Joe Burrow",
+        "rb_principal": "Chase Brown",
+        "wr_principal": "Ja'Marr Chase",
+        "estilo_ofensivo": "AEREO",
+        "pct_yardas_pase": 68.2
+      },
+      "plantilla_clave": [
+        {
+          "jugador": "Joe Burrow",
+          "rol": "QB",
+          "categoria": "passing",
+          "stat_prom": 223.0,
+          "unidad": "yds",
+          "volumen_prom": 1.5,
+          "consistencia_std": 73.0,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Chase Brown",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 45.4,
+          "unidad": "yds",
+          "volumen_prom": 10.4,
+          "consistencia_std": 32.5,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Samaje Perine",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 43.8,
+          "unidad": "yds",
+          "volumen_prom": 9.3,
+          "consistencia_std": 45.7,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Ja'Marr Chase",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 74.8,
+          "unidad": "yds",
+          "volumen_prom": 11.0,
+          "consistencia_std": 56.4,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Tee Higgins",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 47.0,
+          "unidad": "yds",
+          "volumen_prom": 4.8,
+          "consistencia_std": 33.0,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Evan McPherson",
+          "rol": "K",
+          "categoria": "kicking",
+          "stat_prom": 2.0,
+          "unidad": "FG",
+          "volumen_prom": 2.0,
+          "consistencia_std": 0.58,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        }
+      ],
+      "memoria_escenarios": {
+        "FAV_ALTO_VS_DEBIL": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "FAV_MODERADO": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "DUELO_PAREJO": {
+          "aciertos": 2,
+          "fallos": 1,
+          "ajuste_confianza": 1.4,
+          "ultima_nota": "2026-12-26: Cumplio en DUELO_PAREJO (Proy -1.3 vs Real +18.0)."
+        },
+        "UNDERDOG": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        }
+      },
+      "observaciones_manuales": []
+    },
+    "Bills": {
+      "identidad": {
+        "qb_principal": "Josh Allen",
+        "rb_principal": "James Cook III",
+        "wr_principal": "Khalil Shakir",
+        "estilo_ofensivo": "EQUILIBRADO",
+        "pct_yardas_pase": 65.2
+      },
+      "plantilla_clave": [
+        {
+          "jugador": "Josh Allen",
+          "rol": "QB",
+          "categoria": "passing",
+          "stat_prom": 240.8,
+          "unidad": "yds",
+          "volumen_prom": 2.3,
+          "consistencia_std": 77.3,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "James Cook III",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 87.7,
+          "unidad": "yds",
+          "volumen_prom": 19.8,
+          "consistencia_std": 25.4,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Josh Allen",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 46.8,
+          "unidad": "yds",
+          "volumen_prom": 7.2,
+          "consistencia_std": 14.4,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Khalil Shakir",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 87.5,
+          "unidad": "yds",
+          "volumen_prom": 7.7,
+          "consistencia_std": 30.5,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "DJ Moore",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 70.3,
+          "unidad": "yds",
+          "volumen_prom": 6.8,
+          "consistencia_std": 34.9,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Tyler Bass",
+          "rol": "K",
+          "categoria": "kicking",
+          "stat_prom": 1.67,
+          "unidad": "FG",
+          "volumen_prom": 2.0,
+          "consistencia_std": 1.25,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        }
+      ],
+      "memoria_escenarios": {
+        "FAV_ALTO_VS_DEBIL": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "FAV_MODERADO": {
+          "aciertos": 1,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-13: Cumplio en FAV_MODERADO (Proy +4.9 vs Real +3.0)."
+        },
+        "DUELO_PAREJO": {
+          "aciertos": 2,
+          "fallos": 0,
+          "ajuste_confianza": 5.6,
+          "ultima_nota": "2026-12-25: Cumplio en DUELO_PAREJO (Proy +0.7 vs Real +4.0)."
+        },
+        "UNDERDOG": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        }
+      },
+      "observaciones_manuales": []
+    },
+    "Broncos": {
+      "identidad": {
+        "qb_principal": "Bo Nix",
+        "rb_principal": "Jonah Coleman",
+        "wr_principal": "Pat Bryant",
+        "estilo_ofensivo": "AEREO",
+        "pct_yardas_pase": 75.1
+      },
+      "plantilla_clave": [
+        {
+          "jugador": "Bo Nix",
+          "rol": "QB",
+          "categoria": "passing",
+          "stat_prom": 267.2,
+          "unidad": "yds",
+          "volumen_prom": 1.5,
+          "consistencia_std": 56.4,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Jonah Coleman",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 57.3,
+          "unidad": "yds",
+          "volumen_prom": 15.2,
+          "consistencia_std": 31.9,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Pat Bryant",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 80.5,
+          "unidad": "yds",
+          "volumen_prom": 7.5,
+          "consistencia_std": 35.6,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "RJ Harvey",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 50.8,
+          "unidad": "yds",
+          "volumen_prom": 6.0,
+          "consistencia_std": 9.7,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Wil Lutz",
+          "rol": "K",
+          "categoria": "kicking",
+          "stat_prom": 2.0,
+          "unidad": "FG",
+          "volumen_prom": 2.2,
+          "consistencia_std": 1.15,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        }
+      ],
+      "memoria_escenarios": {
+        "FAV_ALTO_VS_DEBIL": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "FAV_MODERADO": {
+          "aciertos": 1,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-20: Cumplio en FAV_MODERADO (Proy +3.5 vs Real +1.0)."
+        },
+        "DUELO_PAREJO": {
+          "aciertos": 1,
+          "fallos": 1,
+          "ajuste_confianza": -1.4,
+          "ultima_nota": "2026-12-25: Fallo en DUELO_PAREJO (Proy -0.7 vs Real -4.0)."
+        },
+        "UNDERDOG": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        }
+      },
+      "observaciones_manuales": []
+    },
+    "Browns": {
+      "identidad": {
+        "qb_principal": "Deshaun Watson",
+        "rb_principal": "Quinshon Judkins",
+        "wr_principal": "Harold Fannin Jr.",
+        "estilo_ofensivo": "EQUILIBRADO",
+        "pct_yardas_pase": 65.8
+      },
+      "plantilla_clave": [
+        {
+          "jugador": "Deshaun Watson",
+          "rol": "QB",
+          "categoria": "passing",
+          "stat_prom": 270.0,
+          "unidad": "yds",
+          "volumen_prom": 1.0,
+          "consistencia_std": 0.0,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Quinshon Judkins",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 45.0,
+          "unidad": "yds",
+          "volumen_prom": 11.0,
+          "consistencia_std": 8.8,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Raheim Sanders",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 37.8,
+          "unidad": "yds",
+          "volumen_prom": 10.0,
+          "consistencia_std": 41.0,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Harold Fannin Jr.",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 66.2,
+          "unidad": "yds",
+          "volumen_prom": 7.6,
+          "consistencia_std": 24.6,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "KC Concepcion",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 57.2,
+          "unidad": "yds",
+          "volumen_prom": 6.2,
+          "consistencia_std": 23.2,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Andre Szmyt",
+          "rol": "K",
+          "categoria": "kicking",
+          "stat_prom": 2.0,
+          "unidad": "FG",
+          "volumen_prom": 2.0,
+          "consistencia_std": 0.0,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        }
+      ],
+      "memoria_escenarios": {
+        "FAV_ALTO_VS_DEBIL": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "FAV_MODERADO": {
+          "aciertos": 1,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-13: Cumplio en FAV_MODERADO (Proy +6.7 vs Real +14.0)."
+        },
+        "DUELO_PAREJO": {
+          "aciertos": 1,
+          "fallos": 1,
+          "ajuste_confianza": -1.4,
+          "ultima_nota": "2026-12-27: Cumplio en DUELO_PAREJO (Proy -0.6 vs Real -3.0)."
+        },
+        "UNDERDOG": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        }
+      },
+      "observaciones_manuales": []
+    },
+    "Buccaneers": {
+      "identidad": {
+        "qb_principal": "Baker Mayfield",
+        "rb_principal": "Bucky Irving",
+        "wr_principal": "Emeka Egbuka",
+        "estilo_ofensivo": "EQUILIBRADO",
+        "pct_yardas_pase": 65.6
+      },
+      "plantilla_clave": [
+        {
+          "jugador": "Baker Mayfield",
+          "rol": "QB",
+          "categoria": "passing",
+          "stat_prom": 238.2,
+          "unidad": "yds",
+          "volumen_prom": 1.5,
+          "consistencia_std": 58.0,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Bucky Irving",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 86.2,
+          "unidad": "yds",
+          "volumen_prom": 20.0,
+          "consistencia_std": 35.8,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Sean Tucker",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 80.7,
+          "unidad": "yds",
+          "volumen_prom": 18.3,
+          "consistencia_std": 42.1,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Emeka Egbuka",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 49.7,
+          "unidad": "yds",
+          "volumen_prom": 6.5,
+          "consistencia_std": 26.2,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Ted Hurst III",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 49.0,
+          "unidad": "yds",
+          "volumen_prom": 6.5,
+          "consistencia_std": 14.6,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Chase McLaughlin",
+          "rol": "K",
+          "categoria": "kicking",
+          "stat_prom": 1.33,
+          "unidad": "FG",
+          "volumen_prom": 1.7,
+          "consistencia_std": 1.49,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        }
+      ],
+      "memoria_escenarios": {
+        "FAV_ALTO_VS_DEBIL": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "FAV_MODERADO": {
+          "aciertos": 0,
+          "fallos": 1,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-20: Fallo en FAV_MODERADO (Proy +3.1 vs Real -12.0)."
+        },
+        "DUELO_PAREJO": {
+          "aciertos": 1,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-27: Cumplio en DUELO_PAREJO (Proy +0.2 vs Real +17.0)."
+        },
+        "UNDERDOG": {
+          "aciertos": 1,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-13: Cumplio en UNDERDOG (Proy -5.1 vs Real +1.0)."
+        }
+      },
+      "observaciones_manuales": []
+    },
+    "Cardinals": {
+      "identidad": {
+        "qb_principal": "Kedon Slovis",
+        "rb_principal": "Tyler Allgeier",
+        "wr_principal": "Reggie Virgil",
+        "estilo_ofensivo": "EQUILIBRADO",
+        "pct_yardas_pase": 62.5
+      },
+      "plantilla_clave": [
+        {
+          "jugador": "Kedon Slovis",
+          "rol": "QB",
+          "categoria": "passing",
+          "stat_prom": 174.7,
+          "unidad": "yds",
+          "volumen_prom": 1.3,
+          "consistencia_std": 95.3,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Tyler Allgeier",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 73.2,
+          "unidad": "yds",
+          "volumen_prom": 16.2,
+          "consistencia_std": 39.6,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Jeremiyah Love",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 66.0,
+          "unidad": "yds",
+          "volumen_prom": 13.0,
+          "consistencia_std": 0.0,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Reggie Virgil",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 72.7,
+          "unidad": "yds",
+          "volumen_prom": 7.0,
+          "consistencia_std": 36.6,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Harrison Wallace III",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 65.2,
+          "unidad": "yds",
+          "volumen_prom": 7.8,
+          "consistencia_std": 30.5,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Chad Ryland",
+          "rol": "K",
+          "categoria": "kicking",
+          "stat_prom": 1.6,
+          "unidad": "FG",
+          "volumen_prom": 1.8,
+          "consistencia_std": 1.62,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        }
+      ],
+      "memoria_escenarios": {
+        "FAV_ALTO_VS_DEBIL": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "FAV_MODERADO": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "DUELO_PAREJO": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "UNDERDOG": {
+          "aciertos": 0,
+          "fallos": 2,
+          "ajuste_confianza": -8.4,
+          "ultima_nota": "2026-12-27: Fallo en UNDERDOG (Proy -4.2 vs Real -25.0)."
+        }
+      },
+      "observaciones_manuales": []
+    },
+    "Chargers": {
+      "identidad": {
+        "qb_principal": "Justin Herbert",
+        "rb_principal": "Omarion Hampton",
+        "wr_principal": "Ladd McConkey",
+        "estilo_ofensivo": "EQUILIBRADO",
+        "pct_yardas_pase": 67.1
+      },
+      "plantilla_clave": [
+        {
+          "jugador": "Justin Herbert",
+          "rol": "QB",
+          "categoria": "passing",
+          "stat_prom": 219.2,
+          "unidad": "yds",
+          "volumen_prom": 1.6,
+          "consistencia_std": 57.7,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Omarion Hampton",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 67.8,
+          "unidad": "yds",
+          "volumen_prom": 17.2,
+          "consistencia_std": 21.1,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Kimani Vidal",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 27.5,
+          "unidad": "yds",
+          "volumen_prom": 6.0,
+          "consistencia_std": 8.5,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Ladd McConkey",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 55.3,
+          "unidad": "yds",
+          "volumen_prom": 6.7,
+          "consistencia_std": 27.0,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Quentin Johnston",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 47.0,
+          "unidad": "yds",
+          "volumen_prom": 5.5,
+          "consistencia_std": 43.1,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Cameron Dicker",
+          "rol": "K",
+          "categoria": "kicking",
+          "stat_prom": 1.5,
+          "unidad": "FG",
+          "volumen_prom": 1.8,
+          "consistencia_std": 1.5,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        }
+      ],
+      "memoria_escenarios": {
+        "FAV_ALTO_VS_DEBIL": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "FAV_MODERADO": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "DUELO_PAREJO": {
+          "aciertos": 2,
+          "fallos": 0,
+          "ajuste_confianza": 5.6,
+          "ultima_nota": "2026-12-27: Cumplio en DUELO_PAREJO (Proy +2.6 vs Real +2.0)."
+        },
+        "UNDERDOG": {
+          "aciertos": 0,
+          "fallos": 1,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-17: Fallo en UNDERDOG (Proy -3.8 vs Real -10.0)."
+        }
+      },
+      "observaciones_manuales": []
+    },
+    "Chiefs": {
+      "identidad": {
+        "qb_principal": "Patrick Mahomes",
+        "rb_principal": "Kenneth Walker III",
+        "wr_principal": "Travis Kelce",
+        "estilo_ofensivo": "AEREO",
+        "pct_yardas_pase": 68.5
+      },
+      "plantilla_clave": [
+        {
+          "jugador": "Patrick Mahomes",
+          "rol": "QB",
+          "categoria": "passing",
+          "stat_prom": 226.8,
+          "unidad": "yds",
+          "volumen_prom": 1.2,
+          "consistencia_std": 76.5,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Kenneth Walker III",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 74.2,
+          "unidad": "yds",
+          "volumen_prom": 21.0,
+          "consistencia_std": 22.5,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Emmett Johnson",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 37.0,
+          "unidad": "yds",
+          "volumen_prom": 8.3,
+          "consistencia_std": 38.6,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Travis Kelce",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 63.5,
+          "unidad": "yds",
+          "volumen_prom": 8.2,
+          "consistencia_std": 25.7,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Josh Downs",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 37.2,
+          "unidad": "yds",
+          "volumen_prom": 4.8,
+          "consistencia_std": 28.4,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Justin Tucker",
+          "rol": "K",
+          "categoria": "kicking",
+          "stat_prom": 2.25,
+          "unidad": "FG",
+          "volumen_prom": 3.0,
+          "consistencia_std": 0.43,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        }
+      ],
+      "memoria_escenarios": {
+        "FAV_ALTO_VS_DEBIL": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "FAV_MODERADO": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "DUELO_PAREJO": {
+          "aciertos": 1,
+          "fallos": 2,
+          "ajuste_confianza": -5.6,
+          "ultima_nota": "2026-12-27: Cumplio en DUELO_PAREJO (Proy -0.9 vs Real +11.0)."
+        },
+        "UNDERDOG": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        }
+      },
+      "observaciones_manuales": []
+    },
+    "Colts": {
+      "identidad": {
+        "qb_principal": "Anthony Richardson Sr.",
+        "rb_principal": "Jonathan Taylor",
+        "wr_principal": "Tyler Warren",
+        "estilo_ofensivo": "EQUILIBRADO",
+        "pct_yardas_pase": 56.2
+      },
+      "plantilla_clave": [
+        {
+          "jugador": "Anthony Richardson Sr.",
+          "rol": "QB",
+          "categoria": "passing",
+          "stat_prom": 189.0,
+          "unidad": "yds",
+          "volumen_prom": 1.0,
+          "consistencia_std": 25.8,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Jonathan Taylor",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 67.8,
+          "unidad": "yds",
+          "volumen_prom": 17.4,
+          "consistencia_std": 46.2,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Anthony Richardson Sr.",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 49.0,
+          "unidad": "yds",
+          "volumen_prom": 8.2,
+          "consistencia_std": 26.6,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Tyler Warren",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 53.4,
+          "unidad": "yds",
+          "volumen_prom": 8.0,
+          "consistencia_std": 22.2,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Anthony Gould",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 42.4,
+          "unidad": "yds",
+          "volumen_prom": 4.6,
+          "consistencia_std": 14.8,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Spencer Shrader",
+          "rol": "K",
+          "categoria": "kicking",
+          "stat_prom": 1.4,
+          "unidad": "FG",
+          "volumen_prom": 2.2,
+          "consistencia_std": 1.02,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        }
+      ],
+      "memoria_escenarios": {
+        "FAV_ALTO_VS_DEBIL": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "FAV_MODERADO": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "DUELO_PAREJO": {
+          "aciertos": 0,
+          "fallos": 2,
+          "ajuste_confianza": -8.4,
+          "ultima_nota": "2026-12-26: Fallo en DUELO_PAREJO (Proy +1.3 vs Real -18.0)."
+        },
+        "UNDERDOG": {
+          "aciertos": 1,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-13: Cumplio en UNDERDOG (Proy -6.8 vs Real +27.0)."
+        }
+      },
+      "observaciones_manuales": []
+    },
+    "Commanders": {
+      "identidad": {
+        "qb_principal": "Jayden Daniels",
+        "rb_principal": "Jacory Croskey-Merritt",
+        "wr_principal": "Antonio Williams",
+        "estilo_ofensivo": "EQUILIBRADO",
+        "pct_yardas_pase": 59.5
+      },
+      "plantilla_clave": [
+        {
+          "jugador": "Jayden Daniels",
+          "rol": "QB",
+          "categoria": "passing",
+          "stat_prom": 187.6,
+          "unidad": "yds",
+          "volumen_prom": 0.8,
+          "consistencia_std": 69.0,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Jacory Croskey-Merritt",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 67.5,
+          "unidad": "yds",
+          "volumen_prom": 15.2,
+          "consistencia_std": 45.2,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Jayden Daniels",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 31.5,
+          "unidad": "yds",
+          "volumen_prom": 5.2,
+          "consistencia_std": 25.6,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Antonio Williams",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 75.8,
+          "unidad": "yds",
+          "volumen_prom": 6.5,
+          "consistencia_std": 37.7,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Stefon Diggs",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 45.0,
+          "unidad": "yds",
+          "volumen_prom": 5.0,
+          "consistencia_std": 22.2,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Drew Stevens",
+          "rol": "K",
+          "categoria": "kicking",
+          "stat_prom": 2.4,
+          "unidad": "FG",
+          "volumen_prom": 2.8,
+          "consistencia_std": 1.62,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        }
+      ],
+      "memoria_escenarios": {
+        "FAV_ALTO_VS_DEBIL": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "FAV_MODERADO": {
+          "aciertos": 0,
+          "fallos": 1,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-20: Fallo en FAV_MODERADO (Proy +5.3 vs Real -1.0)."
+        },
+        "DUELO_PAREJO": {
+          "aciertos": 1,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-26: Cumplio en DUELO_PAREJO (Proy -0.9 vs Real +7.0)."
+        },
+        "UNDERDOG": {
+          "aciertos": 1,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-13: Cumplio en UNDERDOG (Proy -4.6 vs Real +3.0)."
+        }
+      },
+      "observaciones_manuales": []
+    },
+    "Cowboys": {
+      "identidad": {
+        "qb_principal": "Dak Prescott",
+        "rb_principal": "Javonte Williams",
+        "wr_principal": "CeeDee Lamb",
+        "estilo_ofensivo": "AEREO",
+        "pct_yardas_pase": 69.3
+      },
+      "plantilla_clave": [
+        {
+          "jugador": "Dak Prescott",
+          "rol": "QB",
+          "categoria": "passing",
+          "stat_prom": 255.4,
+          "unidad": "yds",
+          "volumen_prom": 2.0,
+          "consistencia_std": 57.5,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Javonte Williams",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 61.4,
+          "unidad": "yds",
+          "volumen_prom": 17.4,
+          "consistencia_std": 23.9,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "CeeDee Lamb",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 91.6,
+          "unidad": "yds",
+          "volumen_prom": 8.6,
+          "consistencia_std": 42.1,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "George Pickens",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 75.0,
+          "unidad": "yds",
+          "volumen_prom": 10.0,
+          "consistencia_std": 28.4,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Brandon Aubrey",
+          "rol": "K",
+          "categoria": "kicking",
+          "stat_prom": 1.0,
+          "unidad": "FG",
+          "volumen_prom": 1.2,
+          "consistencia_std": 0.0,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        }
+      ],
+      "memoria_escenarios": {
+        "FAV_ALTO_VS_DEBIL": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "FAV_MODERADO": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "DUELO_PAREJO": {
+          "aciertos": 0,
+          "fallos": 1,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-27: Fallo en DUELO_PAREJO (Proy -2.9 vs Real -6.0)."
+        },
+        "UNDERDOG": {
+          "aciertos": 0,
+          "fallos": 1,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-20: Fallo en UNDERDOG (Proy -3.7 vs Real -7.0)."
+        }
+      },
+      "observaciones_manuales": []
+    },
+    "Dolphins": {
+      "identidad": {
+        "qb_principal": "Kyle McCord",
+        "rb_principal": "Ollie Gordon II",
+        "wr_principal": "Caleb Douglas",
+        "estilo_ofensivo": "EQUILIBRADO",
+        "pct_yardas_pase": 67.6
+      },
+      "plantilla_clave": [
+        {
+          "jugador": "Kyle McCord",
+          "rol": "QB",
+          "categoria": "passing",
+          "stat_prom": 199.2,
+          "unidad": "yds",
+          "volumen_prom": 0.8,
+          "consistencia_std": 78.4,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Ollie Gordon II",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 57.0,
+          "unidad": "yds",
+          "volumen_prom": 12.5,
+          "consistencia_std": 14.6,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Malik Willis",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 38.0,
+          "unidad": "yds",
+          "volumen_prom": 5.0,
+          "consistencia_std": 0.0,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Caleb Douglas",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 64.8,
+          "unidad": "yds",
+          "volumen_prom": 7.2,
+          "consistencia_std": 53.6,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Chris Bell",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 25.3,
+          "unidad": "yds",
+          "volumen_prom": 4.8,
+          "consistencia_std": 9.7,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Daniel Carlson",
+          "rol": "K",
+          "categoria": "kicking",
+          "stat_prom": 1.83,
+          "unidad": "FG",
+          "volumen_prom": 2.0,
+          "consistencia_std": 1.07,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        }
+      ],
+      "memoria_escenarios": {
+        "FAV_ALTO_VS_DEBIL": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "FAV_MODERADO": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "DUELO_PAREJO": {
+          "aciertos": 1,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-27: Cumplio en DUELO_PAREJO (Proy -2.6 vs Real -2.0)."
+        },
+        "UNDERDOG": {
+          "aciertos": 0,
+          "fallos": 2,
+          "ajuste_confianza": -8.4,
+          "ultima_nota": "2026-12-20: Fallo en UNDERDOG (Proy -5.2 vs Real -21.0)."
+        }
+      },
+      "observaciones_manuales": []
+    },
+    "Eagles": {
+      "identidad": {
+        "qb_principal": "Joe Milton III",
+        "rb_principal": "Saquon Barkley",
+        "wr_principal": "DeVonta Smith",
+        "estilo_ofensivo": "EQUILIBRADO",
+        "pct_yardas_pase": 64.7
+      },
+      "plantilla_clave": [
+        {
+          "jugador": "Joe Milton III",
+          "rol": "QB",
+          "categoria": "passing",
+          "stat_prom": 186.2,
+          "unidad": "yds",
+          "volumen_prom": 1.2,
+          "consistencia_std": 89.6,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Saquon Barkley",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 52.4,
+          "unidad": "yds",
+          "volumen_prom": 11.2,
+          "consistencia_std": 32.1,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "AJ Dillon",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 44.0,
+          "unidad": "yds",
+          "volumen_prom": 14.0,
+          "consistencia_std": 0.0,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "DeVonta Smith",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 74.0,
+          "unidad": "yds",
+          "volumen_prom": 8.7,
+          "consistencia_std": 63.5,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Elijah Moore",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 39.5,
+          "unidad": "yds",
+          "volumen_prom": 3.5,
+          "consistencia_std": 17.5,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Jake Elliott",
+          "rol": "K",
+          "categoria": "kicking",
+          "stat_prom": 2.0,
+          "unidad": "FG",
+          "volumen_prom": 2.0,
+          "consistencia_std": 1.1,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        }
+      ],
+      "memoria_escenarios": {
+        "FAV_ALTO_VS_DEBIL": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "FAV_MODERADO": {
+          "aciertos": 0,
+          "fallos": 1,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-13: Fallo en FAV_MODERADO (Proy +6.8 vs Real -27.0)."
+        },
+        "DUELO_PAREJO": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "UNDERDOG": {
+          "aciertos": 0,
+          "fallos": 2,
+          "ajuste_confianza": -8.4,
+          "ultima_nota": "2026-12-24: Fallo en UNDERDOG (Proy -4.8 vs Real -4.0)."
+        }
+      },
+      "observaciones_manuales": []
+    },
+    "Falcons": {
+      "identidad": {
+        "qb_principal": "Andy Dalton",
+        "rb_principal": "Bijan Robinson",
+        "wr_principal": "Drake London",
+        "estilo_ofensivo": "AEREO",
+        "pct_yardas_pase": 75.1
+      },
+      "plantilla_clave": [
+        {
+          "jugador": "Andy Dalton",
+          "rol": "QB",
+          "categoria": "passing",
+          "stat_prom": 270.7,
+          "unidad": "yds",
+          "volumen_prom": 2.0,
+          "consistencia_std": 27.1,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Bijan Robinson",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 67.0,
+          "unidad": "yds",
+          "volumen_prom": 18.2,
+          "consistencia_std": 51.9,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Brian Robinson Jr.",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 32.5,
+          "unidad": "yds",
+          "volumen_prom": 9.5,
+          "consistencia_std": 3.5,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Drake London",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 80.5,
+          "unidad": "yds",
+          "volumen_prom": 8.5,
+          "consistencia_std": 48.4,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Jahan Dotson",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 54.7,
+          "unidad": "yds",
+          "volumen_prom": 6.0,
+          "consistencia_std": 33.7,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        }
+      ],
+      "memoria_escenarios": {
+        "FAV_ALTO_VS_DEBIL": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "FAV_MODERADO": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "DUELO_PAREJO": {
+          "aciertos": 0,
+          "fallos": 1,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-27: Fallo en DUELO_PAREJO (Proy -0.2 vs Real -17.0)."
+        },
+        "UNDERDOG": {
+          "aciertos": 1,
+          "fallos": 1,
+          "ajuste_confianza": -1.4,
+          "ultima_nota": "2026-12-20: Cumplio en UNDERDOG (Proy -5.3 vs Real +1.0)."
+        }
+      },
+      "observaciones_manuales": []
+    },
+    "Giants": {
+      "identidad": {
+        "qb_principal": "J.J. McCarthy",
+        "rb_principal": "Cam Skattebo",
+        "wr_principal": "Malik Nabers",
+        "estilo_ofensivo": "EQUILIBRADO",
+        "pct_yardas_pase": 66.3
+      },
+      "plantilla_clave": [
+        {
+          "jugador": "J.J. McCarthy",
+          "rol": "QB",
+          "categoria": "passing",
+          "stat_prom": 193.3,
+          "unidad": "yds",
+          "volumen_prom": 1.2,
+          "consistencia_std": 45.6,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Cam Skattebo",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 53.0,
+          "unidad": "yds",
+          "volumen_prom": 12.2,
+          "consistencia_std": 34.3,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Tyrone Tracy Jr.",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 30.3,
+          "unidad": "yds",
+          "volumen_prom": 8.7,
+          "consistencia_std": 19.4,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Malik Nabers",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 58.8,
+          "unidad": "yds",
+          "volumen_prom": 8.2,
+          "consistencia_std": 23.3,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Isaiah Likely",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 50.7,
+          "unidad": "yds",
+          "volumen_prom": 7.3,
+          "consistencia_std": 25.6,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Dominic Zvada",
+          "rol": "K",
+          "categoria": "kicking",
+          "stat_prom": 1.75,
+          "unidad": "FG",
+          "volumen_prom": 2.2,
+          "consistencia_std": 0.83,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        }
+      ],
+      "memoria_escenarios": {
+        "FAV_ALTO_VS_DEBIL": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "FAV_MODERADO": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "DUELO_PAREJO": {
+          "aciertos": 1,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-20: Cumplio en DUELO_PAREJO (Proy +0.3 vs Real +8.0)."
+        },
+        "UNDERDOG": {
+          "aciertos": 0,
+          "fallos": 2,
+          "ajuste_confianza": -8.4,
+          "ultima_nota": "2026-12-28: Fallo en UNDERDOG (Proy -4.3 vs Real -7.0)."
+        }
+      },
+      "observaciones_manuales": []
+    },
+    "Jaguars": {
+      "identidad": {
+        "qb_principal": "Trevor Lawrence",
+        "rb_principal": "J.K. Dobbins",
+        "wr_principal": "Jakobi Meyers",
+        "estilo_ofensivo": "EQUILIBRADO",
+        "pct_yardas_pase": 59.6
+      },
+      "plantilla_clave": [
+        {
+          "jugador": "Trevor Lawrence",
+          "rol": "QB",
+          "categoria": "passing",
+          "stat_prom": 204.8,
+          "unidad": "yds",
+          "volumen_prom": 0.8,
+          "consistencia_std": 63.5,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "J.K. Dobbins",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 59.7,
+          "unidad": "yds",
+          "volumen_prom": 12.0,
+          "consistencia_std": 13.9,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Bhayshul Tuten",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 59.2,
+          "unidad": "yds",
+          "volumen_prom": 16.5,
+          "consistencia_std": 17.4,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Jakobi Meyers",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 59.5,
+          "unidad": "yds",
+          "volumen_prom": 9.0,
+          "consistencia_std": 31.4,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Parker Washington",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 46.7,
+          "unidad": "yds",
+          "volumen_prom": 10.7,
+          "consistencia_std": 41.6,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Cam Little",
+          "rol": "K",
+          "categoria": "kicking",
+          "stat_prom": 2.67,
+          "unidad": "FG",
+          "volumen_prom": 2.7,
+          "consistencia_std": 0.94,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        }
+      ],
+      "memoria_escenarios": {
+        "FAV_ALTO_VS_DEBIL": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "FAV_MODERADO": {
+          "aciertos": 1,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-14: Cumplio en FAV_MODERADO (Proy +3.1 vs Real +18.0)."
+        },
+        "DUELO_PAREJO": {
+          "aciertos": 2,
+          "fallos": 0,
+          "ajuste_confianza": 5.6,
+          "ultima_nota": "2026-12-27: Cumplio en DUELO_PAREJO (Proy +2.9 vs Real +6.0)."
+        },
+        "UNDERDOG": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        }
+      },
+      "observaciones_manuales": []
+    },
+    "Jets": {
+      "identidad": {
+        "qb_principal": "Geno Smith",
+        "rb_principal": "Braelon Allen",
+        "wr_principal": "Garrett Wilson",
+        "estilo_ofensivo": "EQUILIBRADO",
+        "pct_yardas_pase": 63.7
+      },
+      "plantilla_clave": [
+        {
+          "jugador": "Geno Smith",
+          "rol": "QB",
+          "categoria": "passing",
+          "stat_prom": 177.2,
+          "unidad": "yds",
+          "volumen_prom": 1.6,
+          "consistencia_std": 79.5,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Braelon Allen",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 76.4,
+          "unidad": "yds",
+          "volumen_prom": 17.8,
+          "consistencia_std": 18.0,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Breece Hall",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 51.0,
+          "unidad": "yds",
+          "volumen_prom": 15.2,
+          "consistencia_std": 22.0,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Garrett Wilson",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 76.4,
+          "unidad": "yds",
+          "volumen_prom": 6.8,
+          "consistencia_std": 31.9,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Mason Taylor",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 38.2,
+          "unidad": "yds",
+          "volumen_prom": 3.2,
+          "consistencia_std": 15.4,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Jason Sanders",
+          "rol": "K",
+          "categoria": "kicking",
+          "stat_prom": 2.8,
+          "unidad": "FG",
+          "volumen_prom": 3.2,
+          "consistencia_std": 1.17,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        }
+      ],
+      "memoria_escenarios": {
+        "FAV_ALTO_VS_DEBIL": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "FAV_MODERADO": {
+          "aciertos": 2,
+          "fallos": 0,
+          "ajuste_confianza": 5.6,
+          "ultima_nota": "2026-12-27: Cumplio en FAV_MODERADO (Proy +3.3 vs Real +34.0)."
+        },
+        "DUELO_PAREJO": {
+          "aciertos": 1,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-13: Cumplio en DUELO_PAREJO (Proy -2.6 vs Real -2.0)."
+        },
+        "UNDERDOG": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        }
+      },
+      "observaciones_manuales": []
+    },
+    "Lions": {
+      "identidad": {
+        "qb_principal": "Jared Goff",
+        "rb_principal": "Jahmyr Gibbs",
+        "wr_principal": "Jameson Williams",
+        "estilo_ofensivo": "EQUILIBRADO",
+        "pct_yardas_pase": 66.7
+      },
+      "plantilla_clave": [
+        {
+          "jugador": "Jared Goff",
+          "rol": "QB",
+          "categoria": "passing",
+          "stat_prom": 263.0,
+          "unidad": "yds",
+          "volumen_prom": 1.2,
+          "consistencia_std": 46.0,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Jahmyr Gibbs",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 112.8,
+          "unidad": "yds",
+          "volumen_prom": 22.4,
+          "consistencia_std": 56.0,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Isiah Pacheco",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 57.0,
+          "unidad": "yds",
+          "volumen_prom": 15.0,
+          "consistencia_std": 0.0,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Jameson Williams",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 82.2,
+          "unidad": "yds",
+          "volumen_prom": 6.5,
+          "consistencia_std": 31.3,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Amon-Ra St. Brown",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 79.0,
+          "unidad": "yds",
+          "volumen_prom": 8.3,
+          "consistencia_std": 39.6,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Jake Bates",
+          "rol": "K",
+          "categoria": "kicking",
+          "stat_prom": 1.5,
+          "unidad": "FG",
+          "volumen_prom": 2.0,
+          "consistencia_std": 0.5,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        }
+      ],
+      "memoria_escenarios": {
+        "FAV_ALTO_VS_DEBIL": {
+          "aciertos": 1,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-13: Cumplio en FAV_ALTO_VS_DEBIL (Proy +12.2 vs Real +7.0)."
+        },
+        "FAV_MODERADO": {
+          "aciertos": 1,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-28: Cumplio en FAV_MODERADO (Proy +4.3 vs Real +7.0)."
+        },
+        "DUELO_PAREJO": {
+          "aciertos": 1,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-20: Cumplio en DUELO_PAREJO (Proy +0.4 vs Real +3.0)."
+        },
+        "UNDERDOG": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        }
+      },
+      "observaciones_manuales": []
+    },
+    "Packers": {
+      "identidad": {
+        "qb_principal": "Jordan Love",
+        "rb_principal": "Josh Jacobs",
+        "wr_principal": "Matthew Golden",
+        "estilo_ofensivo": "AEREO",
+        "pct_yardas_pase": 73.5
+      },
+      "plantilla_clave": [
+        {
+          "jugador": "Jordan Love",
+          "rol": "QB",
+          "categoria": "passing",
+          "stat_prom": 261.8,
+          "unidad": "yds",
+          "volumen_prom": 2.2,
+          "consistencia_std": 51.9,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Josh Jacobs",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 64.0,
+          "unidad": "yds",
+          "volumen_prom": 18.8,
+          "consistencia_std": 20.7,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Matthew Golden",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 74.4,
+          "unidad": "yds",
+          "volumen_prom": 6.2,
+          "consistencia_std": 37.0,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Christian Watson",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 65.8,
+          "unidad": "yds",
+          "volumen_prom": 8.2,
+          "consistencia_std": 19.4,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Trey Smack",
+          "rol": "K",
+          "categoria": "kicking",
+          "stat_prom": 1.8,
+          "unidad": "FG",
+          "volumen_prom": 2.0,
+          "consistencia_std": 1.33,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        }
+      ],
+      "memoria_escenarios": {
+        "FAV_ALTO_VS_DEBIL": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "FAV_MODERADO": {
+          "aciertos": 1,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-20: Cumplio en FAV_MODERADO (Proy +5.2 vs Real +21.0)."
+        },
+        "DUELO_PAREJO": {
+          "aciertos": 0,
+          "fallos": 1,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-25: Fallo en DUELO_PAREJO (Proy +0.6 vs Real -2.0)."
+        },
+        "UNDERDOG": {
+          "aciertos": 1,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-13: Cumplio en UNDERDOG (Proy -4.9 vs Real -3.0)."
+        }
+      },
+      "observaciones_manuales": []
+    },
+    "Panthers": {
+      "identidad": {
+        "qb_principal": "Bryce Young",
+        "rb_principal": "Chuba Hubbard",
+        "wr_principal": "Tetairoa McMillan",
+        "estilo_ofensivo": "EQUILIBRADO",
+        "pct_yardas_pase": 64.1
+      },
+      "plantilla_clave": [
+        {
+          "jugador": "Bryce Young",
+          "rol": "QB",
+          "categoria": "passing",
+          "stat_prom": 272.8,
+          "unidad": "yds",
+          "volumen_prom": 2.5,
+          "consistencia_std": 54.6,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Chuba Hubbard",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 127.8,
+          "unidad": "yds",
+          "volumen_prom": 23.3,
+          "consistencia_std": 48.0,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Jonathon Brooks",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 27.2,
+          "unidad": "yds",
+          "volumen_prom": 6.5,
+          "consistencia_std": 15.2,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Tetairoa McMillan",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 100.2,
+          "unidad": "yds",
+          "volumen_prom": 8.7,
+          "consistencia_std": 35.5,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Jalen Coker",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 60.8,
+          "unidad": "yds",
+          "volumen_prom": 6.8,
+          "consistencia_std": 52.0,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        }
+      ],
+      "memoria_escenarios": {
+        "FAV_ALTO_VS_DEBIL": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "FAV_MODERADO": {
+          "aciertos": 1,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-27: Cumplio en FAV_MODERADO (Proy +3.0 vs Real +10.0)."
+        },
+        "DUELO_PAREJO": {
+          "aciertos": 2,
+          "fallos": 0,
+          "ajuste_confianza": 5.6,
+          "ultima_nota": "2026-12-20: Cumplio en DUELO_PAREJO (Proy -2.0 vs Real +25.0)."
+        },
+        "UNDERDOG": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        }
+      },
+      "observaciones_manuales": []
+    },
+    "Patriots": {
+      "identidad": {
+        "qb_principal": "Tommy DeVito",
+        "rb_principal": "Rhamondre Stevenson",
+        "wr_principal": "Eli Raridon",
+        "estilo_ofensivo": "EQUILIBRADO",
+        "pct_yardas_pase": 63.3
+      },
+      "plantilla_clave": [
+        {
+          "jugador": "Tommy DeVito",
+          "rol": "QB",
+          "categoria": "passing",
+          "stat_prom": 184.0,
+          "unidad": "yds",
+          "volumen_prom": 1.2,
+          "consistencia_std": 77.8,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Rhamondre Stevenson",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 68.2,
+          "unidad": "yds",
+          "volumen_prom": 15.4,
+          "consistencia_std": 33.0,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Eli Raridon",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 68.3,
+          "unidad": "yds",
+          "volumen_prom": 4.3,
+          "consistencia_std": 5.7,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "DeMario Douglas",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 34.6,
+          "unidad": "yds",
+          "volumen_prom": 3.8,
+          "consistencia_std": 25.9,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Andy Borregales",
+          "rol": "K",
+          "categoria": "kicking",
+          "stat_prom": 2.5,
+          "unidad": "FG",
+          "volumen_prom": 2.5,
+          "consistencia_std": 1.5,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        }
+      ],
+      "memoria_escenarios": {
+        "FAV_ALTO_VS_DEBIL": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "FAV_MODERADO": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "DUELO_PAREJO": {
+          "aciertos": 1,
+          "fallos": 1,
+          "ajuste_confianza": -1.4,
+          "ultima_nota": "2026-12-21: Cumplio en DUELO_PAREJO (Proy -1.6 vs Real +3.0)."
+        },
+        "UNDERDOG": {
+          "aciertos": 0,
+          "fallos": 1,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-27: Fallo en UNDERDOG (Proy -3.3 vs Real -34.0)."
+        }
+      },
+      "observaciones_manuales": []
+    },
+    "Raiders": {
+      "identidad": {
+        "qb_principal": "Fernando Mendoza",
+        "rb_principal": "Ashton Jeanty",
+        "wr_principal": "Brock Bowers",
+        "estilo_ofensivo": "EQUILIBRADO",
+        "pct_yardas_pase": 64.3
+      },
+      "plantilla_clave": [
+        {
+          "jugador": "Fernando Mendoza",
+          "rol": "QB",
+          "categoria": "passing",
+          "stat_prom": 223.4,
+          "unidad": "yds",
+          "volumen_prom": 1.2,
+          "consistencia_std": 31.0,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Ashton Jeanty",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 63.0,
+          "unidad": "yds",
+          "volumen_prom": 15.0,
+          "consistencia_std": 23.7,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Mike Washington Jr.",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 42.2,
+          "unidad": "yds",
+          "volumen_prom": 9.0,
+          "consistencia_std": 17.1,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Brock Bowers",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 88.0,
+          "unidad": "yds",
+          "volumen_prom": 8.7,
+          "consistencia_std": 23.8,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Ashton Jeanty",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 65.4,
+          "unidad": "yds",
+          "volumen_prom": 6.4,
+          "consistencia_std": 22.1,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Matt Gay",
+          "rol": "K",
+          "categoria": "kicking",
+          "stat_prom": 2.8,
+          "unidad": "FG",
+          "volumen_prom": 3.2,
+          "consistencia_std": 0.98,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        }
+      ],
+      "memoria_escenarios": {
+        "FAV_ALTO_VS_DEBIL": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "FAV_MODERADO": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "DUELO_PAREJO": {
+          "aciertos": 1,
+          "fallos": 1,
+          "ajuste_confianza": -1.4,
+          "ultima_nota": "2026-12-27: Cumplio en DUELO_PAREJO (Proy +1.7 vs Real +6.0)."
+        },
+        "UNDERDOG": {
+          "aciertos": 1,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-20: Cumplio en UNDERDOG (Proy -3.5 vs Real -1.0)."
+        }
+      },
+      "observaciones_manuales": []
+    },
+    "Rams": {
+      "identidad": {
+        "qb_principal": "Matthew Stafford",
+        "rb_principal": "Blake Corum",
+        "wr_principal": "Konata Mumpfield",
+        "estilo_ofensivo": "TERRESTRE",
+        "pct_yardas_pase": 53.4
+      },
+      "plantilla_clave": [
+        {
+          "jugador": "Matthew Stafford",
+          "rol": "QB",
+          "categoria": "passing",
+          "stat_prom": 174.6,
+          "unidad": "yds",
+          "volumen_prom": 0.6,
+          "consistencia_std": 39.1,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Blake Corum",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 117.8,
+          "unidad": "yds",
+          "volumen_prom": 20.4,
+          "consistencia_std": 44.5,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Kyren Williams",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 28.6,
+          "unidad": "yds",
+          "volumen_prom": 6.4,
+          "consistencia_std": 12.6,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Konata Mumpfield",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 53.4,
+          "unidad": "yds",
+          "volumen_prom": 6.8,
+          "consistencia_std": 15.2,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Colby Parkinson",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 34.4,
+          "unidad": "yds",
+          "volumen_prom": 5.4,
+          "consistencia_std": 23.3,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Brandon McManus",
+          "rol": "K",
+          "categoria": "kicking",
+          "stat_prom": 2.4,
+          "unidad": "FG",
+          "volumen_prom": 2.6,
+          "consistencia_std": 1.36,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        }
+      ],
+      "memoria_escenarios": {
+        "FAV_ALTO_VS_DEBIL": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "FAV_MODERADO": {
+          "aciertos": 1,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-20: Cumplio en FAV_MODERADO (Proy +3.7 vs Real +7.0)."
+        },
+        "DUELO_PAREJO": {
+          "aciertos": 0,
+          "fallos": 1,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-13: Fallo en DUELO_PAREJO (Proy -0.5 vs Real -15.0)."
+        },
+        "UNDERDOG": {
+          "aciertos": 0,
+          "fallos": 1,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-25: Fallo en UNDERDOG (Proy -6.2 vs Real -7.0)."
+        }
+      },
+      "observaciones_manuales": []
+    },
+    "Ravens": {
+      "identidad": {
+        "qb_principal": "Jacoby Brissett",
+        "rb_principal": "Justice Hill",
+        "wr_principal": "Zay Flowers",
+        "estilo_ofensivo": "EQUILIBRADO",
+        "pct_yardas_pase": 67.0
+      },
+      "plantilla_clave": [
+        {
+          "jugador": "Jacoby Brissett",
+          "rol": "QB",
+          "categoria": "passing",
+          "stat_prom": 245.6,
+          "unidad": "yds",
+          "volumen_prom": 1.2,
+          "consistencia_std": 43.0,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Justice Hill",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 65.4,
+          "unidad": "yds",
+          "volumen_prom": 8.2,
+          "consistencia_std": 26.4,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Derrick Henry",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 53.4,
+          "unidad": "yds",
+          "volumen_prom": 15.0,
+          "consistencia_std": 29.4,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Zay Flowers",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 82.8,
+          "unidad": "yds",
+          "volumen_prom": 9.4,
+          "consistencia_std": 26.3,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Ja'Kobi Lane",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 73.7,
+          "unidad": "yds",
+          "volumen_prom": 6.0,
+          "consistencia_std": 7.6,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Tyler Loop",
+          "rol": "K",
+          "categoria": "kicking",
+          "stat_prom": 2.5,
+          "unidad": "FG",
+          "volumen_prom": 2.5,
+          "consistencia_std": 0.5,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        }
+      ],
+      "memoria_escenarios": {
+        "FAV_ALTO_VS_DEBIL": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "FAV_MODERADO": {
+          "aciertos": 0,
+          "fallos": 1,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-13: Fallo en FAV_MODERADO (Proy +5.1 vs Real -1.0)."
+        },
+        "DUELO_PAREJO": {
+          "aciertos": 2,
+          "fallos": 0,
+          "ajuste_confianza": 5.6,
+          "ultima_nota": "2026-12-27: Cumplio en DUELO_PAREJO (Proy +0.6 vs Real +3.0)."
+        },
+        "UNDERDOG": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        }
+      },
+      "observaciones_manuales": []
+    },
+    "Saints": {
+      "identidad": {
+        "qb_principal": "Spencer Rattler",
+        "rb_principal": "Travis Etienne Jr.",
+        "wr_principal": "Chris Olave",
+        "estilo_ofensivo": "EQUILIBRADO",
+        "pct_yardas_pase": 64.9
+      },
+      "plantilla_clave": [
+        {
+          "jugador": "Spencer Rattler",
+          "rol": "QB",
+          "categoria": "passing",
+          "stat_prom": 243.8,
+          "unidad": "yds",
+          "volumen_prom": 2.0,
+          "consistencia_std": 80.9,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Travis Etienne Jr.",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 60.7,
+          "unidad": "yds",
+          "volumen_prom": 13.8,
+          "consistencia_std": 30.1,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Audric Estime",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 54.2,
+          "unidad": "yds",
+          "volumen_prom": 9.8,
+          "consistencia_std": 36.2,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Chris Olave",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 94.8,
+          "unidad": "yds",
+          "volumen_prom": 9.2,
+          "consistencia_std": 43.9,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Jordyn Tyson",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 38.7,
+          "unidad": "yds",
+          "volumen_prom": 5.2,
+          "consistencia_std": 24.0,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Charlie Smyth",
+          "rol": "K",
+          "categoria": "kicking",
+          "stat_prom": 1.5,
+          "unidad": "FG",
+          "volumen_prom": 2.0,
+          "consistencia_std": 0.76,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        }
+      ],
+      "memoria_escenarios": {
+        "FAV_ALTO_VS_DEBIL": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "FAV_MODERADO": {
+          "aciertos": 1,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-27: Cumplio en FAV_MODERADO (Proy +4.2 vs Real +25.0)."
+        },
+        "DUELO_PAREJO": {
+          "aciertos": 0,
+          "fallos": 1,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-13: Fallo en DUELO_PAREJO (Proy -2.3 vs Real -17.0)."
+        },
+        "UNDERDOG": {
+          "aciertos": 1,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-20: Cumplio en UNDERDOG (Proy -3.1 vs Real +12.0)."
+        }
+      },
+      "observaciones_manuales": []
+    },
+    "Seahawks": {
+      "identidad": {
+        "qb_principal": "Sam Darnold",
+        "rb_principal": "Emanuel Wilson",
+        "wr_principal": "Jaxon Smith-Njigba",
+        "estilo_ofensivo": "EQUILIBRADO",
+        "pct_yardas_pase": 57.4
+      },
+      "plantilla_clave": [
+        {
+          "jugador": "Sam Darnold",
+          "rol": "QB",
+          "categoria": "passing",
+          "stat_prom": 195.2,
+          "unidad": "yds",
+          "volumen_prom": 2.0,
+          "consistencia_std": 35.5,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Emanuel Wilson",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 80.2,
+          "unidad": "yds",
+          "volumen_prom": 14.2,
+          "consistencia_std": 23.3,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Zach Charbonnet",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 73.5,
+          "unidad": "yds",
+          "volumen_prom": 17.8,
+          "consistencia_std": 21.8,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Jaxon Smith-Njigba",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 105.4,
+          "unidad": "yds",
+          "volumen_prom": 7.8,
+          "consistencia_std": 50.3,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Jason Myers",
+          "rol": "K",
+          "categoria": "kicking",
+          "stat_prom": 2.2,
+          "unidad": "FG",
+          "volumen_prom": 2.2,
+          "consistencia_std": 1.17,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        }
+      ],
+      "memoria_escenarios": {
+        "FAV_ALTO_VS_DEBIL": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "FAV_MODERADO": {
+          "aciertos": 3,
+          "fallos": 0,
+          "ajuste_confianza": 8.4,
+          "ultima_nota": "2026-12-25: Cumplio en FAV_MODERADO (Proy +6.2 vs Real +7.0)."
+        },
+        "DUELO_PAREJO": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "UNDERDOG": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        }
+      },
+      "observaciones_manuales": []
+    },
+    "Steelers": {
+      "identidad": {
+        "qb_principal": "Aaron Rodgers",
+        "rb_principal": "Jaylen Warren",
+        "wr_principal": "DK Metcalf",
+        "estilo_ofensivo": "AEREO",
+        "pct_yardas_pase": 74.4
+      },
+      "plantilla_clave": [
+        {
+          "jugador": "Aaron Rodgers",
+          "rol": "QB",
+          "categoria": "passing",
+          "stat_prom": 227.0,
+          "unidad": "yds",
+          "volumen_prom": 1.0,
+          "consistencia_std": 0.0,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Jaylen Warren",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 36.8,
+          "unidad": "yds",
+          "volumen_prom": 14.3,
+          "consistencia_std": 15.2,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Aaron Rodgers",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 29.0,
+          "unidad": "yds",
+          "volumen_prom": 5.0,
+          "consistencia_std": 0.0,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "DK Metcalf",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 50.3,
+          "unidad": "yds",
+          "volumen_prom": 6.5,
+          "consistencia_std": 27.6,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Germie Bernard",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 38.3,
+          "unidad": "yds",
+          "volumen_prom": 5.5,
+          "consistencia_std": 17.3,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Chris Boswell",
+          "rol": "K",
+          "categoria": "kicking",
+          "stat_prom": 2.0,
+          "unidad": "FG",
+          "volumen_prom": 2.2,
+          "consistencia_std": 1.1,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        }
+      ],
+      "memoria_escenarios": {
+        "FAV_ALTO_VS_DEBIL": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "FAV_MODERADO": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "DUELO_PAREJO": {
+          "aciertos": 0,
+          "fallos": 2,
+          "ajuste_confianza": -8.4,
+          "ultima_nota": "2026-12-27: Fallo en DUELO_PAREJO (Proy -3.0 vs Real -10.0)."
+        },
+        "UNDERDOG": {
+          "aciertos": 0,
+          "fallos": 1,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-14: Fallo en UNDERDOG (Proy -3.1 vs Real -18.0)."
+        }
+      },
+      "observaciones_manuales": []
+    },
+    "Texans": {
+      "identidad": {
+        "qb_principal": "C.J. Stroud",
+        "rb_principal": "David Montgomery",
+        "wr_principal": "Marvin Harrison Jr.",
+        "estilo_ofensivo": "AEREO",
+        "pct_yardas_pase": 71.6
+      },
+      "plantilla_clave": [
+        {
+          "jugador": "C.J. Stroud",
+          "rol": "QB",
+          "categoria": "passing",
+          "stat_prom": 230.2,
+          "unidad": "yds",
+          "volumen_prom": 1.7,
+          "consistencia_std": 69.4,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "David Montgomery",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 50.7,
+          "unidad": "yds",
+          "volumen_prom": 15.3,
+          "consistencia_std": 41.1,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Emari Demercado",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 43.5,
+          "unidad": "yds",
+          "volumen_prom": 9.5,
+          "consistencia_std": 10.5,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Marvin Harrison Jr.",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 54.6,
+          "unidad": "yds",
+          "volumen_prom": 6.2,
+          "consistencia_std": 10.3,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Nico Collins",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 50.5,
+          "unidad": "yds",
+          "volumen_prom": 6.8,
+          "consistencia_std": 34.2,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Ka'imi Fairbairn",
+          "rol": "K",
+          "categoria": "kicking",
+          "stat_prom": 2.0,
+          "unidad": "FG",
+          "volumen_prom": 2.7,
+          "consistencia_std": 1.41,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        }
+      ],
+      "memoria_escenarios": {
+        "FAV_ALTO_VS_DEBIL": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "FAV_MODERADO": {
+          "aciertos": 1,
+          "fallos": 1,
+          "ajuste_confianza": -1.4,
+          "ultima_nota": "2026-12-24: Cumplio en FAV_MODERADO (Proy +4.8 vs Real +4.0)."
+        },
+        "DUELO_PAREJO": {
+          "aciertos": 0,
+          "fallos": 1,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-20: Fallo en DUELO_PAREJO (Proy -0.5 vs Real -6.0)."
+        },
+        "UNDERDOG": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        }
+      },
+      "observaciones_manuales": []
+    },
+    "Titans": {
+      "identidad": {
+        "qb_principal": "Cam Ward",
+        "rb_principal": "Tony Pollard",
+        "wr_principal": "Carnell Tate",
+        "estilo_ofensivo": "AEREO",
+        "pct_yardas_pase": 69.1
+      },
+      "plantilla_clave": [
+        {
+          "jugador": "Cam Ward",
+          "rol": "QB",
+          "categoria": "passing",
+          "stat_prom": 252.7,
+          "unidad": "yds",
+          "volumen_prom": 1.5,
+          "consistencia_std": 17.6,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Tony Pollard",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 91.0,
+          "unidad": "yds",
+          "volumen_prom": 23.3,
+          "consistencia_std": 31.5,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Carnell Tate",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 103.8,
+          "unidad": "yds",
+          "volumen_prom": 7.4,
+          "consistencia_std": 58.9,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Chimere Dike",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 48.0,
+          "unidad": "yds",
+          "volumen_prom": 7.5,
+          "consistencia_std": 21.0,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Joey Slye",
+          "rol": "K",
+          "categoria": "kicking",
+          "stat_prom": 1.83,
+          "unidad": "FG",
+          "volumen_prom": 2.0,
+          "consistencia_std": 0.69,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        }
+      ],
+      "memoria_escenarios": {
+        "FAV_ALTO_VS_DEBIL": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "FAV_MODERADO": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "DUELO_PAREJO": {
+          "aciertos": 1,
+          "fallos": 1,
+          "ajuste_confianza": -1.4,
+          "ultima_nota": "2026-12-27: Fallo en DUELO_PAREJO (Proy -1.7 vs Real -6.0)."
+        },
+        "UNDERDOG": {
+          "aciertos": 1,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": "2026-12-13: Cumplio en UNDERDOG (Proy -12.2 vs Real -7.0)."
+        }
+      },
+      "observaciones_manuales": []
+    },
+    "Vikings": {
+      "identidad": {
+        "qb_principal": "Kirk Cousins",
+        "rb_principal": "Jordan Mason",
+        "wr_principal": "Justin Jefferson",
+        "estilo_ofensivo": "AEREO",
+        "pct_yardas_pase": 73.1
+      },
+      "plantilla_clave": [
+        {
+          "jugador": "Kirk Cousins",
+          "rol": "QB",
+          "categoria": "passing",
+          "stat_prom": 260.3,
+          "unidad": "yds",
+          "volumen_prom": 1.0,
+          "consistencia_std": 60.4,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Jordan Mason",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 44.5,
+          "unidad": "yds",
+          "volumen_prom": 11.2,
+          "consistencia_std": 11.4,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Aaron Jones Sr.",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 43.8,
+          "unidad": "yds",
+          "volumen_prom": 9.8,
+          "consistencia_std": 14.9,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Justin Jefferson",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 95.8,
+          "unidad": "yds",
+          "volumen_prom": 12.5,
+          "consistencia_std": 56.3,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "T.J. Hockenson",
+          "rol": "WR/TE",
+          "categoria": "receiving",
+          "stat_prom": 55.0,
+          "unidad": "yds",
+          "volumen_prom": 7.0,
+          "consistencia_std": 13.4,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Will Reichard",
+          "rol": "K",
+          "categoria": "kicking",
+          "stat_prom": 1.17,
+          "unidad": "FG",
+          "volumen_prom": 1.7,
+          "consistencia_std": 0.9,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        }
+      ],
+      "memoria_escenarios": {
+        "FAV_ALTO_VS_DEBIL": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "FAV_MODERADO": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        },
+        "DUELO_PAREJO": {
+          "aciertos": 2,
+          "fallos": 1,
+          "ajuste_confianza": 1.4,
+          "ultima_nota": "2026-12-26: Fallo en DUELO_PAREJO (Proy +0.9 vs Real -7.0)."
+        },
+        "UNDERDOG": {
+          "aciertos": 0,
+          "fallos": 0,
+          "ajuste_confianza": 0.0,
+          "ultima_nota": ""
+        }
+      },
+      "observaciones_manuales": []
+    }
+  }
+}
