@@ -291,11 +291,26 @@ def extraer_texto_captura(imagen_file) -> str:
 
 
 def _cargar_df_jugadores_nba() -> pd.DataFrame:
-    if _JUGADORES_NBA_FILE.is_file():
-        try:
-            return pd.read_csv(_JUGADORES_NBA_FILE, encoding="utf-8-sig")
-        except Exception:
-            pass
+    rutas_posibles = [
+        _JUGADORES_NBA_FILE,
+        Path("jugadores_nba_stats.csv"),
+        Path(__file__).resolve().parent.parent / "jugadores_nba_stats.csv",
+    ]
+    for ruta in rutas_posibles:
+        if ruta.is_file():
+            try:
+                df = pd.read_csv(ruta, encoding="utf-8-sig")
+                if df.empty:
+                    continue
+                df.columns = [str(c).strip() for c in df.columns]
+                for col in ("PTS", "REB", "AST", "PRA", "MIN"):
+                    if col in df.columns:
+                        df[col] = pd.to_numeric(df[col], errors="coerce")
+                if "PRA" not in df.columns and {"PTS", "REB", "AST"}.issubset(df.columns):
+                    df["PRA"] = df["PTS"].fillna(0) + df["REB"].fillna(0) + df["AST"].fillna(0)
+                return df
+            except Exception:
+                continue
     return pd.DataFrame()
 
 
@@ -337,10 +352,10 @@ def _evaluar_player_prop_captura(
 
     df_j = df_jugadores[
         df_jugadores["Jugador"].apply(lambda x: jug_n in _norm(str(x)) or _norm(str(x)) in jug_n)
-    ]
+    ].copy()
     if "MIN" in df_j.columns:
-        df_j = df_j[df_j["MIN"] >= 16]
-    df_j = df_j.head(8)
+        df_j = df_j[df_j["MIN"].fillna(0) >= 16]
+    df_j = df_j[df_j[col_stat].notna()].head(8)
 
     if len(df_j) < 3:
         return "AJUSTAR LÍNEA", f"{jugador_raw} {direccion} {linea} {col_stat} · Pocos juegos recientes ({len(df_j)}) para validar patrón."
@@ -391,7 +406,6 @@ def _analizar_bloque_apuesta(
     partes = [p.strip() for p in texto_bloque.split("|") if p.strip()]
     parte_tipo = _norm(partes[1]) if len(partes) >= 3 else bn
 
-    # 1) PLAYER PROP ESTRUCTURADO (PARTIDO | PLAYER_PROP | JUGADOR | MERCADO | Más/Menos LINEA)
     if "player prop" in parte_tipo and len(partes) >= 5:
         return _evaluar_player_prop_captura(
             jugador_raw=partes[2],
@@ -576,7 +590,6 @@ def auditar_parley_desde_texto(
                 })
                 break
 
-            # Si es Player Prop de un partido fuera de la cartelera actual, igual evaluarlo
             if not encontro_matchup and len(partes_sel) >= 5 and "player prop" in _norm(partes_sel[1]):
                 accion, detalle = _evaluar_player_prop_captura(
                     jugador_raw=partes_sel[2],
