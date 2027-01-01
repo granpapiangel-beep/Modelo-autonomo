@@ -1,4 +1,33 @@
 ﻿Event_ID,Fecha,Equipo,Rival,Es_Techado,Clima,Jugador,Categoria,Yardas,TD,Acarreos,Recepciones,Targets,FG_Anotados,FG_Intentados,XP_Anotados
+401873156,2026-12-31,Bengals,Ravens,False,,Evan McPherson,kicking,0,0,0,0,0,3,4,4
+401873156,2026-12-31,Bengals,Ravens,False,,Joe Burrow,passing,410,4,0,0,0,0,0,0
+401873156,2026-12-31,Bengals,Ravens,False,,Ja'Marr Chase,receiving,185,3,0,12,20,0,0,0
+401873156,2026-12-31,Bengals,Ravens,False,,Tee Higgins,receiving,106,0,0,7,13,0,0,0
+401873156,2026-12-31,Bengals,Ravens,False,,Chase Brown,receiving,30,0,0,5,6,0,0,0
+401873156,2026-12-31,Bengals,Ravens,False,,Mike Gesicki,receiving,25,0,0,3,4,0,0,0
+401873156,2026-12-31,Bengals,Ravens,False,,Andrei Iosivas,receiving,15,1,0,2,3,0,0,0
+401873156,2026-12-31,Bengals,Ravens,False,,Drew Sample,receiving,14,0,0,1,2,0,0,0
+401873156,2026-12-31,Bengals,Ravens,False,,Samaje Perine,receiving,13,0,0,3,4,0,0,0
+401873156,2026-12-31,Bengals,Ravens,False,,Colbie Young,receiving,12,0,0,2,3,0,0,0
+401873156,2026-12-31,Bengals,Ravens,False,,Dohnte Meyers,receiving,10,0,0,1,2,0,0,0
+401873156,2026-12-31,Bengals,Ravens,False,,Samaje Perine,rushing,22,0,8,0,0,0,0,0
+401873156,2026-12-31,Bengals,Ravens,False,,Chase Brown,rushing,12,0,4,0,0,0,0,0
+401873156,2026-12-31,Bengals,Ravens,False,,Colbie Young,rushing,10,0,1,0,0,0,0,0
+401873156,2026-12-31,Bengals,Ravens,False,,Joe Burrow,rushing,2,0,1,0,0,0,0,0
+401873156,2026-12-31,Ravens,Bengals,False,,Tyler Loop,kicking,0,0,0,0,0,3,3,3
+401873156,2026-12-31,Ravens,Bengals,False,,Jacoby Brissett,passing,328,1,0,0,0,0,0,0
+401873156,2026-12-31,Ravens,Bengals,False,,Zay Flowers,receiving,120,0,0,7,11,0,0,0
+401873156,2026-12-31,Ravens,Bengals,False,,Matt Hibner,receiving,66,0,0,3,3,0,0,0
+401873156,2026-12-31,Ravens,Bengals,False,,Justice Hill,receiving,53,0,0,6,6,0,0,0
+401873156,2026-12-31,Ravens,Bengals,False,,Ja'Kobi Lane,receiving,26,0,0,2,3,0,0,0
+401873156,2026-12-31,Ravens,Bengals,False,,Gage Larvadain,receiving,22,1,0,1,2,0,0,0
+401873156,2026-12-31,Ravens,Bengals,False,,Josh Cuevas,receiving,21,0,0,1,1,0,0,0
+401873156,2026-12-31,Ravens,Bengals,False,,Mark Andrews,receiving,12,0,0,2,3,0,0,0
+401873156,2026-12-31,Ravens,Bengals,False,,Derrick Henry,receiving,8,0,0,1,1,0,0,0
+401873156,2026-12-31,Ravens,Bengals,False,,Derrick Henry,rushing,109,2,16,0,0,0,0,0
+401873156,2026-12-31,Ravens,Bengals,False,,Zay Flowers,rushing,39,0,1,0,0,0,0,0
+401873156,2026-12-31,Ravens,Bengals,False,,Justice Hill,rushing,37,0,10,0,0,0,0,0
+401873156,2026-12-31,Ravens,Bengals,False,,Jacoby Brissett,rushing,0,0,1,0,0,0,0,0
 401873155,2026-12-28,Giants,Lions,True,Domo / Techado,Ben Sauls,kicking,0,0,0,0,0,1,2,1
 401873155,2026-12-28,Giants,Lions,True,Domo / Techado,J.J. McCarthy,passing,182,1,0,0,0,0,0,0
 401873155,2026-12-28,Giants,Lions,True,Domo / Techado,Jameis Winston,passing,26,0,0,0,0,0,0,0

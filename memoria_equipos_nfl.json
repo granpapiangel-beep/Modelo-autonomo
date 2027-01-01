@@ -1,5 +1,5 @@
 {
-  "ultima_actualizacion": "2026-12-31 18:11 UTC-6",
+  "ultima_actualizacion": "2027-01-01 10:45 UTC-6",
   "juegos_auditados": [
     "2026-12-10|Patriots|Vikings",
     "2026-12-13|49ers|Rams",
@@ -47,7 +47,8 @@
     "2026-12-27|Ravens|Browns",
     "2026-12-27|Saints|Cardinals",
     "2026-12-27|Steelers|Panthers",
-    "2026-12-28|Lions|Giants"
+    "2026-12-28|Lions|Giants",
+    "2026-12-31|Bengals|Ravens"
   ],
   "equipos": {
     "49ers": {
@@ -253,17 +254,17 @@
         "rb_principal": "Chase Brown",
         "wr_principal": "Ja'Marr Chase",
         "estilo_ofensivo": "AEREO",
-        "pct_yardas_pase": 68.2
+        "pct_yardas_pase": 69.4
       },
       "plantilla_clave": [
         {
           "jugador": "Joe Burrow",
           "rol": "QB",
           "categoria": "passing",
-          "stat_prom": 223.0,
+          "stat_prom": 241.3,
           "unidad": "yds",
-          "volumen_prom": 1.5,
-          "consistencia_std": 73.0,
+          "volumen_prom": 1.8,
+          "consistencia_std": 99.2,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
@@ -271,10 +272,10 @@
           "jugador": "Chase Brown",
           "rol": "RB",
           "categoria": "rushing",
-          "stat_prom": 45.4,
+          "stat_prom": 46.6,
           "unidad": "yds",
-          "volumen_prom": 10.4,
-          "consistencia_std": 32.5,
+          "volumen_prom": 10.0,
+          "consistencia_std": 31.1,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
@@ -282,10 +283,10 @@
           "jugador": "Samaje Perine",
           "rol": "RB",
           "categoria": "rushing",
-          "stat_prom": 43.8,
+          "stat_prom": 43.2,
           "unidad": "yds",
-          "volumen_prom": 9.3,
-          "consistencia_std": 45.7,
+          "volumen_prom": 9.7,
+          "consistencia_std": 46.0,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
@@ -293,10 +294,10 @@
           "jugador": "Ja'Marr Chase",
           "rol": "WR/TE",
           "categoria": "receiving",
-          "stat_prom": 74.8,
+          "stat_prom": 100.5,
           "unidad": "yds",
-          "volumen_prom": 11.0,
-          "consistencia_std": 56.4,
+          "volumen_prom": 12.8,
+          "consistencia_std": 65.0,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
@@ -304,10 +305,10 @@
           "jugador": "Tee Higgins",
           "rol": "WR/TE",
           "categoria": "receiving",
-          "stat_prom": 47.0,
+          "stat_prom": 62.8,
           "unidad": "yds",
-          "volumen_prom": 4.8,
-          "consistencia_std": 33.0,
+          "volumen_prom": 7.2,
+          "consistencia_std": 41.3,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
@@ -315,10 +316,10 @@
           "jugador": "Evan McPherson",
           "rol": "K",
           "categoria": "kicking",
-          "stat_prom": 2.0,
+          "stat_prom": 2.17,
           "unidad": "FG",
-          "volumen_prom": 2.0,
-          "consistencia_std": 0.58,
+          "volumen_prom": 2.3,
+          "consistencia_std": 0.69,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         }
@@ -331,10 +332,10 @@
           "ultima_nota": ""
         },
         "FAV_MODERADO": {
-          "aciertos": 0,
+          "aciertos": 1,
           "fallos": 0,
           "ajuste_confianza": 0.0,
-          "ultima_nota": ""
+          "ultima_nota": "2026-12-31: Cumplio en FAV_MODERADO (Proy +4.4 vs Real +7.0)."
         },
         "DUELO_PAREJO": {
           "aciertos": 2,
@@ -2576,31 +2577,20 @@
     "Ravens": {
       "identidad": {
         "qb_principal": "Jacoby Brissett",
-        "rb_principal": "Justice Hill",
+        "rb_principal": "Derrick Henry",
         "wr_principal": "Zay Flowers",
         "estilo_ofensivo": "EQUILIBRADO",
-        "pct_yardas_pase": 67.0
+        "pct_yardas_pase": 66.3
       },
       "plantilla_clave": [
         {
           "jugador": "Jacoby Brissett",
           "rol": "QB",
           "categoria": "passing",
-          "stat_prom": 245.6,
+          "stat_prom": 259.3,
           "unidad": "yds",
           "volumen_prom": 1.2,
-          "consistencia_std": 43.0,
-          "tasa_acierto_prop": null,
-          "muestra_props": 0
-        },
-        {
-          "jugador": "Justice Hill",
-          "rol": "RB",
-          "categoria": "rushing",
-          "stat_prom": 65.4,
-          "unidad": "yds",
-          "volumen_prom": 8.2,
-          "consistencia_std": 26.4,
+          "consistencia_std": 49.8,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
@@ -2608,10 +2598,21 @@
           "jugador": "Derrick Henry",
           "rol": "RB",
           "categoria": "rushing",
-          "stat_prom": 53.4,
+          "stat_prom": 62.7,
           "unidad": "yds",
-          "volumen_prom": 15.0,
-          "consistencia_std": 29.4,
+          "volumen_prom": 15.2,
+          "consistencia_std": 33.9,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Justice Hill",
+          "rol": "RB",
+          "categoria": "rushing",
+          "stat_prom": 60.7,
+          "unidad": "yds",
+          "volumen_prom": 8.5,
+          "consistencia_std": 26.3,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
@@ -2619,10 +2620,10 @@
           "jugador": "Zay Flowers",
           "rol": "WR/TE",
           "categoria": "receiving",
-          "stat_prom": 82.8,
+          "stat_prom": 89.0,
           "unidad": "yds",
-          "volumen_prom": 9.4,
-          "consistencia_std": 26.3,
+          "volumen_prom": 9.7,
+          "consistencia_std": 27.7,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
@@ -2630,10 +2631,10 @@
           "jugador": "Ja'Kobi Lane",
           "rol": "WR/TE",
           "categoria": "receiving",
-          "stat_prom": 73.7,
+          "stat_prom": 61.8,
           "unidad": "yds",
-          "volumen_prom": 6.0,
-          "consistencia_std": 7.6,
+          "volumen_prom": 5.2,
+          "consistencia_std": 21.7,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
@@ -2641,10 +2642,10 @@
           "jugador": "Tyler Loop",
           "rol": "K",
           "categoria": "kicking",
-          "stat_prom": 2.5,
+          "stat_prom": 2.67,
           "unidad": "FG",
-          "volumen_prom": 2.5,
-          "consistencia_std": 0.5,
+          "volumen_prom": 2.7,
+          "consistencia_std": 0.47,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         }
@@ -2670,9 +2671,9 @@
         },
         "UNDERDOG": {
           "aciertos": 0,
-          "fallos": 0,
+          "fallos": 1,
           "ajuste_confianza": 0.0,
-          "ultima_nota": ""
+          "ultima_nota": "2026-12-31: Fallo en UNDERDOG (Proy -4.4 vs Real -7.0)."
         }
       },
       "observaciones_manuales": []
