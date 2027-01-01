@@ -1,7 +1,6 @@
 {
-  "ultima_actualizacion": "2026-12-31 17:51 UTC-6",
+  "ultima_actualizacion": "2026-12-31 20:36 UTC-6",
   "juegos_auditados": [
-    "2026-11-16|Pelicans|Warriors",
     "2026-11-16|Timberwolves|Trail Blazers",
     "2026-11-16|Wizards|Grizzlies",
     "2026-11-17|Clippers|Jazz",
@@ -299,6 +298,7 @@
     "2026-12-31|Cavaliers|Clippers",
     "2026-12-31|Hawks|Bucks",
     "2026-12-31|Hornets|Spurs",
+    "2026-12-31|Kings|Nets",
     "2026-12-31|Pacers|Magic",
     "2026-12-31|Timberwolves|Nuggets"
   ],
@@ -413,9 +413,9 @@
         },
         "UNDERDOG": {
           "aciertos": 1,
-          "fallos": 20,
+          "fallos": 31,
           "ajuste_confianza": -15.0,
-          "ultima_nota": "2026-12-23: Fallo en UNDERDOG (Proy -9.6 vs Real -27.0)."
+          "ultima_nota": "2026-11-16: Fallo en UNDERDOG (Proy +nan vs Real +12.0)."
         }
       },
       "observaciones_manuales": []
@@ -530,9 +530,9 @@
         },
         "UNDERDOG": {
           "aciertos": 3,
-          "fallos": 24,
+          "fallos": 34,
           "ajuste_confianza": -15.0,
-          "ultima_nota": "2026-12-31: Fallo en UNDERDOG (Proy -7.0 vs Real -17.0)."
+          "ultima_nota": "2026-11-15: Fallo en UNDERDOG (Proy +nan vs Real -7.0)."
         }
       },
       "observaciones_manuales": []
@@ -647,9 +647,9 @@
         },
         "UNDERDOG": {
           "aciertos": 3,
-          "fallos": 18,
+          "fallos": 27,
           "ajuste_confianza": -15.0,
-          "ultima_nota": "2026-12-30: Fallo en UNDERDOG (Proy -5.4 vs Real -15.0)."
+          "ultima_nota": "2026-11-16: Fallo en UNDERDOG (Proy +nan vs Real -11.0)."
         }
       },
       "observaciones_manuales": []
@@ -764,9 +764,9 @@
         },
         "UNDERDOG": {
           "aciertos": 4,
-          "fallos": 20,
+          "fallos": 32,
           "ajuste_confianza": -15.0,
-          "ultima_nota": "2026-12-28: Fallo en UNDERDOG (Proy -6.0 vs Real -14.0)."
+          "ultima_nota": "2026-11-16: Fallo en UNDERDOG (Proy +nan vs Real +11.0)."
         }
       },
       "observaciones_manuales": []
@@ -881,9 +881,9 @@
         },
         "UNDERDOG": {
           "aciertos": 1,
-          "fallos": 16,
+          "fallos": 26,
           "ajuste_confianza": -15.0,
-          "ultima_nota": "2026-11-30: Cumplio en UNDERDOG (Proy -5.1 vs Real +24.0)."
+          "ultima_nota": "2026-11-16: Fallo en UNDERDOG (Proy +nan vs Real -10.0)."
         }
       },
       "observaciones_manuales": []
@@ -998,9 +998,9 @@
         },
         "UNDERDOG": {
           "aciertos": 4,
-          "fallos": 20,
+          "fallos": 29,
           "ajuste_confianza": -15.0,
-          "ultima_nota": "2026-12-31: Fallo en UNDERDOG (Proy -7.9 vs Real -12.0)."
+          "ultima_nota": "2026-11-15: Fallo en UNDERDOG (Proy +nan vs Real +8.0)."
         }
       },
       "observaciones_manuales": []
@@ -1115,9 +1115,9 @@
         },
         "UNDERDOG": {
           "aciertos": 0,
-          "fallos": 19,
+          "fallos": 28,
           "ajuste_confianza": -15.0,
-          "ultima_nota": "2026-12-08: Fallo en UNDERDOG (Proy -7.9 vs Real -18.0)."
+          "ultima_nota": "2026-11-14: Fallo en UNDERDOG (Proy +nan vs Real +19.0)."
         }
       },
       "observaciones_manuales": []
@@ -1232,9 +1232,9 @@
         },
         "UNDERDOG": {
           "aciertos": 2,
-          "fallos": 15,
+          "fallos": 25,
           "ajuste_confianza": -15.0,
-          "ultima_nota": "2026-12-08: Fallo en UNDERDOG (Proy -6.8 vs Real -14.0)."
+          "ultima_nota": "2026-11-15: Fallo en UNDERDOG (Proy +nan vs Real +7.0)."
         }
       },
       "observaciones_manuales": []
@@ -1349,9 +1349,9 @@
         },
         "UNDERDOG": {
           "aciertos": 0,
-          "fallos": 18,
+          "fallos": 28,
           "ajuste_confianza": -15.0,
-          "ultima_nota": "2026-12-29: Fallo en UNDERDOG (Proy -6.3 vs Real -16.0)."
+          "ultima_nota": "2026-11-16: Fallo en UNDERDOG (Proy +nan vs Real +18.0)."
         }
       },
       "observaciones_manuales": []
@@ -1466,9 +1466,9 @@
         },
         "UNDERDOG": {
           "aciertos": 0,
-          "fallos": 14,
+          "fallos": 23,
           "ajuste_confianza": -15.0,
-          "ultima_nota": "2026-12-02: Fallo en UNDERDOG (Proy -6.0 vs Real -6.0)."
+          "ultima_nota": "2026-11-15: Fallo en UNDERDOG (Proy +nan vs Real -8.0)."
         }
       },
       "observaciones_manuales": []
@@ -1583,9 +1583,9 @@
         },
         "UNDERDOG": {
           "aciertos": 3,
-          "fallos": 21,
+          "fallos": 31,
           "ajuste_confianza": -15.0,
-          "ultima_nota": "2026-12-26: Fallo en UNDERDOG (Proy -4.9 vs Real -4.0)."
+          "ultima_nota": "2026-11-15: Fallo en UNDERDOG (Proy +nan vs Real -8.0)."
         }
       },
       "observaciones_manuales": []
@@ -1700,9 +1700,9 @@
         },
         "UNDERDOG": {
           "aciertos": 2,
-          "fallos": 20,
+          "fallos": 30,
           "ajuste_confianza": -15.0,
-          "ultima_nota": "2026-12-23: Fallo en UNDERDOG (Proy -7.9 vs Real -6.0)."
+          "ultima_nota": "2026-12-31: Fallo en UNDERDOG (Proy -10.0 vs Real -24.0)."
         }
       },
       "observaciones_manuales": []
@@ -1817,9 +1817,9 @@
         },
         "UNDERDOG": {
           "aciertos": 3,
-          "fallos": 15,
+          "fallos": 24,
           "ajuste_confianza": -15.0,
-          "ultima_nota": "2026-12-25: Cumplio en UNDERDOG (Proy -4.2 vs Real -2.0)."
+          "ultima_nota": "2026-11-15: Fallo en UNDERDOG (Proy +nan vs Real +4.0)."
         }
       },
       "observaciones_manuales": []
@@ -1934,9 +1934,9 @@
         },
         "UNDERDOG": {
           "aciertos": 2,
-          "fallos": 16,
+          "fallos": 26,
           "ajuste_confianza": -15.0,
-          "ultima_nota": "2026-12-29: Cumplio en UNDERDOG (Proy -4.8 vs Real +18.0)."
+          "ultima_nota": "2026-11-15: Fallo en UNDERDOG (Proy +nan vs Real +8.0)."
         }
       },
       "observaciones_manuales": []
@@ -2051,9 +2051,9 @@
         },
         "UNDERDOG": {
           "aciertos": 0,
-          "fallos": 14,
+          "fallos": 24,
           "ajuste_confianza": -15.0,
-          "ultima_nota": "2026-11-24: Fallo en UNDERDOG (Proy +nan vs Real -18.0)."
+          "ultima_nota": "2026-11-16: Fallo en UNDERDOG (Proy +nan vs Real +10.0)."
         }
       },
       "observaciones_manuales": []
@@ -2168,9 +2168,9 @@
         },
         "UNDERDOG": {
           "aciertos": 1,
-          "fallos": 15,
+          "fallos": 25,
           "ajuste_confianza": -15.0,
-          "ultima_nota": "2026-12-04: Cumplio en UNDERDOG (Proy -12.0 vs Real -7.0)."
+          "ultima_nota": "2026-11-15: Fallo en UNDERDOG (Proy +nan vs Real -37.0)."
         }
       },
       "observaciones_manuales": []
@@ -2266,10 +2266,10 @@
       ],
       "memoria_escenarios": {
         "FAV_ALTO_VS_DEBIL": {
-          "aciertos": 1,
+          "aciertos": 2,
           "fallos": 0,
-          "ajuste_confianza": 0.0,
-          "ultima_nota": "2026-12-07: Cumplio en FAV_ALTO_VS_DEBIL (Proy +7.7 vs Real +27.0)."
+          "ajuste_confianza": 4.7,
+          "ultima_nota": "2026-12-31: Cumplio en FAV_ALTO_VS_DEBIL (Proy +10.0 vs Real +24.0)."
         },
         "FAV_MODERADO": {
           "aciertos": 0,
@@ -2285,9 +2285,9 @@
         },
         "UNDERDOG": {
           "aciertos": 0,
-          "fallos": 14,
+          "fallos": 23,
           "ajuste_confianza": -15.0,
-          "ultima_nota": "2026-11-27: Fallo en UNDERDOG (Proy +nan vs Real -24.0)."
+          "ultima_nota": "2026-11-16: Fallo en UNDERDOG (Proy +nan vs Real -12.0)."
         }
       },
       "observaciones_manuales": []
@@ -2402,9 +2402,9 @@
         },
         "UNDERDOG": {
           "aciertos": 1,
-          "fallos": 14,
+          "fallos": 23,
           "ajuste_confianza": -15.0,
-          "ultima_nota": "2026-12-12: Cumplio en UNDERDOG (Proy -4.2 vs Real +14.0)."
+          "ultima_nota": "2026-11-16: Fallo en UNDERDOG (Proy +nan vs Real -12.0)."
         }
       },
       "observaciones_manuales": []
@@ -2519,9 +2519,9 @@
         },
         "UNDERDOG": {
           "aciertos": 1,
-          "fallos": 15,
+          "fallos": 25,
           "ajuste_confianza": -15.0,
-          "ultima_nota": "2026-12-02: Cumplio en UNDERDOG (Proy -5.0 vs Real +8.0)."
+          "ultima_nota": "2026-11-15: Fallo en UNDERDOG (Proy +nan vs Real -7.0)."
         }
       },
       "observaciones_manuales": []
@@ -2636,9 +2636,9 @@
         },
         "UNDERDOG": {
           "aciertos": 2,
-          "fallos": 19,
+          "fallos": 30,
           "ajuste_confianza": -15.0,
-          "ultima_nota": "2026-12-30: Fallo en UNDERDOG (Proy -8.0 vs Real -18.0)."
+          "ultima_nota": "2026-11-14: Fallo en UNDERDOG (Proy +nan vs Real -8.0)."
         }
       },
       "observaciones_manuales": []
@@ -2753,9 +2753,9 @@
         },
         "UNDERDOG": {
           "aciertos": 1,
-          "fallos": 16,
+          "fallos": 24,
           "ajuste_confianza": -15.0,
-          "ultima_nota": "2026-12-20: Cumplio en UNDERDOG (Proy -6.5 vs Real -3.0)."
+          "ultima_nota": "2026-11-14: Fallo en UNDERDOG (Proy +nan vs Real -20.0)."
         }
       },
       "observaciones_manuales": []
@@ -2870,9 +2870,9 @@
         },
         "UNDERDOG": {
           "aciertos": 4,
-          "fallos": 17,
-          "ajuste_confianza": -14.3,
-          "ultima_nota": "2026-12-23: Fallo en UNDERDOG (Proy -3.6 vs Real -37.0)."
+          "fallos": 27,
+          "ajuste_confianza": -15.0,
+          "ultima_nota": "2026-11-15: Fallo en UNDERDOG (Proy +nan vs Real -4.0)."
         }
       },
       "observaciones_manuales": []
@@ -2987,9 +2987,9 @@
         },
         "UNDERDOG": {
           "aciertos": 0,
-          "fallos": 15,
+          "fallos": 26,
           "ajuste_confianza": -15.0,
-          "ultima_nota": "2026-11-25: Fallo en UNDERDOG (Proy +nan vs Real +12.0)."
+          "ultima_nota": "2026-11-16: Fallo en UNDERDOG (Proy +nan vs Real -18.0)."
         }
       },
       "observaciones_manuales": []
@@ -3104,9 +3104,9 @@
         },
         "UNDERDOG": {
           "aciertos": 0,
-          "fallos": 17,
+          "fallos": 27,
           "ajuste_confianza": -15.0,
-          "ultima_nota": "2026-12-11: Fallo en UNDERDOG (Proy -8.6 vs Real -10.0)."
+          "ultima_nota": "2026-11-15: Fallo en UNDERDOG (Proy +nan vs Real +8.0)."
         }
       },
       "observaciones_manuales": []
@@ -3221,9 +3221,9 @@
         },
         "UNDERDOG": {
           "aciertos": 1,
-          "fallos": 16,
+          "fallos": 26,
           "ajuste_confianza": -15.0,
-          "ultima_nota": "2026-12-26: Fallo en UNDERDOG (Proy -4.8 vs Real -8.0)."
+          "ultima_nota": "2026-11-16: Fallo en UNDERDOG (Proy +nan vs Real +12.0)."
         }
       },
       "observaciones_manuales": []
@@ -3338,9 +3338,9 @@
         },
         "UNDERDOG": {
           "aciertos": 2,
-          "fallos": 15,
+          "fallos": 25,
           "ajuste_confianza": -15.0,
-          "ultima_nota": "2026-12-10: Cumplio en UNDERDOG (Proy -8.5 vs Real +19.0)."
+          "ultima_nota": "2026-11-15: Fallo en UNDERDOG (Proy +nan vs Real +22.0)."
         }
       },
       "observaciones_manuales": []
@@ -3455,9 +3455,9 @@
         },
         "UNDERDOG": {
           "aciertos": 4,
-          "fallos": 17,
-          "ajuste_confianza": -14.3,
-          "ultima_nota": "2026-12-31: Fallo en UNDERDOG (Proy -5.1 vs Real -9.0)."
+          "fallos": 26,
+          "ajuste_confianza": -15.0,
+          "ultima_nota": "2026-11-14: Fallo en UNDERDOG (Proy +nan vs Real -11.0)."
         }
       },
       "observaciones_manuales": []
@@ -3572,9 +3572,9 @@
         },
         "UNDERDOG": {
           "aciertos": 2,
-          "fallos": 16,
+          "fallos": 25,
           "ajuste_confianza": -15.0,
-          "ultima_nota": "2026-12-23: Cumplio en UNDERDOG (Proy -7.7 vs Real -3.0)."
+          "ultima_nota": "2026-11-13: Fallo en UNDERDOG (Proy +nan vs Real +13.0)."
         }
       },
       "observaciones_manuales": []
@@ -3689,9 +3689,9 @@
         },
         "UNDERDOG": {
           "aciertos": 0,
-          "fallos": 15,
+          "fallos": 24,
           "ajuste_confianza": -15.0,
-          "ultima_nota": "2026-11-27: Fallo en UNDERDOG (Proy +nan vs Real -22.0)."
+          "ultima_nota": "2026-11-13: Fallo en UNDERDOG (Proy +nan vs Real -38.0)."
         }
       },
       "observaciones_manuales": []
@@ -3806,9 +3806,9 @@
         },
         "UNDERDOG": {
           "aciertos": 3,
-          "fallos": 16,
+          "fallos": 26,
           "ajuste_confianza": -15.0,
-          "ultima_nota": "2026-12-16: Cumplio en UNDERDOG (Proy -10.5 vs Real -5.0)."
+          "ultima_nota": "2026-11-15: Fallo en UNDERDOG (Proy +nan vs Real -28.0)."
         }
       },
       "observaciones_manuales": []

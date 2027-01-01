@@ -1,6 +1,6 @@
 {
     "fecha": "2026-12-31",
-    "ultima_actualizacion": "17:52 UTC-6",
+    "ultima_actualizacion": "20:37 UTC-6",
     "mensaje_general": "🏥 Reporte médico y contexto NLP procesados (Hoy + Mañana).",
     "alertas_criticas": [
         {
@@ -286,9 +286,17 @@
         {
             "jugador": "Herbert Jones",
             "equipo": "Pelicans",
-            "estatus": "DAY-TO-DAY",
+            "estatus": "OUT",
             "motivo": "Molestia muscular",
-            "fecha_regreso": "2026-12-31",
+            "fecha_regreso": "2027-01-02",
+            "impacto_simulador": "Ya descontada en promedio"
+        },
+        {
+            "jugador": "Michael Porter Jr.",
+            "equipo": "Pelicans",
+            "estatus": "OUT",
+            "motivo": "Enfermedad / Indispuesto",
+            "fecha_regreso": "2027-01-02",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -297,22 +305,6 @@
             "estatus": "OUT",
             "motivo": "Dolor de espalda",
             "fecha_regreso": "2027-01-02",
-            "impacto_simulador": "Ya descontada en promedio"
-        },
-        {
-            "jugador": "Saddiq Bey",
-            "equipo": "Pelicans",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Enfermedad / Indispuesto",
-            "fecha_regreso": "2026-12-31",
-            "impacto_simulador": "Ya descontada en promedio"
-        },
-        {
-            "jugador": "Michael Porter Jr.",
-            "equipo": "Pelicans",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Enfermedad / Indispuesto",
-            "fecha_regreso": "2026-12-31",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -372,6 +364,14 @@
             "impacto_simulador": "-1.2 pts"
         },
         {
+            "jugador": "Dejounte Murray",
+            "equipo": "Suns",
+            "estatus": "OUT",
+            "motivo": "Enfermedad / Indispuesto",
+            "fecha_regreso": "2027-01-02",
+            "impacto_simulador": "Ya descontada en promedio"
+        },
+        {
             "jugador": "Koa Peat",
             "equipo": "Suns",
             "estatus": "OUT",
@@ -396,14 +396,6 @@
             "impacto_simulador": "-2.6 pts"
         },
         {
-            "jugador": "Jalen Brunson",
-            "equipo": "Knicks",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Neck",
-            "fecha_regreso": "2026-12-31",
-            "impacto_simulador": "-1.3 pts"
-        },
-        {
             "jugador": "OG Anunoby",
             "equipo": "Knicks",
             "estatus": "OUT",
@@ -425,6 +417,14 @@
             "estatus": "OUT",
             "motivo": "Distensión muscular",
             "fecha_regreso": "2027-01-06",
+            "impacto_simulador": "Ya descontada en promedio"
+        },
+        {
+            "jugador": "Tyler Nickel",
+            "equipo": "Knicks",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Molestia en isquiotibiales",
+            "fecha_regreso": "2027-01-01",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -676,35 +676,43 @@
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
-            "jugador": "Harrison Ingram",
+            "jugador": "Josh Green",
             "equipo": "Jazz",
-            "estatus": "DAY-TO-DAY",
-            "motivo": "Undisclosed",
-            "fecha_regreso": "2027-01-02",
+            "estatus": "OUT",
+            "motivo": "Esguince",
+            "fecha_regreso": "2027-01-04",
             "impacto_simulador": "Ya descontada en promedio"
+        },
+        {
+            "jugador": "Ace Bailey",
+            "equipo": "Jazz",
+            "estatus": "OUT",
+            "motivo": "Molestia muscular",
+            "fecha_regreso": "2027-01-02",
+            "impacto_simulador": "-3.3 pts"
         },
         {
             "jugador": "Jaxson Hayes",
             "equipo": "Jazz",
-            "estatus": "DAY-TO-DAY",
+            "estatus": "OUT",
             "motivo": "Tendinitis",
-            "fecha_regreso": "2027-01-01",
-            "impacto_simulador": "-0.5 pts"
+            "fecha_regreso": "2027-01-02",
+            "impacto_simulador": "-2.2 pts"
         },
         {
             "jugador": "Jusuf Nurkic",
             "equipo": "Jazz",
             "estatus": "OUT",
             "motivo": "Lesión de pie",
-            "fecha_regreso": "2027-01-01",
+            "fecha_regreso": "2027-01-02",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
-            "jugador": "Josh Green",
-            "equipo": "Jazz",
-            "estatus": "OUT",
-            "motivo": "Esguince",
-            "fecha_regreso": "2027-01-04",
+            "jugador": "Mitchell Robinson",
+            "equipo": "Celtics",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Descanso programado",
+            "fecha_regreso": "2027-01-01",
             "impacto_simulador": "Ya descontada en promedio"
         },
         {
@@ -714,83 +722,91 @@
             "motivo": "Esguince",
             "fecha_regreso": "2027-01-01",
             "impacto_simulador": "Ya descontada en promedio"
+        },
+        {
+            "jugador": "Jayson Tatum",
+            "equipo": "Celtics",
+            "estatus": "DAY-TO-DAY",
+            "motivo": "Descanso programado",
+            "fecha_regreso": "2027-01-01",
+            "impacto_simulador": "Ya descontada en promedio"
         }
     ],
     "contexto_nlp": {
-        "Hornets vs Spurs": {
+        "Hornets vs Spurs (2026-12-31)": {
+            "ajuste_local": -2.0,
+            "ajuste_visita": 3.5,
+            "resumen_tactico": "Spurs llegan en gran racha con Wembanyama, Hornets con múltiples bajas por lesión."
+        },
+        "Hawks vs Bucks (2026-12-31)": {
+            "ajuste_local": 3.0,
+            "ajuste_visita": -4.5,
+            "resumen_tactico": "Bucks acumulan doce derrotas seguidas y múltiples ausencias; Hawks con ofensiva fluida."
+        },
+        "Cavaliers vs Clippers (2026-12-31)": {
+            "ajuste_local": 3.0,
+            "ajuste_visita": -1.0,
+            "resumen_tactico": "Mitchell en excelente momento ofensivo lidera a los Cavaliers frente a unos Clippers disminuidos."
+        },
+        "Pacers vs Magic (2026-12-31)": {
             "ajuste_local": -3.0,
             "ajuste_visita": 2.5,
-            "resumen_tactico": "Wembanyama domina en racha ganadora frente a unos Hornets diezmados en el perímetro exterior."
+            "resumen_tactico": "Magic domina con profundidad tras vencer a Pacers, quienes extrañan a Haliburton."
         },
-        "Hawks vs Bucks": {
-            "ajuste_local": 1.0,
-            "ajuste_visita": -5.0,
-            "resumen_tactico": "Milwaukee encadena 12 derrotas consecutivas con ausencias graves en la pintura ante Atlanta."
-        },
-        "Cavaliers vs Clippers": {
-            "ajuste_local": 2.5,
-            "ajuste_visita": -0.5,
-            "resumen_tactico": "Mitchell llega en nivel estelar contra unos Clippers estables pero con menor poder ofensivo."
-        },
-        "Pacers vs Magic": {
-            "ajuste_local": -4.0,
-            "ajuste_visita": -2.0,
-            "resumen_tactico": "Indiana sin Haliburton sufre en creación ante un Magic mermado pero con anotación coral."
-        },
-        "Timberwolves vs Nuggets": {
-            "ajuste_local": -2.5,
-            "ajuste_visita": -1.0,
-            "resumen_tactico": "Múltiples ausencias de rotación en Minnesota frente a la solidez estructural de Denver."
-        },
-        "Kings vs Nets": {
-            "ajuste_local": -1.0,
-            "ajuste_visita": 0.0,
-            "resumen_tactico": "Sacramento pierde profundidad en las alas, mientras Brooklyn mantiene casi intacta su rotación."
-        },
-        "Pelicans vs Lakers": {
-            "ajuste_local": -4.5,
-            "ajuste_visita": 1.0,
-            "resumen_tactico": "Baja sensible de Zion y dudas físicas debilitan a Pelicans ante Lakers favoritos."
-        },
-        "Thunder vs Heat": {
-            "ajuste_local": -5.5,
-            "ajuste_visita": 1.5,
-            "resumen_tactico": "Severa plaga de lesiones en Thunder sin Holmgren ni J-Dub ante Miami completo."
-        },
-        "Suns vs Knicks": {
-            "ajuste_local": 0.5,
-            "ajuste_visita": -3.0,
-            "resumen_tactico": "Knicks muy mermados defensivamente sin OG Anunoby y dudas físicas sobre Jalen Brunson."
-        },
-        "Wizards vs Spurs": {
-            "ajuste_local": -5.0,
+        "Timberwolves vs Nuggets (2026-12-31)": {
+            "ajuste_local": -2.0,
             "ajuste_visita": 3.0,
-            "resumen_tactico": "Desmantelamiento y salidas en Washington facilitan el dominio total de Victor Wembanyama."
+            "resumen_tactico": "Nuggets con Jamal Murray en gran nivel ofensivo imponen condiciones ante Wolves lesionados."
         },
-        "Pistons vs Magic": {
-            "ajuste_local": -4.5,
-            "ajuste_visita": -2.0,
-            "resumen_tactico": "Cunningham fuera merma drásticamente la ofensiva de Detroit en duelo de plantillas golpeadas."
+        "Kings vs Nets (2026-12-31)": {
+            "ajuste_local": -2.5,
+            "ajuste_visita": 2.5,
+            "resumen_tactico": "Nets con buen impulso tras vencer cómodamente a unos Kings en mala racha."
         },
-        "Raptors vs Clippers": {
-            "ajuste_local": -5.5,
+        "Pelicans vs Lakers (2026-12-31)": {
+            "ajuste_local": -4.0,
             "ajuste_visita": 1.5,
-            "resumen_tactico": "Toronto sin Barnes ni Kawhi pierde jerarquía total ante unos Clippers más saludables."
+            "resumen_tactico": "Pelicans sin Zion ni figuras clave; Lakers con nuevo respaldo institucional."
         },
-        "Bucks vs 76ers": {
-            "ajuste_local": -4.5,
-            "ajuste_visita": 2.0,
-            "resumen_tactico": "La profunda crisis y bajas de Milwaukee otorgan gran ventaja a Philadelphia visitante."
+        "Thunder vs Heat (2026-12-31)": {
+            "ajuste_local": -3.0,
+            "ajuste_visita": -1.5,
+            "resumen_tactico": "Thunder severamente afectados por lesiones de larga duración, Heat busca estabilidad."
         },
-        "Rockets vs Mavericks": {
-            "ajuste_local": 2.0,
-            "ajuste_visita": -4.0,
-            "resumen_tactico": "Kyrie fuera y lesiones clave en Dallas favorecen a unos Rockets descansados."
+        "Suns vs Knicks (2026-12-31)": {
+            "ajuste_local": -2.5,
+            "ajuste_visita": -3.5,
+            "resumen_tactico": "Ambos equipos sufren ausencias críticas de titulares clave por lesiones y enfermedades."
         },
-        "Jazz vs Celtics": {
+        "Wizards vs Spurs (2027-01-01)": {
+            "ajuste_local": -3.0,
+            "ajuste_visita": 3.0,
+            "resumen_tactico": "Wizards en proceso de reestructuración y buyout, Spurs mantienen inercia ganadora."
+        },
+        "Pistons vs Magic (2027-01-01)": {
             "ajuste_local": -3.5,
-            "ajuste_visita": 3.5,
-            "resumen_tactico": "Enorme disparidad de nivel entre el líder Boston y un Utah débil sin pintura."
+            "ajuste_visita": 2.5,
+            "resumen_tactico": "Pistons sin Cade Cunningham y múltiples bajas; Magic muestra gran profundidad."
+        },
+        "Raptors vs Clippers (2027-01-01)": {
+            "ajuste_local": -4.0,
+            "ajuste_visita": -1.0,
+            "resumen_tactico": "Raptors diezmados por lesiones de sus principales figuras como Scottie Barnes."
+        },
+        "Bucks vs 76ers (2027-01-01)": {
+            "ajuste_local": -4.0,
+            "ajuste_visita": 0.5,
+            "resumen_tactico": "Bucks en profunda crisis de resultados y lesiones, 76ers con dudas físicas menores."
+        },
+        "Rockets vs Mavericks (2027-01-01)": {
+            "ajuste_local": -1.5,
+            "ajuste_visita": -2.0,
+            "resumen_tactico": "Mavericks con ausencias importantes y Rockets gestionando descanso en su plantilla."
+        },
+        "Jazz vs Celtics (2027-01-01)": {
+            "ajuste_local": -3.5,
+            "ajuste_visita": -2.0,
+            "resumen_tactico": "Jazz sin piezas fundamentales por lesión, Celtics con posibles rotaciones de descanso."
         }
     }
 }
