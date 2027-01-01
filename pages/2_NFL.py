@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 import html
+import io
 import json
 import re
 from pathlib import Path
@@ -9,7 +10,13 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
+from PIL import Image
 import streamlit as st
+
+from tactical_advisor_nfl import (
+    auditar_parley_nfl_desde_texto,
+    extraer_texto_captura_nfl,
+)
 
 EVALUATIONS_FILE = Path("historial_evaluaciones_nfl.csv")
 INJURIES_FILE = Path("alertas_lesiones_nfl.json")
@@ -57,6 +64,24 @@ st.markdown(
       .sig-VERDE { background-color: rgba(16, 185, 129, 0.18); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.4); }
       .sig-ROJO { background-color: rgba(239, 68, 68, 0.18); color: #F87171; border: 1px solid rgba(239, 68, 68, 0.4); }
       .sig-AMARILLO { background-color: rgba(245, 158, 11, 0.18); color: #FBBF24; border: 1px solid rgba(245, 158, 11, 0.4); }
+
+      /* Cajas del Auditor de Capturas NFL */
+      .parley-box {
+        background-color: #161B26;
+        border: 1px solid #263042;
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-bottom: 10px;
+      }
+      .parley-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 4px;
+      }
+      .tag-CONSERVAR { background: rgba(16, 185, 129, 0.2); color: #34D399; padding: 2px 8px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; }
+      .tag-AJUSTAR { background: rgba(245, 158, 11, 0.2); color: #FBBF24; padding: 2px 8px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; }
+      .tag-QUITAR { background: rgba(239, 68, 68, 0.2); color: #F87171; padding: 2px 8px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; }
     </style>
     """,
     unsafe_allow_html=True,
@@ -113,6 +138,16 @@ def render_model_note(recommendation: str) -> None:
 
     blocks_html.append("</div>")
     st.markdown("".join(blocks_html), unsafe_allow_html=True)
+
+
+def procesar_imagen_boleto_nfl(image_bytes: bytes) -> str:
+    img = Image.open(io.BytesIO(image_bytes)).convert("RGB")
+    if max(img.size) > 1100:
+        img.thumbnail((1100, 1100), Image.Resampling.LANCZOS)
+    buf = io.BytesIO()
+    img.save(buf, format="JPEG", quality=85)
+    buf.seek(0)
+    return extraer_texto_captura_nfl(buf)
 
 
 @st.cache_data(ttl=300, show_spinner=False)
@@ -224,8 +259,48 @@ matchups = df[df["Semana_Clean"] == selected_week].copy()
 
 c1, c2, c3, c4 = st.columns(4)
 c1.metric("Encuentros", len(matchups))
+mean_prob = pd.to_numeric(matchups.get("Prob_Ganador_Pct"), errors="coerce").mean()
+c2.metric("Probabilidad media", f"{mean_prob:.1f}%" if pd.notna(mean_prob) else "N/D")
 c3.metric("Semana", selected_week)
 c4.metric("Estado", "Datos de Cristina Cargados")
+
+# ==============================================================================
+# SECCIÓN ESCÁNER DE CAPTURAS NFL (PLAYER PROPS, SPREAD, TOTALES Y ML)
+# ==============================================================================
+with st.expander("📸 Auditar mi Captura de Boleto NFL (Props, Spread, Totales y ML)", expanded=False):
+    st.caption("Sube la captura de pantalla de tu parley o apuesta NFL (PNG/JPG) para cruzarla con proyecciones, clima, lesiones y estadísticas reales de jugadores.")
+    uploaded_ticket_nfl = st.file_uploader("Sube tu captura NFL aquí", type=["png", "jpg", "jpeg"], key="uploader_nfl")
+    if uploaded_ticket_nfl is not None:
+        col_img, col_res = st.columns([1, 1.4])
+        with col_img:
+            st.image(uploaded_ticket_nfl, caption="Boleto NFL cargado", use_container_width=True)
+        with col_res:
+            with st.spinner("Leyendo boleto NFL y cruzando estadísticas..."):
+                try:
+                    texto_detectado = procesar_imagen_boleto_nfl(uploaded_ticket_nfl.getvalue())
+                    diagnosticos = auditar_parley_nfl_desde_texto(texto_detectado, matchups, alerts)
+                    if not diagnosticos:
+                        st.warning("No se identificaron selecciones de la semana NFL seleccionada. Asegúrate de haber elegido la fecha correcta arriba.")
+                    else:
+                        for idx_d, diag in enumerate(diagnosticos, start=1):
+                            accion = diag["accion"]
+                            tag_cls = "tag-CONSERVAR" if accion == "CONSERVAR" else ("tag-AJUSTAR" if "AJUSTAR" in accion else "tag-QUITAR")
+                            st.markdown(
+                                f"""
+                                <div class="parley-box">
+                                  <div class="parley-header">
+                                    <strong>#{idx_d} · {html.escape(diag['partido'])}</strong>
+                                    <span class="{tag_cls}">{html.escape(accion)}</span>
+                                  </div>
+                                  <div style="color:#E2E8F0; font-size:0.9rem; margin-top:4px;">{sanitize_inline_html(diag['detalle'])}</div>
+                                </div>
+                                """,
+                                unsafe_allow_html=True,
+                            )
+                    with st.expander("Ver texto crudo detectado en la imagen"):
+                        st.text(texto_detectado)
+                except Exception as exc:
+                    st.error(f"Error procesando la captura NFL: {exc}")
 
 st.divider()
 
