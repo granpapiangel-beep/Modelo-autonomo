@@ -1,7 +1,31 @@
 {
-    "ultima_actualizacion": "2026-12-31 17:32 UTC-6",
+    "ultima_actualizacion": "2026-12-31 18:12 UTC-6",
     "mensaje_general": "🏥 Reporte médico NFL actualizado.",
     "alertas_criticas": [
+        {
+            "jugador": "Brian Parker II",
+            "equipo": "Bengals",
+            "posicion": "OT",
+            "estatus": "OUT",
+            "motivo": "No especificado",
+            "impacto_simulador": "Baja confirmada"
+        },
+        {
+            "jugador": "Landon Robinson",
+            "equipo": "Bengals",
+            "posicion": "DT",
+            "estatus": "OUT",
+            "motivo": "No especificado",
+            "impacto_simulador": "Baja confirmada"
+        },
+        {
+            "jugador": "Dax Hill",
+            "equipo": "Bengals",
+            "posicion": "CB",
+            "estatus": "OUT",
+            "motivo": "Protocolo de conmoción",
+            "impacto_simulador": "Baja confirmada"
+        },
         {
             "jugador": "Dalton Risner",
             "equipo": "Bengals",
@@ -19,41 +43,9 @@
             "impacto_simulador": "Baja confirmada"
         },
         {
-            "jugador": "Shemar Stewart",
-            "equipo": "Bengals",
-            "posicion": "DE",
-            "estatus": "OUT",
-            "motivo": "No especificado",
-            "impacto_simulador": "Baja confirmada"
-        },
-        {
-            "jugador": "Swayze Bozeman",
-            "equipo": "Bengals",
-            "posicion": "LB",
-            "estatus": "OUT",
-            "motivo": "No especificado",
-            "impacto_simulador": "Baja confirmada"
-        },
-        {
-            "jugador": "Dax Hill",
-            "equipo": "Bengals",
-            "posicion": "CB",
-            "estatus": "OUT",
-            "motivo": "Protocolo de conmoción",
-            "impacto_simulador": "Baja confirmada"
-        },
-        {
-            "jugador": "Chidobe Awuzie",
+            "jugador": "Aeneas Peebles",
             "equipo": "Ravens",
-            "posicion": "CB",
-            "estatus": "OUT",
-            "motivo": "No especificado",
-            "impacto_simulador": "Baja confirmada"
-        },
-        {
-            "jugador": "Ronnie Stanley",
-            "equipo": "Ravens",
-            "posicion": "OT",
+            "posicion": "DT",
             "estatus": "OUT",
             "motivo": "No especificado",
             "impacto_simulador": "Baja confirmada"
@@ -75,11 +67,19 @@
             "impacto_simulador": "Baja confirmada"
         },
         {
-            "jugador": "Mike Green",
+            "jugador": "Rayshaun Benny",
             "equipo": "Ravens",
-            "posicion": "LB",
-            "estatus": "INJURED RESERVE",
-            "motivo": "Surgery",
+            "posicion": "DT",
+            "estatus": "OUT",
+            "motivo": "No especificado",
+            "impacto_simulador": "Baja confirmada"
+        },
+        {
+            "jugador": "Chidobe Awuzie",
+            "equipo": "Ravens",
+            "posicion": "CB",
+            "estatus": "OUT",
+            "motivo": "No especificado",
             "impacto_simulador": "Baja confirmada"
         },
         {
@@ -403,6 +403,14 @@
             "impacto_simulador": "Baja confirmada"
         },
         {
+            "jugador": "Shavon Revel Jr.",
+            "equipo": "Cowboys",
+            "posicion": "CB",
+            "estatus": "INJURED RESERVE",
+            "motivo": "Surgery",
+            "impacto_simulador": "Baja confirmada"
+        },
+        {
             "jugador": "Luke Schoonmaker",
             "equipo": "Cowboys",
             "posicion": "TE",
@@ -433,14 +441,6 @@
             "estatus": "INJURED RESERVE",
             "motivo": "Surgery",
             "impacto_simulador": "ALTO (-4% Ofensiva)"
-        },
-        {
-            "jugador": "Shavon Revel Jr.",
-            "equipo": "Cowboys",
-            "posicion": "CB",
-            "estatus": "INJURED RESERVE",
-            "motivo": "Surgery",
-            "impacto_simulador": "Baja confirmada"
         },
         {
             "jugador": "Elijah Campbell",
@@ -875,6 +875,14 @@
             "impacto_simulador": "En duda (monitorear)"
         },
         {
+            "jugador": "Kedon Slovis",
+            "equipo": "Cardinals",
+            "posicion": "QB",
+            "estatus": "QUESTIONABLE",
+            "motivo": "No especificado",
+            "impacto_simulador": "En duda (monitorear)"
+        },
+        {
             "jugador": "Trey McBride",
             "equipo": "Cardinals",
             "posicion": "TE",
@@ -886,14 +894,6 @@
             "jugador": "Andrew Wingard",
             "equipo": "Cardinals",
             "posicion": "S",
-            "estatus": "QUESTIONABLE",
-            "motivo": "No especificado",
-            "impacto_simulador": "En duda (monitorear)"
-        },
-        {
-            "jugador": "Kedon Slovis",
-            "equipo": "Cardinals",
-            "posicion": "QB",
             "estatus": "QUESTIONABLE",
             "motivo": "No especificado",
             "impacto_simulador": "En duda (monitorear)"
@@ -1035,6 +1035,14 @@
             "impacto_simulador": "En duda (monitorear)"
         },
         {
+            "jugador": "Renardo Green",
+            "equipo": "49ers",
+            "posicion": "CB",
+            "estatus": "QUESTIONABLE",
+            "motivo": "No especificado",
+            "impacto_simulador": "En duda (monitorear)"
+        },
+        {
             "jugador": "Christian McCaffrey",
             "equipo": "49ers",
             "posicion": "RB",
@@ -1062,14 +1070,6 @@
             "jugador": "Upton Stout",
             "equipo": "49ers",
             "posicion": "CB",
-            "estatus": "QUESTIONABLE",
-            "motivo": "No especificado",
-            "impacto_simulador": "En duda (monitorear)"
-        },
-        {
-            "jugador": "Dominick Puni",
-            "equipo": "49ers",
-            "posicion": "G",
             "estatus": "QUESTIONABLE",
             "motivo": "No especificado",
             "impacto_simulador": "En duda (monitorear)"
