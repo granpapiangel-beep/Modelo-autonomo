@@ -53,6 +53,6 @@ jobs:
 
           if ! git diff --staged --quiet; then
             git commit -m "📊 Sincronización automática (Doble Ventana) - Proyecciones, Memoria y Lesiones [skip ci]"
-            git pull origin main --rebase --autostash
+            git pull origin main --rebase --autostash -X theirs
             git push origin main
           fi
