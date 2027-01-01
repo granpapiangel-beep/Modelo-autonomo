@@ -1,10 +1,18 @@
 ﻿Fecha,Liga,Partido,Jugador,Categoria,Mercado,Lado,Linea,Momio,Prob_Est,Resultado_Real,Acierto
-2026-12-31,NFL,Bengals vs Ravens,Evan McPherson,kicking,FG_Anotados,OVER,1.5,1.6,82.0,3.0,True
-2026-12-31,NFL,Bengals vs Ravens,Derrick Henry,rushing,Acarreos,OVER,11.5,1.76,72.2,16.0,True
-2026-12-31,NFL,Bengals vs Ravens,Ja'Marr Chase,receiving,Recepciones,UNDER,7.5,1.68,68.2,12.0,False
-2026-12-31,NBA,Pelicans vs Lakers,Derik Queen,,PRA,UNDER,30.5,1.77,83.0,,
-2026-12-31,NBA,Pelicans vs Lakers,Austin Reaves,,AST,UNDER,8.5,1.56,81.2,,
-2026-12-31,NBA,Thunder vs Heat,Jared McCain,,REB,UNDER,5.5,1.5,83.0,,
-2026-12-31,NBA,Suns vs Knicks,Ryan Dunn,,PTS,UNDER,7.5,1.77,83.0,,
-2026-12-31,NBA,Suns vs Knicks,Jalen Brunson,,AST,OVER,3.5,1.71,83.0,,
-2026-12-31,NBA,Suns vs Knicks,Karl-Anthony Towns,,PTS,OVER,15.5,1.8,81.0,,
+2026-12-31,NFL,Bengals vs Ravens,Evan McPherson,kicking,FG_Anotados,OVER,1.5,1.6,82.0,3.0,1.0
+2026-12-31,NFL,Bengals vs Ravens,Derrick Henry,rushing,Acarreos,OVER,11.5,1.76,72.2,16.0,1.0
+2026-12-31,NFL,Bengals vs Ravens,Ja'Marr Chase,receiving,Recepciones,UNDER,7.5,1.68,68.2,12.0,0.0
+2026-12-31,NBA,Pelicans vs Lakers,Derik Queen,,PRA,UNDER,30.5,1.77,83.0,32.0,0.0
+2026-12-31,NBA,Pelicans vs Lakers,Austin Reaves,,AST,UNDER,8.5,1.56,81.2,8.0,1.0
+2026-12-31,NBA,Thunder vs Heat,Jared McCain,,REB,UNDER,5.5,1.5,83.0,6.0,0.0
+2026-12-31,NBA,Suns vs Knicks,Ryan Dunn,,PTS,UNDER,7.5,1.77,83.0,9.0,0.0
+2026-12-31,NBA,Suns vs Knicks,Jalen Brunson,,AST,OVER,3.5,1.71,83.0,6.0,1.0
+2026-12-31,NBA,Suns vs Knicks,Karl-Anthony Towns,,PTS,OVER,15.5,1.8,81.0,24.0,1.0
+2027-01-01,NBA,Raptors vs Clippers,Brandon Ingram,,REB,UNDER,4.5,1.69,78.0,,
+2027-01-01,NBA,Bucks vs 76ers,VJ Edgecombe,,REB,UNDER,5.5,1.68,73.3,,
+2027-01-01,NBA,Rockets vs Mavericks,Naji Marshall,,AST,UNDER,4.5,1.63,83.0,,
+2027-01-01,NBA,Rockets vs Mavericks,Morez Johnson Jr.,,AST,UNDER,2.5,1.79,83.0,,
+2027-01-01,NBA,Rockets vs Mavericks,Fred VanVleet,,PTS,UNDER,10.5,1.8,79.0,,
+2027-01-01,NBA,Jazz vs Celtics,Cam Thomas,,AST,OVER,2.5,1.62,83.0,,
+2027-01-01,NBA,Jazz vs Celtics,Jayson Tatum,,REB,UNDER,7.5,1.72,82.4,,
+2027-01-01,NBA,Jazz vs Celtics,Brice Sensabaugh,,AST,UNDER,2.5,1.52,79.0,,
