@@ -8,30 +8,51 @@
 2026-12-31,NBA,Suns vs Knicks,Ryan Dunn,,PTS,UNDER,7.5,1.77,83.0,9.0,0.0
 2026-12-31,NBA,Suns vs Knicks,Jalen Brunson,,AST,OVER,3.5,1.71,83.0,6.0,1.0
 2026-12-31,NBA,Suns vs Knicks,Karl-Anthony Towns,,PTS,OVER,15.5,1.8,81.0,24.0,1.0
-2027-01-01,NBA,Raptors vs Clippers,Brandon Ingram,,REB,UNDER,4.5,1.69,78.0,,
+2027-01-01,NBA,Raptors vs Clippers,Brandon Ingram,,REB,UNDER,4.5,1.69,78.0,2.0,True
 2027-01-01,NBA,Bucks vs 76ers,VJ Edgecombe,,REB,UNDER,5.5,1.68,73.3,,
-2027-01-01,NBA,Rockets vs Mavericks,Naji Marshall,,AST,UNDER,4.5,1.63,83.0,,
-2027-01-01,NBA,Rockets vs Mavericks,Morez Johnson Jr.,,AST,UNDER,2.5,1.79,83.0,,
-2027-01-01,NBA,Rockets vs Mavericks,Fred VanVleet,,PTS,UNDER,10.5,1.8,79.0,,
-2027-01-01,NBA,Jazz vs Celtics,Cam Thomas,,AST,OVER,2.5,1.62,83.0,,
+2027-01-01,NBA,Rockets vs Mavericks,Naji Marshall,,AST,UNDER,4.5,1.63,83.0,2.0,True
+2027-01-01,NBA,Rockets vs Mavericks,Morez Johnson Jr.,,AST,UNDER,2.5,1.79,83.0,4.0,False
+2027-01-01,NBA,Rockets vs Mavericks,Fred VanVleet,,PTS,UNDER,10.5,1.8,79.0,2.0,True
+2027-01-01,NBA,Jazz vs Celtics,Cam Thomas,,AST,OVER,2.5,1.62,83.0,3.0,True
 2027-01-01,NBA,Jazz vs Celtics,Jayson Tatum,,REB,UNDER,7.5,1.72,82.4,,
-2027-01-01,NBA,Jazz vs Celtics,Brice Sensabaugh,,AST,UNDER,2.5,1.52,79.0,,
-2027-01-01,NBA,Wizards vs Spurs,Alex Sarr,,AST,UNDER,2.5,1.69,83.0,,
-2027-01-01,NBA,Wizards vs Spurs,Carter Bryant,,REB,UNDER,6.5,1.71,79.0,,
-2027-01-01,NBA,Raptors vs Clippers,Collin Murray-Boyles,,REB,OVER,6.5,1.68,79.0,,
-2027-01-01,NBA,Raptors vs Clippers,Kobe Sanders,,PRA,UNDER,13.5,1.8,76.2,,
-2027-01-01,NBA,Bucks vs 76ers,Jaylen Brown,,AST,UNDER,3.5,1.8,81.9,,
-2027-01-01,NBA,Rockets vs Mavericks,Naji Marshall,,PTS,UNDER,15.5,1.79,79.7,,
-2027-01-01,NBA,Pistons vs Magic,Anthony Black,,REB,OVER,3.5,1.47,83.0,,
-2027-01-01,NBA,Pistons vs Magic,Tristan da Silva,,REB,OVER,2.5,1.56,83.0,,
-2027-01-01,NBA,Pistons vs Magic,Kevin Porter Jr.,,REB,OVER,2.5,1.69,83.0,,
-2027-01-01,NBA,Raptors vs Clippers,Ja'Kobe Walter,,PRA,UNDER,23.5,1.71,83.0,,
-2027-01-01,NBA,Raptors vs Clippers,Ja'Kobe Walter,,PTS,UNDER,18.5,1.53,83.0,,
-2027-01-01,NBA,Raptors vs Clippers,Ja'Kobe Walter,,REB,UNDER,4.5,1.38,79.0,,
-2027-01-01,NBA,Bucks vs 76ers,Kasparas Jakucionis,,PTS,OVER,7.5,1.77,83.0,,
-2027-01-01,NBA,Bucks vs 76ers,Anfernee Simons,,PTS,OVER,4.5,1.77,83.0,,
-2027-01-01,NBA,Bucks vs 76ers,Joel Embiid,,REB,OVER,6.5,1.77,80.4,,
-2027-01-01,NBA,Rockets vs Mavericks,Naji Marshall,,PTS,OVER,9.5,1.8,74.0,,
-2027-01-01,NBA,Rockets vs Mavericks,Alperen Sengun,,AST,OVER,5.5,1.8,73.3,,
-2027-01-01,NBA,Rockets vs Mavericks,Kevin Durant,,REB,UNDER,4.5,1.77,73.0,,
-2027-01-01,NBA,Jazz vs Celtics,Sam Hauser,,REB,UNDER,3.5,1.68,82.2,,
+2027-01-01,NBA,Jazz vs Celtics,Brice Sensabaugh,,AST,UNDER,2.5,1.52,79.0,3.0,False
+2027-01-01,NBA,Wizards vs Spurs,Alex Sarr,,AST,UNDER,2.5,1.69,83.0,1.0,True
+2027-01-01,NBA,Wizards vs Spurs,Carter Bryant,,REB,UNDER,6.5,1.71,79.0,5.0,True
+2027-01-01,NBA,Raptors vs Clippers,Collin Murray-Boyles,,REB,OVER,6.5,1.68,79.0,5.0,False
+2027-01-01,NBA,Raptors vs Clippers,Kobe Sanders,,PRA,UNDER,13.5,1.8,76.2,9.0,True
+2027-01-01,NBA,Bucks vs 76ers,Jaylen Brown,,AST,UNDER,3.5,1.8,81.9,3.0,True
+2027-01-01,NBA,Rockets vs Mavericks,Naji Marshall,,PTS,UNDER,15.5,1.79,79.7,14.0,True
+2027-01-01,NBA,Pistons vs Magic,Anthony Black,,REB,OVER,3.5,1.47,83.0,6.0,True
+2027-01-01,NBA,Pistons vs Magic,Tristan da Silva,,REB,OVER,2.5,1.56,83.0,3.0,True
+2027-01-01,NBA,Pistons vs Magic,Kevin Porter Jr.,,REB,OVER,2.5,1.69,83.0,2.0,False
+2027-01-01,NBA,Raptors vs Clippers,Ja'Kobe Walter,,PRA,UNDER,23.5,1.71,83.0,22.0,True
+2027-01-01,NBA,Raptors vs Clippers,Ja'Kobe Walter,,PTS,UNDER,18.5,1.53,83.0,18.0,True
+2027-01-01,NBA,Raptors vs Clippers,Ja'Kobe Walter,,REB,UNDER,4.5,1.38,79.0,4.0,True
+2027-01-01,NBA,Bucks vs 76ers,Kasparas Jakucionis,,PTS,OVER,7.5,1.77,83.0,9.0,True
+2027-01-01,NBA,Bucks vs 76ers,Anfernee Simons,,PTS,OVER,4.5,1.77,83.0,0.0,False
+2027-01-01,NBA,Bucks vs 76ers,Joel Embiid,,REB,OVER,6.5,1.77,80.4,8.0,True
+2027-01-01,NBA,Rockets vs Mavericks,Naji Marshall,,PTS,OVER,9.5,1.8,74.0,14.0,True
+2027-01-01,NBA,Rockets vs Mavericks,Alperen Sengun,,AST,OVER,5.5,1.8,73.3,3.0,False
+2027-01-01,NBA,Rockets vs Mavericks,Kevin Durant,,REB,UNDER,4.5,1.77,73.0,4.0,True
+2027-01-01,NBA,Jazz vs Celtics,Sam Hauser,,REB,UNDER,3.5,1.68,82.2,1.0,True
+2027-01-02,NBA,Hornets vs Cavaliers,Naz Reid,,AST,OVER,2.5,1.78,83.0,,
+2027-01-02,NBA,Hornets vs Cavaliers,Brandon Miller,,REB,OVER,4.5,1.78,79.0,,
+2027-01-02,NBA,Hornets vs Cavaliers,Donovan Mitchell,,REB,UNDER,4.5,1.64,83.0,,
+2027-01-02,NBA,Nuggets vs Knicks,Jamal Murray,,AST,OVER,5.5,1.69,78.0,,
+2027-01-02,NBA,Nuggets vs Knicks,Nikola Jokic,,REB,UNDER,10.5,1.71,73.4,,
+2027-01-02,NBA,Pacers vs Timberwolves,Aaron Nesmith,,PTS,OVER,13.5,1.79,83.0,,
+2027-01-02,NBA,Pacers vs Timberwolves,Rudy Gobert,,PTS,OVER,11.5,1.8,79.0,,
+2027-01-02,NBA,Pelicans vs Heat,Zion Williamson,,REB,UNDER,5.5,1.76,79.4,,
+2027-01-02,NBA,Pelicans vs Heat,Pelle Larsson,,AST,UNDER,2.5,1.6,79.0,,
+2027-01-02,NBA,Pelicans vs Heat,Davion Mitchell,,REB,OVER,2.5,1.79,77.2,,
+2027-01-02,NBA,Hawks vs Mavericks,Kingston Flemings,,PTS,OVER,11.5,1.79,75.5,,
+2027-01-02,NBA,Bulls vs Lakers,Tre Jones,,AST,UNDER,8.5,1.68,83.0,,
+2027-01-02,NBA,Bulls vs Lakers,Norman Powell,,AST,UNDER,2.5,1.58,79.0,,
+2027-01-02,NBA,Bulls vs Lakers,Norman Powell,,REB,UNDER,2.5,1.79,79.0,,
+2027-01-02,NBA,Thunder vs Jazz,Shai Gilgeous-Alexander,,REB,UNDER,4.5,1.63,78.1,,
+2027-01-02,NBA,Warriors vs Nets,Egor Demin,,PRA,OVER,12.5,1.79,83.0,,
+2027-01-02,NBA,Warriors vs Nets,Trey Murphy III,,AST,UNDER,2.5,1.7,79.0,,
+2027-01-02,NBA,Warriors vs Nets,Mikel Brown Jr.,,REB,UNDER,2.5,1.76,77.6,,
+2027-01-02,NBA,Suns vs Kings,Darius Acuff Jr.,,REB,UNDER,3.5,1.62,83.0,,
+2027-01-02,NBA,Trail Blazers vs Celtics,Jayson Tatum,,REB,UNDER,7.5,1.75,83.0,,
+2027-01-02,NBA,Trail Blazers vs Celtics,Jrue Holiday,,REB,UNDER,4.5,1.65,80.3,,

@@ -1,4 +1,138 @@
 ﻿Event_ID,Fecha,Equipo,Jugador,Posicion,MIN,PTS,REB,AST,PRA
+401910238,2027-01-01,76ers,Jaylen Brown,G,39,30,4,3,37
+401910238,2027-01-01,76ers,LeBron James,F,37,17,11,11,39
+401910238,2027-01-01,76ers,Tyrese Maxey,G,35,28,4,5,37
+401910238,2027-01-01,76ers,Joel Embiid,C,34,26,8,1,35
+401910238,2027-01-01,76ers,Dean Wade,F,30,0,3,1,4
+401910238,2027-01-01,76ers,Anfernee Simons,G,23,0,0,2,2
+401910238,2027-01-01,76ers,Dominick Barlow,F,19,10,0,0,10
+401910238,2027-01-01,76ers,Adem Bona,C,12,0,4,1,5
+401910238,2027-01-01,76ers,Justin Edwards,F,9,2,2,1,5
+401910238,2027-01-01,76ers,Rayan Rupert,G,3,0,0,0,0
+401910238,2027-01-01,Bucks,Tyler Herro,G,37,35,4,1,40
+401910238,2027-01-01,Bucks,AJ Green,G,36,12,2,4,18
+401910238,2027-01-01,Bucks,Brayden Burries,G,36,8,9,2,19
+401910238,2027-01-01,Bucks,Kel'el Ware,C,29,17,11,1,29
+401910238,2027-01-01,Bucks,Nate Ament,F,28,11,3,1,15
+401910238,2027-01-01,Bucks,Ousmane Dieng,F,24,7,4,3,14
+401910238,2027-01-01,Bucks,Kasparas Jakucionis,G,19,9,3,2,14
+401910238,2027-01-01,Bucks,Jericho Sims,C,15,0,4,2,6
+401910238,2027-01-01,Bucks,Pete Nance,F,9,2,1,0,3
+401910238,2027-01-01,Bucks,Caris LeVert,G,7,0,2,1,3
+401910240,2027-01-01,Celtics,Derrick White,G,37,28,9,7,44
+401910240,2027-01-01,Celtics,Paul George,F,35,33,8,4,45
+401910240,2027-01-01,Celtics,Baylor Scheierman,G,31,4,5,3,12
+401910240,2027-01-01,Celtics,Payton Pritchard,G,31,10,4,6,20
+401910240,2027-01-01,Celtics,Sam Hauser,F,24,0,1,3,4
+401910240,2027-01-01,Celtics,Neemias Queta,C,19,4,5,1,10
+401910240,2027-01-01,Celtics,Jordan Walsh,G,17,12,3,0,15
+401910240,2027-01-01,Celtics,Chris Cenac Jr.,F,15,7,4,2,13
+401910240,2027-01-01,Celtics,Luka Garza,C,14,11,4,2,17
+401910240,2027-01-01,Celtics,Hugo Gonzalez,G,12,7,3,0,10
+401910240,2027-01-01,Celtics,Ron Harper Jr.,G,5,5,0,0,5
+401910237,2027-01-01,Clippers,Keaton Wagler,G,30,27,4,2,33
+401910237,2027-01-01,Clippers,Kobe Sanders,G,29,2,4,3,9
+401910237,2027-01-01,Clippers,Max Strus,G,27,9,7,4,20
+401910237,2027-01-01,Clippers,Gradey Dick,G,23,7,2,3,12
+401910237,2027-01-01,Clippers,Brandon Ingram,F,21,8,2,0,10
+401910237,2027-01-01,Clippers,Aaron Gordon,F,20,9,9,2,20
+401910237,2027-01-01,Clippers,Isaiah Jackson,F,20,7,4,1,12
+401910237,2027-01-01,Clippers,Brook Lopez,C,20,0,1,5,6
+401910237,2027-01-01,Clippers,Yanic Konan Niederhauser,C,18,9,7,0,16
+401910237,2027-01-01,Clippers,Cam Christie,G,15,3,1,2,6
+401910237,2027-01-01,Clippers,Jalen Pickett,G,12,11,0,0,11
+401910237,2027-01-01,Clippers,Zeke Nnaji,F,5,3,1,0,4
+401910240,2027-01-01,Jazz,Lauri Markkanen,F,34,12,2,2,16
+401910240,2027-01-01,Jazz,Svi Mykhailiuk,G,29,14,4,4,22
+401910240,2027-01-01,Jazz,Keyonte George,G,28,14,3,5,22
+401910240,2027-01-01,Jazz,Brice Sensabaugh,F,27,9,6,3,18
+401910240,2027-01-01,Jazz,Mo Bamba,C,25,10,9,1,20
+401910240,2027-01-01,Jazz,Cam Thomas,G,23,17,5,3,25
+401910240,2027-01-01,Jazz,Josh Okogie,G,21,8,4,3,15
+401910240,2027-01-01,Jazz,Jaren Jackson Jr.,F,20,10,1,2,13
+401910240,2027-01-01,Jazz,Isaiah Collier,G,18,6,1,6,13
+401910240,2027-01-01,Jazz,Kyle Filipowski,F,10,5,3,0,8
+401910240,2027-01-01,Jazz,Harrison Ingram,F,2,0,0,0,0
+401910240,2027-01-01,Jazz,Jonas Aidoo,C,2,2,0,0,2
+401910240,2027-01-01,Jazz,Chucky Hepburn,G,2,0,0,0,0
+401910236,2027-01-01,Magic,Wendell Carter Jr.,C,35,20,6,3,29
+401910236,2027-01-01,Magic,Tristan da Silva,F,34,7,3,2,12
+401910236,2027-01-01,Magic,Anthony Black,G,34,6,6,4,16
+401910236,2027-01-01,Magic,Desmond Bane,G,31,20,7,3,30
+401910236,2027-01-01,Magic,Kevin Porter Jr.,G,29,20,2,5,27
+401910236,2027-01-01,Magic,Nikola Vucevic,C,27,15,6,4,25
+401910236,2027-01-01,Magic,Jalen Suggs,G,24,12,4,6,22
+401910236,2027-01-01,Magic,Jamal Cain,F,13,4,1,1,6
+401910236,2027-01-01,Magic,Jevon Carter,G,8,0,1,0,1
+401910236,2027-01-01,Magic,Colin Castleton,C,2,0,0,0,0
+401910236,2027-01-01,Magic,Alex Morales,G,2,0,0,0,0
+401910236,2027-01-01,Magic,Jase Richardson,G,2,0,0,0,0
+401910239,2027-01-01,Mavericks,Zaccharie Risacher,F,34,15,7,2,24
+401910239,2027-01-01,Mavericks,Santi Aldama,F,34,23,7,5,35
+401910239,2027-01-01,Mavericks,Morez Johnson Jr.,F,28,8,8,4,20
+401910239,2027-01-01,Mavericks,Marcus Sasser,G,28,20,1,0,21
+401910239,2027-01-01,Mavericks,Naji Marshall,F,27,14,3,2,19
+401910239,2027-01-01,Mavericks,Moussa Cisse,C,27,8,12,1,21
+401910239,2027-01-01,Mavericks,Walter Clayton Jr.,G,23,9,2,8,19
+401910239,2027-01-01,Mavericks,Sergio de Larrea,F,22,12,2,3,17
+401910239,2027-01-01,Mavericks,Max Christie,G,14,5,2,0,7
+401910239,2027-01-01,Mavericks,Tarik Biberovic,F,3,0,1,0,1
+401910236,2027-01-01,Pistons,Daniss Jenkins,G,34,25,2,3,30
+401910236,2027-01-01,Pistons,Ausar Thompson,G,31,14,10,6,30
+401910236,2027-01-01,Pistons,Duncan Robinson,F,29,10,4,3,17
+401910236,2027-01-01,Pistons,Kevin Huerter,G,29,14,1,5,20
+401910236,2027-01-01,Pistons,Isaiah Joe,G,28,14,6,6,26
+401910236,2027-01-01,Pistons,Tolu Smith,F,23,5,8,0,13
+401910236,2027-01-01,Pistons,Ronald Holland II,F,19,11,3,6,20
+401910236,2027-01-01,Pistons,Jalen Duren,C,17,13,7,3,23
+401910236,2027-01-01,Pistons,Ebuka Okorie,G,15,8,0,1,9
+401910236,2027-01-01,Pistons,Javonte Green,G,7,3,2,0,5
+401910236,2027-01-01,Pistons,Paul Reed,F,6,2,1,1,4
+401910236,2027-01-01,Pistons,Chaz Lanier,G,2,0,0,0,0
+401910236,2027-01-01,Pistons,Isaac Jones,C,1,0,0,0,0
+401910237,2027-01-01,Raptors,Ja'Kobe Walter,G,32,18,4,0,22
+401910237,2027-01-01,Raptors,Allen Graves,F,31,8,14,4,26
+401910237,2027-01-01,Raptors,Collin Murray-Boyles,F,29,28,5,2,35
+401910237,2027-01-01,Raptors,Immanuel Quickley,G,29,19,3,8,30
+401910237,2027-01-01,Raptors,RJ Barrett,F,26,25,5,5,35
+401910237,2027-01-01,Raptors,Jamison Battle,F,24,9,6,1,16
+401910237,2027-01-01,Raptors,Alijah Martin,G,20,9,3,3,15
+401910237,2027-01-01,Raptors,Nate Bittle,C,19,5,5,4,14
+401910237,2027-01-01,Raptors,Jamal Shead,G,19,2,2,7,11
+401910237,2027-01-01,Raptors,Kyle Anderson,F,4,0,0,0,0
+401910237,2027-01-01,Raptors,Malachi Smith,G,4,5,1,0,6
+401910237,2027-01-01,Raptors,Jaden Bradley,G,4,2,0,0,2
+401910239,2027-01-01,Rockets,Amen Thompson,G,39,16,8,7,31
+401910239,2027-01-01,Rockets,Jabari Smith Jr.,F,37,18,4,4,26
+401910239,2027-01-01,Rockets,Kevin Durant,F,35,18,4,6,28
+401910239,2027-01-01,Rockets,Alperen Sengun,C,34,21,7,3,31
+401910239,2027-01-01,Rockets,Fred VanVleet,G,34,2,1,5,8
+401910239,2027-01-01,Rockets,Tari Eason,F,27,15,6,2,23
+401910239,2027-01-01,Rockets,Reed Sheppard,G,12,5,0,1,6
+401910239,2027-01-01,Rockets,Bogdan Bogdanovic,G,11,5,1,1,7
+401910239,2027-01-01,Rockets,Steven Adams,C,10,4,6,0,10
+401910235,2027-01-01,Spurs,Dylan Harper,G,32,21,9,12,42
+401910235,2027-01-01,Spurs,Ja'Kobi Gillespie,G,31,10,4,2,16
+401910235,2027-01-01,Spurs,Victor Wembanyama,F,28,24,10,1,35
+401910235,2027-01-01,Spurs,Devin Vassell,G,28,19,1,1,21
+401910235,2027-01-01,Spurs,Carter Bryant,F,23,10,5,4,19
+401910235,2027-01-01,Spurs,Harrison Barnes,F,20,7,1,1,9
+401910235,2027-01-01,Spurs,Jordan McLaughlin,G,19,4,4,4,12
+401910235,2027-01-01,Spurs,Tobias Harris,F,18,18,2,2,22
+401910235,2027-01-01,Spurs,David Jones Garcia,F,16,5,4,2,11
+401910235,2027-01-01,Spurs,Luke Kornet,C,13,0,2,2,4
+401910235,2027-01-01,Spurs,Tarris Reed Jr.,C,7,2,4,0,6
+401910235,2027-01-01,Spurs,Maliq Brown,F,5,0,0,0,0
+401910235,2027-01-01,Wizards,AJ Dybantsa,F,36,23,8,4,35
+401910235,2027-01-01,Wizards,Trae Young,G,33,14,3,8,25
+401910235,2027-01-01,Wizards,Bilal Coulibaly,G,29,16,5,3,24
+401910235,2027-01-01,Wizards,Tre Johnson,G,29,21,2,2,25
+401910235,2027-01-01,Wizards,Alex Sarr,C,26,2,4,1,7
+401910235,2027-01-01,Wizards,Bub Carrington,G,23,8,3,2,13
+401910235,2027-01-01,Wizards,Tre Mann,G,22,0,1,3,4
+401910235,2027-01-01,Wizards,John Ukomadu,F,21,11,5,0,16
+401910235,2027-01-01,Wizards,Deandre Ayton,C,20,4,8,2,14
+401910235,2027-01-01,Wizards,Felix Okpara,F,2,2,0,0,2
 401910227,2026-12-31,Bucks,Brayden Burries,G,37,26,3,5,34
 401910227,2026-12-31,Bucks,Kel'el Ware,C,36,29,13,4,46
 401910227,2026-12-31,Bucks,Tyler Herro,G,34,13,3,6,22

@@ -1,11 +1,6 @@
 {
-  "ultima_actualizacion": "2027-01-01 20:35 UTC-6",
+  "ultima_actualizacion": "2027-01-02 12:05 UTC-6",
   "juegos_auditados": [
-    "2026-11-17|Raptors|Knicks",
-    "2026-11-17|Spurs|Pistons",
-    "2026-11-17|Timberwolves|Trail Blazers",
-    "2026-11-18|Cavaliers|Grizzlies",
-    "2026-11-18|Heat|Bucks",
     "2026-11-18|Kings|Suns",
     "2026-11-18|Lakers|Jazz",
     "2026-11-18|Magic|76ers",
@@ -300,13 +295,18 @@
     "2026-12-31|Suns|Knicks",
     "2026-12-31|Thunder|Heat",
     "2026-12-31|Timberwolves|Nuggets",
+    "2027-01-01|Bucks|76ers",
+    "2027-01-01|Jazz|Celtics",
+    "2027-01-01|Pistons|Magic",
+    "2027-01-01|Raptors|Clippers",
+    "2027-01-01|Rockets|Mavericks",
     "2027-01-01|Wizards|Spurs"
   ],
   "equipos": {
     "76ers": {
       "identidad": {
         "estrella_principal": "Tyrese Maxey",
-        "dependencia_estrella_pct": 19.9,
+        "dependencia_estrella_pct": 20.9,
         "nivel_dependencia": "BAJA",
         "riesgo_banca_rival_debil": false
       },
@@ -314,40 +314,40 @@
         {
           "jugador": "Tyrese Maxey",
           "rol": "ESTRELLA",
-          "min_prom": 33.5,
-          "pts_prom": 25.1,
-          "pra_prom": 33.6,
-          "consistencia_std": 10.93,
-          "tasa_acierto_prop": null,
-          "muestra_props": 0
-        },
-        {
-          "jugador": "Joel Embiid",
-          "rol": "TITULAR",
-          "min_prom": 30.2,
-          "pts_prom": 19.7,
-          "pra_prom": 31.2,
-          "consistencia_std": 4.56,
+          "min_prom": 34.0,
+          "pts_prom": 26.8,
+          "pra_prom": 35.8,
+          "consistencia_std": 9.65,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "LeBron James",
           "rol": "TITULAR",
-          "min_prom": 31.6,
-          "pts_prom": 17.7,
-          "pra_prom": 31.1,
-          "consistencia_std": 7.24,
+          "min_prom": 32.3,
+          "pts_prom": 18.4,
+          "pra_prom": 33.3,
+          "consistencia_std": 7.02,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Joel Embiid",
+          "rol": "TITULAR",
+          "min_prom": 31.3,
+          "pts_prom": 21.7,
+          "pra_prom": 33.0,
+          "consistencia_std": 3.37,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "Jaylen Brown",
           "rol": "TITULAR",
-          "min_prom": 30.3,
-          "pts_prom": 18.5,
-          "pra_prom": 26.0,
-          "consistencia_std": 10.92,
+          "min_prom": 31.6,
+          "pts_prom": 20.1,
+          "pra_prom": 27.6,
+          "consistencia_std": 10.82,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
@@ -364,40 +364,40 @@
         {
           "jugador": "Anfernee Simons",
           "rol": "ROTACION",
-          "min_prom": 21.5,
-          "pts_prom": 10.0,
-          "pra_prom": 13.2,
-          "consistencia_std": 5.02,
+          "min_prom": 21.4,
+          "pts_prom": 8.9,
+          "pra_prom": 12.1,
+          "consistencia_std": 6.25,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "Dominick Barlow",
           "rol": "ROTACION",
-          "min_prom": 20.9,
-          "pts_prom": 7.6,
-          "pra_prom": 11.6,
-          "consistencia_std": 6.38,
+          "min_prom": 21.5,
+          "pts_prom": 8.1,
+          "pra_prom": 11.8,
+          "consistencia_std": 6.34,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "Dean Wade",
           "rol": "ROTACION",
-          "min_prom": 21.6,
-          "pts_prom": 4.9,
-          "pra_prom": 10.3,
-          "consistencia_std": 2.05,
+          "min_prom": 22.6,
+          "pts_prom": 4.2,
+          "pra_prom": 9.5,
+          "consistencia_std": 2.83,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         }
       ],
       "memoria_escenarios": {
         "FAV_ALTO_VS_DEBIL": {
-          "aciertos": 0,
+          "aciertos": 1,
           "fallos": 0,
           "ajuste_confianza": 0.0,
-          "ultima_nota": ""
+          "ultima_nota": "2027-01-01: Cumplio en FAV_ALTO_VS_DEBIL (Proy +10.3 vs Real +12.0)."
         },
         "FAV_MODERADO": {
           "aciertos": 2,
@@ -413,7 +413,7 @@
         },
         "UNDERDOG": {
           "aciertos": 1,
-          "fallos": 64,
+          "fallos": 75,
           "ajuste_confianza": -15.0,
           "ultima_nota": "2026-11-16: Fallo en UNDERDOG (Proy +nan vs Real +12.0)."
         }
@@ -423,7 +423,7 @@
     "Bucks": {
       "identidad": {
         "estrella_principal": "Kel'el Ware",
-        "dependencia_estrella_pct": 18.9,
+        "dependencia_estrella_pct": 19.6,
         "nivel_dependencia": "BAJA",
         "riesgo_banca_rival_debil": false
       },
@@ -431,30 +431,30 @@
         {
           "jugador": "Kel'el Ware",
           "rol": "TITULAR",
-          "min_prom": 32.1,
-          "pts_prom": 18.4,
-          "pra_prom": 31.6,
-          "consistencia_std": 8.17,
+          "min_prom": 32.2,
+          "pts_prom": 19.6,
+          "pra_prom": 32.9,
+          "consistencia_std": 6.79,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "Ryan Rollins",
           "rol": "TITULAR",
-          "min_prom": 29.0,
-          "pts_prom": 16.9,
-          "pra_prom": 25.5,
-          "consistencia_std": 8.73,
+          "min_prom": 30.3,
+          "pts_prom": 18.6,
+          "pra_prom": 27.9,
+          "consistencia_std": 6.53,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
-          "jugador": "Brayden Burries",
+          "jugador": "Tyler Herro",
           "rol": "TITULAR",
-          "min_prom": 33.1,
-          "pts_prom": 17.1,
-          "pra_prom": 25.4,
-          "consistencia_std": 6.28,
+          "min_prom": 32.0,
+          "pts_prom": 17.5,
+          "pra_prom": 25.2,
+          "consistencia_std": 8.49,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
@@ -469,12 +469,12 @@
           "muestra_props": 0
         },
         {
-          "jugador": "Tyler Herro",
+          "jugador": "Brayden Burries",
           "rol": "TITULAR",
-          "min_prom": 31.2,
-          "pts_prom": 14.5,
-          "pra_prom": 22.2,
-          "consistencia_std": 5.3,
+          "min_prom": 34.2,
+          "pts_prom": 15.9,
+          "pra_prom": 24.4,
+          "consistencia_std": 6.58,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
@@ -489,22 +489,22 @@
           "muestra_props": 0
         },
         {
-          "jugador": "Kasparas Jakucionis",
+          "jugador": "Nate Ament",
           "rol": "ROTACION",
-          "min_prom": 19.2,
-          "pts_prom": 9.4,
-          "pra_prom": 15.2,
-          "consistencia_std": 6.65,
+          "min_prom": 25.0,
+          "pts_prom": 11.8,
+          "pra_prom": 16.0,
+          "consistencia_std": 4.83,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "Ousmane Dieng",
           "rol": "ROTACION",
-          "min_prom": 22.8,
-          "pts_prom": 6.4,
-          "pra_prom": 15.1,
-          "consistencia_std": 6.95,
+          "min_prom": 23.8,
+          "pts_prom": 6.8,
+          "pra_prom": 15.6,
+          "consistencia_std": 6.71,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         }
@@ -530,9 +530,9 @@
         },
         "UNDERDOG": {
           "aciertos": 3,
-          "fallos": 64,
+          "fallos": 75,
           "ajuste_confianza": -15.0,
-          "ultima_nota": "2026-11-15: Fallo en UNDERDOG (Proy +nan vs Real -7.0)."
+          "ultima_nota": "2027-01-01: Fallo en UNDERDOG (Proy -10.3 vs Real -12.0)."
         }
       },
       "observaciones_manuales": []
@@ -647,7 +647,7 @@
         },
         "UNDERDOG": {
           "aciertos": 3,
-          "fallos": 54,
+          "fallos": 63,
           "ajuste_confianza": -15.0,
           "ultima_nota": "2026-11-16: Fallo en UNDERDOG (Proy +nan vs Real -11.0)."
         }
@@ -764,7 +764,7 @@
         },
         "UNDERDOG": {
           "aciertos": 4,
-          "fallos": 68,
+          "fallos": 80,
           "ajuste_confianza": -15.0,
           "ultima_nota": "2026-11-16: Fallo en UNDERDOG (Proy +nan vs Real +11.0)."
         }
@@ -774,7 +774,7 @@
     "Celtics": {
       "identidad": {
         "estrella_principal": "Jayson Tatum",
-        "dependencia_estrella_pct": 22.4,
+        "dependencia_estrella_pct": 22.1,
         "nivel_dependencia": "MEDIA",
         "riesgo_banca_rival_debil": false
       },
@@ -792,50 +792,60 @@
         {
           "jugador": "Paul George",
           "rol": "TITULAR",
-          "min_prom": 31.5,
-          "pts_prom": 19.6,
-          "pra_prom": 27.0,
-          "consistencia_std": 8.14,
-          "tasa_acierto_prop": null,
-          "muestra_props": 0
-        },
-        {
-          "jugador": "Neemias Queta",
-          "rol": "ROTACION",
-          "min_prom": 25.0,
-          "pts_prom": 14.4,
-          "pra_prom": 25.7,
-          "consistencia_std": 7.48,
+          "min_prom": 31.2,
+          "pts_prom": 21.0,
+          "pra_prom": 28.5,
+          "consistencia_std": 10.0,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "Derrick White",
           "rol": "TITULAR",
-          "min_prom": 31.5,
-          "pts_prom": 15.5,
-          "pra_prom": 25.4,
-          "consistencia_std": 6.87,
+          "min_prom": 31.6,
+          "pts_prom": 16.2,
+          "pra_prom": 27.6,
+          "consistencia_std": 9.25,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "Payton Pritchard",
           "rol": "TITULAR",
-          "min_prom": 30.7,
-          "pts_prom": 17.1,
-          "pra_prom": 23.7,
-          "consistencia_std": 8.73,
+          "min_prom": 31.3,
+          "pts_prom": 17.6,
+          "pra_prom": 25.1,
+          "consistencia_std": 7.02,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Neemias Queta",
+          "rol": "ROTACION",
+          "min_prom": 24.6,
+          "pts_prom": 14.0,
+          "pra_prom": 25.0,
+          "consistencia_std": 8.62,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "Baylor Scheierman",
           "rol": "ROTACION",
-          "min_prom": 23.8,
-          "pts_prom": 10.5,
-          "pra_prom": 19.5,
-          "consistencia_std": 10.04,
+          "min_prom": 23.9,
+          "pts_prom": 9.5,
+          "pra_prom": 18.5,
+          "consistencia_std": 10.33,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Luka Garza",
+          "rol": "ROTACION",
+          "min_prom": 18.0,
+          "pts_prom": 9.8,
+          "pra_prom": 15.2,
+          "consistencia_std": 6.73,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
@@ -848,24 +858,14 @@
           "consistencia_std": 4.55,
           "tasa_acierto_prop": null,
           "muestra_props": 0
-        },
-        {
-          "jugador": "Luka Garza",
-          "rol": "ROTACION",
-          "min_prom": 19.0,
-          "pts_prom": 9.5,
-          "pra_prom": 14.8,
-          "consistencia_std": 7.46,
-          "tasa_acierto_prop": null,
-          "muestra_props": 0
         }
       ],
       "memoria_escenarios": {
         "FAV_ALTO_VS_DEBIL": {
-          "aciertos": 3,
+          "aciertos": 4,
           "fallos": 1,
-          "ajuste_confianza": 3.5,
-          "ultima_nota": "2026-12-23: Fallo en FAV_ALTO_VS_DEBIL (Proy +7.7 vs Real +3.0)."
+          "ajuste_confianza": 5.8,
+          "ultima_nota": "2027-01-01: Cumplio en FAV_ALTO_VS_DEBIL (Proy +12.1 vs Real +14.0)."
         },
         "FAV_MODERADO": {
           "aciertos": 8,
@@ -881,7 +881,7 @@
         },
         "UNDERDOG": {
           "aciertos": 1,
-          "fallos": 56,
+          "fallos": 66,
           "ajuste_confianza": -15.0,
           "ultima_nota": "2026-11-16: Fallo en UNDERDOG (Proy +nan vs Real -10.0)."
         }
@@ -891,7 +891,7 @@
     "Clippers": {
       "identidad": {
         "estrella_principal": "Darius Garland",
-        "dependencia_estrella_pct": 16.4,
+        "dependencia_estrella_pct": 15.0,
         "nivel_dependencia": "BAJA",
         "riesgo_banca_rival_debil": false
       },
@@ -899,60 +899,50 @@
         {
           "jugador": "Darius Garland",
           "rol": "TITULAR",
-          "min_prom": 30.6,
-          "pts_prom": 19.0,
-          "pra_prom": 28.6,
-          "consistencia_std": 7.55,
+          "min_prom": 28.8,
+          "pts_prom": 16.8,
+          "pra_prom": 26.0,
+          "consistencia_std": 6.12,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "Aaron Gordon",
-          "rol": "TITULAR",
-          "min_prom": 26.2,
-          "pts_prom": 13.8,
-          "pra_prom": 23.7,
-          "consistencia_std": 5.82,
-          "tasa_acierto_prop": null,
-          "muestra_props": 0
-        },
-        {
-          "jugador": "Brandon Ingram",
-          "rol": "TITULAR",
-          "min_prom": 30.6,
-          "pts_prom": 15.0,
-          "pra_prom": 21.5,
-          "consistencia_std": 7.33,
-          "tasa_acierto_prop": null,
-          "muestra_props": 0
-        },
-        {
-          "jugador": "Max Strus",
-          "rol": "TITULAR",
-          "min_prom": 28.2,
-          "pts_prom": 12.2,
-          "pra_prom": 20.1,
-          "consistencia_std": 8.98,
+          "rol": "ROTACION",
+          "min_prom": 25.3,
+          "pts_prom": 13.1,
+          "pra_prom": 23.1,
+          "consistencia_std": 5.54,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "Keaton Wagler",
           "rol": "ROTACION",
-          "min_prom": 25.0,
-          "pts_prom": 14.0,
-          "pra_prom": 19.9,
-          "consistencia_std": 5.8,
+          "min_prom": 25.5,
+          "pts_prom": 15.6,
+          "pra_prom": 21.6,
+          "consistencia_std": 7.21,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Max Strus",
+          "rol": "TITULAR",
+          "min_prom": 28.4,
+          "pts_prom": 12.4,
+          "pra_prom": 21.1,
+          "consistencia_std": 8.45,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "Brook Lopez",
           "rol": "ROTACION",
-          "min_prom": 23.2,
-          "pts_prom": 13.4,
-          "pra_prom": 19.6,
-          "consistencia_std": 8.17,
+          "min_prom": 23.5,
+          "pts_prom": 12.2,
+          "pra_prom": 18.8,
+          "consistencia_std": 9.15,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
@@ -967,12 +957,22 @@
           "muestra_props": 0
         },
         {
+          "jugador": "Brandon Ingram",
+          "rol": "TITULAR",
+          "min_prom": 28.1,
+          "pts_prom": 13.2,
+          "pra_prom": 18.5,
+          "consistencia_std": 6.46,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
           "jugador": "Yanic Konan Niederhauser",
           "rol": "ROTACION",
           "min_prom": 17.7,
-          "pts_prom": 10.2,
-          "pra_prom": 17.2,
-          "consistencia_std": 6.31,
+          "pts_prom": 10.0,
+          "pra_prom": 17.0,
+          "consistencia_std": 5.86,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         }
@@ -992,13 +992,13 @@
         },
         "DUELO_PAREJO": {
           "aciertos": 1,
-          "fallos": 4,
-          "ajuste_confianza": -11.7,
-          "ultima_nota": "2026-12-18: Fallo en DUELO_PAREJO (Proy -2.7 vs Real -11.0)."
+          "fallos": 5,
+          "ajuste_confianza": -15.0,
+          "ultima_nota": "2027-01-01: Fallo en DUELO_PAREJO (Proy -3.5 vs Real -35.0)."
         },
         "UNDERDOG": {
           "aciertos": 4,
-          "fallos": 58,
+          "fallos": 68,
           "ajuste_confianza": -15.0,
           "ultima_nota": "2026-11-17: Fallo en UNDERDOG (Proy +nan vs Real -25.0)."
         }
@@ -1115,7 +1115,7 @@
         },
         "UNDERDOG": {
           "aciertos": 0,
-          "fallos": 57,
+          "fallos": 67,
           "ajuste_confianza": -15.0,
           "ultima_nota": "2026-11-16: Fallo en UNDERDOG (Proy +nan vs Real +16.0)."
         }
@@ -1232,7 +1232,7 @@
         },
         "UNDERDOG": {
           "aciertos": 2,
-          "fallos": 55,
+          "fallos": 65,
           "ajuste_confianza": -15.0,
           "ultima_nota": "2026-11-15: Fallo en UNDERDOG (Proy +nan vs Real +7.0)."
         }
@@ -1349,7 +1349,7 @@
         },
         "UNDERDOG": {
           "aciertos": 1,
-          "fallos": 58,
+          "fallos": 68,
           "ajuste_confianza": -15.0,
           "ultima_nota": "2026-11-16: Fallo en UNDERDOG (Proy +nan vs Real +18.0)."
         }
@@ -1466,9 +1466,9 @@
         },
         "UNDERDOG": {
           "aciertos": 0,
-          "fallos": 50,
+          "fallos": 60,
           "ajuste_confianza": -15.0,
-          "ultima_nota": "2026-11-15: Fallo en UNDERDOG (Proy +nan vs Real -8.0)."
+          "ultima_nota": "2026-11-17: Fallo en UNDERDOG (Proy +nan vs Real -4.0)."
         }
       },
       "observaciones_manuales": []
@@ -1476,7 +1476,7 @@
     "Jazz": {
       "identidad": {
         "estrella_principal": "Keyonte George",
-        "dependencia_estrella_pct": 16.6,
+        "dependencia_estrella_pct": 15.9,
         "nivel_dependencia": "BAJA",
         "riesgo_banca_rival_debil": false
       },
@@ -1484,20 +1484,30 @@
         {
           "jugador": "Keyonte George",
           "rol": "TITULAR",
-          "min_prom": 34.5,
-          "pts_prom": 18.2,
-          "pra_prom": 31.0,
-          "consistencia_std": 8.37,
+          "min_prom": 33.2,
+          "pts_prom": 16.9,
+          "pra_prom": 29.4,
+          "consistencia_std": 8.69,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "Lauri Markkanen",
           "rol": "TITULAR",
-          "min_prom": 34.1,
-          "pts_prom": 20.1,
-          "pra_prom": 28.0,
-          "consistencia_std": 5.87,
+          "min_prom": 34.0,
+          "pts_prom": 19.2,
+          "pra_prom": 27.0,
+          "consistencia_std": 7.04,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Cam Thomas",
+          "rol": "ROTACION",
+          "min_prom": 22.0,
+          "pts_prom": 15.8,
+          "pra_prom": 23.6,
+          "consistencia_std": 4.03,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
@@ -1512,42 +1522,32 @@
           "muestra_props": 0
         },
         {
-          "jugador": "Cam Thomas",
-          "rol": "ROTACION",
-          "min_prom": 21.0,
-          "pts_prom": 14.0,
-          "pra_prom": 21.6,
-          "consistencia_std": 5.16,
-          "tasa_acierto_prop": null,
-          "muestra_props": 0
-        },
-        {
           "jugador": "Jusuf Nurkic",
           "rol": "ROTACION",
-          "min_prom": 21.9,
-          "pts_prom": 7.1,
-          "pra_prom": 21.1,
-          "consistencia_std": 6.96,
-          "tasa_acierto_prop": null,
-          "muestra_props": 0
-        },
-        {
-          "jugador": "Brice Sensabaugh",
-          "rol": "ROTACION",
-          "min_prom": 23.0,
-          "pts_prom": 14.0,
-          "pra_prom": 19.6,
-          "consistencia_std": 10.92,
+          "min_prom": 21.8,
+          "pts_prom": 7.0,
+          "pra_prom": 20.5,
+          "consistencia_std": 7.32,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "Jaren Jackson Jr.",
           "rol": "ROTACION",
-          "min_prom": 19.1,
-          "pts_prom": 11.2,
-          "pra_prom": 17.2,
-          "consistencia_std": 2.54,
+          "min_prom": 19.5,
+          "pts_prom": 10.9,
+          "pra_prom": 16.5,
+          "consistencia_std": 2.78,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Brice Sensabaugh",
+          "rol": "ROTACION",
+          "min_prom": 22.6,
+          "pts_prom": 10.8,
+          "pra_prom": 16.4,
+          "consistencia_std": 5.89,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
@@ -1583,9 +1583,9 @@
         },
         "UNDERDOG": {
           "aciertos": 3,
-          "fallos": 63,
+          "fallos": 75,
           "ajuste_confianza": -15.0,
-          "ultima_nota": "2026-11-17: Fallo en UNDERDOG (Proy +nan vs Real +25.0)."
+          "ultima_nota": "2027-01-01: Fallo en UNDERDOG (Proy -12.1 vs Real -14.0)."
         }
       },
       "observaciones_manuales": []
@@ -1700,7 +1700,7 @@
         },
         "UNDERDOG": {
           "aciertos": 2,
-          "fallos": 57,
+          "fallos": 66,
           "ajuste_confianza": -15.0,
           "ultima_nota": "2026-11-15: Fallo en UNDERDOG (Proy +nan vs Real -22.0)."
         }
@@ -1817,7 +1817,7 @@
         },
         "UNDERDOG": {
           "aciertos": 3,
-          "fallos": 51,
+          "fallos": 60,
           "ajuste_confianza": -15.0,
           "ultima_nota": "2026-11-15: Fallo en UNDERDOG (Proy +nan vs Real +4.0)."
         }
@@ -1934,98 +1934,98 @@
         },
         "UNDERDOG": {
           "aciertos": 2,
-          "fallos": 56,
+          "fallos": 67,
           "ajuste_confianza": -15.0,
-          "ultima_nota": "2026-11-15: Fallo en UNDERDOG (Proy +nan vs Real +8.0)."
+          "ultima_nota": "2026-11-17: Fallo en UNDERDOG (Proy +nan vs Real +4.0)."
         }
       },
       "observaciones_manuales": []
     },
     "Magic": {
       "identidad": {
-        "estrella_principal": "Jalen Suggs",
-        "dependencia_estrella_pct": 15.8,
+        "estrella_principal": "Desmond Bane",
+        "dependencia_estrella_pct": 15.7,
         "nivel_dependencia": "BAJA",
         "riesgo_banca_rival_debil": false
       },
       "plantilla_clave": [
         {
-          "jugador": "Jalen Suggs",
+          "jugador": "Desmond Bane",
           "rol": "TITULAR",
-          "min_prom": 31.2,
-          "pts_prom": 17.2,
-          "pra_prom": 28.9,
-          "consistencia_std": 13.63,
+          "min_prom": 31.4,
+          "pts_prom": 21.6,
+          "pra_prom": 27.9,
+          "consistencia_std": 8.81,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
-          "jugador": "Desmond Bane",
+          "jugador": "Jalen Suggs",
           "rol": "TITULAR",
-          "min_prom": 32.1,
-          "pts_prom": 20.6,
-          "pra_prom": 26.8,
-          "consistencia_std": 9.04,
+          "min_prom": 29.8,
+          "pts_prom": 13.1,
+          "pra_prom": 24.2,
+          "consistencia_std": 7.55,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "Anthony Black",
           "rol": "TITULAR",
-          "min_prom": 31.2,
-          "pts_prom": 12.9,
-          "pra_prom": 22.6,
-          "consistencia_std": 6.38,
-          "tasa_acierto_prop": null,
-          "muestra_props": 0
-        },
-        {
-          "jugador": "Goga Bitadze",
-          "rol": "TITULAR",
-          "min_prom": 29.2,
-          "pts_prom": 10.0,
-          "pra_prom": 21.5,
-          "consistencia_std": 4.15,
-          "tasa_acierto_prop": null,
-          "muestra_props": 0
-        },
-        {
-          "jugador": "Kevin Porter Jr.",
-          "rol": "ROTACION",
-          "min_prom": 20.9,
-          "pts_prom": 14.4,
-          "pra_prom": 21.5,
-          "consistencia_std": 9.18,
+          "min_prom": 31.4,
+          "pts_prom": 12.5,
+          "pra_prom": 22.2,
+          "consistencia_std": 6.67,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "Nikola Vucevic",
           "rol": "TITULAR",
-          "min_prom": 27.8,
-          "pts_prom": 9.5,
-          "pra_prom": 21.4,
-          "consistencia_std": 4.66,
+          "min_prom": 27.0,
+          "pts_prom": 10.6,
+          "pra_prom": 22.1,
+          "consistencia_std": 4.7,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Kevin Porter Jr.",
+          "rol": "ROTACION",
+          "min_prom": 21.9,
+          "pts_prom": 15.0,
+          "pra_prom": 21.8,
+          "consistencia_std": 9.3,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "Wendell Carter Jr.",
           "rol": "TITULAR",
-          "min_prom": 29.2,
-          "pts_prom": 10.6,
-          "pra_prom": 20.4,
-          "consistencia_std": 4.44,
+          "min_prom": 31.0,
+          "pts_prom": 11.8,
+          "pra_prom": 21.6,
+          "consistencia_std": 5.22,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Goga Bitadze",
+          "rol": "TITULAR",
+          "min_prom": 29.7,
+          "pts_prom": 8.0,
+          "pra_prom": 19.7,
+          "consistencia_std": 3.09,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "Tristan da Silva",
           "rol": "TITULAR",
-          "min_prom": 33.0,
-          "pts_prom": 13.2,
-          "pra_prom": 19.0,
-          "consistencia_std": 2.5,
+          "min_prom": 33.1,
+          "pts_prom": 12.6,
+          "pra_prom": 18.4,
+          "consistencia_std": 3.39,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         }
@@ -2045,13 +2045,13 @@
         },
         "DUELO_PAREJO": {
           "aciertos": 7,
-          "fallos": 3,
-          "ajuste_confianza": 3.5,
-          "ultima_nota": "2026-12-31: Cumplio en DUELO_PAREJO (Proy -2.8 vs Real +25.0)."
+          "fallos": 4,
+          "ajuste_confianza": 1.3,
+          "ultima_nota": "2027-01-01: Fallo en DUELO_PAREJO (Proy +0.8 vs Real -15.0)."
         },
         "UNDERDOG": {
           "aciertos": 0,
-          "fallos": 54,
+          "fallos": 64,
           "ajuste_confianza": -15.0,
           "ultima_nota": "2026-11-16: Fallo en UNDERDOG (Proy +nan vs Real +10.0)."
         }
@@ -2061,7 +2061,7 @@
     "Mavericks": {
       "identidad": {
         "estrella_principal": "Cooper Flagg",
-        "dependencia_estrella_pct": 29.0,
+        "dependencia_estrella_pct": 29.1,
         "nivel_dependencia": "ALTA",
         "riesgo_banca_rival_debil": true
       },
@@ -2073,6 +2073,16 @@
           "pts_prom": 35.6,
           "pra_prom": 55.5,
           "consistencia_std": 7.18,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Santi Aldama",
+          "rol": "TITULAR",
+          "min_prom": 26.8,
+          "pts_prom": 14.1,
+          "pra_prom": 22.1,
+          "consistencia_std": 10.46,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
@@ -2089,30 +2099,20 @@
         {
           "jugador": "Morez Johnson Jr.",
           "rol": "TITULAR",
-          "min_prom": 28.2,
-          "pts_prom": 10.5,
-          "pra_prom": 20.1,
-          "consistencia_std": 6.57,
-          "tasa_acierto_prop": null,
-          "muestra_props": 0
-        },
-        {
-          "jugador": "Santi Aldama",
-          "rol": "ROTACION",
-          "min_prom": 24.4,
-          "pts_prom": 11.6,
-          "pra_prom": 18.6,
-          "consistencia_std": 10.25,
+          "min_prom": 29.5,
+          "pts_prom": 10.4,
+          "pra_prom": 21.0,
+          "consistencia_std": 6.0,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "Zaccharie Risacher",
           "rol": "TITULAR",
-          "min_prom": 27.5,
-          "pts_prom": 13.5,
-          "pra_prom": 18.0,
-          "consistencia_std": 5.17,
+          "min_prom": 28.2,
+          "pts_prom": 13.1,
+          "pra_prom": 18.5,
+          "consistencia_std": 5.52,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
@@ -2129,20 +2129,20 @@
         {
           "jugador": "Naji Marshall",
           "rol": "ROTACION",
-          "min_prom": 22.0,
-          "pts_prom": 12.3,
-          "pra_prom": 16.4,
-          "consistencia_std": 5.83,
-          "tasa_acierto_prop": null,
-          "muestra_props": 0
+          "min_prom": 22.6,
+          "pts_prom": 12.5,
+          "pra_prom": 16.8,
+          "consistencia_std": 5.52,
+          "tasa_acierto_prop": 1.0,
+          "muestra_props": 3
         },
         {
           "jugador": "Walter Clayton Jr.",
           "rol": "ROTACION",
-          "min_prom": 18.0,
-          "pts_prom": 11.0,
-          "pra_prom": 15.0,
-          "consistencia_std": 3.67,
+          "min_prom": 19.0,
+          "pts_prom": 10.6,
+          "pra_prom": 15.8,
+          "consistencia_std": 3.66,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         }
@@ -2155,10 +2155,10 @@
           "ultima_nota": "2026-12-23: Cumplio en FAV_ALTO_VS_DEBIL (Proy +7.9 vs Real +6.0)."
         },
         "FAV_MODERADO": {
-          "aciertos": 2,
+          "aciertos": 3,
           "fallos": 1,
-          "ajuste_confianza": 1.2,
-          "ultima_nota": "2026-12-29: Cumplio en FAV_MODERADO (Proy +6.3 vs Real +16.0)."
+          "ajuste_confianza": 3.5,
+          "ultima_nota": "2027-01-01: Cumplio en FAV_MODERADO (Proy +4.3 vs Real +10.0)."
         },
         "DUELO_PAREJO": {
           "aciertos": 4,
@@ -2168,7 +2168,7 @@
         },
         "UNDERDOG": {
           "aciertos": 1,
-          "fallos": 55,
+          "fallos": 65,
           "ajuste_confianza": -15.0,
           "ultima_nota": "2026-11-15: Fallo en UNDERDOG (Proy +nan vs Real -37.0)."
         }
@@ -2285,7 +2285,7 @@
         },
         "UNDERDOG": {
           "aciertos": 0,
-          "fallos": 50,
+          "fallos": 59,
           "ajuste_confianza": -15.0,
           "ultima_nota": "2026-11-16: Fallo en UNDERDOG (Proy +nan vs Real -12.0)."
         }
@@ -2402,7 +2402,7 @@
         },
         "UNDERDOG": {
           "aciertos": 1,
-          "fallos": 50,
+          "fallos": 59,
           "ajuste_confianza": -15.0,
           "ultima_nota": "2026-11-16: Fallo en UNDERDOG (Proy +nan vs Real -12.0)."
         }
@@ -2519,7 +2519,7 @@
         },
         "UNDERDOG": {
           "aciertos": 1,
-          "fallos": 55,
+          "fallos": 65,
           "ajuste_confianza": -15.0,
           "ultima_nota": "2026-11-15: Fallo en UNDERDOG (Proy +nan vs Real -7.0)."
         }
@@ -2636,7 +2636,7 @@
         },
         "UNDERDOG": {
           "aciertos": 2,
-          "fallos": 67,
+          "fallos": 79,
           "ajuste_confianza": -15.0,
           "ultima_nota": "2026-11-16: Fallo en UNDERDOG (Proy +nan vs Real +21.0)."
         }
@@ -2654,60 +2654,70 @@
         {
           "jugador": "Ausar Thompson",
           "rol": "TITULAR",
-          "min_prom": 28.4,
-          "pts_prom": 11.6,
-          "pra_prom": 26.5,
-          "consistencia_std": 6.18,
+          "min_prom": 28.8,
+          "pts_prom": 11.9,
+          "pra_prom": 26.8,
+          "consistencia_std": 6.28,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "Daniss Jenkins",
           "rol": "TITULAR",
-          "min_prom": 31.8,
-          "pts_prom": 14.5,
-          "pra_prom": 23.6,
-          "consistencia_std": 5.38,
+          "min_prom": 32.1,
+          "pts_prom": 15.9,
+          "pra_prom": 24.4,
+          "consistencia_std": 5.79,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
-          "jugador": "John Collins",
-          "rol": "TITULAR",
-          "min_prom": 27.6,
-          "pts_prom": 14.1,
-          "pra_prom": 22.6,
-          "consistencia_std": 7.17,
+          "jugador": "Jalen Duren",
+          "rol": "ROTACION",
+          "min_prom": 16.7,
+          "pts_prom": 12.0,
+          "pra_prom": 22.3,
+          "consistencia_std": 1.7,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "Isaiah Joe",
           "rol": "TITULAR",
-          "min_prom": 30.2,
-          "pts_prom": 15.8,
+          "min_prom": 29.4,
+          "pts_prom": 15.6,
           "pra_prom": 21.9,
           "consistencia_std": 6.07,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
-          "jugador": "Duncan Robinson",
+          "jugador": "John Collins",
           "rol": "TITULAR",
-          "min_prom": 29.5,
-          "pts_prom": 14.0,
-          "pra_prom": 19.4,
-          "consistencia_std": 5.59,
+          "min_prom": 26.7,
+          "pts_prom": 13.3,
+          "pra_prom": 21.3,
+          "consistencia_std": 7.02,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "Kevin Huerter",
           "rol": "TITULAR",
-          "min_prom": 27.5,
-          "pts_prom": 12.5,
-          "pra_prom": 19.4,
-          "consistencia_std": 6.22,
+          "min_prom": 28.4,
+          "pts_prom": 13.0,
+          "pra_prom": 19.9,
+          "consistencia_std": 6.09,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Duncan Robinson",
+          "rol": "TITULAR",
+          "min_prom": 29.4,
+          "pts_prom": 13.1,
+          "pra_prom": 18.5,
+          "consistencia_std": 5.34,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
@@ -2718,16 +2728,6 @@
           "pts_prom": 8.5,
           "pra_prom": 16.8,
           "consistencia_std": 6.31,
-          "tasa_acierto_prop": null,
-          "muestra_props": 0
-        },
-        {
-          "jugador": "Ronald Holland II",
-          "rol": "ROTACION",
-          "min_prom": 18.8,
-          "pts_prom": 10.9,
-          "pra_prom": 15.5,
-          "consistencia_std": 4.61,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         }
@@ -2746,14 +2746,14 @@
           "ultima_nota": "2026-12-02: Cumplio en FAV_MODERADO (Proy +3.5 vs Real +8.0)."
         },
         "DUELO_PAREJO": {
-          "aciertos": 6,
+          "aciertos": 7,
           "fallos": 4,
-          "ajuste_confianza": 0.0,
-          "ultima_nota": "2026-12-27: Cumplio en DUELO_PAREJO (Proy +2.0 vs Real +7.0)."
+          "ajuste_confianza": 1.3,
+          "ultima_nota": "2027-01-01: Cumplio en DUELO_PAREJO (Proy -0.8 vs Real +15.0)."
         },
         "UNDERDOG": {
           "aciertos": 1,
-          "fallos": 48,
+          "fallos": 56,
           "ajuste_confianza": -15.0,
           "ultima_nota": "2026-11-14: Fallo en UNDERDOG (Proy +nan vs Real -20.0)."
         }
@@ -2762,79 +2762,69 @@
     },
     "Raptors": {
       "identidad": {
-        "estrella_principal": "Scottie Barnes",
-        "dependencia_estrella_pct": 20.9,
+        "estrella_principal": "RJ Barrett",
+        "dependencia_estrella_pct": 19.0,
         "nivel_dependencia": "BAJA",
         "riesgo_banca_rival_debil": false
       },
       "plantilla_clave": [
         {
-          "jugador": "Scottie Barnes",
-          "rol": "ESTRELLA",
-          "min_prom": 32.7,
-          "pts_prom": 22.7,
-          "pra_prom": 35.7,
-          "consistencia_std": 9.74,
-          "tasa_acierto_prop": null,
-          "muestra_props": 0
-        },
-        {
           "jugador": "RJ Barrett",
-          "rol": "TITULAR",
-          "min_prom": 35.0,
-          "pts_prom": 21.2,
-          "pra_prom": 31.4,
-          "consistencia_std": 9.18,
+          "rol": "ESTRELLA",
+          "min_prom": 34.1,
+          "pts_prom": 22.2,
+          "pra_prom": 32.9,
+          "consistencia_std": 8.65,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "Immanuel Quickley",
           "rol": "TITULAR",
-          "min_prom": 31.0,
-          "pts_prom": 20.8,
-          "pra_prom": 30.1,
-          "consistencia_std": 9.45,
+          "min_prom": 30.6,
+          "pts_prom": 21.0,
+          "pra_prom": 30.9,
+          "consistencia_std": 9.17,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "Collin Murray-Boyles",
           "rol": "TITULAR",
-          "min_prom": 29.6,
-          "pts_prom": 16.4,
-          "pra_prom": 29.3,
-          "consistencia_std": 4.65,
+          "min_prom": 29.5,
+          "pts_prom": 17.9,
+          "pra_prom": 30.0,
+          "consistencia_std": 4.74,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "Jakob Poeltl",
           "rol": "TITULAR",
-          "min_prom": 27.3,
+          "min_prom": 26.3,
           "pts_prom": 14.3,
-          "pra_prom": 22.6,
-          "consistencia_std": 8.73,
-          "tasa_acierto_prop": null,
-          "muestra_props": 0
-        },
-        {
-          "jugador": "Jamal Shead",
-          "rol": "TITULAR",
-          "min_prom": 26.2,
-          "pts_prom": 7.4,
-          "pra_prom": 16.0,
-          "consistencia_std": 7.26,
+          "pra_prom": 21.7,
+          "consistencia_std": 9.12,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "Jamison Battle",
           "rol": "ROTACION",
-          "min_prom": 21.5,
-          "pts_prom": 9.3,
-          "pra_prom": 15.8,
-          "consistencia_std": 5.84,
+          "min_prom": 22.7,
+          "pts_prom": 9.7,
+          "pra_prom": 16.5,
+          "consistencia_std": 5.59,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Jamal Shead",
+          "rol": "TITULAR",
+          "min_prom": 26.1,
+          "pts_prom": 7.2,
+          "pra_prom": 15.6,
+          "consistencia_std": 7.43,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
@@ -2842,8 +2832,18 @@
           "jugador": "Ja'Kobe Walter",
           "rol": "TITULAR",
           "min_prom": 30.6,
-          "pts_prom": 9.8,
-          "pra_prom": 14.6,
+          "pts_prom": 10.5,
+          "pra_prom": 15.1,
+          "consistencia_std": 7.18,
+          "tasa_acierto_prop": 1.0,
+          "muestra_props": 3
+        },
+        {
+          "jugador": "Allen Graves",
+          "rol": "TITULAR",
+          "min_prom": 26.6,
+          "pts_prom": 5.6,
+          "pra_prom": 13.5,
           "consistencia_std": 6.82,
           "tasa_acierto_prop": null,
           "muestra_props": 0
@@ -2857,10 +2857,10 @@
           "ultima_nota": ""
         },
         "FAV_MODERADO": {
-          "aciertos": 0,
+          "aciertos": 1,
           "fallos": 0,
           "ajuste_confianza": 0.0,
-          "ultima_nota": ""
+          "ultima_nota": "2027-01-01: Cumplio en FAV_MODERADO (Proy +3.5 vs Real +35.0)."
         },
         "DUELO_PAREJO": {
           "aciertos": 4,
@@ -2870,7 +2870,7 @@
         },
         "UNDERDOG": {
           "aciertos": 4,
-          "fallos": 57,
+          "fallos": 67,
           "ajuste_confianza": -15.0,
           "ultima_nota": "2026-11-15: Fallo en UNDERDOG (Proy +nan vs Real -4.0)."
         }
@@ -2888,60 +2888,60 @@
         {
           "jugador": "Alperen Sengun",
           "rol": "ESTRELLA",
-          "min_prom": 34.1,
-          "pts_prom": 24.0,
-          "pra_prom": 40.5,
-          "consistencia_std": 8.59,
+          "min_prom": 34.2,
+          "pts_prom": 24.4,
+          "pra_prom": 39.8,
+          "consistencia_std": 9.11,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "Kevin Durant",
           "rol": "TITULAR",
-          "min_prom": 33.5,
-          "pts_prom": 21.4,
-          "pra_prom": 28.4,
-          "consistencia_std": 6.44,
+          "min_prom": 33.1,
+          "pts_prom": 20.4,
+          "pra_prom": 27.5,
+          "consistencia_std": 5.94,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "Amen Thompson",
           "rol": "TITULAR",
-          "min_prom": 32.9,
-          "pts_prom": 14.6,
-          "pra_prom": 26.8,
-          "consistencia_std": 9.87,
+          "min_prom": 32.5,
+          "pts_prom": 13.4,
+          "pra_prom": 24.5,
+          "consistencia_std": 5.72,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "Jabari Smith Jr.",
           "rol": "TITULAR",
-          "min_prom": 31.9,
-          "pts_prom": 15.5,
-          "pra_prom": 23.1,
-          "consistencia_std": 5.37,
+          "min_prom": 32.8,
+          "pts_prom": 15.6,
+          "pra_prom": 23.5,
+          "consistencia_std": 5.45,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "Tari Eason",
           "rol": "TITULAR",
-          "min_prom": 26.2,
-          "pts_prom": 12.9,
-          "pra_prom": 20.2,
-          "consistencia_std": 3.53,
+          "min_prom": 26.8,
+          "pts_prom": 13.4,
+          "pra_prom": 21.0,
+          "consistencia_std": 3.39,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "Fred VanVleet",
           "rol": "TITULAR",
-          "min_prom": 29.1,
-          "pts_prom": 8.9,
-          "pra_prom": 15.9,
-          "consistencia_std": 5.99,
+          "min_prom": 29.8,
+          "pts_prom": 8.1,
+          "pra_prom": 14.8,
+          "consistencia_std": 6.5,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
@@ -2987,9 +2987,9 @@
         },
         "UNDERDOG": {
           "aciertos": 0,
-          "fallos": 59,
+          "fallos": 71,
           "ajuste_confianza": -15.0,
-          "ultima_nota": "2026-11-16: Fallo en UNDERDOG (Proy +nan vs Real -18.0)."
+          "ultima_nota": "2027-01-01: Fallo en UNDERDOG (Proy -4.3 vs Real -10.0)."
         }
       },
       "observaciones_manuales": []
@@ -2997,7 +2997,7 @@
     "Spurs": {
       "identidad": {
         "estrella_principal": "Victor Wembanyama",
-        "dependencia_estrella_pct": 24.3,
+        "dependencia_estrella_pct": 23.0,
         "nivel_dependencia": "MEDIA",
         "riesgo_banca_rival_debil": false
       },
@@ -3005,10 +3005,10 @@
         {
           "jugador": "Victor Wembanyama",
           "rol": "ESTRELLA",
-          "min_prom": 31.5,
-          "pts_prom": 30.2,
-          "pra_prom": 45.1,
-          "consistencia_std": 5.3,
+          "min_prom": 31.1,
+          "pts_prom": 28.4,
+          "pra_prom": 43.0,
+          "consistencia_std": 5.52,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
@@ -3016,9 +3016,9 @@
           "jugador": "Dylan Harper",
           "rol": "TITULAR",
           "min_prom": 32.5,
-          "pts_prom": 18.1,
-          "pra_prom": 29.6,
-          "consistencia_std": 8.23,
+          "pts_prom": 17.6,
+          "pra_prom": 30.9,
+          "consistencia_std": 9.2,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
@@ -3035,10 +3035,10 @@
         {
           "jugador": "Devin Vassell",
           "rol": "TITULAR",
-          "min_prom": 31.2,
-          "pts_prom": 12.1,
-          "pra_prom": 20.1,
-          "consistencia_std": 6.47,
+          "min_prom": 31.4,
+          "pts_prom": 12.9,
+          "pra_prom": 20.5,
+          "consistencia_std": 6.42,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
@@ -3055,30 +3055,30 @@
         {
           "jugador": "Tobias Harris",
           "rol": "ROTACION",
-          "min_prom": 23.8,
-          "pts_prom": 10.8,
-          "pra_prom": 19.4,
-          "consistencia_std": 2.12,
-          "tasa_acierto_prop": null,
-          "muestra_props": 0
-        },
-        {
-          "jugador": "Tarris Reed Jr.",
-          "rol": "ROTACION",
-          "min_prom": 19.0,
-          "pts_prom": 6.8,
-          "pra_prom": 15.2,
-          "consistencia_std": 2.38,
+          "min_prom": 23.2,
+          "pts_prom": 11.6,
+          "pra_prom": 19.8,
+          "consistencia_std": 2.28,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "Carter Bryant",
           "rol": "ROTACION",
-          "min_prom": 22.9,
-          "pts_prom": 9.9,
-          "pra_prom": 14.8,
-          "consistencia_std": 8.45,
+          "min_prom": 23.2,
+          "pts_prom": 10.8,
+          "pra_prom": 16.5,
+          "consistencia_std": 7.66,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Tarris Reed Jr.",
+          "rol": "ROTACION",
+          "min_prom": 19.3,
+          "pts_prom": 6.3,
+          "pra_prom": 16.3,
+          "consistencia_std": 1.7,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         }
@@ -3104,7 +3104,7 @@
         },
         "UNDERDOG": {
           "aciertos": 0,
-          "fallos": 57,
+          "fallos": 67,
           "ajuste_confianza": -15.0,
           "ultima_nota": "2026-11-15: Fallo en UNDERDOG (Proy +nan vs Real +8.0)."
         }
@@ -3221,7 +3221,7 @@
         },
         "UNDERDOG": {
           "aciertos": 1,
-          "fallos": 56,
+          "fallos": 66,
           "ajuste_confianza": -15.0,
           "ultima_nota": "2026-11-16: Fallo en UNDERDOG (Proy +nan vs Real +12.0)."
         }
@@ -3338,7 +3338,7 @@
         },
         "UNDERDOG": {
           "aciertos": 2,
-          "fallos": 55,
+          "fallos": 65,
           "ajuste_confianza": -15.0,
           "ultima_nota": "2026-11-15: Fallo en UNDERDOG (Proy +nan vs Real +22.0)."
         }
@@ -3455,7 +3455,7 @@
         },
         "UNDERDOG": {
           "aciertos": 4,
-          "fallos": 55,
+          "fallos": 65,
           "ajuste_confianza": -15.0,
           "ultima_nota": "2026-11-16: Fallo en UNDERDOG (Proy +nan vs Real +8.0)."
         }
@@ -3572,7 +3572,7 @@
         },
         "UNDERDOG": {
           "aciertos": 2,
-          "fallos": 54,
+          "fallos": 64,
           "ajuste_confianza": -15.0,
           "ultima_nota": "2026-11-16: Fallo en UNDERDOG (Proy +nan vs Real -8.0)."
         }
@@ -3689,7 +3689,7 @@
         },
         "UNDERDOG": {
           "aciertos": 0,
-          "fallos": 54,
+          "fallos": 64,
           "ajuste_confianza": -15.0,
           "ultima_nota": "2026-11-16: Fallo en UNDERDOG (Proy +nan vs Real -21.0)."
         }
@@ -3699,78 +3699,68 @@
     "Wizards": {
       "identidad": {
         "estrella_principal": "Anthony Davis",
-        "dependencia_estrella_pct": 21.2,
-        "nivel_dependencia": "BAJA",
+        "dependencia_estrella_pct": 22.3,
+        "nivel_dependencia": "MEDIA",
         "riesgo_banca_rival_debil": false
       },
       "plantilla_clave": [
         {
           "jugador": "Anthony Davis",
           "rol": "ESTRELLA",
-          "min_prom": 34.2,
-          "pts_prom": 21.3,
-          "pra_prom": 36.2,
-          "consistencia_std": 8.61,
+          "min_prom": 34.6,
+          "pts_prom": 23.2,
+          "pra_prom": 38.4,
+          "consistencia_std": 7.68,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "Trae Young",
           "rol": "TITULAR",
-          "min_prom": 34.1,
-          "pts_prom": 17.0,
-          "pra_prom": 30.1,
-          "consistencia_std": 5.06,
+          "min_prom": 33.8,
+          "pts_prom": 16.6,
+          "pra_prom": 29.4,
+          "consistencia_std": 5.31,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "AJ Dybantsa",
           "rol": "TITULAR",
-          "min_prom": 33.9,
-          "pts_prom": 18.0,
-          "pra_prom": 27.5,
-          "consistencia_std": 4.39,
+          "min_prom": 34.4,
+          "pts_prom": 18.5,
+          "pra_prom": 28.4,
+          "consistencia_std": 5.05,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "Kyshawn George",
           "rol": "TITULAR",
-          "min_prom": 33.1,
-          "pts_prom": 15.9,
+          "min_prom": 33.2,
+          "pts_prom": 16.5,
           "pra_prom": 24.3,
-          "consistencia_std": 7.07,
+          "consistencia_std": 7.63,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "Alex Sarr",
           "rol": "TITULAR",
-          "min_prom": 28.5,
-          "pts_prom": 13.6,
-          "pra_prom": 21.0,
-          "consistencia_std": 7.45,
+          "min_prom": 29.5,
+          "pts_prom": 13.2,
+          "pra_prom": 20.1,
+          "consistencia_std": 8.55,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
         {
           "jugador": "Tre Johnson",
           "rol": "ROTACION",
-          "min_prom": 21.0,
-          "pts_prom": 10.6,
-          "pra_prom": 15.0,
-          "consistencia_std": 4.07,
-          "tasa_acierto_prop": null,
-          "muestra_props": 0
-        },
-        {
-          "jugador": "Deandre Ayton",
-          "rol": "ROTACION",
-          "min_prom": 17.3,
-          "pts_prom": 6.7,
-          "pra_prom": 14.7,
-          "consistencia_std": 3.68,
+          "min_prom": 23.0,
+          "pts_prom": 12.1,
+          "pra_prom": 16.9,
+          "consistencia_std": 5.11,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         },
@@ -3781,6 +3771,16 @@
           "pts_prom": 10.4,
           "pra_prom": 14.6,
           "consistencia_std": 8.73,
+          "tasa_acierto_prop": null,
+          "muestra_props": 0
+        },
+        {
+          "jugador": "Deandre Ayton",
+          "rol": "ROTACION",
+          "min_prom": 18.0,
+          "pts_prom": 6.0,
+          "pra_prom": 14.5,
+          "consistencia_std": 3.2,
           "tasa_acierto_prop": null,
           "muestra_props": 0
         }
@@ -3806,9 +3806,9 @@
         },
         "UNDERDOG": {
           "aciertos": 3,
-          "fallos": 59,
+          "fallos": 70,
           "ajuste_confianza": -15.0,
-          "ultima_nota": "2027-01-01: Fallo en UNDERDOG (Proy -10.9 vs Real -19.0)."
+          "ultima_nota": "2026-11-16: Fallo en UNDERDOG (Proy +nan vs Real -16.0)."
         }
       },
       "observaciones_manuales": []
